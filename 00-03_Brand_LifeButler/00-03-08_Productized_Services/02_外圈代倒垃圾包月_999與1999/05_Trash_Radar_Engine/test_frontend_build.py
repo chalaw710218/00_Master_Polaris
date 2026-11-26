@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生活管家・台東垃圾車雷達全新規範 (Josef ✕ Neo ✕ Linus) 品質門禁與安燈質檢
+生活管家・台東垃圾車雷達 第二輪規範 (Josef ✕ Neo ✕ Linus) 前端品質門禁與安燈質檢
 由首席前端架構師 尼奧 (Neo) ✕ 首席品質長 戴明 (Dr. Deming) 審定
 
 驗證項目：
-1. 檔案大小與結構完整性 (HTML5 / Viewport / UTF-8)
-2. 品牌法定名稱零洩漏防火牆 (嚴禁 Polaris / 極星，對外品牌包含「生活管家，就醬點！」，業務自稱「生活管家」)
-3. 減法自噬驗收 (廢棄控件連根拔起：刪除時間輸入、切換器、手動地址字典、回收Checkbox)
-4. 乾淨一屏首屏與物理手感驗收 (單一核心按鈕、:active scale(0.97) + brightness(0.9)、流暢狀態文字)
-5. 挑站核心邏輯驗收 (週三日停收、<=3分勉強警告、提早15分出門警告、雙收並列、Google導航)
+1. 檔案存在與結構完整性 (index.html / radar_logic.js / UTF-8)
+2. 品牌法定名稱零洩漏防火牆與服務動詞合規（嚴禁 Polaris / 極星；只能用「代倒」）
+3. 減法自噬驗收 (第一輪廢棄控件與退場區塊連根拔起)
+4. 首屏交互、物理手感與無障礙高對比/48px熱區驗收
+5. 第二輪官方 XML 班表串接、測試注入支援與約瑟夫 4 模式卡片規範驗收
 6. 8 大生活圈兜底按鈕矩陣完整性
 7. 商業閉環驗收 (999/1999 包月代倒卡與預約連結)
-8. JavaScript AST 語法編譯檢查 (node --check exit 0)
+8. JavaScript AST 語法編譯檢查 (radar_logic.js 與 index.html 內聯 script 皆 exit 0)
 """
 
 import os
@@ -32,53 +32,82 @@ if sys.platform.startswith("win"):
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 HTML_PATH = os.path.join(CURRENT_DIR, "index.html")
+LOGIC_PATH = os.path.join(CURRENT_DIR, "radar_logic.js")
+
 
 def run_frontend_audit():
     print("==================================================")
-    print("🎨 生活管家・台東垃圾車雷達全新規範前端品質安燈質檢")
+    print("🎨 生活管家・台東垃圾車雷達 第二輪前端品質安燈質檢")
     print("==================================================")
 
+    # Gate 1: 檔案存在與大小
     assert os.path.exists(HTML_PATH), f"File not found: {HTML_PATH}"
+    assert os.path.exists(LOGIC_PATH), f"File not found: {LOGIC_PATH}"
     file_size = os.path.getsize(HTML_PATH)
-    print(f"✅ [Gate 1 Passed] index.html 存在，檔案大小: {file_size} bytes (>= 5KB)")
     assert file_size >= 5000, "Frontend file too small or incomplete"
+    print(f"✅ [Gate 1 Passed] index.html ({file_size} bytes) 與 radar_logic.js 完整存在")
 
     with open(HTML_PATH, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Gate 2: 品牌紅線零洩漏檢驗
+    # Gate 2: 品牌紅線與法規服務動詞檢驗
     assert "Polaris" not in content and "極星" not in content, "Brand Red Line Violated: 嚴禁出現內部代號！"
     assert "生活管家" in content, "必須包含法定服務名稱：生活管家"
     assert "生活管家，就醬點！" in content, "必須包含法定品牌全稱：生活管家，就醬點！"
-    print("✅ [Gate 2 Passed] 品牌法定名稱零洩漏防火牆 100% 合規（無內部代號，法定名稱無誤）")
+    assert "代倒" in content, "必須使用法定服務動詞：代倒"
+    assert "收送" not in content, "法規禁止出現「收送」字樣"
+    assert "早晨定點收運" not in content, "早晨定點救急站標題不得使用收運描述"
+    print("✅ [Gate 2 Passed] 品牌法定名稱零洩漏與服務動詞合規 100% 通過")
 
-    # Gate 3: 減法自噬驗收 (廢棄控件連根拔起)
-    assert "trashTimeInput" not in content, "Must eliminate obsolete trashTimeInput"
-    assert "setNowTime" not in content, "Must eliminate obsolete setNowTime"
-    assert "quickSetTime" not in content, "Must eliminate obsolete quickSetTime"
-    assert "travel-track" not in content, "Must eliminate obsolete travel-track"
-    assert "modeScooterBtn" not in content, "Must eliminate obsolete modeScooterBtn"
-    assert "manualAddressInput" not in content, "Must eliminate obsolete manualAddressInput"
-    assert "TAITUNG_GEO_DICT" not in content, "Must eliminate obsolete TAITUNG_GEO_DICT"
-    assert "recycleCheckbox" not in content, "Must eliminate obsolete recycleCheckbox (品碩裁示 B：直接並列無勾選框)"
-    print("✅ [Gate 3 Passed] 減法自噬徹底執行：時間輸入框、交通工具切換器、手動地址、回收勾選框全數乾淨根除")
+    # Gate 3: 減法自噬驗收 (第一輪廢棄控件與退場卡片連根拔起)
+    obsolete_tokens = [
+        "trashTimeInput", "setNowTime", "quickSetTime",
+        "travel-track", "modeScooterBtn", "manualAddressInput",
+        "TAITUNG_GEO_DICT", "recycleCheckbox",
+        "nearest-daily-status-box", "dual-collection-banner",
+        "single-stream-banner", "Appcarlocation.ashx",
+        "車可能提早到，建議提早 15 分鐘出門",
+        "依表定班次推算"
+    ]
+    for tok in obsolete_tokens:
+        assert tok not in content, f"Must eliminate obsolete token/component: {tok}"
+    print("✅ [Gate 3 Passed] 減法自噬徹底執行：舊輸入框、舊 GPS 推算與第一輪退場區塊全數乾淨根除")
 
-    # Gate 4: 乾淨一屏首屏與微動態物理反饋
-    assert "btnHeroFind" in content or "btn-hero-find" in content, "Must have single hero button"
-    assert "幫我找垃圾車" in content, "Hero button must say '幫我找垃圾車'"
-    assert "scale(0.97)" in content, "Must have physical active scale(0.97)"
-    assert "brightness(0.9" in content, "Must have physical active brightness(0.9)"
-    assert "定位中…" in content and "搜尋附近垃圾車…" in content, "Must have smooth progressive loading text"
-    print("✅ [Gate 4 Passed] 乾淨一屏與物理手感：單一按鈕、實體深色微縮 (:active scale 0.97 + brightness 0.9)、流暢狀態切換")
+    # Gate 4: 乾淨首屏、物理手感與無障礙高對比 / 48px 熱區
+    assert "btnHeroFind" in content and "幫我找垃圾車" in content, "Must have hero button"
+    assert "recycleFilterCheckbox" in content, "Must have recycleFilterCheckbox"
+    assert "♻️ 我要倒資源回收（改找回收車）" in content, "Must match Round 2 recycle toggle text"
+    assert "scale(0.97)" in content and "brightness(0.9" in content, "Must have physical tactile feedback"
+    assert "定位中…" in content and "搜尋附近垃圾車…" in content, "Must have smooth loading messages"
+    assert "--color-alert-text: #9F1239" in content, "Must have high contrast alert text color"
+    assert "#065F46" in content and "#78350F" in content, "Must have high contrast service CTA & pill colors"
+    assert "min-height: 48px;" in content, "Must enforce >= 48px touch targets"
+    print("✅ [Gate 4 Passed] 乾淨首屏、物理手感、高對比色彩與 48px 觸控熱區 100% 齊備")
 
-    # Gate 5: 挑站與班次核心邏輯驗收
-    assert "currentDay === 0 || currentDay === 3" in content or "currentDay === 3 || currentDay === 0" in content, "Must check for Taitung Wed/Sun off days"
-    assert "今日台東市清潔隊例行停收" in content, "Must have Taitung off day notice"
-    assert "dual-collection-banner" in content, "Must have dual collection banner (品碩裁示 B 並列)"
-    assert "車可能提早到，建議提早 15 分鐘出門" in content, "Must show early arrival warning when relying on schedule"
-    assert "https://www.google.com/maps/dir/?api=1&destination=" in content, "Must use standard Google Maps navigation link"
-    assert "urgency-warning-card" in content, "Must have urgency warning card for margin <= 3 min"
-    print("✅ [Gate 5 Passed] 挑站與班次邏輯：週三日停收、表定提早15分出門警告、裕度<=3分勉強警告、雙收並列、Google 導航完備")
+    # Gate 5: 第二輪官方 XML 班表串接、測試注入與約瑟夫卡片規範
+    assert 'src="radar_logic.js?v=20261126_v1"' in content, "Must include radar_logic.js?v=20261126_v1"
+    assert "https://taitung-trash-proxy.chalaw710218.workers.dev/schedule?run_id=" in content, "Must fetch official schedule endpoint"
+    assert "RADAR_TEST_SCHEDULES" in content and "RADAR_TEST_NOW" in content, "Must support test injection hooks"
+    assert "RadarLogic.computeRadar" in content and "RadarLogic.fixedStationNotice" in content, "Must delegate logic to RadarLogic"
+    for mode_name in ['"merged"', '"split"', '"list"', "noservice_day"]:
+        assert mode_name in content, f"Missing Round 2 render mode handling: {mode_name}"
+    required_ui_tokens = [
+        "plate-chip",
+        "plate-live-tag",
+        "官方班表暫時連不上，以資料時間推算",
+        "建議現在就到路口等",
+        "比在最近的站等快",
+        "⚠️ 勉強，要立刻出門",
+        "alternative-station-box",
+        "附近 30 分鐘內沒有車",
+        "今天附近的班次",
+        "nearest-card",
+        "fixed-status-pill",
+        "https://www.google.com/maps/dir/?api=1&destination="
+    ]
+    for tok in required_ui_tokens:
+        assert tok in content, f"Missing Round 2 card spec token: {tok}"
+    print("✅ [Gate 5 Passed] 第二輪官方班表串接、測試注入與 4 模式約瑟夫卡片規範 100% 達標")
 
     # Gate 6: 8 大生活圈兜底按鈕矩陣驗收
     districts = [
@@ -87,16 +116,19 @@ def run_frontend_audit():
     ]
     for d in districts:
         assert d in content, f"Missing fallback district button: {d}"
-    print("✅ [Gate 6 Passed] 8 大在地生活圈兜底按鈕 100% 齊備 (市區/鐵花/東海/豐榮/豐年/馬蘭/卑南/知本)")
+    print("✅ [Gate 6 Passed] 8 大在地生活圈兜底按鈕 100% 齊備")
 
     # Gate 7: 商業閉環驗收 (生活管家 999 / 1999 包月卡)
     assert "999" in content and "1,999" in content, "Must mention 999 and 1999 plans"
     assert "butler-service-card" in content, "Must have butler service card"
     print("✅ [Gate 7 Passed] 商業閉環：外圈代倒垃圾包月 NT$ 999 / 1,999 專屬服務卡完備")
 
-    # Gate 8: JavaScript AST 語法編譯檢查
+    # Gate 8: JavaScript AST 語法編譯檢查 (radar_logic.js 與 index.html 內聯 script)
+    check_logic = subprocess.run(["node", "--check", LOGIC_PATH], capture_output=True, text=True)
+    assert check_logic.returncode == 0, f"radar_logic.js SyntaxError: {check_logic.stderr}"
+
     scripts = re.findall(r'<script>(.*?)</script>', content, flags=re.DOTALL)
-    assert len(scripts) > 0, "No script tag found in index.html"
+    assert len(scripts) > 0, "No inline script tag found in index.html"
     last_script = scripts[-1]
 
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".js", delete=False) as tf:
@@ -106,14 +138,15 @@ def run_frontend_audit():
     try:
         check_proc = subprocess.run(["node", "--check", temp_js_path], capture_output=True, text=True)
         assert check_proc.returncode == 0, f"JavaScript SyntaxError detected: {check_proc.stderr}"
-        print("✅ [Gate 8 Passed] 戴明硬核防呆：JavaScript AST 語法編譯 100% 通過 (node --check exit 0)")
+        print("✅ [Gate 8 Passed] 戴明硬核防呆：radar_logic.js 與 index.html JavaScript AST 編譯 100% 通過 (exit 0)")
     finally:
         if os.path.exists(temp_js_path):
             os.remove(temp_js_path)
 
     print("==================================================")
-    print("🎉 生活管家・台東垃圾車雷達前端全新規範 8 重門禁 100% 綠燈 PASS (Exit Code: 0)")
+    print("🎉 生活管家・台東垃圾車雷達 第二輪 8 重門禁 100% 綠燈 PASS (Exit Code: 0)")
     print("==================================================")
+
 
 if __name__ == "__main__":
     run_frontend_audit()

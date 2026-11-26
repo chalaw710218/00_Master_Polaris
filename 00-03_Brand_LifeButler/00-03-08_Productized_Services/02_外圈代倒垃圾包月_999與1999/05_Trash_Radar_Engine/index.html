@@ -436,63 +436,6 @@
       font-weight: bold;
     }
 
-    /* 雙收情境橫幅 (並列無勾選框) */
-    .dual-collection-banner {
-      display: flex;
-      align-items: stretch;
-      background-color: #FFFFFF;
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .dual-stream-item {
-      flex: 1;
-      padding: var(--space-sm) var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .dual-stream-divider {
-      width: 1px;
-      background-color: var(--color-border-subtle);
-    }
-
-    .stream-label {
-      font-size: var(--font-size-xs);
-      font-weight: var(--font-weight-bold);
-      color: var(--color-text-muted);
-    }
-
-    .stream-eta {
-      font-size: var(--font-size-base);
-      font-weight: var(--font-weight-heavy);
-      color: var(--color-text-main);
-    }
-
-    .stream-eta.highlight {
-      color: var(--color-alert);
-    }
-
-    .stream-source {
-      font-size: 11px;
-      color: var(--color-text-muted);
-    }
-
-    /* 單收情況橫幅 */
-    .single-stream-banner {
-      background-color: #F8FAFC;
-      border: 1px dashed var(--color-border-subtle);
-      border-radius: var(--radius-md);
-      padding: var(--space-xs) var(--space-md);
-      font-size: var(--font-size-xs);
-      color: var(--color-text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     /* 裕度緊張警告卡片 */
     .urgency-warning-card {
       background-color: var(--color-alert-light);
@@ -829,61 +772,278 @@
       line-height: 1.5;
       padding: var(--space-lg) 0;
     }
-    /* 原本離您最近的日常站狀態對照 (置於卡片底層，不搶行動焦點) */
-    .nearest-daily-status-box {
-      background-color: #F8FAFC;
-      border: 1px solid var(--color-border-subtle);
-      border-radius: var(--radius-md);
-      padding: 10px 14px;
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin-top: 4px;
+
+    /* ==========================================================================
+       Round 2 新增與無障礙對比修正（約瑟夫視覺規範）
+       ========================================================================== */
+    :root {
+      --color-alert-text: #9F1239; /* 日出紅文字高對比版：白／米白底 >= 7.6:1 */
+    }
+
+    /* 現有元件對比與 >= 48px 熱區修正 */
+    .primary-countdown .countdown-num { color: var(--color-alert-text); }
+    .btn-share-line { min-height: 48px; }
+    .recycle-toggle-pill { min-height: 48px; }
+    .btn-service-cta {
+      background-color: #065F46;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.22);
+    }
+    .tier-badge { color: var(--color-primary); }
+    .service-pill { color: #78350F; }
+    .btn-alt-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0 var(--space-md);
+      font-size: var(--font-size-sm);
+    }
+    .btn-nav-primary:active,
+    .btn-alt-nav:active,
+    .nearby-row:active {
+      background-color: var(--color-primary-active);
+    }
+    .card-status-bar { flex-wrap: wrap; }
+    .master-answer-card .card-status-bar { justify-content: flex-start; }
+
+    /* 1. 卡片角色標籤 */
+    .answer-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 2px 12px;
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-heavy);
+      letter-spacing: 0.5px;
+    }
+    .answer-label.is-fast { background: var(--color-primary); color: #FFFFFF; }            /* 15.7:1 */
+    .answer-label.is-both { background: var(--color-primary); color: var(--color-accent); } /* 7.5:1 */
+    .answer-label.is-near {
+      background: #FFFFFF;
+      color: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
+    }
+    .answer-label.is-tight {
+      background: var(--color-alert-light);
+      color: var(--color-alert-text);
+      border: 1px solid #FECDD3;
+    }
+
+    /* 2. 回收車標籤 */
+    .chip-recycle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #10B981;
       font-size: var(--font-size-xs);
-      color: var(--color-text-sub);
+      font-weight: var(--font-weight-heavy);
     }
 
-    .nearest-daily-pin {
-      font-size: 1.1rem;
+    /* 3. 站名下方：距離 + 車牌同列 */
+    .station-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: -8px;
+    }
+    .station-meta-row .badge-distance { font-size: var(--font-size-sm); }
+
+    /* 4. 車牌樣式車號 */
+    .plate-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 3px 10px;
+      background: #FFFFFF;
+      color: var(--color-text-main);
+      border: 2px solid var(--color-text-main);
+      border-radius: 6px;
+      font-family: "Roboto Mono", "SFMono-Regular", Consolas, var(--font-family-base);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
+      letter-spacing: 1.5px;
       line-height: 1;
-      flex-shrink: 0;
-      margin-top: 1px;
+      white-space: nowrap;
+    }
+    .alternative-station-box .plate-chip { align-self: flex-start; }
+    .plate-chip.is-sm {
+      min-height: 26px;
+      padding: 2px 6px;
+      font-size: var(--font-size-sm);
+      letter-spacing: 1px;
+      border-width: 1.5px;
+    }
+    .plate-live-tag {
+      font-family: var(--font-family-base);
+      letter-spacing: 0;
+      font-size: 11px;
+      font-weight: var(--font-weight-bold);
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
     }
 
-    .nearest-daily-content {
+    /* 5. timeSource=data 資料時間提示（中性灰，非警報） */
+    .datasource-note {
+      background: #F1F5F9;
+      color: var(--color-text-main);
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* 6. 比較句 */
+    .gain-line {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      border-left: 4px solid var(--color-accent);
+      padding-left: var(--space-sm);
+    }
+
+    /* 7. B 卡：最近（純資訊，低視覺重量） */
+    .nearest-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md) var(--space-lg);
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      line-height: 1.45;
+      gap: var(--space-xs);
     }
-
-    .nearest-daily-title {
-      font-weight: 700;
+    .nearest-card-name {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
       color: var(--color-text-main);
+      line-height: 1.3;
+    }
+    .nearest-card-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .nearest-card-status {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+    }
+    .nearest-card-status.is-upcoming { color: var(--color-text-main); }
+    .nearest-card-status.is-done,
+    .nearest-card-status.is-none { color: var(--color-text-muted); }
+
+    /* 8. list 模式：今天附近的班次（360px 窄螢幕自適應雙行格線） */
+    .master-answer-card.is-list { padding: var(--space-md); }
+    .nearby-table { display: flex; flex-direction: column; gap: 6px; }
+    .nearby-head {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-muted);
+      padding: 0 10px;
+    }
+    .nearby-head .head-name,
+    .nearby-head .head-plate { display: none; }
+    .nearby-head .head-dist { text-align: right; }
+
+    .nearby-row {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      grid-template-areas:
+        "time name dist"
+        "time plate dist";
+      align-items: center;
+      gap: 4px var(--space-xs);
+      min-height: 56px;
+      padding: 8px 10px;
+      background: var(--color-bg-base);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-main);
+      text-decoration: none;
+    }
+    .nearby-time {
+      grid-area: time;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-alert-text);
+      font-variant-numeric: tabular-nums;
+    }
+    .nearby-name {
+      grid-area: name;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      line-height: 1.3;
+    }
+    .nearby-plate { grid-area: plate; display: flex; align-items: center; }
+    .nearby-dist {
+      grid-area: dist;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      font-weight: var(--font-weight-bold);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .nearby-hint {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      text-align: center;
+    }
+    .nearby-row:active .nearby-time,
+    .nearby-row:active .nearby-name,
+    .nearby-row:active .nearby-dist { color: #FFFFFF; }
+
+    @media (min-width: 420px) {
+      .master-answer-card.is-list { padding: var(--space-lg); }
+      .nearby-head,
+      .nearby-row {
+        grid-template-columns: 56px 1fr auto 64px;
+        grid-template-areas: "time name plate dist";
+      }
+      .nearby-head .head-name,
+      .nearby-head .head-plate { display: block; }
+      .nearby-head .head-mobile-combo { display: none; }
     }
 
-    .nearest-status-tag-missed {
-      color: #DC2626;
-      font-weight: 700;
+    /* 9. 早晨定點救急站：明早狀態與列表文字 */
+    .fixed-status-pill {
+      align-self: flex-start;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-heavy);
     }
-
-    .nearest-status-tag-match {
-      color: #059669;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    .fixed-status-pill.is-open {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
     }
-
-    .nearest-status-tag-future {
-      color: #0284C7;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    .fixed-status-pill.is-closed {
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+    .forecast-meta {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
     }
   </style>
 </head>
@@ -908,7 +1068,7 @@
       <div class="recycle-toggle-wrapper">
         <label id="recycleTogglePill" class="recycle-toggle-pill btn-tactile" for="recycleFilterCheckbox">
           <input type="checkbox" id="recycleFilterCheckbox" onchange="onRecycleFilterChanged()">
-          <span class="recycle-toggle-label">♻️ 我也要倒資源回收（只找雙收班次）</span>
+          <span class="recycle-toggle-label">♻️ 我要倒資源回收（改找回收車）</span>
         </label>
       </div>
       <div id="radarLoadingContainer" class="radar-loading-container" aria-live="polite">
@@ -992,63 +1152,63 @@
     </footer>
   </main>
 
+  <script src="radar_logic.js?v=20261126_v1"></script>
   <script>
     // ==========================================================================
-    // 生活管家・台東垃圾車雷達核心邏輯引擎 (Neo ✕ Linus ✕ Josef 聯合實作)
+    // 生活管家・台東垃圾車雷達核心互動與第二輪渲染引擎 (Neo ✕ Linus ✕ Josef)
     // ==========================================================================
 
-    const DATA_VERSION = "20261120_v2";
+    const DATA_VERSION = "20261126_v1";
+    const SCHEDULE_ENDPOINT = "https://taitung-trash-proxy.chalaw710218.workers.dev/schedule?run_id=";
+    const SCHEDULE_CACHE_TTL_MS = 30000;
+
     let LOCAL_SEED_ROUTES = [];
     let RECYCLING_SEED_ROUTES = [];
     let FIXED_STATIONS = [];
+    let ALL_DATA_STOPS = [];
+    let dataLoadPromise = null;
 
     let currentLat = null;
     let currentLon = null;
     let currentDistrictName = "";
+    let lastSharePayload = null;
+    let renderSeq = 0;
 
-    // 速度常數 (公尺/分鐘)
-    const SPEED_WALK_MPM = 67;   // 4 km/h
-    const SPEED_BIKE_MPM = 416;  // 25 km/h
+    // 依 runId 快取官方 XML 班表
+    const scheduleCache = {};
 
-    // 星期比對輔助函數 (支援 "星期一、二、四、五、六" 等在地格式)
-    function isDayActive(dayStr, dayNum) {
-      if (!dayStr) return false;
-      if (dayStr.includes("每天") || dayStr.includes("每日")) return true;
-      const dayChars = ["日", "一", "二", "三", "四", "五", "六"];
-      const targetChar = dayChars[dayNum];
-      return targetChar ? dayStr.includes(targetChar) : false;
+    function getNow() {
+      return window.RADAR_TEST_NOW ? new Date(window.RADAR_TEST_NOW) : new Date();
     }
 
-    // 即時車機 GPS 快取
-    let liveTrucksCache = {};
-    let lastLiveFetchTimestamp = 0;
-    let isFetchingLiveGps = false;
-
-    // 球面距離公式 (公尺)
-    function haversine(lat1, lon1, lat2, lon2) {
-      const R = 6371000;
-      const toRad = (x) => (x * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return Math.round(R * c);
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    function normalizePlate(plateStr) {
-      if (!plateStr) return "";
-      return String(plateStr)
-        .replace(/\(.*?\)/g, "")
-        .replace(/（.*?）/g, "")
-        .replace(/^回/, "")
-        .replace(/[-\s]/g, "")
-        .toUpperCase();
+    function fmtDist(m) {
+      return m < 1000 ? `${m} 公尺` : `${(m / 1000).toFixed(1)} 公里`;
     }
 
-    // 載入路線資料
+    function fmtTravel(dist, travelMin) {
+      return dist <= 600 ? `走路約 ${travelMin} 分` : `騎車約 ${travelMin} 分`;
+    }
+
+    function timeLabel(timeSource) {
+      return timeSource === "data" ? "資料時間" : "官方時間";
+    }
+
+    function leaveBy(time, travelMin) {
+      const m = RadarLogic.hmToMin(time);
+      if (m == null) return "";
+      return RadarLogic.minToHm(Math.max(0, m - travelMin)) || "";
+    }
+
+    // 載入靜態路線與定點資料
     async function loadRouteData() {
       const load = async (file) => {
         const res = await fetch(`data/${file}?v=${DATA_VERSION}`);
@@ -1056,80 +1216,82 @@
         return res.json();
       };
       const [garbage, recycling, fixed] = await Promise.all([
-        load('garbage_routes.json'),
-        load('recycling_routes.json'),
-        load('fixed_stations.json')
+        load("garbage_routes.json"),
+        load("recycling_routes.json"),
+        load("fixed_stations.json")
       ]);
-      LOCAL_SEED_ROUTES = garbage;
-      RECYCLING_SEED_ROUTES = recycling;
-      FIXED_STATIONS = fixed;
+      LOCAL_SEED_ROUTES = garbage || [];
+      RECYCLING_SEED_ROUTES = recycling || [];
+      FIXED_STATIONS = fixed || [];
+      ALL_DATA_STOPS = LOCAL_SEED_ROUTES
+        .flatMap((r) => r.stops || [])
+        .concat(RECYCLING_SEED_ROUTES.flatMap((r) => r.stops || []));
     }
 
-    // 取得即時車機 GPS (自家 Cloudflare Worker 代理為第一優先)
-    const CF_WORKER_URL = "https://taitung-trash-proxy.chalaw710218.workers.dev";
-    const LIVE_GPS_PROXIES = [
-      (target) => `${CF_WORKER_URL}/?url=${encodeURIComponent(target)}`,
-      (target) => `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
-      (target) => `https://corsproxy.io/?url=${encodeURIComponent(target)}`
-    ];
-
-    async function fetchLiveTruckLocations() {
-      const now = Date.now();
-      if ((now - lastLiveFetchTimestamp < 30000) || isFetchingLiveGps) return;
-      isFetchingLiveGps = true;
-
-      const targetUrl = "https://www.bstruck.hinet.net/MIS/subsystem/XML/Appcarlocation.ashx?customer_id=22&key=1";
-
-      for (let i = 0; i < LIVE_GPS_PROXIES.length; i++) {
-        try {
-          const proxyUrl = LIVE_GPS_PROXIES[i](targetUrl);
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 5000);
-          const res = await fetch(proxyUrl, { signal: controller.signal });
-          clearTimeout(timeoutId);
-          if (!res.ok) continue;
-
-          const xmlText = await res.text();
-          if (!xmlText || (!xmlText.includes("<Items>") && !xmlText.includes("<Items/>") && !xmlText.includes("<Items />"))) continue;
-
-          const parser = new DOMParser();
-          const xmlDoc = parser.parseFromString(xmlText, "text/xml");
-          const carNodes = xmlDoc.getElementsByTagName("Car");
-
-          const nextCache = { ...liveTrucksCache };
-          for (let c = 0; c < carNodes.length; c++) {
-            const node = carNodes[c];
-            const rawCarNo = node.getAttribute("car_no") || "";
-            const rawRouteName = node.getAttribute("name") || "";
-            const runId = node.getAttribute("run_id") || "";
-            const lat = parseFloat(node.getAttribute("lat"));
-            const lon = parseFloat(node.getAttribute("lon"));
-            const status = node.getAttribute("car_status") || "執勤中";
-            const speed = parseFloat(node.getAttribute("speed") || "0");
-            const time = node.getAttribute("time") || "";
-
-            if (!isNaN(lat) && !isNaN(lon)) {
-              const normCar = normalizePlate(rawCarNo);
-              const normRoute = normalizePlate(rawRouteName);
-              const record = { car_no: rawCarNo, name: rawRouteName, run_id: runId, lat, lon, speed, time, status, lastUpdate: now };
-              if (normCar) nextCache[normCar] = record;
-              if (normRoute) nextCache[normRoute] = record;
-              if (runId) nextCache[runId] = record;
-            }
-          }
-          liveTrucksCache = nextCache;
-          lastLiveFetchTimestamp = now;
-          isFetchingLiveGps = false;
-          if (currentLat !== null && currentLon !== null) {
-            calculateAndRenderRadar(currentLat, currentLon, currentDistrictName);
-          }
-          return;
-        } catch (e) {
-          // fallback proxy
-        }
+    async function ensureRouteDataLoaded() {
+      if (!dataLoadPromise) {
+        dataLoadPromise = loadRouteData();
       }
-      isFetchingLiveGps = false;
-      lastLiveFetchTimestamp = now;
+      await dataLoadPromise;
+    }
+
+    async function fetchSingleScheduleXml(runId) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+      try {
+        const res = await fetch(`${SCHEDULE_ENDPOINT}${encodeURIComponent(runId)}`, {
+          signal: controller.signal
+        });
+        if (!res.ok) return null;
+        const xmlText = await res.text();
+        if (!xmlText || (!xmlText.includes("<ScheduleTime") && !xmlText.includes("<Items"))) {
+          return null;
+        }
+        return xmlText;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    // 取得指定路線今日的官方 XML 班表（優先使用 window.RADAR_TEST_SCHEDULES 注入）
+    async function getSchedulesForRuns(runs, dayNum, forceRefresh = false) {
+      if (window.RADAR_TEST_SCHEDULES && typeof window.RADAR_TEST_SCHEDULES === "object") {
+        return window.RADAR_TEST_SCHEDULES;
+      }
+
+      const nowMs = Date.now();
+      const resultMap = {};
+      const toFetch = [];
+
+      (runs || []).forEach((run) => {
+        const cached = scheduleCache[run.runId];
+        const fresh = cached && cached.dayNum === dayNum && (nowMs - cached.fetchedAt < SCHEDULE_CACHE_TTL_MS);
+        if (!forceRefresh && fresh) {
+          resultMap[run.runId] = cached.xmlText;
+        } else {
+          toFetch.push(run.runId);
+        }
+      });
+
+      if (toFetch.length > 0) {
+        const fetchedPairs = await Promise.all(
+          toFetch.map(async (runId) => {
+            const xmlText = await fetchSingleScheduleXml(runId);
+            return [runId, xmlText];
+          })
+        );
+        const fetchedAt = Date.now();
+        fetchedPairs.forEach(([runId, xmlText]) => {
+          if (xmlText) {
+            scheduleCache[runId] = { xmlText, fetchedAt, dayNum };
+            resultMap[runId] = xmlText;
+          }
+        });
+      }
+
+      return resultMap;
     }
 
     // ==========================================================================
@@ -1141,14 +1303,34 @@
       const chk = document.getElementById("recycleFilterCheckbox");
       const heroBtn = document.getElementById("btnHeroFind");
       if (heroBtn && !heroBtn.disabled) {
-        heroBtn.innerText = (chk && chk.checked) ? "📍 幫我找雙收車（含回收）" : "📍 幫我找垃圾車";
+        heroBtn.innerText = (chk && chk.checked) ? "📍 幫我找回收車" : "📍 幫我找垃圾車";
       }
     }
 
-    function onRecycleFilterChanged() {
+    function setLoadingState(active, text) {
+      const heroBtn = document.getElementById("btnHeroFind");
+      const loadingBox = document.getElementById("radarLoadingContainer");
+      const loadingMsg = document.getElementById("loadingMessage");
+      if (active) {
+        if (heroBtn) {
+          heroBtn.disabled = true;
+          heroBtn.innerText = text;
+        }
+        if (loadingBox) loadingBox.style.display = "inline-flex";
+        if (loadingMsg) loadingMsg.innerText = text;
+      } else {
+        if (heroBtn) {
+          heroBtn.disabled = false;
+          updateHeroButtonLabel();
+        }
+        if (loadingBox) loadingBox.style.display = "none";
+      }
+    }
+
+    async function onRecycleFilterChanged() {
       const chk = document.getElementById("recycleFilterCheckbox");
       const pill = document.getElementById("recycleTogglePill");
-      const isChecked = chk && chk.checked;
+      const isChecked = !!(chk && chk.checked);
 
       if (pill) {
         if (isChecked) pill.classList.add("checked");
@@ -1157,59 +1339,57 @@
 
       updateHeroButtonLabel();
 
-      // 若目前已有座標（已查過），直接以當前座標重新運算並刷新結果，無需重新點擊 GPS 定位
       if (currentLat !== null && currentLon !== null) {
-        calculateAndRenderRadar(currentLat, currentLon, currentDistrictName);
+        setLoadingState(true, "🔍 搜尋附近垃圾車…");
+        try {
+          await calculateAndRenderRadar(currentLat, currentLon, currentDistrictName);
+        } finally {
+          setLoadingState(false);
+        }
       }
     }
 
-    function handleHeroClick() {
-      const heroBtn = document.getElementById("btnHeroFind");
-      const loadingBox = document.getElementById("radarLoadingContainer");
-      const loadingMsg = document.getElementById("loadingMessage");
-      const fallback = document.getElementById("radarFallbackContainer");
+    function switchToGarbageSearch() {
+      const chk = document.getElementById("recycleFilterCheckbox");
+      if (chk) chk.checked = false;
+      onRecycleFilterChanged();
+    }
 
-      // 點擊瞬間強制隱藏生活圈按鈕 (僅在定位失敗時兜底呈現)
+    function handleHeroClick() {
+      const fallback = document.getElementById("radarFallbackContainer");
       if (fallback) fallback.style.display = "none";
 
-      heroBtn.disabled = true;
-      heroBtn.innerText = "📡 定位中…";
-      loadingBox.style.display = "inline-flex";
-      loadingMsg.innerText = "📡 定位中…";
+      setLoadingState(true, "📡 定位中…");
 
-      // 1.2 秒平滑過渡
       if (searchTimer) clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
-        heroBtn.innerText = "🔍 搜尋附近垃圾車…";
-        loadingMsg.innerText = "🔍 搜尋附近垃圾車…";
+        setLoadingState(true, "🔍 搜尋附近垃圾車…");
       }, 1200);
 
       if (!navigator.geolocation) {
+        if (searchTimer) clearTimeout(searchTimer);
         onLocationFailed("您的裝置或瀏覽器不支援 GPS 定位，請點選下方生活圈查詢。");
         return;
       }
 
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
+        async (pos) => {
           if (searchTimer) clearTimeout(searchTimer);
-          heroBtn.disabled = false;
-          updateHeroButtonLabel();
-          loadingBox.style.display = "none";
-
-          // 定位成功時確保隱藏生活圈按鈕
           const fb = document.getElementById("radarFallbackContainer");
           if (fb) fb.style.display = "none";
 
           currentLat = pos.coords.latitude;
           currentLon = pos.coords.longitude;
           currentDistrictName = "目前 GPS 定位點";
-          calculateAndRenderRadar(currentLat, currentLon, currentDistrictName);
+          setLoadingState(true, "🔍 搜尋附近垃圾車…");
+          try {
+            await calculateAndRenderRadar(currentLat, currentLon, currentDistrictName, true);
+          } finally {
+            setLoadingState(false);
+          }
         },
         (err) => {
           if (searchTimer) clearTimeout(searchTimer);
-          heroBtn.disabled = false;
-          updateHeroButtonLabel();
-          loadingBox.style.display = "none";
           let errReason = "未能取得 GPS 定位權限";
           if (err.code === 1) errReason = "定位權限被拒絕";
           else if (err.code === 2) errReason = "定位訊號遺失";
@@ -1221,13 +1401,7 @@
     }
 
     function onLocationFailed(msg) {
-      const heroBtn = document.getElementById("btnHeroFind");
-      if (heroBtn) {
-        heroBtn.disabled = false;
-        updateHeroButtonLabel();
-      }
-      const loadingBox = document.getElementById("radarLoadingContainer");
-      if (loadingBox) loadingBox.style.display = "none";
+      setLoadingState(false);
 
       const fallback = document.getElementById("radarFallbackContainer");
       if (fallback) fallback.style.display = "block";
@@ -1235,403 +1409,344 @@
       const resultContainer = document.getElementById("radarResultContainer");
       resultContainer.innerHTML = `
         <div class="alert-banner alert-warning">
-          <strong>⚠️ ${msg}</strong>
+          <strong>⚠️ ${escapeHtml(msg)}</strong>
           <div>請點擊下方生活圈按鈕，生活管家立即為您精準推算附近的垃圾車班次！</div>
         </div>
       `;
       if (fallback) fallback.scrollIntoView({ behavior: "smooth" });
     }
 
-    function selectDistrict(lat, lng, name) {
+    async function selectDistrict(lat, lng, name) {
       currentLat = lat;
       currentLon = lng;
       currentDistrictName = name;
 
-      // 標註高亮按鈕
-      document.querySelectorAll(".btn-district").forEach(btn => {
+      document.querySelectorAll(".btn-district").forEach((btn) => {
         if (btn.innerText.includes(name)) btn.classList.add("active");
         else btn.classList.remove("active");
       });
 
-      calculateAndRenderRadar(lat, lng, name);
+      setLoadingState(true, "🔍 搜尋附近垃圾車…");
+      try {
+        await calculateAndRenderRadar(lat, lng, name);
+      } finally {
+        setLoadingState(false);
+      }
       const resultContainer = document.getElementById("radarResultContainer");
       if (resultContainer) resultContainer.scrollIntoView({ behavior: "smooth" });
     }
 
     // ==========================================================================
-    // 挑站與班次核心邏輯 (林納斯/品碩裁示)
+    // 第二輪渲染引擎（對齊 ROUND2_CARD_SPEC.md）
     // ==========================================================================
-    function calculateAndRenderRadar(userLat, userLng, locationLabel) {
-      const resultContainer = document.getElementById("radarResultContainer");
-      if (!resultContainer) return;
+    function renderPlateChip(carNo, carNoSource, isSm) {
+      if (!carNo) return "";
+      const cls = isSm ? "plate-chip is-sm" : "plate-chip";
+      const liveTag = carNoSource === "live" ? '<span class="plate-live-tag">即時</span>' : "";
+      return `<span class="${cls}">${escapeHtml(carNo)}${liveTag}</span>`;
+    }
 
-      const now = new Date();
-      const currentDay = now.getDay(); // 0 是週日, 3 是週三
-      const nowMin = now.getHours() * 60 + now.getMinutes();
+    function renderDataSourceNote() {
+      return '<p class="datasource-note">ⓘ 官方班表暫時連不上，以資料時間推算</p>';
+    }
 
-      // 台東在地防呆：週三與週日例行停收
-      if (currentDay === 0 || currentDay === 3) {
-        const dayStr = currentDay === 0 ? "星期日" : "星期三";
-        resultContainer.innerHTML = `
-          <div class="alert-banner alert-danger">
-            <div style="font-weight: 800; font-size: var(--font-size-base);">⚠️ 今日台東市清潔隊例行停收</div>
-            <div>今日為 ${dayStr}，台東市全區清運隊例行休息停收垃圾。</div>
-            <div style="margin-top: 4px; font-weight: 700;">明日早晨定點收運或傍晚班次將恢復正常出勤！</div>
+    function renderUrgencyWarning(fastest) {
+      const travelText = fmtTravel(fastest.dist, fastest.travelMin);
+      const bufferMin = Math.max(0, fastest.margin);
+      const b = fastest.backup;
+      const backupHtml = b ? `
+        <div class="alternative-station-box">
+          <div class="alt-title">備案站（時間比較寬裕）</div>
+          <div class="alt-station-name">${escapeHtml(b.name)}</div>
+          <div class="alt-time-meta">
+            ${timeLabel(b.timeSource)} ${escapeHtml(b.time)} 到 · 距您 ${fmtDist(b.dist)} · ${fmtTravel(b.dist, b.travelMin)}
           </div>
-          ${renderFixedStationPreview(userLat, userLng)}
-        `;
-        const promo = document.getElementById("radarPromoContainer");
-        if (promo) promo.style.display = "block";
-        return;
+          ${renderPlateChip(b.carNo, b.carNoSource, true)}
+          <a class="btn-alt-nav btn-tactile"
+             href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lon}"
+             target="_blank" rel="noopener noreferrer">改去備案站導航</a>
+        </div>
+      ` : "";
+
+      return `
+        <div class="urgency-warning-card">
+          <div class="warning-header">⚠️ 勉強，要立刻出門</div>
+          <p class="warning-desc">${travelText}到站，只剩 ${bufferMin} 分鐘緩衝。</p>
+          ${backupHtml}
+        </div>
+      `;
+    }
+
+    function getSplitGainLine(fastest, nearest) {
+      if (fastest.reason === "move_faster" && fastest.fasterByMin != null) {
+        return `比在最近的站等快 ${fastest.fasterByMin} 分鐘`;
+      }
+      if (nearest && nearest.state === "none") {
+        return "最近的站今天沒有班次，這站最快";
+      }
+      if (nearest && nearest.state === "done") {
+        return "最近的站今天已收過，這站最快";
+      }
+      return "最近的站這班趕不上，改去這站最快";
+    }
+
+    function renderMasterActionCard(res, requireRecycle) {
+      const f = res.fastest;
+      const isMerged = res.mode === "merged";
+      const x = Math.max(1, f.waitMin);
+      const tLbl = timeLabel(f.timeSource);
+      const leaveHm = leaveBy(f.time, f.travelMin);
+
+      let primaryHtml = "";
+      let transitHtml = "";
+      if (isMerged && f.reason === "wait_here") {
+        primaryHtml = `車約 <span class="countdown-num">${x}</span> 分到，建議現在就到路口等`;
+        transitHtml = `${tLbl} ${escapeHtml(f.time)}`;
+      } else {
+        primaryHtml = `車約 <span class="countdown-num">${x}</span> 分到（${escapeHtml(f.time)}）`;
+        transitHtml = `${tLbl} ${escapeHtml(f.time)} · 最晚 ${escapeHtml(leaveHm)} 出門就來得及`;
       }
 
-      // 收集今天所有執勤站點
-      const candidateStops = [];
+      lastSharePayload = {
+        name: f.name,
+        time: f.time,
+        countdown: x,
+        dist: f.dist,
+        carNo: f.carNo || "",
+        kind: requireRecycle ? "回收車" : "垃圾車"
+      };
 
-      (LOCAL_SEED_ROUTES || []).forEach(route => {
-        // 星期比對：使用 isDayActive 單字匹配，精準支援 "星期一、二、四、五、六"
-        if (!isDayActive(route.trash_day, currentDay)) return;
-
-        const plate = route.truck_plate || "";
-        const normPlate = normalizePlate(plate);
-        const normRoute = normalizePlate(route.route_name || "");
-        const runId = (route.run_id || (route.route_id || '').replace(/^TT_OFFICIAL_/, ''));
-        const liveTruck = liveTrucksCache[normPlate] || liveTrucksCache[normRoute] || (runId ? liveTrucksCache[runId] : null);
-
-        (route.stops || []).forEach(st => {
-          if (!st.time || !st.lat || !st.lon) return;
-          const [h, m] = st.time.split(':').map(Number);
-          const stopMin = h * 60 + m;
-          const dist = haversine(userLat, userLng, st.lat, st.lon);
-
-          const walkMin = Math.max(1, Math.round(dist / SPEED_WALK_MPM));
-          const bikeMin = Math.max(1, Math.round(dist / SPEED_BIKE_MPM));
-
-          // 即時 ETA 判斷 (若有即時 GPS)
-          let hasLiveGps = false;
-          let arrivalMin = stopMin;
-          if (liveTruck && liveTruck.status !== "未執勤") {
-            const truckDist = haversine(liveTruck.lat, liveTruck.lon, st.lat, st.lon);
-            const truckSpeed = (liveTruck.speed && liveTruck.speed > 5) ? (liveTruck.speed * 1000 / 60) : 250;
-            const etaFromTruck = Math.round(truckDist / truckSpeed);
-            if (etaFromTruck >= 0 && etaFromTruck <= 120) {
-              arrivalMin = nowMin + etaFromTruck;
-              hasLiveGps = true;
-            }
-          }
-
-          // 檢查此站今日是否有資源回收 (isDayActive 比對)
-          let recycleTime = st.time;
-          const hasRecycleToday = isDayActive(st.recycle_day, currentDay) || (route.has_recycling && isDayActive(route.recycle_day, currentDay));
-
-          // 判定是否能趕得上
-          // 只要車抵達時間 >= 現在時間 + 騎車時間，就代表有機會趕上
-          const canReachByBike = arrivalMin >= (nowMin + bikeMin);
-          const canReachByWalk = arrivalMin >= (nowMin + walkMin);
-
-          candidateStops.push({
-            name: st.name,
-            lat: st.lat,
-            lon: st.lon,
-            time: st.time,
-            stopMin,
-            arrivalMin,
-            dist,
-            walkMin,
-            bikeMin,
-            hasLiveGps,
-            liveTruck,
-            plate: route.truck_plate,
-            routeName: route.route_name,
-            hasRecycleToday,
-            recycleTime,
-            canReachByBike,
-            canReachByWalk,
-            // 裕度：抵達站點到車來之間的空檔 (分鐘)
-            bikeMargin: arrivalMin - (nowMin + bikeMin),
-            walkMargin: arrivalMin - (nowMin + walkMin)
-          });
-        });
-      });
-
-      // 讀取是否勾選資源回收
-      const chk = document.getElementById("recycleFilterCheckbox");
-      const requireRecycle = chk && chk.checked;
-
-      // 篩選能趕得上的站點
-      let reachableStops = candidateStops.filter(s => {
-        if (!s.canReachByBike) return false;
-        if (requireRecycle && !s.hasRecycleToday) return false;
-        return true;
-      });
-
-      if (reachableStops.length === 0) {
-        if (requireRecycle) {
-          resultContainer.innerHTML = `
-            <div class="alert-banner alert-warning">
-              <div style="font-weight: 800; font-size: var(--font-size-base);">⚠️ 附近今日已無資源回收車班次</div>
-              <div>您搜尋的區域今日執勤班次中未包含資源回收車（或今日回收班次已結束）。</div>
-              <div style="margin-top: 10px;">
-                <button type="button" class="btn-alt-nav btn-tactile" onclick="document.getElementById('recycleFilterCheckbox').checked = false; onRecycleFilterChanged();" style="width: auto; padding: 6px 16px; background-color: var(--color-primary); color: #fff;">
-                  改查一般垃圾車班次 ➔
-                </button>
-              </div>
-            </div>
-            ${renderFixedStationPreview(userLat, userLng)}
-          `;
-        } else {
-          // 今日附近班次已全數收工或已過
-          resultContainer.innerHTML = renderEodForecast(userLat, userLng);
-        }
-        const promo = document.getElementById("radarPromoContainer");
-        if (promo) promo.style.display = "block";
-        return;
-      }
-
-      const promo = document.getElementById("radarPromoContainer");
-      if (promo) promo.style.display = "block";
-
-      // 排序邏輯回歸品碩親定唯一準則：
-      // 主答案 = 使用者趕得上的班次中，最早能倒完垃圾的那一站。
-      reachableStops.sort((a, b) => {
-        if (a.arrivalMin !== b.arrivalMin) {
-          return a.arrivalMin - b.arrivalMin; // 最早能倒完垃圾優先
-        }
-        return a.dist - b.dist; // 若抵達時間相同，距離近者優先
-      });
-
-      const bestStation = reachableStops[0];
-      const bestMode = (bestStation.canReachByWalk && bestStation.dist <= 600) ? "walk" : "bike";
-      const travelMin = bestMode === "walk" ? bestStation.walkMin : bestStation.bikeMin;
-      const margin = bestStation.arrivalMin - (nowMin + travelMin);
-      const isTight = margin <= 3;
-
-      // 找尋備案站（下一站）：若 isTight，尋找下一班裕度充裕 (margin > 3) 的站點作為備案站卡片展示！
-      let altStation = null;
-      if (isTight) {
-        altStation = reachableStops.find(s => {
-          const sMode = (s.canReachByWalk && s.dist <= 600) ? "walk" : "bike";
-          const sTravel = sMode === "walk" ? s.walkMin : s.bikeMin;
-          const sMargin = s.arrivalMin - (nowMin + sTravel);
-          return sMargin > 3 && s.name !== bestStation.name;
-        }) || reachableStops[1] || null;
-      }
-
-      // 車程倒數分鐘
-      const countdownMin = Math.max(1, bestStation.arrivalMin - nowMin);
-
-      // 找出原本離客人物理距離最近的日常站點 (原本客人倒垃圾的點)
-      let nearestDailyStop = null;
-      let minDailyDist = Infinity;
-      candidateStops.forEach(st => {
-        if (st.dist < minDailyDist) {
-          minDailyDist = st.dist;
-          nearestDailyStop = st;
-        }
-      });
-
-      let nearestDailyHtml = "";
-      if (nearestDailyStop) {
-        const isMatch = nearestDailyStop.name === bestStation.name;
-        const isPast = nearestDailyStop.arrivalMin < nowMin;
-        const diffMin = nearestDailyStop.arrivalMin - nowMin;
-
-        let statusText = "";
-        if (requireRecycle && !nearestDailyStop.hasRecycleToday) {
-          statusText = `<span class="nearest-status-tag-missed">⚠️ 此日常站今日「無」資源回收車 ➔ 生活管家已為您精準切換至有回收車的雙收班次！</span>`;
-        } else if (isMatch) {
-          statusText = `<span class="nearest-status-tag-match">✨ 本站即為離您最近的家門口日常站（車約 ${countdownMin} 分鐘到）</span>`;
-        } else if (isPast) {
-          statusText = `<span class="nearest-status-tag-missed">⚠️ 此班車表定 ${nearestDailyStop.time} 抵達，目前已開走（已錯過）</span>`;
-        } else {
-          statusText = `<span class="nearest-status-tag-future">⏱️ 此班車表定 ${nearestDailyStop.time} 抵達（還有約 ${Math.max(1, diffMin)} 分鐘）</span>`;
-        }
-
-        nearestDailyHtml = `
-          <!-- 離您最近日常站狀態對照 (解惑備註，置於卡片底層，不搶行動焦點) -->
-          <div class="nearest-daily-status-box">
-            <span class="nearest-daily-pin">🏠</span>
-            <div class="nearest-daily-content">
-              <div class="nearest-daily-title">離您最近的站：<strong>${nearestDailyStop.name}</strong>（距您約 ${nearestDailyStop.dist} 公尺）</div>
-              <div>${statusText}</div>
-            </div>
-          </div>
-        `;
-      }
-
-      resultContainer.innerHTML = `
+      return `
         <article class="master-answer-card">
-          <!-- 頂部狀態列 -->
           <div class="card-status-bar">
-            ${bestStation.hasLiveGps
-              ? `<span class="badge-status-live">● GPS 即時連線 (${bestStation.plate})</span>`
-              : `<span class="badge-status-schedule">⏱️ 依表定班次推算</span>`}
-            ${requireRecycle ? `<span style="background-color: #ECFDF5; color: #065F46; border: 1px solid #10B981; padding: 2px 8px; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 800;">♻️ 資源回收雙收</span>` : ''}
-            ${isTight ? `<span style="background-color: var(--color-alert-light); color: var(--color-alert); padding: 2px 8px; border-radius: var(--radius-full); font-size: var(--font-size-xs); font-weight: 700;">⚠️ 這站時間非常緊迫！</span>` : ''}
-            <span class="badge-distance">距您約 ${bestStation.dist} 公尺 (${locationLabel})</span>
+            <span class="answer-label ${isMerged ? "is-both" : "is-fast"}">${isMerged ? "最快也最近" : "最快"}</span>
+            ${requireRecycle ? '<span class="chip-recycle">♻️ 回收車</span>' : ""}
+            ${f.isTight ? '<span class="answer-label is-tight">勉強</span>' : ""}
           </div>
 
-          <!-- 無即時狀態警告 (只要只能依賴表定時間一律標示) -->
-          ${!bestStation.hasLiveGps ? `
-            <div style="background-color: var(--color-alert-light); border: 1px solid #FECDD3; border-radius: var(--radius-sm); padding: 8px 12px; font-size: var(--font-size-xs); color: #9F1239; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-              <span>⚠️</span>
-              <span>車可能提早到，建議提早 15 分鐘出門</span>
-            </div>
-          ` : ''}
+          ${f.timeSource === "data" ? renderDataSourceNote() : ""}
 
-          <!-- 主目標站名 -->
-          <h2 class="target-station-title">
-            去 <span class="station-name">${bestStation.name}</span>
-          </h2>
-          <p class="station-address">${bestStation.routeName || '台東市區清運車次'}</p>
+          <h2 class="target-station-title">${isMerged ? "就在" : "去"} <span class="station-name">${escapeHtml(f.name)}</span></h2>
+          <div class="station-meta-row">
+            <span class="badge-distance">距您 ${fmtDist(f.dist)} · ${fmtTravel(f.dist, f.travelMin)}</span>
+            ${renderPlateChip(f.carNo, f.carNoSource, false)}
+          </div>
 
-          <!-- 即時倒數與交通耗時 (並列呈現走路與騎車) -->
           <div class="arrival-time-block">
-            <div class="primary-countdown">
-              車約 <span class="countdown-num">${countdownMin}</span> 分鐘後抵達 (表定 ${bestStation.time})
-            </div>
-            <div class="transit-metric-row">
-              <span class="metric-item">🚶 走路約 <strong>${bestStation.walkMin}</strong> 分</span>
-              <span class="metric-divider">・</span>
-              <span class="metric-item">🛵 騎車約 <strong>${bestStation.bikeMin}</strong> 分</span>
-            </div>
+            <div class="primary-countdown">${primaryHtml}</div>
+            <div class="transit-metric-row">${transitHtml}</div>
           </div>
 
-          <!-- 雙收時 (品碩裁示 B：卡片直接並列兩時間，無勾選框) -->
-          ${bestStation.hasRecycleToday ? `
-            <div class="dual-collection-banner">
-              <div class="dual-stream-item stream-trash">
-                <div class="stream-label">🗑️ 一般垃圾</div>
-                <div class="stream-eta highlight">約 ${countdownMin} 分鐘到</div>
-                <div class="stream-source">${bestStation.hasLiveGps ? 'GPS 即時動態' : '表定 ' + bestStation.time}</div>
-              </div>
-              <div class="dual-stream-divider"></div>
-              <div class="dual-stream-item stream-recycle">
-                <div class="stream-label">♻️ 資源回收車</div>
-                <div class="stream-eta">表定 ${bestStation.recycleTime} 到</div>
-                <div class="stream-source">定點表定班次</div>
-              </div>
-            </div>
-          ` : `
-            <div class="single-stream-banner">
-              <span>🗑️ 本站今日清運一般垃圾</span>
-              <span>（資源回收車今日未行經此站）</span>
-            </div>
-          `}
+          ${!isMerged ? `<p class="gain-line">${escapeHtml(getSplitGainLine(f, res.nearest))}</p>` : ""}
 
-          <!-- 裕度吃緊勉強備案 (Margin <= 3 分鐘) -->
-          ${isTight ? `
-            <div class="urgency-warning-card">
-              <div class="warning-header">
-                <span class="warning-icon">⚠️</span>
-                <strong>⚠️ 這站時間非常緊迫！建議考慮下一站備案：</strong>
-              </div>
-              <p class="warning-desc">
-                您${bestMode === 'walk' ? '步行' : '騎車'}前往約需 ${travelMin} 分鐘，車輛約 ${countdownMin} 分鐘到站，裕度僅剩 ${Math.max(0, margin)} 分鐘。
-              </p>
-              ${altStation ? `
-                <div class="alternative-station-box">
-                  <div class="alt-title">💡 建議從容前往備案站：</div>
-                  <div class="alt-station-name">${altStation.name}</div>
-                  <div class="alt-time-meta">
-                    表定 ${altStation.time} (約 ${Math.max(1, altStation.arrivalMin - nowMin)} 分鐘後) ｜ 騎車約 ${altStation.bikeMin} 分鐘 ｜ 裕度充裕
-                  </div>
-                  <a href="https://www.google.com/maps/dir/?api=1&destination=${altStation.lat},${altStation.lon}" 
-                     target="_blank" rel="noopener noreferrer" class="btn-alt-nav btn-tactile">
-                    改去這站導航 ➔
-                  </a>
-                </div>
-              ` : ''}
-            </div>
-          ` : ''}
+          ${f.isTight ? renderUrgencyWarning(f) : ""}
 
-          <!-- Google 地圖導航大按鈕 -->
           <div class="card-action-block">
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${bestStation.lat},${bestStation.lon}" 
-               target="_blank" 
-               rel="noopener noreferrer" 
-               class="btn-nav-primary btn-tactile">
-              🗺️ Google 地圖導航
-            </a>
-            <button type="button" class="btn-share-line btn-tactile" onclick="shareToLine('${bestStation.name}', '${bestStation.time}', ${countdownMin}, ${bestStation.dist})">
-              📲 分享這班車給家人 (LINE)
-            </button>
+            <a class="btn-nav-primary btn-tactile"
+               href="https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lon}"
+               target="_blank" rel="noopener noreferrer">🗺️ 導航到 ${escapeHtml(f.name)}</a>
+            <button type="button" class="btn-share-line btn-tactile"
+                    onclick="shareCurrentCard()">📲 分享這班車給家人（LINE）</button>
           </div>
-
-          ${nearestDailyHtml}
         </article>
       `;
     }
 
-    // 早晨定點收運站預報
-    function renderFixedStationPreview(userLat, userLng) {
-      if (!FIXED_STATIONS || FIXED_STATIONS.length === 0) return "";
-      const items = FIXED_STATIONS.map(st => {
-        const dist = haversine(userLat, userLng, st.lat, st.lon);
-        return `
-          <div class="forecast-item">
-            <div>
-              <div class="forecast-name">${st.name}</div>
-              <div style="font-size: 11px; color: var(--color-text-muted);">距此約 ${dist}m ｜ ${st.time}</div>
-            </div>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lon}" target="_blank" class="btn-alt-nav btn-tactile" style="font-size: 11px; padding: 4px 8px;">
-              導航
-            </a>
+    function renderNearestCard(nearest) {
+      if (!nearest) return "";
+      let statusCls = "is-none";
+      let statusText = "今天沒有班次";
+
+      if (nearest.state === "upcoming") {
+        statusCls = "is-upcoming";
+        const tLbl = timeLabel(nearest.timeSource);
+        statusText = nearest.waitMin <= 0
+          ? `今天${tLbl} ${escapeHtml(nearest.time)} · 車正到站`
+          : `今天${tLbl} ${escapeHtml(nearest.time)} · 還要等 ${nearest.waitMin} 分`;
+      } else if (nearest.state === "done") {
+        statusCls = "is-done";
+        statusText = `今天已收過（${escapeHtml(nearest.time)}）`;
+      }
+
+      return `
+        <section class="nearest-card">
+          <div class="card-status-bar">
+            <span class="answer-label is-near">最近</span>
+            <span class="badge-distance">距您 ${fmtDist(nearest.dist)}</span>
           </div>
-        `;
-      }).join('');
+
+          ${nearest.timeSource === "data" && nearest.state !== "none" ? renderDataSourceNote() : ""}
+
+          <h3 class="nearest-card-name">${escapeHtml(nearest.name)}</h3>
+          <div class="nearest-card-row">
+            <span class="nearest-card-status ${statusCls}">${statusText}</span>
+            ${nearest.state !== "none" ? renderPlateChip(nearest.carNo, nearest.carNoSource, true) : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderListCard(res, requireRecycle) {
+      const items = (res.nearbyList || []).slice(0, 5);
+      const tableHtml = items.length > 0 ? `
+        <div class="nearby-table" role="table" aria-label="今天附近的班次">
+          <div class="nearby-head" role="row">
+            <span role="columnheader">時間</span>
+            <span role="columnheader" class="head-name">站名</span>
+            <span role="columnheader" class="head-plate">車號</span>
+            <span role="columnheader" class="head-mobile-combo">站名・車號</span>
+            <span role="columnheader" class="head-dist">距離</span>
+          </div>
+          ${items.map((item) => `
+            <a class="nearby-row btn-tactile" role="row"
+               href="https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}"
+               target="_blank" rel="noopener noreferrer">
+              <span class="nearby-time">${escapeHtml(item.time)}</span>
+              <span class="nearby-name">${escapeHtml(item.name)}</span>
+              <span class="nearby-plate">${renderPlateChip(item.carNo, "data", true)}</span>
+              <span class="nearby-dist">${fmtDist(item.dist)}</span>
+            </a>
+          `).join("")}
+        </div>
+        <p class="nearby-hint">點擊任一列可開啟地圖導航</p>
+      ` : '<p class="station-address">今天附近 2 公里內已經沒有班次了</p>';
+
+      return `
+        <article class="master-answer-card is-list">
+          <div class="card-status-bar">
+            <span class="answer-label is-near">附近班次</span>
+            ${requireRecycle ? '<span class="chip-recycle">♻️ 回收車</span>' : ""}
+          </div>
+
+          <h2 class="target-station-title">附近 30 分鐘內沒有車</h2>
+          <p class="station-address">今天附近的班次</p>
+
+          ${res.anyDataFallback ? renderDataSourceNote() : ""}
+
+          ${tableHtml}
+        </article>
+      `;
+    }
+
+    function renderNoServiceCard(requireRecycle, currentDay) {
+      const kind = requireRecycle ? "回收車" : "垃圾車";
+      const isRoutineOff = !requireRecycle && (currentDay === 0 || currentDay === 3);
+      const title = isRoutineOff ? "今天台東市清潔隊例行休息" : `今天沒有${kind}班次`;
+      const actionOrDesc = requireRecycle
+        ? '<button type="button" class="btn-alt-nav btn-tactile" onclick="switchToGarbageSearch()">改查一般垃圾車班次 ➔</button>'
+        : '<p class="station-address">請參考下方早晨定點救急站或預約生活管家代倒</p>';
+
+      return `
+        <article class="master-answer-card is-list">
+          <div class="card-status-bar">
+            <span class="answer-label is-near">今日休息</span>
+            ${requireRecycle ? '<span class="chip-recycle">♻️ 回收車</span>' : ""}
+          </div>
+
+          <h2 class="target-station-title">${escapeHtml(title)}</h2>
+          ${actionOrDesc}
+        </article>
+      `;
+    }
+
+    function renderFixedStationCard(userLat, userLng, currentDay) {
+      if (!FIXED_STATIONS || FIXED_STATIONS.length === 0) return "";
+      const notice = RadarLogic.fixedStationNotice(currentDay);
+      const pillClass = notice.tomorrowOpen ? "is-open" : "is-closed";
+
+      const sorted = FIXED_STATIONS
+        .map((st) => ({
+          st,
+          dist: RadarLogic.haversine(userLat, userLng, st.lat, st.lon)
+        }))
+        .sort((a, b) => a.dist - b.dist)
+        .slice(0, 3);
+
+      const itemsHtml = sorted.map(({ st, dist }) => `
+        <div class="forecast-item">
+          <div>
+            <div class="forecast-name">${escapeHtml(st.name)}</div>
+            <div class="forecast-meta">距您 ${fmtDist(dist)} ｜ ${escapeHtml(st.time)}</div>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lon}"
+             target="_blank" rel="noopener noreferrer" class="btn-alt-nav btn-tactile">導航</a>
+        </div>
+      `).join("");
 
       return `
         <div class="eod-card">
-          <div class="eod-title">🌅 早晨定點收運救急站 (07:30~08:30)</div>
-          <div class="eod-desc">台東市每週一、二、四、五早晨提供 3 處定點清運，適合白天上班族：</div>
-          <div class="forecast-list">${items}</div>
+          <div class="eod-title">🌅 早晨定點救急站</div>
+          <div class="eod-desc">週一、二、四、五 07:30–08:30</div>
+          <span class="fixed-status-pill ${pillClass}">${escapeHtml(notice.text)}</span>
+          <div class="forecast-list">${itemsHtml}</div>
         </div>
       `;
     }
 
-    // 今日收工預報列表 (後續 5 筆預報)
-    function renderEodForecast(userLat, userLng) {
-      const eodStations = [
-        ...(FIXED_STATIONS && FIXED_STATIONS.length > 0 ? FIXED_STATIONS : [
-          { name: "南京路與正氣路口廣場", lat: 22.75382, lon: 121.14925, time: "每週一二四五 07:30-08:30" },
-          { name: "臺東縣立體育場大門前", lat: 22.75231, lon: 121.14083, time: "每週一二四五 07:30-08:30" },
-          { name: "東海運動公園停車場", lat: 22.74125, lon: 121.13952, time: "每週一二四五 07:30-08:30" }
-        ]),
-        { name: "縣府後方廣場定點救急站", lat: 22.75620, lon: 121.14810, time: "每週一二四五 08:00-08:40" },
-        { name: "卑南文化公園停車場前", lat: 22.79120, lon: 121.11820, time: "每週一二四五 08:00-08:40" }
-      ].slice(0, 5);
+    function renderRadarResult(res, ctx) {
+      const resultContainer = document.getElementById("radarResultContainer");
+      if (!resultContainer) return;
 
-      const items = eodStations.map(st => {
-        const dist = (userLat && userLng) ? haversine(userLat, userLng, st.lat, st.lon) : 450;
-        return `
-          <div class="forecast-item">
-            <div>
-              <div class="forecast-name">${st.name}</div>
-              <div style="font-size: 11px; color: var(--color-text-muted);">距此約 ${dist}m ｜ ${st.time}</div>
-            </div>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lon}" target="_blank" class="btn-alt-nav btn-tactile" style="font-size: 11px; padding: 4px 8px;">
-              導航
-            </a>
-          </div>
-        `;
-      }).join('');
+      let cardA = "";
+      let cardB = "";
 
-      return `
-        <div class="eod-card">
-          <div class="eod-title">🌙 今日清運已結束</div>
-          <div class="eod-desc">
-            今日傍晚的垃圾車班次皆已通過或已收工離線。生活管家為您整理明日最早的 5 筆清運預報，或由生活管家替您包月代倒！
-          </div>
-          <div class="forecast-list">${items}</div>
-        </div>
-      `;
+      if (res.mode === "merged" && res.fastest) {
+        cardA = renderMasterActionCard(res, ctx.requireRecycle);
+      } else if (res.mode === "split" && res.fastest) {
+        cardA = renderMasterActionCard(res, ctx.requireRecycle);
+        cardB = renderNearestCard(res.nearest);
+      } else if (res.mode === "list") {
+        cardA = renderListCard(res, ctx.requireRecycle);
+        cardB = renderNearestCard(res.nearest);
+      } else if (res.mode === "noservice_day") {
+        cardA = renderNoServiceCard(ctx.requireRecycle, ctx.currentDay);
+        cardB = renderNearestCard(res.nearest);
+      } else {
+        cardA = renderListCard(res, ctx.requireRecycle);
+        cardB = renderNearestCard(res.nearest);
+      }
+
+      const fixedCard = renderFixedStationCard(ctx.userLat, ctx.userLon, ctx.currentDay);
+      resultContainer.innerHTML = `${cardA}${cardB}${fixedCard}`;
+
+      const promo = document.getElementById("radarPromoContainer");
+      if (promo) promo.style.display = "block";
+    }
+
+    async function calculateAndRenderRadar(userLat, userLon, locationLabel, forceRefresh = false) {
+      const mySeq = ++renderSeq;
+      await ensureRouteDataLoaded();
+      if (mySeq !== renderSeq) return;
+
+      const now = getNow();
+      const currentDay = now.getDay();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+
+      const chk = document.getElementById("recycleFilterCheckbox");
+      const requireRecycle = !!(chk && chk.checked);
+
+      const todayRuns = RadarLogic.getTodayRuns(LOCAL_SEED_ROUTES, RECYCLING_SEED_ROUTES, currentDay);
+      const poolRuns = todayRuns.filter((r) => !!r.isRecycle === requireRecycle);
+      const schedulesByRunId = await getSchedulesForRuns(poolRuns, currentDay, forceRefresh);
+      if (mySeq !== renderSeq) return;
+
+      const todayStops = RadarLogic.buildTodayStops(poolRuns, schedulesByRunId);
+      const res = RadarLogic.computeRadar({
+        allDataStops: ALL_DATA_STOPS,
+        todayStops,
+        nowMin,
+        userLat,
+        userLon,
+        requireRecycle
+      });
+
+      renderRadarResult(res, { userLat, userLon, locationLabel, requireRecycle, currentDay, now });
     }
 
     // LINE LIFF 與分享
     const LIFF_ID = "2012513387-UT7yDt1M";
     async function initLiff() {
-      if (typeof liff === 'undefined') return;
+      if (typeof liff === "undefined") return;
       try {
         await liff.init({ liffId: LIFF_ID });
         if (liff.isLoggedIn()) {
@@ -1647,34 +1762,43 @@
       }
     }
 
-    async function shareToLine(name, time, countdown, dist) {
+    function shareCurrentCard() {
+      if (!lastSharePayload) return;
+      const p = lastSharePayload;
+      shareToLine(p.name, p.time, p.countdown, p.dist, p.carNo, p.kind);
+    }
+
+    async function shareToLine(name, time, countdown, dist, carNo, kind) {
       const shareUrl = `https://liff.line.me/${LIFF_ID}`;
-      const msg = `🚨【生活管家・台東倒垃圾快報】\n推薦班次：${name}\n⏰ 表定抵達：${time} (約 ${countdown} 分鐘到)\n📍 距離約 ${dist} 公尺\n\n👉 點此掌握即時清運雷達：\n${shareUrl}`;
-      if (typeof liff !== 'undefined' && liff.isApiAvailable && liff.isApiAvailable('shareTargetPicker')) {
+      const plateLine = carNo ? `\n🚛 車號：${carNo}` : "";
+      const kindLabel = kind || "垃圾車";
+      const msg = `🚨【生活管家・台東${kindLabel}快報】\n推薦站點：${name}${plateLine}\n⏰ 預計抵達：${time}（約 ${countdown} 分到）\n📍 距離約 ${fmtDist(dist)}\n\n👉 點此開啟雷達查車：\n${shareUrl}`;
+      if (typeof liff !== "undefined" && liff.isApiAvailable && liff.isApiAvailable("shareTargetPicker")) {
         try {
-          await liff.shareTargetPicker([{ type: 'text', text: msg }]);
+          await liff.shareTargetPicker([{ type: "text", text: msg }]);
         } catch (e) {
           console.warn("share err:", e);
         }
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(msg).then(() => {
-          alert("已複製這班垃圾車資訊！可直接貼在 LINE 傳給家人。");
+          alert("已複製這班車資訊！可直接貼在 LINE 傳給家人。");
         });
       } else {
         alert(`請手動複製給家人：\n${msg}`);
       }
     }
 
-    // 每 45 秒定時微更新即時車機
+    // 每 45 秒背景刷新已查詢的班表（測試注入模式不干擾）
     setInterval(() => {
-      fetchLiveTruckLocations();
+      if (currentLat !== null && currentLon !== null && !window.RADAR_TEST_SCHEDULES) {
+        calculateAndRenderRadar(currentLat, currentLon, currentDistrictName, true);
+      }
     }, 45000);
 
     // 啟動自舉
     async function bootstrap() {
       try {
-        await loadRouteData();
-        fetchLiveTruckLocations();
+        await ensureRouteDataLoaded();
       } catch (err) {
         console.error("Route data load failed:", err);
       }
