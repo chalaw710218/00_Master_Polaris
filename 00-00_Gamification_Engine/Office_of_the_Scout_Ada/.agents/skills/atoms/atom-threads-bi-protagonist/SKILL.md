@@ -1,6 +1,13 @@
 ---
 name: atom-threads-bi-protagonist
-description: ✍️ Threads 雙主角生理週期原創隨筆創作原子微技能。嚴格遵循生理週率（週一至週三灰虎斑喵編、週四至週日知性女性影）。內建甲子發文四大軍規（單一 Topic Tag、自然語言 SEO、留白呼吸感、35mm 微瑕視覺 DNA），輸出具備高完讀率與深層認同感之原創貼文 payload。
+description: >-
+  ✍️ Threads 雙主角生理週期原創隨筆創作原子微技能。嚴格遵循生理週率（週一至週三灰虎斑喵編、週四至週日知性女性影）。內建甲子發文四大軍規（單一 Topic Tag、自然語言 SEO、留白呼吸感、35mm 微瑕視覺 DNA），輸出具備高完讀率與深層認同感之原創貼文 payload。只由 threads-publisher 呼叫，不單獨使用。
+metadata:
+  group: 社群發布
+  parent: threads-publisher
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # ✍️ atom-threads-bi-protagonist · 雙主角原創隨筆創作原子

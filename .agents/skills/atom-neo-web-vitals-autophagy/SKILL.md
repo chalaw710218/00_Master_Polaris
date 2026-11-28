@@ -1,11 +1,13 @@
 ---
 name: atom-neo-web-vitals-autophagy
-description: 首席前端與客戶端架構師尼奧·前端效能遙測與肥大依賴自噬原子 (Neo Web Vitals & Dependency Autophagy Protocol v1.0)。落實創辦人親授「這是讓尼奧自主學習的唷！學習前端工程的」法旨！以客觀物理效能指標（FCP < 0.5s、INP < 100ms、CLS == 0、Bundle < 50KB）為學習真值天平；啟動溶酶體代謝自噬機制，自主掃描並殘酷剃除肥大無用的 npm 依賴（如 moment.js、全量 lodash），死守極端輕量化與 280ms 首屏加載！
-role_key: neo
-type: atomic_skill
-parent_skill: bionic-learning-neo
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席前端與客戶端架構師尼奧·前端效能遙測與肥大依賴自噬原子 (Neo Web Vitals & Dependency Autophagy Protocol v1.0)。落實創辦人親授「這是讓尼奧自主學習的唷！學習前端工程的」法旨！以客觀物理效能指標（FCP < 0.5s、INP < 100ms、CLS == 0、Bundle < 50KB）為學習真值天平；啟動溶酶體代謝自噬機制，自主掃描並殘酷剃除肥大無用的 npm 依賴（如 moment.js、全量 lodash），死守極端輕量化與 280ms 首屏加載！只由 bionic-learning-neo 呼叫，不單獨使用。
+metadata:
+  group: 尼奧
+  parent: bionic-learning-neo
+  owner: 尼奧
+  status: draft
+  version: "v1.0"
 ---
 
 # ⚡ 尼奧前端效能遙測與依賴自噬原子 (Neo Web Vitals Autophagy)

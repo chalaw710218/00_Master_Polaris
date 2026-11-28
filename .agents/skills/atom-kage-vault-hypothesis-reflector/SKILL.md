@@ -1,11 +1,13 @@
 ---
 name: atom-kage-vault-hypothesis-reflector
-description: 首席特務兼生活管家影·選題假設實驗與認知存摺反思原子 (Kage Hypothesis & Cognitive Vault Reflector Protocol v1.0)。落實創辦人親授「這個技能原本的用意是讓影自主學習耶」法旨！拒絕隨機瞎發，發文前自主建立科學假設（選題鉤子、情境白描、預期轉化）；發文後比對真實數據驗證真值，並將反思結論自動刻印至三本專屬認知存摺（內容實證、脆友洞察、主頁進化），讓影的心智隨時間自進化！
-role_key: kage
-type: atomic_skill
-parent_skill: bionic-learning-kage
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席特務兼生活管家影·選題假設實驗與認知存摺反思原子 (Kage Hypothesis & Cognitive Vault Reflector Protocol v1.0)。落實創辦人親授「這個技能原本的用意是讓影自主學習耶」法旨！拒絕隨機瞎發，發文前自主建立科學假設（選題鉤子、情境白描、預期轉化）；發文後比對真實數據驗證真值，並將反思結論自動刻印至三本專屬認知存摺（內容實證、脆友洞察、主頁進化），讓影的心智隨時間自進化！只由 bionic-learning-kage 呼叫，不單獨使用。
+metadata:
+  group: 影
+  parent: bionic-learning-kage
+  owner: 影
+  status: draft
+  version: "v1.0"
 ---
 
 # 📓 影之選題假設實驗與認知存摺反思原子 (Kage Vault Reflector)

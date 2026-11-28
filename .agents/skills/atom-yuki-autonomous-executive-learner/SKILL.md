@@ -1,9 +1,13 @@
 ---
 name: atom-yuki-autonomous-executive-learner
-description: 執行長雪·戰略管理與商業博弈自主學習原子 (Yuki Autonomous Executive Learning & Strategy Evolver Protocol v6.5 殿堂級對齊版)。繼承北極星仿生學習母版 v6.5-MASTER。專門自主研習全球頂級商業戰略、多智能體機制設計、耗散結構低熵治理、超在地肉身信任護城河；沉澱 CEO 決策與戰略認知存摺，以不可篡改雜湊鏈記錄輪次，滿 10 輪強制由創辦人親自 Schnorr 簽章解鎖，推動極星跨內閣自律運轉！
-base_master: .agents/skills/bionic-learning-system/SKILL.md (v6.5-MASTER)
-version: v6.5
-role_key: yuki
+description: >-
+  執行長雪·戰略管理與商業博弈自主學習原子 (Yuki Autonomous Executive Learning & Strategy Evolver Protocol v6.5 殿堂級對齊版)。繼承北極星仿生學習母版 v6.5-MASTER。專門自主研習全球頂級商業戰略、多智能體機制設計、耗散結構低熵治理、超在地肉身信任護城河；沉澱 CEO 決策與戰略認知存摺，以不可篡改雜湊鏈記錄輪次，滿 10 輪強制由創辦人親自 Schnorr 簽章解鎖，推動極星跨內閣自律運轉！只由 bionic-learning-yuki 呼叫，不單獨使用。
+metadata:
+  group: 雪
+  parent: bionic-learning-yuki
+  owner: 雪
+  status: draft
+  version: "v6.5"
 ---
 
 # 👑 執行長雪·戰略管理與商業博弈自主學習原子 (Yuki Autonomous Executive Learning Protocol v6.5)

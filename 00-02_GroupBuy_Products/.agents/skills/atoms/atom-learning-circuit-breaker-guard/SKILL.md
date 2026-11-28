@@ -1,6 +1,13 @@
 ---
 name: atom-learning-circuit-breaker-guard
-description: 全域 API 三態熔斷、60s 超時探針與無鎖並發安全原子 (Circuit Breaker, AST Timeout Probe & Lock-Free Append Atom)。專門執行 Master RFC #001 入憲安全三大防線：外部 API 三態自動熔斷器（CLOSED/OPEN/HALF-OPEN 60s）、AST 靜態 while 迴圈死循環掃描與 60 秒線程超時防禦、多 Agent 無鎖 Append-Only 日誌追加。
+description: >-
+  全域 API 三態熔斷、60s 超時探針與無鎖並發安全原子 (Circuit Breaker, AST Timeout Probe & Lock-Free Append Atom)。專門執行 Master RFC。只由 bionic-learning-system 呼叫，不單獨使用。
+metadata:
+  group: 仿生學習
+  parent: bionic-learning-system
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🛡️ atom-learning-circuit-breaker-guard (全域 API 三態熔斷、60s 超時探針與無鎖並發安全原子)

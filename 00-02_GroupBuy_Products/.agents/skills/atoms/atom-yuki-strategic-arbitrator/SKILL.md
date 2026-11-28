@@ -1,6 +1,13 @@
 ---
 name: atom-yuki-strategic-arbitrator
-description: 三十項戰略鐵律仲裁與十九代大審計解耦原子 (Strategic Arbitration & 19-Decade Decoupling Atom)。專門為執行長雪 (Yuki) 裁決跨部門資源爭端與戰略矛盾，運用「生存自由能仲裁律」、時空解耦（72小時出擊窗口）、以及 SOP 物理底線 ✕ 10% 暖心裁量權平衡。
+description: >-
+  三十項戰略鐵律仲裁與十九代大審計解耦原子 (Strategic Arbitration & 19-Decade Decoupling Atom)。專門為執行長雪 (Yuki) 裁決跨部門資源爭端與戰略矛盾，運用「生存自由能仲裁律」、時空解耦（72小時出擊窗口）、以及 SOP 物理底線 ✕ 10% 暖心裁量權平衡。只由 bionic-learning-yuki 呼叫，不單獨使用。
+metadata:
+  group: 雪
+  parent: bionic-learning-yuki
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # ⚖️ atom-yuki-strategic-arbitrator (三十項戰略鐵律仲裁與十九代大審計解耦原子)

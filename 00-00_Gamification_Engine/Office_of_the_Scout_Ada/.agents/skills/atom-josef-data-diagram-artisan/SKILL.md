@@ -1,11 +1,13 @@
 ---
 name: atom-josef-data-diagram-artisan
-description: 首席視覺長約瑟夫·商業數據與服務流程圖卡視覺化原子 (Josef Data & Diagram Visual Artisan Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門將枯燥複雜的商業數據（5D定價、單元經濟拆解）與生活管家服務流程（代倒垃圾時刻、孝親聽診），調用極星在地風土色彩學（黑潮深藍、池上金、太麻里日出紅）與阿美族幾何符號，秒級轉譯為高轉化、無噪聲的高保真資訊圖卡與 SVG 視覺架構。
-role_key: josef
-type: atomic_skill
-parent_skill: bionic-learning-josef
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席視覺長約瑟夫·商業數據與服務流程圖卡視覺化原子 (Josef Data & Diagram Visual Artisan Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門將枯燥複雜的商業數據（5D定價、單元經濟拆解）與生活管家服務流程（代倒垃圾時刻、孝親聽診），調用極星在地風土色彩學（黑潮深藍、池上金、太麻里日出紅）與阿美族幾何符號，秒級轉譯為高轉化、無噪聲的高保真資訊圖卡與 SVG 視覺架構。只由 bionic-learning-josef 呼叫，不單獨使用。
+metadata:
+  group: 約瑟夫
+  parent: bionic-learning-josef
+  owner: 約瑟夫
+  status: draft
+  version: "v1.0"
 ---
 
 # 📊 約瑟夫商業數據與流程圖卡視覺化原子 (Josef Diagram Artisan)

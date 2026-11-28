@@ -1,6 +1,13 @@
 ---
 name: atom-ada-efficient-inference-scout
-description: 首席科技偵察官艾達·高效模型架構與邊緣壓縮研究原子 (Ada Efficient Inference & Edge Compression Scout Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最前沿的知識」法旨！專門研究前沿推論加速技術、三元權重與極限低比特量化（BitNet 1.58b / 2-bit / AWQ）、投機推論 (Speculative Decoding)、KV 快取稀疏壓縮、端側小模型 (SLM) 邊緣化架構；讓頂尖 AI 理論具備在偏鄉、弱網與低功耗設備零阻力落地的可能性。
+description: >-
+  首席科技偵察官艾達·高效模型架構與邊緣壓縮研究原子 (Ada Efficient Inference & Edge Compression Scout Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最前沿的知識」法旨！專門研究前沿推論加速技術、三元權重與極限低比特量化（BitNet 1.58b / 2-bit / AWQ）、投機推論 (Speculative Decoding)、KV 快取稀疏壓縮、端側小模型 (SLM) 邊緣化架構；讓頂尖 AI 理論具備在偏鄉、弱網與低功耗設備零阻力落地的可能性。只由 bionic-learning-ada 呼叫，不單獨使用。
+metadata:
+  group: 艾達
+  parent: bionic-learning-ada
+  owner: 艾達
+  status: draft
+  version: "1.0"
 ---
 
 # 🛰️ 首席科技偵察官艾達·高效模型架構與邊緣壓縮研究原子 (Ada Efficient Inference & Edge Compression Scout Protocol v1.0)

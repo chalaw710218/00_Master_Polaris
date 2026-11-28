@@ -1,6 +1,13 @@
 ---
 name: atom-learning-autonomous-navigator
-description: 自主導航、算力分級與三階戰略原子 (Autonomous Navigation & Strategy Formulation Atom)。專職負責在創辦人拋出宏觀方向時，自主進行測試時算力分級 (Level 1~3)、自主設立 Stage 1/2/3 戰略路徑、判定主動推論方向 (Perception vs Action)，並主動宣告作戰靶心。
+description: >-
+  自主導航、算力分級與三階戰略原子 (Autonomous Navigation & Strategy Formulation Atom)。專職負責在創辦人拋出宏觀方向時，自主進行測試時算力分級 (Level 1~3)、自主設立 Stage 1/2/3 戰略路徑、判定主動推論方向 (Perception vs Action)，並主動宣告作戰靶心。只由 bionic-learning-system 呼叫，不單獨使用。
+metadata:
+  group: 仿生學習
+  parent: bionic-learning-system
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🧭 atom-learning-autonomous-navigator (自主導航、算力分級與三階戰略原子)

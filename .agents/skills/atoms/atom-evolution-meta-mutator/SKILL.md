@@ -1,6 +1,13 @@
 ---
 name: atom-evolution-meta-mutator
-description: 遞歸架構自我重寫與基因突變發布原子 (Recursive Meta-Evolution & Architecture Mutation Atom)。專門依據客觀驗證真值，執行技能規範與心智大綱的遞歸自我重寫、基因突變升版、白皮書發布與自對弈驗證 (SPIN)。
+description: >-
+  遞歸架構自我重寫與基因突變發布原子 (Recursive Meta-Evolution & Architecture Mutation Atom)。專門依據客觀驗證真值，執行技能規範與心智大綱的遞歸自我重寫、基因突變升版、白皮書發布與自對弈驗證 (SPIN)。只由 bionic-self-evolution 呼叫，不單獨使用。
+metadata:
+  group: 仿生自進化
+  parent: bionic-self-evolution
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 🧬 atom-evolution-meta-mutator (遞歸架構自我重寫與基因突變發布原子)

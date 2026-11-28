@@ -90,3 +90,9 @@ description: 極星單圖全域行銷發射台。創辦人（品碩）僅需上�
 1. 調用 `facebook-publisher` 技能。
 2. 內文嚴格遵守**「無外部連結」**（防 Meta 降權）。
 3. 自動將外部 LINE 連結或報名表單發布至**【第一則留言 (First Comment)】**。
+
+## 呼叫的原子技能
+
+- atom-boss-direct-copy：專精將創辦人工作隨手拍照片（外送後照鏡、家宅修繕、代碼螢幕、深夜理貨）轉化為直男真性情文案
+- atom-event-intel-copy：專精將活動海報進行外部權威背書深掘（講者生命故事、大報專題），並套用《五階段情感推進模型》（D1懸念 ➔ D2痛點 ➔ D3爆點 ➔ D4影音背書 ➔ D5極限轉換）產出全套宣傳文案矩陣，附帶實體地推話術與第一則留言私域導流設計
+- atom-photo-classifier：專精在創辦人輸入單張照片時，快速進行視覺特徵分析與 OCR 語意提煉，確定性判定三條戰術路線（EVENT_POSTER, SOURCING_PRODUCT, FOUNDER_LIFE），並輸出標準分類結構

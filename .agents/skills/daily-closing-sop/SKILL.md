@@ -66,6 +66,10 @@ python .agents\skills\daily-closing-sop\scripts\gamification_settler.py `
    `chore(daily): 2026-11-19 daily closing - [核心里程碑摘要]`
 3. 執行 `git push origin main` 同步至遠端倉庫。
 
+### 【Step 7：技能使用帳本自動更新 (Skill Usage Ledger Auto-Update)】
+1. 執行 `python scripts/skill_usage_ledger.py`，自動讀取全量對話日誌更新根目錄之 `SKILL_USAGE.md`。
+2. 保持技能使用次數、最後使用日期與「學習類 vs 業務類」調用佔比為最新狀態，為每月技能審定與淘汰提供客觀依據。
+
 ---
 
 ## 📋 最終交付：每日收工結算戰報範本（含幕僚長反問）
@@ -108,3 +112,8 @@ python .agents\skills\daily-closing-sop\scripts\gamification_settler.py `
 =============================================================
 品碩，今天辛苦了！所有戰果已萬無一失存入金庫，請安心關上電腦、好好休息！祝您好夢！🌙✨
 ```
+
+## 呼叫的原子技能
+
+- atom-closing-gamification-xp：專門在每日收工時讀取 00-00_Gamification_Engine/save_data.json，盤點創辦人（品碩）今日戰果，精算六維屬性成長 (INT/AGI/WILL/IMP/CHA/STR) 與 EXP 經驗值，判定 Level Up 升級，並輸出溫暖關懷與成就感兼具之《每日收工結算戰報》
+- atom-closing-git-security-gate：極星收工閉環·資安脫敏審查與 Git 閉環推送原子 (Polaris EOD Git Security Gate Atom v1.0)

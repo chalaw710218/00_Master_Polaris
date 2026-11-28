@@ -1,6 +1,13 @@
 ---
 name: atom-taste-antislop-gatekeeper
-description: 前端品味長約瑟夫✕尼奧·反AI塑料套版與一屏一區視覺門禁原子 (Anti-Slop Taste & Single-Screen Gatekeeper Protocol v1.0)。落實創辦人親授「做深的用意就是讓技能的功能更聚焦更完善」心法！專門獵殺前端 UI 與網頁中的 AI 廉價感與塑料套版病灶（浮誇假 3D、無效卡片堆疊、過度漸層）；以「一屏一區塊 (One section per screen)」、嚴格等距邊緣與戴明安燈出廠門禁，守住如同 figma.com 般極致高級質感！
+description: >-
+  前端品味長約瑟夫✕尼奧·反AI塑料套版與一屏一區視覺門禁原子 (Anti-Slop Taste & Single-Screen Gatekeeper Protocol v1.0)。落實創辦人親授「做深的用意就是讓技能的功能更聚焦更完善」心法！專門獵殺前端 UI 與網頁中的 AI 廉價感與塑料套版病灶（浮誇假 3D、無效卡片堆疊、過度漸層）；以「一屏一區塊 (One section per screen)」、嚴格等距邊緣與戴明安燈出廠門禁，守住如同 figma.com 般極致高級質感！只由 design-taste-frontend 呼叫，不單獨使用。
+metadata:
+  group: 前端品味
+  parent: design-taste-frontend
+  owner: 約瑟夫
+  status: draft
+  version: "1.0"
 ---
 
 # 🎨 約瑟夫✕尼奧·反AI塑料套版與一屏一區視覺門禁原子 (Anti-Slop Taste Gatekeeper Protocol v1.0)

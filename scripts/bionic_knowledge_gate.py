@@ -15,6 +15,7 @@ bionic_knowledge_gate.py
 """
 
 import argparse
+import datetime
 import hashlib
 import json
 import re
@@ -36,6 +37,7 @@ import founder_auth
 
 LOG_DIR = WORKSPACE / "00-00_Gamification_Engine" / "Office_of_the_CIO_Falcon" / "01_Cognitive_Log"
 PENDING_BANK_PATH = LOG_DIR / "00_待簽章區.md"
+REJECTED_BANK_PATH = LOG_DIR / "00_退回區.md"
 FACT_BANK_PATH = LOG_DIR / "01_事實庫.md"
 SIGS_PATH = LOG_DIR / "01_事實庫.sigs.jsonl"
 
@@ -268,6 +270,73 @@ def cmd_add(title: str, url: str, quote: str, source: str) -> (bool, str):
     return True, f"成功寫入待簽章區：{t}"
 
 
+def cmd_reject(
+    index: int,
+    reason: str,
+    pending_path: Path | None = None,
+    rejected_path: Path | None = None
+) -> (bool, str):
+    """退回待簽章區指定索引條目至 00_退回區.md，並記錄原因與時間"""
+    init_buffers()
+    p_path = pending_path or PENDING_BANK_PATH
+    r_path = rejected_path or REJECTED_BANK_PATH
+
+    if not reason or not reason.strip():
+        return False, "退回原因不得為空"
+    if index < 1:
+        return False, f"索引必須大於等於 1（傳入: {index}）"
+
+    if not p_path.exists():
+        return False, "待簽章區不存在"
+
+    content = p_path.read_text(encoding="utf-8")
+    entries = parse_entries_from_markdown(content)
+    if not entries:
+        return False, "待簽章區為空，無任何條目可退回"
+
+    if index > len(entries):
+        return False, f"索引超出範圍（目前待簽章區共有 {len(entries)} 條，要求退回第 {index} 條）"
+
+    target = entries[index - 1]
+
+    # 確保退回區存在
+    r_path.parent.mkdir(parents=True, exist_ok=True)
+    if not r_path.exists():
+        header_rejected = """# 🛑 雪柔·法務認知退回區 (Sheryl Rejected Ingestion Buffer)
+
+> 本區條目為待簽章區經審查退回之條目，記錄退回原因與時間。
+
+---
+"""
+        r_path.write_text(header_rejected, encoding="utf-8")
+
+    tz = datetime.timezone(datetime.timedelta(hours=8))
+    now_str = datetime.datetime.now(tz).isoformat()
+    reject_entry = (
+        f"\n### {target['title']}\n"
+        f"出處：{target['source']} {target['url']}\n"
+        f"原文：「{target['quote']}」\n"
+        f"退回原因：{reason.strip()}\n"
+        f"退回時間：{now_str}\n\n---\n"
+    )
+    with open(r_path, "a", encoding="utf-8") as f:
+        f.write(reject_entry)
+
+    # 重寫待簽章區，移除被退回的條目
+    remaining_entries = [e for i, e in enumerate(entries) if i != (index - 1)]
+    header_pending = """# ⏳ 雪柔·法務認知待簽章區 (Sheryl Pending Ingestion Buffer)
+
+> 本區條目已通過物理證據核驗，等待創辦人（品碩）親自審批並簽章入庫。
+> 未經創辦人 Schnorr 密碼學簽章，嚴禁直接併入事實庫。
+
+---
+"""
+    remaining_text = "".join([f"\n### {e['title']}\n出處：{e['source']} {e['url']}\n原文：「{e['quote']}」\n\n---\n" for e in remaining_entries])
+    p_path.write_text(header_pending + remaining_text, encoding="utf-8")
+
+    return True, f"成功將第 {index} 條「{target['title']}」退回至 {r_path.name}"
+
+
 def cmd_sign(
     meta_path: Path | None = None,
     _test_passphrase: str | None = None,
@@ -363,10 +432,12 @@ def cmd_sign(
 def cmd_check(
     fact_bank_path: Path | None = None,
     sigs_path: Path | None = None,
-    meta_path: Path | None = None
+    meta_path: Path | None = None,
+    pending_bank_path: Path | None = None
 ) -> (bool, int, list):
     fb_path = fact_bank_path or FACT_BANK_PATH
     sig_path = sigs_path or SIGS_PATH
+    pb_path = pending_bank_path or PENDING_BANK_PATH
 
     if not fb_path.exists():
         print(f"❌ 錯誤：事實庫檔案不存在：{fb_path}")
@@ -488,49 +559,60 @@ def cmd_check(
         total_entries += 1
         state = "IDLE"
 
-    # 2. 創辦人密碼學簽章驗證
-    if total_entries == 0:
-        # 事實庫為空，無條目需簽章核對，通過
-        return (len(illegal_lines) == 0), total_entries, illegal_lines
-
-    # 事實庫非空，必須存在簽章檔且每條條目的 sha256 都在已驗簽的批次中
-    if not sig_path.exists():
-        illegal_lines.append((1, f"事實庫包含 {total_entries} 筆條目，但找不到創辦人簽章檔案 ({sig_path.name})，全庫未授權！"))
-        return False, total_entries, illegal_lines
-
-    verified_sha256_set = set()
-    sig_lines = sig_path.read_text(encoding="utf-8").splitlines()
-    target_meta_path = meta_path or founder_auth.DEFAULT_META_PATH
-
-    for sig_idx, s_line in enumerate(sig_lines, 1):
-        s_line = s_line.strip()
-        if not s_line:
-            continue
-        try:
-            record = json.loads(s_line)
-            payload = record.get("payload", {})
-            sig_bundle = record.get("sig_bundle", {})
-
-            # 門禁安全檢查：負載必須為雪柔法規入庫 (action=fact_ingest, office=falcon)
-            act = payload.get("action")
-            off = payload.get("office")
-            if act != "fact_ingest" or off != "falcon":
-                illegal_lines.append((1, f"簽章紀錄第 {sig_idx} 行負載不符（預期 action=fact_ingest, office=falcon，實際 action={act}, office={off}），判定為無效簽章！"))
-                continue
-
-            ok_sig, why_sig = founder_auth.verify_founder_action(payload, sig_bundle, meta_path=target_meta_path)
-            if not ok_sig:
-                illegal_lines.append((1, f"簽章紀錄第 {sig_idx} 行驗簽失敗：{why_sig}"))
+    # 2. 待簽章區物理核驗（門禁補強：每一條都要能在快照裡找到，並通過 validate_entry）
+    if pb_path and pb_path.exists():
+        pb_content = pb_path.read_text(encoding="utf-8")
+        pb_entries = parse_entries_from_markdown(pb_content)
+        for pe in pb_entries:
+            snap = get_snapshot_path(pe["url"])
+            if not snap.exists():
+                illegal_lines.append((pe["url_line"], f"待簽章區條目找不到出處對應的快照檔案（標題: {pe['title']}，URL: {pe['url']}）"))
             else:
-                for sha in payload.get("entries_sha256", []):
-                    verified_sha256_set.add(sha)
-        except Exception as e:
-            illegal_lines.append((1, f"簽章紀錄第 {sig_idx} 行解析異常：{e}"))
+                snap_text = snap.read_text(encoding="utf-8")
+                ok, why = validate_entry(pe["source"], pe["url"], pe["quote"], snap_text)
+                if not ok:
+                    illegal_lines.append((pe["quote_line"], f"待簽章區條目核驗失敗（標題: {pe['title']}）：{why}"))
 
-    # 逐條檢查事實庫條目是否在合法簽章中
-    for item in parsed_entries:
-        if item["sha256"] not in verified_sha256_set:
-            illegal_lines.append((item["line_no"], f"條目未經創辦人有效簽章授權入庫（標題: {item['title']}，SHA256: {item['sha256'][:16]}...）"))
+    # 3. 創辦人密碼學簽章驗證
+    if total_entries > 0:
+        # 事實庫非空，必須存在簽章檔且每條條目的 sha256 都在已驗簽的批次中
+        if not sig_path.exists():
+            illegal_lines.append((1, f"事實庫包含 {total_entries} 筆條目，但找不到創辦人簽章檔案 ({sig_path.name})，全庫未授權！"))
+            return False, total_entries, illegal_lines
+
+        verified_sha256_set = set()
+        sig_lines = sig_path.read_text(encoding="utf-8").splitlines()
+        target_meta_path = meta_path or founder_auth.DEFAULT_META_PATH
+
+        for sig_idx, s_line in enumerate(sig_lines, 1):
+            s_line = s_line.strip()
+            if not s_line:
+                continue
+            try:
+                record = json.loads(s_line)
+                payload = record.get("payload", {})
+                sig_bundle = record.get("sig_bundle", {})
+
+                # 門禁安全檢查：負載必須為雪柔法規入庫 (action=fact_ingest, office=falcon)
+                act = payload.get("action")
+                off = payload.get("office")
+                if act != "fact_ingest" or off != "falcon":
+                    illegal_lines.append((1, f"簽章紀錄第 {sig_idx} 行負載不符（預期 action=fact_ingest, office=falcon，實際 action={act}, office={off}），判定為無效簽章！"))
+                    continue
+
+                ok_sig, why_sig = founder_auth.verify_founder_action(payload, sig_bundle, meta_path=target_meta_path)
+                if not ok_sig:
+                    illegal_lines.append((1, f"簽章紀錄第 {sig_idx} 行驗簽失敗：{why_sig}"))
+                else:
+                    for sha in payload.get("entries_sha256", []):
+                        verified_sha256_set.add(sha)
+            except Exception as e:
+                illegal_lines.append((1, f"簽章紀錄第 {sig_idx} 行解析異常：{e}"))
+
+        # 逐條檢查事實庫條目是否在合法簽章中
+        for item in parsed_entries:
+            if item["sha256"] not in verified_sha256_set:
+                illegal_lines.append((item["line_no"], f"條目未經創辦人有效簽章授權入庫（標題: {item['title']}，SHA256: {item['sha256'][:16]}...）"))
 
     return (len(illegal_lines) == 0), total_entries, illegal_lines
 
@@ -545,6 +627,11 @@ def main():
     p_add.add_argument("--url", required=True, help="來源網址")
     p_add.add_argument("--quote", required=True, help="網頁逐字原文摘句")
     p_add.add_argument("--source", required=True, help="出處名稱")
+
+    # reject
+    p_reject = subparsers.add_parser("reject", help="退回待簽章區指定索引條目至00_退回區.md")
+    p_reject.add_argument("--index", type=int, required=True, help="待簽章區條目索引 (1-based)")
+    p_reject.add_argument("--reason", required=True, help="退回原因")
 
     # sign
     p_sign = subparsers.add_parser("sign", help="創辦人親自審批待簽章區並簽章入庫")
@@ -563,6 +650,15 @@ def main():
             print(f"❌ [ADD_REJECTED] {msg}", file=sys.stderr)
             sys.exit(1)
 
+    elif args.command == "reject":
+        ok, msg = cmd_reject(args.index, args.reason)
+        if ok:
+            print(f"✅ [REJECT_SUCCESS] {msg}")
+            sys.exit(0)
+        else:
+            print(f"❌ [REJECT_FAILED] {msg}", file=sys.stderr)
+            sys.exit(1)
+
     elif args.command == "sign":
         ok, msg = cmd_sign()
         if ok:
@@ -574,11 +670,13 @@ def main():
 
     elif args.command == "check":
         ok, count, illegals = cmd_check()
+        pending_count = len(parse_entries_from_markdown(PENDING_BANK_PATH.read_text(encoding="utf-8"))) if PENDING_BANK_PATH.exists() else 0
         print("=" * 60)
         print("bionic_knowledge_gate check 白名單、物理核驗與創辦人簽章報告")
         print("=" * 60)
         print(f"事實庫路徑: {FACT_BANK_PATH}")
         print(f"合格條目總數: {count} 條（由程式計算）")
+        print(f"待簽章區條目數: {pending_count} 條（由程式計算）")
         print(f"違規行總數: {len(illegals)} 行")
         if illegals:
             print("-" * 60)

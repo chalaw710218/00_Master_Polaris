@@ -1,11 +1,13 @@
 ---
 name: atom-abacus-negative-float-cashflow
-description: 財務長算盤·負營運資金與產地現結套利原子 (Negative Float & Cashflow Arbitrage Protocol v1.0)。傳承巴菲特與蒙格的現金流精髓「浮存金 (Float)」。預售集單 100% 訂金先行到帳，實現現金轉換週期 (CCC) 為 -2.5 天（零庫存、零壞帳）；以顧客預收款為產地小農當日現結換取 5%~8% 現金折讓，換算年化報酬率超過 100%，以負資金實現零風險實體商業套利。
-role_key: abacus
-type: atomic_skill
-parent_skill: bionic-learning-abacus
-version: v1.0
-exit_code_verified: true
+description: >-
+  財務長算盤·負營運資金與產地現結套利原子 (Negative Float & Cashflow Arbitrage Protocol v1.0)。傳承巴菲特與蒙格的現金流精髓「浮存金 (Float)」。預售集單 100% 訂金先行到帳，實現現金轉換週期 (CCC) 為 -2.5 天（零庫存、零壞帳）；以顧客預收款為產地小農當日現結換取 5%~8% 現金折讓，換算年化報酬率超過 100%，以負資金實現零風險實體商業套利。只由 bionic-learning-abacus 呼叫，不單獨使用。
+metadata:
+  group: 算盤
+  parent: bionic-learning-abacus
+  owner: 算盤
+  status: draft
+  version: "v1.0"
 ---
 
 # 🌊 負營運資金與產地現結套利原子 (Negative Float & Cashflow Arbitrage)

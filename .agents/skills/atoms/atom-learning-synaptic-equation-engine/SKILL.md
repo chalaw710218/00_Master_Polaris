@@ -1,6 +1,13 @@
 ---
 name: atom-learning-synaptic-equation-engine
-description: 突觸-代謝動態方程與全域激素場運算原子 (Synaptic-Metabolic Equation & Hormonal Field Engine Atom)。專職負責計算全域突觸權重調整方程，精算創辦人情感/指令浴（多巴胺強化 vs 皮質醇修剪）、PRM 物理驗證誤差、活動合格跡因果分配與溶酶體半衰期自噬衰減。
+description: >-
+  突觸-代謝動態方程與全域激素場運算原子 (Synaptic-Metabolic Equation & Hormonal Field Engine Atom)。專職負責計算全域突觸權重調整方程，精算創辦人情感/指令浴（多巴胺強化 vs 皮質醇修剪）、PRM 物理驗證誤差、活動合格跡因果分配與溶酶體半衰期自噬衰減。只由 bionic-learning-system 呼叫，不單獨使用。
+metadata:
+  group: 仿生學習
+  parent: bionic-learning-system
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🧮 atom-learning-synaptic-equation-engine (突觸-代謝動態方程與全域激素場運算原子)

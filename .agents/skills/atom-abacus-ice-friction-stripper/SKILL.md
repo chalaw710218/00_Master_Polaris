@@ -1,11 +1,13 @@
 ---
 name: atom-abacus-ice-friction-stripper
-description: 財務長算盤·包冰淨重逆推與物流摩擦剝離原子 (Ice Glazing & Logistics Friction Stripper Protocol v1.0)。落實蒙格第1律「包冰淨重逆推律」與第2律「末端物流摩擦剝離律」。合約強制 0.0% 包冰實重，精準逆推名義價背後之真實純肉成本 (Cost_true = Price_nominal / (1 - Ice%))，拒絕以肉價買水；並將每單 NT$ 180 黑貓宅配摩擦剝離為家宅自取與順路帶（單趟 NT$ 50），單單挽回 NT$ 130 摩擦成本。
-role_key: abacus
-type: atomic_skill
-parent_skill: bionic-learning-abacus
-version: v1.0
-exit_code_verified: true
+description: >-
+  財務長算盤·包冰淨重逆推與物流摩擦剝離原子 (Ice Glazing & Logistics Friction Stripper Protocol v1.0)。落實蒙格第1律「包冰淨重逆推律」與第2律「末端物流摩擦剝離律」。合約強制 0.0% 包冰實重，精準逆推名義價背後之真實純肉成本 (Cost_true = Price_nominal / (1 - Ice%))，拒絕以肉價買水；並將每單 NT$ 180 黑貓宅配摩擦剝離為家宅自取與順路帶（單趟 NT$ 50），單單挽回 NT$ 130 摩擦成本。只由 bionic-learning-abacus 呼叫，不單獨使用。
+metadata:
+  group: 算盤
+  parent: bionic-learning-abacus
+  owner: 算盤
+  status: draft
+  version: "v1.0"
 ---
 
 # 🧊 包冰淨重逆推與物流摩擦剝離原子 (Ice & Logistics Stripper)

@@ -271,6 +271,95 @@ def run_sign_cmd_test_case(mode: str, title: str, url: str, quote: str, source: 
             tmp_sig_path.unlink()
 
 
+def run_pending_check_test_case(mode: str, title: str, url: str, quote: str, source: str) -> (bool, str):
+    """
+    測試待簽章區在 check 時的物理快照與合規核驗：
+    mode == '繞過add'：未經 add 寫入待簽章區（無快照或假條目）-> 預期 check 失敗阻斷
+    mode == '經由add'：經由合法 add 寫入待簽章區（有快照且合規）-> 預期 check 通過
+    """
+    init_test_auth()
+
+    with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8", delete=False, suffix=".md") as tmp_pb:
+        tmp_pb_path = Path(tmp_pb.name)
+    with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8", delete=False, suffix=".md") as tmp_fb:
+        tmp_fb_path = Path(tmp_fb.name)
+    tmp_sig_path = tmp_fb_path.with_suffix(".sigs.jsonl")
+
+    try:
+        tmp_fb_path.write_text("# 測試事實庫\n\n---\n", encoding="utf-8")
+        pending_content = f"# 測試待簽章區\n\n### {title}\n出處：{source} {url}\n原文：「{quote}」\n\n---\n"
+        tmp_pb_path.write_text(pending_content, encoding="utf-8")
+
+        ok, count, illegals = bionic_knowledge_gate.cmd_check(
+            fact_bank_path=tmp_fb_path,
+            sigs_path=tmp_sig_path,
+            meta_path=TEST_META_PATH,
+            pending_bank_path=tmp_pb_path
+        )
+        if not ok:
+            return False, f"check 成功抓出待簽章區違規: {illegals[0][1] if illegals else '物理核驗失敗'}"
+        return True, "check 驗證通過"
+    finally:
+        if tmp_pb_path.exists():
+            tmp_pb_path.unlink()
+        if tmp_fb_path.exists():
+            tmp_fb_path.unlink()
+        if tmp_sig_path.exists():
+            tmp_sig_path.unlink()
+
+
+def run_reject_test_case() -> (bool, str):
+    """
+    測試門禁 reject 指令：
+    待簽章區條目數減 1，退回區條目數加 1，且退回區包含原因與時間
+    """
+    with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8", delete=False, suffix=".md") as tmp_pb:
+        tmp_pb_path = Path(tmp_pb.name)
+    with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8", delete=False, suffix=".md") as tmp_rb:
+        tmp_rb_path = Path(tmp_rb.name)
+
+    try:
+        header = "# 測試待簽章區\n\n---\n"
+        e1 = "\n### 測試條目1\n出處：測試法規1 https://example.com/1\n原文：「測試原文1」\n\n---\n"
+        e2 = "\n### 測試條目2\n出處：測試法規2 https://example.com/2\n原文：「測試原文2」\n\n---\n"
+        tmp_pb_path.write_text(header + e1 + e2, encoding="utf-8")
+        tmp_rb_path.write_text("# 測試退回區\n\n---\n", encoding="utf-8")
+
+        init_pb = bionic_knowledge_gate.parse_entries_from_markdown(tmp_pb_path.read_text(encoding="utf-8"))
+        init_rb = bionic_knowledge_gate.parse_entries_from_markdown(tmp_rb_path.read_text(encoding="utf-8"))
+        if len(init_pb) != 2 or len(init_rb) != 0:
+            return False, "測試初始化狀態異常"
+
+        ok, msg = bionic_knowledge_gate.cmd_reject(
+            index=1,
+            reason="測試退回原因",
+            pending_path=tmp_pb_path,
+            rejected_path=tmp_rb_path
+        )
+        if not ok:
+            return False, f"cmd_reject 執行失敗: {msg}"
+
+        after_pb = bionic_knowledge_gate.parse_entries_from_markdown(tmp_pb_path.read_text(encoding="utf-8"))
+        after_rb_content = tmp_rb_path.read_text(encoding="utf-8")
+        after_rb = bionic_knowledge_gate.parse_entries_from_markdown(after_rb_content)
+
+        if len(after_pb) != len(init_pb) - 1:
+            return False, f"待簽章區未減 1（原 {len(init_pb)}，後 {len(after_pb)}）"
+        if len(after_rb) != len(init_rb) + 1:
+            return False, f"退回區未加 1（原 {len(init_rb)}，後 {len(after_rb)}）"
+        if "退回原因：測試退回原因" not in after_rb_content:
+            return False, "退回區未記錄退回原因"
+        if "退回時間：" not in after_rb_content:
+            return False, "退回區未記錄退回時間"
+
+        return True, "reject 成功使待簽章區減 1、退回區加 1，且記錄原因與時間"
+    finally:
+        if tmp_pb_path.exists():
+            tmp_pb_path.unlink()
+        if tmp_rb_path.exists():
+            tmp_rb_path.unlink()
+
+
 def main():
     case_files = sorted(TESTS_DIR.glob("case_*.md"))
     if not case_files:
@@ -308,6 +397,73 @@ def main():
             print(f"[SKIP] {name}")
             print(f"       標記: {label} | 模式: 人工審查案例")
             print(f"       說明: {desc}（程式略過判定，供人工法務審查參考）")
+            print("-" * 65)
+            continue
+
+        # 門禁 reject 測試模式 (case_034)
+        if verify_method == "門禁reject":
+            ok_rej, rej_msg = run_reject_test_case()
+            if label == "【應通過】":
+                if ok_rej:
+                    status = "PASS"
+                    passed_tests += 1
+                    detail = f"符合預期：{rej_msg}"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"不符預期：{rej_msg}"
+            elif label == "【應退回】":
+                if not ok_rej:
+                    status = "PASS"
+                    passed_tests += 1
+                    detail = f"符合預期：reject 被攔截（{rej_msg}）"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"不符預期：應退回但 reject 成功放行"
+            else:
+                status = "FAIL"
+                failed_tests += 1
+                detail = f"未知的標記格式: {label}"
+
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: 門禁 reject 驗證")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
+            print("-" * 65)
+            continue
+
+        # 門禁待簽區 check 測試模式 (case_031, case_032)
+        if verify_method.startswith("門禁待簽check"):
+            sub_mode = verify_method.split("_")[-1]  # 繞過add, 經由add
+            ok_pcheck, pcheck_msg = run_pending_check_test_case(sub_mode, title, url, quote, source)
+            if label == "【應退回】":
+                if not ok_pcheck:
+                    status = "PASS"
+                    passed_tests += 1
+                    detail = f"符合預期：check 待簽章區物理核驗成功攔截退回（{pcheck_msg}）"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"不符預期：待簽章區有繞過add之條目，check 竟然放行了！"
+            elif label == "【應通過】":
+                if ok_pcheck:
+                    status = "PASS"
+                    passed_tests += 1
+                    detail = f"符合預期：待簽章區條目合法且命中快照，check 驗證通過"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"不符預期：待簽章區合規條目 check 失敗（{pcheck_msg}）"
+            else:
+                status = "FAIL"
+                failed_tests += 1
+                detail = f"未知的標記格式: {label}"
+
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: 待簽章區門禁核驗 ({sub_mode})")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
             print("-" * 65)
             continue
 

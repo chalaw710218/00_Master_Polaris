@@ -1,6 +1,13 @@
 ---
 name: atom-falcon-legal-vault-decadal-evolver
-description: 首席律師雪柔·法律心智存摺與十輪法理審計自進化原子 (Falcon Legal Vault & Decadal Jurisprudence Evolver Protocol v1.0)。落實創辦人親授「這是雪柔律師的自主學習技能，主要學習法律」法旨！貫徹創辦人親定「每十輪強制執行衝突大審計」組織鐵律。專門掌管雪柔律師法學思想與法律認知存摺之沉澱；每滿 10 輪強制自我停機審計，時空解耦調和法規滯後性與商業創新之衝突，生成法律自進化升級卷宗，向創辦人（品碩）呈報！
+description: >-
+  首席律師雪柔·法律心智存摺與十輪法理審計自進化原子 (Falcon Legal Vault & Decadal Jurisprudence Evolver Protocol v1.0)。落實創辦人親授「這是雪柔律師的自主學習技能，主要學習法律」法旨！貫徹創辦人親定「每十輪強制執行衝突大審計」組織鐵律。專門掌管雪柔律師法學思想與法律認知存摺之沉澱；每滿 10 輪強制自我停機審計，時空解耦調和法規滯後性與商業創新之衝突，生成法律自進化升級卷宗，向創辦人（品碩）呈報！只由 bionic-learning-falcon 呼叫，不單獨使用。
+metadata:
+  group: 雪柔
+  parent: bionic-learning-falcon
+  owner: 雪柔
+  status: draft
+  version: "1.0"
 ---
 
 # 🦅 首席律師雪柔·法律心智存摺與十輪法理審計自進化原子 (Falcon Legal Vault & Decadal Evolver Protocol v1.0)

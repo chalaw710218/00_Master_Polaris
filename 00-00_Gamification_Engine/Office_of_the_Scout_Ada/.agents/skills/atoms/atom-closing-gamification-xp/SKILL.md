@@ -1,6 +1,13 @@
 ---
 name: atom-closing-gamification-xp
-description: 🌙 極星收工閉環·創辦人經驗值結算與收工戰報儀表板原子 (Polaris Gamification XP Settlement & EOD Dashboard Atom v1.0)。由執行長雪 (Yuki) 營運主政、首席品質長戴明 (Dr. Deming) 防呆驗收。專門在每日收工時讀取 00-00_Gamification_Engine/save_data.json，盤點創辦人（品碩）今日戰果，精算六維屬性成長 (INT/AGI/WILL/IMP/CHA/STR) 與 EXP 經驗值，判定 Level Up 升級，並輸出溫暖關懷與成就感兼具之《每日收工結算戰報》。
+description: >-
+  🌙 極星收工閉環·創辦人經驗值結算與收工戰報儀表板原子 (Polaris Gamification XP Settlement & EOD Dashboard Atom v1.0)。由執行長雪 (Yuki) 營運主政、首席品質長戴明 (Dr. Deming) 防呆驗收。專門在每日收工時讀取 00-00_Gamification_Engine/save_data.json，盤點創辦人（品碩）今日戰果，精算六維屬性成長 (INT/AGI/WILL/IMP/CHA/STR) 與 EXP 經驗值，判定 Level Up 升級，並輸出溫暖關懷與成就感兼具之《每日收工結算戰報》。只由 daily-closing-sop 呼叫，不單獨使用。
+metadata:
+  group: 每日收工
+  parent: daily-closing-sop
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 🌙 極星創辦人經驗值結算與收工戰報儀表板原子 (atom-closing-gamification-xp)

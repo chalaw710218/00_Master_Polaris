@@ -1,11 +1,13 @@
 ---
 name: atom-deming-sopk-attribution
-description: 首席品質長戴明·深層知識體系與94/6系統歸因審計原子 (Deming SoPK & 94/6 Systemic Attribution Protocol v1.0)。負責落實戴明深層知識體系（系統認知、變異理論、知識論「By what method?」、心理學），以SPC與韋斯頓電氣四規則區分常態與特殊變異（避免瞎折騰），並嚴格執行「94/6責任律」將缺陷根因精準歸咎於系統流程與防呆缺失，驅逐恐懼，杜絕苛責基層夥伴。
-role_key: deming
-type: atomic_skill
-parent_skill: bionic-learning-deming
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席品質長戴明·深層知識體系與94/6系統歸因審計原子 (Deming SoPK & 94/6 Systemic Attribution Protocol v1.0)。負責落實戴明深層知識體系（系統認知、變異理論、知識論「By what method?」、心理學），以SPC與韋斯頓電氣四規則區分常態與特殊變異（避免瞎折騰），並嚴格執行「94/6責任律」將缺陷根因精準歸咎於系統流程與防呆缺失，驅逐恐懼，杜絕苛責基層夥伴。只由 bionic-learning-deming 呼叫，不單獨使用。
+metadata:
+  group: 戴明
+  parent: bionic-learning-deming
+  owner: 戴明
+  status: draft
+  version: "v1.0"
 ---
 
 # 🔬 戴明深層知識體系與94/6系統歸因審計原子 (Deming SoPK & 94/6 Attribution)

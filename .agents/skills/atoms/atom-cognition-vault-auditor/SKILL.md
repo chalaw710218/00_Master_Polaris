@@ -1,6 +1,13 @@
 ---
 name: atom-cognition-vault-auditor
-description: 🧬 極星認知存摺全息健康掃描與去 AI 腔質檢原子 (Polaris Cognition Vault Auditor & Slop Filter Atom v1.0)。由首席品質長戴明 (Dr. Deming) 安燈主政、執行長雪 (Yuki) 認知監製。專門遞歸巡邏全域內閣辦公室之認知存摺，盤點客觀事實 (Facts)、深層信念 (Beliefs) 與前瞻好奇心 (Curiosities) 累積量，並透過 PRM 置信度打分與 SPIN 自對弈機制，徹底濾除「在當今瞬息萬變的世界中」、「總之」等空洞 AI 腔浮誇廢話，確保知識純度。
+description: >-
+  🧬 極星認知存摺全息健康掃描與去 AI 腔質檢原子 (Polaris Cognition Vault Auditor & Slop Filter Atom v1.0)。由首席品質長戴明 (Dr. Deming) 安燈主政、執行長雪 (Yuki) 認知監製。專門遞歸巡邏全域內閣辦公室之認知存摺，盤點客觀事實 (Facts)、深層信念 (Beliefs) 與前瞻好奇心 (Curiosities) 累積量，並透過 PRM 置信度打分與 SPIN 自對弈機制，徹底濾除「在當今瞬息萬變的世界中」、「總之」等空洞 AI 腔浮誇廢話，確保知識純度。只由 bionic-cognition-compiler 呼叫，不單獨使用。
+metadata:
+  group: 認知編譯
+  parent: bionic-cognition-compiler
+  owner: 戴明
+  status: draft
+  version: "1.0"
 ---
 
 # 🧬 極星認知存摺全息健康掃描與去 AI 腔質檢原子 (atom-cognition-vault-auditor)

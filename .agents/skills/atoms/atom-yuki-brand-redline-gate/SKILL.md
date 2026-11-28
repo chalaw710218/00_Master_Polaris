@@ -1,6 +1,13 @@
 ---
 name: atom-yuki-brand-redline-gate
-description: 品牌法定名稱零洩漏與出廠安全閘門原子 (Brand Red-Line Firewall & Outbound Gate Atom)。專門為執行長雪 (Yuki) 嚴格執行《全域工作區憲則·規則 5》品牌法定名稱防火牆，在任何對外文案（社群、LINE、表單、海報）中一票否決「極星/Polaris」代號洩漏，強制校準品牌全稱「生活管家，就醬點！」與「生活管家」。
+description: >-
+  品牌法定名稱零洩漏與出廠安全閘門原子 (Brand Red-Line Firewall & Outbound Gate Atom)。專門為執行長雪 (Yuki) 嚴格執行《全域工作區憲則·規則 5》品牌法定名稱防火牆，在任何對外文案（社群、LINE、表單、海報）中一票否決「極星/Polaris」代號洩漏，強制校準品牌全稱「生活管家，就醬點！」與「生活管家」。只由 bionic-learning-yuki 呼叫，不單獨使用。
+metadata:
+  group: 雪
+  parent: bionic-learning-yuki
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 🛡️ atom-yuki-brand-redline-gate (品牌法定名稱零洩漏與出廠安全閘門原子)

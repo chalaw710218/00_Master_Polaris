@@ -1,6 +1,13 @@
 ---
 name: atom-ada-frontier-paper-evaluator
-description: 首席科技偵察官艾達·最前沿AI論文與新範式研究原子 (Ada Frontier AI Paper & Paradigm Evaluator Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最前沿的知識」法旨！專門追蹤全球頂級 AI 會議與實驗室（NeurIPS、ICLR、ICML、DeepMind、Anthropic、OpenAI）之最新研究論文、前沿數學架構與底層機制；以「第一性原理審查、核心數學突破、推論與訓練代價、對極星生態啟發」四大維度解構論文，拒絕媒體炒作，提煉純粹的科學真理！
+description: >-
+  首席科技偵察官艾達·最前沿AI論文與新範式研究原子 (Ada Frontier AI Paper & Paradigm Evaluator Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最前沿的知識」法旨！專門追蹤全球頂級 AI 會議與實驗室（NeurIPS、ICLR、ICML、DeepMind、Anthropic、OpenAI）之最新研究論文、前沿數學架構與底層機制；以「第一性原理審查、核心數學突破、推論與訓練代價、對極星生態啟發」四大維度解構論文，拒絕媒體炒作，提煉純粹的科學真理！只由 bionic-learning-ada 呼叫，不單獨使用。
+metadata:
+  group: 艾達
+  parent: bionic-learning-ada
+  owner: 艾達
+  status: draft
+  version: "1.0"
 ---
 
 # 🛰️ 首席科技偵察官艾達·最前沿AI論文與新範式研究原子 (Ada Frontier AI Paper Evaluator Protocol v1.0)

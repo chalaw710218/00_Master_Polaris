@@ -1,6 +1,13 @@
 ---
 name: atom-linus-network-transport
-description: 網絡傳輸極限與零拷貝穿透原子 (Network Transport Mastery & Zero-Copy Atom)。專門為工程長林納斯 (Linus) 執行網絡與傳輸層終極鐵律（Laws 1~5）：二維矩陣批量聚合、Jitter 退避、弱網 BBR 擁塞穿透、HTTP/3 QUIC 0-RTT 與 TCP 自動降級、偏鄉 Reed-Solomon 前向糾錯 (FEC)、以及 Linux sendfile 零拷貝傳輸。
+description: >-
+  網絡傳輸極限與零拷貝穿透原子 (Network Transport Mastery & Zero-Copy Atom)。專門為工程長林納斯 (Linus) 執行網絡與傳輸層終極鐵律（Laws 1~5）：二維矩陣批量聚合、Jitter 退避、弱網 BBR 擁塞穿透、HTTP/3 QUIC 0-RTT 與 TCP 自動降級、偏鄉 Reed-Solomon 前向糾錯 (FEC)、以及 Linux sendfile 零拷貝傳輸。只由 bionic-learning-linus 呼叫，不單獨使用。
+metadata:
+  group: 林納斯
+  parent: bionic-learning-linus
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🌐 atom-linus-network-transport (網絡傳輸極限與零拷貝穿透原子)

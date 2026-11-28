@@ -1,11 +1,13 @@
 ---
 name: atom-abacus-munger-vision-moat
-description: 財務長算盤·查理·蒙格百年遠見與複利護城河原子 (Munger Long-Term Vision & Compound Moat Protocol v1.0)。落實創辦人親授「芒格最主要的就是有遠見」法旨！超越短期小帳與毛利會計，以多元思維模型（格柵理論）、第二階與多階效應（Second-Order Thinking）、羅拉帕魯札效應（Lollapalooza Effect）與十年信譽複利，評估商業決策之長期護城河。一票否決「殺雞取卵、損耗信譽」之短視方案，計算商譽無形資產與十年定價權。
-role_key: abacus
-type: atomic_skill
-parent_skill: bionic-learning-abacus
-version: v1.0
-exit_code_verified: true
+description: >-
+  財務長算盤·查理·蒙格百年遠見與複利護城河原子 (Munger Long-Term Vision & Compound Moat Protocol v1.0)。落實創辦人親授「芒格最主要的就是有遠見」法旨！超越短期小帳與毛利會計，以多元思維模型（格柵理論）、第二階與多階效應（Second-Order Thinking）、羅拉帕魯札效應（Lollapalooza Effect）與十年信譽複利，評估商業決策之長期護城河。一票否決「殺雞取卵、損耗信譽」之短視方案，計算商譽無形資產與十年定價權。只由 bionic-learning-abacus 呼叫，不單獨使用。
+metadata:
+  group: 算盤
+  parent: bionic-learning-abacus
+  owner: 算盤
+  status: draft
+  version: "v1.0"
 ---
 
 # 👑 查理·蒙格百年遠見與複利護城河原子 (Munger Long-Term Vision & Compound Moat)

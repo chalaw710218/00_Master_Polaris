@@ -1,6 +1,13 @@
 ---
 name: atom-threads-preflight-gate
-description: 🛑 Threads 發布前五維安燈審計原子微技能。由首席品質長戴明博士 (Dr. Deming) 掌舵。專精在貼文發布前進行毫秒級本地質量防呆。五維度（鉤子張力、呼吸感、零硬廣、人設、結尾提問）量化評分，出廠門檻 90 分，4 大致命守則（外部連結、誘餌字眼、假貓稱謂、超長）一票否決。
+description: >-
+  🛑 Threads 發布前五維安燈審計原子微技能。由首席品質長戴明博士 (Dr. Deming) 掌舵。專精在貼文發布前進行毫秒級本地質量防呆。五維度（鉤子張力、呼吸感、零硬廣、人設、結尾提問）量化評分，出廠門檻 90 分，4 大致命守則（外部連結、誘餌字眼、假貓稱謂、超長）一票否決。只由 threads-growth-auditor 呼叫，不單獨使用。
+metadata:
+  group: 社群審計
+  parent: threads-growth-auditor
+  owner: 戴明
+  status: draft
+  version: "1.0"
 ---
 
 # 🛑 atom-threads-preflight-gate · Threads 發布前五維安燈審計原子

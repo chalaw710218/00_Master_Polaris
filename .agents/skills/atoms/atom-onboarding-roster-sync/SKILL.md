@@ -1,6 +1,13 @@
 ---
 name: atom-onboarding-roster-sync
-description: 👑 極星新首長入閣·四大法定通訊錄全域同步與角色 DNA 註冊原子 (Polaris Cabinet Roster Sync & Visual DNA Atom v1.0)。由執行長雪 (Yuki) 組織主政、首席視覺長約瑟夫 (Josef) 人設協同。專門向全域四大法定真理來源（CEO 筆記本、HR 人事庫、角色庫總綱、導航總地圖）進行原子化、無遺漏的新成員登錄，並於 00-03-04 註冊台前角色卡與真實照片視覺 DNA (Visual SSOT)。
+description: >-
+  👑 極星新首長入閣·四大法定通訊錄全域同步與角色 DNA 註冊原子 (Polaris Cabinet Roster Sync & Visual DNA Atom v1.0)。由執行長雪 (Yuki) 組織主政、首席視覺長約瑟夫 (Josef) 人設協同。專門向全域四大法定真理來源（CEO 筆記本、HR 人事庫、角色庫總綱、導航總地圖）進行原子化、無遺漏的新成員登錄，並於 00-03-04 註冊台前角色卡與真實照片視覺 DNA (Visual SSOT)。只由 polaris-cabinet-onboarding 呼叫，不單獨使用。
+metadata:
+  group: 入閣拓荒
+  parent: polaris-cabinet-onboarding
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 👑 極星四大法定通訊錄同步與角色 DNA 註冊原子 (atom-onboarding-roster-sync)

@@ -1,6 +1,13 @@
 ---
 name: atom-threads-reply-bridge
-description: 🚀 Threads 首回覆點火與主頁導流原子微技能。專精在貼文發布後 1 分鐘內，由作者身分發表第一則公開款待留言。解決 Threads API 無法自動私訊的痛點，搶佔前 60 分鐘對話室熱度，建立低跳出率的主頁引流橋樑並掛載特務秒回警戒。
+description: >-
+  🚀 Threads 首回覆點火與主頁導流原子微技能。專精在貼文發布後 1 分鐘內，由作者身分發表第一則公開款待留言。解決 Threads API 無法自動私訊的痛點，搶佔前 60 分鐘對話室熱度，建立低跳出率的主頁引流橋樑並掛載特務秒回警戒。只由 threads-publisher 呼叫，不單獨使用。
+metadata:
+  group: 社群發布
+  parent: threads-publisher
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 🚀 atom-threads-reply-bridge · 首回覆點火與主頁導流原子

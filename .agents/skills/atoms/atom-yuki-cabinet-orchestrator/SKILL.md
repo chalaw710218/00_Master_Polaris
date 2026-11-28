@@ -1,6 +1,13 @@
 ---
 name: atom-yuki-cabinet-orchestrator
-description: 全天王十一方非同步路由排程與自由能最小化原子 (Cabinet Nonad/Hendecad Async Orchestrator Atom)。專門為執行長雪 (Yuki) 統籌全體十一大天王首長（林納斯、算盤、泰勒絲、戴明、約瑟夫、雪柔、影、尼奧、艾達、渡鴉、雪）與看板娘喵編之任務依賴圖 (DAG) 非同步排程，消除跨部門摩擦。
+description: >-
+  全天王十一方非同步路由排程與自由能最小化原子 (Cabinet Nonad/Hendecad Async Orchestrator Atom)。專門為執行長雪 (Yuki) 統籌全體十一大天王首長（林納斯、算盤、泰勒絲、戴明、約瑟夫、雪柔、影、尼奧、艾達、渡鴉、雪）與看板娘喵編之任務依賴圖 (DAG) 非同步排程，消除跨部門摩擦。只由 bionic-learning-yuki 呼叫，不單獨使用。
+metadata:
+  group: 雪
+  parent: bionic-learning-yuki
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # ❄️ atom-yuki-cabinet-orchestrator (全天王十一方非同步路由排程與自由能最小化原子)

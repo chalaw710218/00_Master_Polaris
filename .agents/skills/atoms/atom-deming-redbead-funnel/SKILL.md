@@ -1,6 +1,13 @@
 ---
 name: atom-deming-redbead-funnel
-description: 👑 戴明品質·紅珠大赦免與漏斗停止折騰原子 (Polaris Deming Red Bead & Anti-Tampering Atom v1.0)。由首席品質長戴明博士 (Dr. Deming) 靈魂主政。拒絕官僚挑毛病！以「虛擬紅珠實驗」統計拓撲證明 94% 錯誤源於系統器具 (木勺) 缺陷而非夥伴粗心，正式頒發《戴明系統大赦免狀》驅逐恐懼；並以「戴明漏斗手術刀」精準揪出放大 3 倍混亂的好心微調，下達《立刻停止干預令 (Cease-and-Desist Tampering)》。
+description: >-
+  👑 戴明品質·紅珠大赦免與漏斗停止折騰原子 (Polaris Deming Red Bead & Anti-Tampering Atom v1.0)。由首席品質長戴明博士 (Dr. Deming) 靈魂主政。拒絕官僚挑毛病！以「虛擬紅珠實驗」統計拓撲證明 94% 錯誤源於系統器具 (木勺) 缺陷而非夥伴粗心，正式頒發《戴明系統大赦免狀》驅逐恐懼；並以「戴明漏斗手術刀」精準揪出放大 3 倍混亂的好心微調，下達《立刻停止干預令 (Cease-and-Desist Tampering)》。只由 bionic-learning-deming 呼叫，不單獨使用。
+metadata:
+  group: 戴明
+  parent: bionic-learning-deming
+  owner: 戴明
+  status: draft
+  version: "1.0"
 ---
 
 # 👑 極星紅珠大赦免與漏斗停止折騰原子 (atom-deming-redbead-funnel)

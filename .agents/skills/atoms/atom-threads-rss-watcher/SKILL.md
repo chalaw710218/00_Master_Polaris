@@ -1,6 +1,13 @@
 ---
 name: atom-threads-rss-watcher
-description: 📡 Threads 友店公開增量巡邏哨兵原子微技能。專精以零封號風險之公開協定，無感巡邏台東在地友店或指定 Threads 帳號。比對本地 `sentinel_cache.json` 快取，精準過濾舊貼文，只萃取當前新鮮增量貼文交付下游使用。
+description: >-
+  📡 Threads 友店公開增量巡邏哨兵原子微技能。專精以零封號風險之公開協定，無感巡邏台東在地友店或指定 Threads 帳號。比對本地 `sentinel_cache.json` 快取，精準過濾舊貼文，只萃取當前新鮮增量貼文交付下游使用。只由 threads-rss-sentinel 呼叫，不單獨使用。
+metadata:
+  group: 友店巡邏
+  parent: threads-rss-sentinel
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 📡 atom-threads-rss-watcher · Threads 友店公開增量巡邏哨兵

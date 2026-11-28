@@ -9,6 +9,10 @@
     *   **說明**：全體 AI 模型（Gemini / GPT-OSS 120B / Claude）始終生效之最高位階工作區憲則（Windows PowerShell 防呆、主動閉環、繁中重力錨）。
 *   [🗺️ 極星宇宙全域導航儀 ＆ 萬用模型極速路由表 (00-01_Master_Polaris_Map.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-01_Master_Polaris_Map.md)
     *   **說明**：九大天王辦公室、特化技能實體路徑、生產級商業技能、核心營運資料庫與全域事業樹狀圖極速直達表。
+*   [📊 極星技能使用帳本 (SKILL_USAGE.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/SKILL_USAGE.md)
+    *   **說明**：依據全量對話紀錄自動統計之技能真實調用頻率、最後使用日期、類別佔比與月度調用率。
+*   [🗺️ 全內閣技能全景地圖 (SKILL_MAP.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/SKILL_MAP.md)
+    *   **說明**：全宇宙 174 份現役技能層級、組別、負責閣員與狀態清冊。
 
 ---
 

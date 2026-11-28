@@ -1,6 +1,13 @@
 ---
 name: atom-falcon-precedent-caselaw-analyst
-description: 首席律師雪柔·司法裁判先例與實務見解研析原子 (Falcon Precedent & Case Law Analyst Protocol v1.0)。落實創辦人親授「這是雪柔律師的自主學習技能，主要學習法律」法旨！專門研習最高法院判例、高等行政法院裁決與各級地院特許行業糾紛裁判；以法官心證為標竿，研析侵入性醫療認定、私設轉運站刑責、旅行社專屬業務界限與定型化契約防禦先例，汲取真實司法真理！
+description: >-
+  首席律師雪柔·司法裁判先例與實務見解研析原子 (Falcon Precedent & Case Law Analyst Protocol v1.0)。落實創辦人親授「這是雪柔律師的自主學習技能，主要學習法律」法旨！專門研習最高法院判例、高等行政法院裁決與各級地院特許行業糾紛裁判；以法官心證為標竿，研析侵入性醫療認定、私設轉運站刑責、旅行社專屬業務界限與定型化契約防禦先例，汲取真實司法真理！只由 bionic-learning-falcon 呼叫，不單獨使用。
+metadata:
+  group: 雪柔
+  parent: bionic-learning-falcon
+  owner: 雪柔
+  status: draft
+  version: "1.0"
 ---
 
 # 🦅 首席律師雪柔·司法裁判先例與實務見解研析原子 (Falcon Precedent & Case Law Analyst Protocol v1.0)

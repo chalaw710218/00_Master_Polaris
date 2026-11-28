@@ -1,6 +1,13 @@
 ---
 name: atom-gentle-optical-tokens
-description: 🌸 極星常民生活設計系統·光學符記與高齡對比度審計原子 (Polaris Gentle UI Optical Tokens & APCA Audit Atom v1.0)。專門將常民與高齡介面之文字對比度、光學灰度平衡 (橫細豎粗 1:1.18 補償)、風土大地色系與無感微透明度，全自動編譯並嚴格審計 APCA Lc >= 75（對應 WCAG AAA 超越標準）之 CSS 設計變數。
+description: >-
+  🌸 極星常民生活設計系統·光學符記與高齡對比度審計原子 (Polaris Gentle UI Optical Tokens & APCA Audit Atom v1.0)。專門將常民與高齡介面之文字對比度、光學灰度平衡 (橫細豎粗 1:1.18 補償)、風土大地色系與無感微透明度，全自動編譯並嚴格審計 APCA Lc >= 75（對應 WCAG AAA 超越標準）之 CSS 設計變數。只由 polaris-gentle-ui 呼叫，不單獨使用。
+metadata:
+  group: 常民介面
+  parent: polaris-gentle-ui
+  owner: 尼奧
+  status: draft
+  version: "1.0"
 ---
 
 # 🌸 極星光學符記與高齡對比度審計原子 (atom-gentle-optical-tokens)

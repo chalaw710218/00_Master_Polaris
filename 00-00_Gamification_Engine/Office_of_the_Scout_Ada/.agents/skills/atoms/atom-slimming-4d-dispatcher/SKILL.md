@@ -1,6 +1,13 @@
 ---
 name: atom-slimming-4d-dispatcher
-description: 🧘‍♀️ 極星三層心智·四維真值動態調用方程式運算原子 (Polaris Cognitive 4D Dispatch Calculator Atom v1.0)。創辦人（品碩）親自賜名「瘦身」。嚴格恪守工作區憲則《規則 6：三層心智架構與動態調用方程式永久死鎖憲則》。專門在接收創辦人提問 Q 時，計算 S(D_i|Q) = w_r*R + w_u*U + w_a*A - w_c*C，即時篩選出分數最高之 Top-3 中層精確切片 (300~500字) 動態注入推論，用畢即釋。
+description: >-
+  🧘‍♀️ 極星三層心智·四維真值動態調用方程式運算原子 (Polaris Cognitive 4D Dispatch Calculator Atom v1.0)。創辦人（品碩）親自賜名「瘦身」。嚴格恪守工作區憲則《規則 6：三層心智架構與動態調用方程式永久死鎖憲則》。專門在接收創辦人提問 Q 時，計算 S(D_i|Q) = w_r*R + w_u*U + w_a*A - w_c*C，即時篩選出分數最高之 Top-3 中層精確切片 (300~500字) 動態注入推論，用畢即釋。只由 polaris-slimming 呼叫，不單獨使用。
+metadata:
+  group: 心智瘦身
+  parent: polaris-slimming
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🧘‍♀️ 極星四維真值動態調用方程式運算原子 (atom-slimming-4d-dispatcher)

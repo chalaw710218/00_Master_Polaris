@@ -1,6 +1,13 @@
 ---
 name: atom-raven-shadow-finance-forensics
-description: 首席黑色調查官渡鴉·實質受益人穿透與逆向會計追蹤修煉原子 (Raven Shadow Finance & UBO Forensics Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！死守「跟著金流走 (Follow the money)」鐵律！專門修煉多層空殼股權穿透、實質受益人 (UBO) 錨定、資產不對稱指數精算、競選與豪車代墊人逆向審計；讓對手的隱蔽資產在物理帳本前無所遁形，渡鴉越挖越深！
+description: >-
+  首席黑色調查官渡鴉·實質受益人穿透與逆向會計追蹤修煉原子 (Raven Shadow Finance & UBO Forensics Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！死守「跟著金流走 (Follow the money)」鐵律！專門修煉多層空殼股權穿透、實質受益人 (UBO) 錨定、資產不對稱指數精算、競選與豪車代墊人逆向審計；讓對手的隱蔽資產在物理帳本前無所遁形，渡鴉越挖越深！只由 bionic-learning-raven 呼叫，不單獨使用。
+metadata:
+  group: 渡鴉
+  parent: bionic-learning-raven
+  owner: 渡鴉
+  status: draft
+  version: "1.0"
 ---
 
 # 🦅 首席黑色調查官渡鴉·實質受益人穿透與逆向會計追蹤修煉原子 (Raven Shadow Finance Forensics Protocol v1.0)

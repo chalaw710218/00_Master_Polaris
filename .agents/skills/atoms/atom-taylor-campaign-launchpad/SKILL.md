@@ -1,6 +1,13 @@
 ---
 name: atom-taylor-campaign-launchpad
-description: 行銷活動策劃、選品攻堅與全域發射原子 (Marketing Campaign Launchpad & Campaign Planner Atom)。專門為行銷長泰勒絲 (Taylor) 執行商業行銷全案策劃：生鮮選品上架、管家新服務推出、實體工作坊招生之全渠道行銷檔期排程、痛點洞察、差異化價值主張 (UVP) 與行銷活動藍圖。
+description: >-
+  行銷活動策劃、選品攻堅與全域發射原子 (Marketing Campaign Launchpad & Campaign Planner Atom)。專門為行銷長泰勒絲 (Taylor) 執行商業行銷全案策劃：生鮮選品上架、管家新服務推出、實體工作坊招生之全渠道行銷檔期排程、痛點洞察、差異化價值主張 (UVP) 與行銷活動藍圖。只由 bionic-learning-taylor 呼叫，不單獨使用。
+metadata:
+  group: 泰勒絲
+  parent: bionic-learning-taylor
+  owner: 泰勒絲
+  status: draft
+  version: "1.0"
 ---
 
 # 🎤 atom-taylor-campaign-launchpad (行銷活動策劃、選品攻堅與全域發射原子)

@@ -197,3 +197,8 @@ export const GentleButton: React.FC<GentleButtonProps> = ({
 3. **與算盤 (`polaris-5d-pricing-engine`) 聯動**：點餐與管家結帳介面，明碼列印 D1~D5 工時與安心點數，拒絕浮濫加價。
 
 > 🌟 **尼奧銘言**：*「每一次點擊，都是長者對世界的信任；每一個按鈕，都是極星替人間遮風擋雨的臂彎。」*
+
+## 呼叫的原子技能
+
+- atom-gentle-optical-tokens：專門將常民與高齡介面之文字對比度、光學灰度平衡 (橫細豎粗 1:1.18 補償)、風土大地色系與無感微透明度，全自動編譯並嚴格審計 APCA Lc >= 75（對應 WCAG AAA 超越標準）之 CSS 設計變數
+- atom-gentle-tremor-guard：專門為高齡長輩、關節退化者提供觸控熱區動態擴增 (+24px 太極吸附)、<= 1.2m/s² & <= 8px 誤觸微顫過濾、>= 56px 大按鈕無挫折防呆、以及 45ms 溫暖觸覺回饋之前端無障礙中介層

@@ -1,6 +1,13 @@
 ---
 name: atom-colab-task-dispatcher
-description: ⚡ 極星 Google Colab 遠端任務脫敏封裝與成果回傳原子 (Polaris Colab Task Dispatcher & Ingest Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政、首席視覺長約瑟夫 (Josef) 圖像協同。專門將本地 Python 計算腳本或 ComfyUI/Flux 生圖任務，進行本機絕對路徑與機敏資訊自動脫敏，封裝為標準 Colab 遠端執行單元 (IPython Cell Payload)，並於雲端渲染完成後安全拉取至本地目錄且完成 SHA-256 完整性校驗。
+description: >-
+  ⚡ 極星 Google Colab 遠端任務脫敏封裝與成果回傳原子 (Polaris Colab Task Dispatcher & Ingest Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政、首席視覺長約瑟夫 (Josef) 圖像協同。專門將本地 Python 計算腳本或 ComfyUI/Flux 生圖任務，進行本機絕對路徑與機敏資訊自動脫敏，封裝為標準 Colab 遠端執行單元 (IPython Cell Payload)，並於雲端渲染完成後安全拉取至本地目錄且完成 SHA-256 完整性校驗。只由 google-colab-commander 呼叫，不單獨使用。
+metadata:
+  group: 雲端算力
+  parent: google-colab-commander
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # ⚡ 極星 Colab 遠端任務脫敏封裝與成果回傳原子 (atom-colab-task-dispatcher)

@@ -1,11 +1,13 @@
 ---
 name: atom-deming-joy-flow-allocator
-description: 首席品質長戴明·80/20鋼鐵底線與工作自豪感心流調配原子 (Deming 80/20 Elastic Flow & Joy in Work Allocator v1.0)。專門落實戴明第16律「80/20彈性心流律」、第17律「時空分級放行律」與第18律「障礙清除領導律」。在80%安全合規與財務底線鎖死的前提下，主動授權20%前線人性自主裁量權（長輩溫暖陪伴、突發天候關懷），視為極星最高品質溢價；並以「基層障礙清除率」作為領導治理唯一指標，徹底驅逐恐懼，守護全員工作自豪感。
-role_key: deming
-type: atomic_skill
-parent_skill: bionic-learning-deming
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席品質長戴明·80/20鋼鐵底線與工作自豪感心流調配原子 (Deming 80/20 Elastic Flow & Joy in Work Allocator v1.0)。專門落實戴明第16律「80/20彈性心流律」、第17律「時空分級放行律」與第18律「障礙清除領導律」。在80%安全合規與財務底線鎖死的前提下，主動授權20%前線人性自主裁量權（長輩溫暖陪伴、突發天候關懷），視為極星最高品質溢價；並以「基層障礙清除率」作為領導治理唯一指標，徹底驅逐恐懼，守護全員工作自豪感。只由 bionic-learning-deming 呼叫，不單獨使用。
+metadata:
+  group: 戴明
+  parent: bionic-learning-deming
+  owner: 戴明
+  status: draft
+  version: "v1.0"
 ---
 
 # 👑 戴明 80/20 彈性心流與工作自豪感調配原子 (Deming 80/20 Joy Flow Allocator)

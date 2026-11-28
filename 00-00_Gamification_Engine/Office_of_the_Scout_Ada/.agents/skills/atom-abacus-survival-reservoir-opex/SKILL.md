@@ -1,11 +1,13 @@
 ---
 name: atom-abacus-survival-reservoir-opex
-description: 財務長算盤·114天極限無債生存水庫與三角分潤原子 (114-Day OPEX Reservoir & Triangular Distribution Protocol v1.0)。落實蒙格第4律「三角分潤自轉律」與第14律「黑天鵝 114 天極限無債生存水庫律」。外送車手 80% / 自提站點 60% 自轉分潤，並強制提撥 10%~20% 鎖入緊急儲備金庫；以 3.8 個月 OPEX 水位確保天災連續 45 天零營收下仍可極限無債生存 114 天，堅不可摧！
-role_key: abacus
-type: atomic_skill
-parent_skill: bionic-learning-abacus
-version: v1.0
-exit_code_verified: true
+description: >-
+  財務長算盤·114天極限無債生存水庫與三角分潤原子 (114-Day OPEX Reservoir & Triangular Distribution Protocol v1.0)。落實蒙格第4律「三角分潤自轉律」與第14律「黑天鵝 114 天極限無債生存水庫律」。外送車手 80% / 自提站點 60% 自轉分潤，並強制提撥 10%~20% 鎖入緊急儲備金庫；以 3.8 個月 OPEX 水位確保天災連續 45 天零營收下仍可極限無債生存 114 天，堅不可摧！只由 bionic-learning-abacus 呼叫，不單獨使用。
+metadata:
+  group: 算盤
+  parent: bionic-learning-abacus
+  owner: 算盤
+  status: draft
+  version: "v1.0"
 ---
 
 # 🏰 114天極限無債生存水庫與三角分潤原子 (114-Day OPEX Reservoir)

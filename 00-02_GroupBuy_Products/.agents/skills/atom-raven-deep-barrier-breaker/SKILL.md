@@ -1,6 +1,13 @@
 ---
 name: atom-raven-deep-barrier-breaker
-description: 首席黑色調查官渡鴉·數位壁壘突破與深水區探測修煉原子 (Raven Deep Barrier Breaker & Cyber Reconnaissance Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！專門修煉破解封閉式數位壁壘、裁判書跨庫關聯探測、通訊封包逆向審查與洋蔥無痕沙盒技術；0 暴露創辦人設備指紋，讓渡鴉的深水區探測本領在逆境中越磨越利！
+description: >-
+  首席黑色調查官渡鴉·數位壁壘突破與深水區探測修煉原子 (Raven Deep Barrier Breaker & Cyber Reconnaissance Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！專門修煉破解封閉式數位壁壘、裁判書跨庫關聯探測、通訊封包逆向審查與洋蔥無痕沙盒技術；0 暴露創辦人設備指紋，讓渡鴉的深水區探測本領在逆境中越磨越利！只由 bionic-learning-raven 呼叫，不單獨使用。
+metadata:
+  group: 渡鴉
+  parent: bionic-learning-raven
+  owner: 渡鴉
+  status: draft
+  version: "1.0"
 ---
 
 # 🦅 首席黑色調查官渡鴉·數位壁壘突破與深水區探測修煉原子 (Raven Deep Barrier Breaker Protocol v1.0)

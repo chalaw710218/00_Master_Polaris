@@ -101,3 +101,13 @@ version: v6.5-MASTER
 
 ---
 *（極星萬用仿生自進化系統母版 v6.5-MASTER 規範全文完 · 雜湊與公鑰驗簽閉環生效中）*
+
+## 呼叫的原子技能
+
+- atom-learning-autonomous-navigator：專職負責在創辦人拋出宏觀方向時，自主進行測試時算力分級 (Level 1~3)、自主設立 Stage 1/2/3 戰略路徑、判定主動推論方向 (Perception vs Action)，並主動宣告作戰靶心
+- atom-learning-circuit-breaker-guard：專門執行 Master RFC
+- atom-learning-cognitive-vault-keeper：專門為北極星全體內閣辦公室維護「01 客觀事實庫、02 信念修正庫、03 自發好奇心庫」三本存摺，落實標準格式防呆校驗與多進程無鎖追加 (Append-Only)
+- atom-learning-decadal-conflict-auditor：專職負責創辦人親定「每滿 10 輪強制停機大審計 (Cycle % 10 == 0)」、跨辦公室假說與法典衝突檢索、以及啟用時空解耦、生命週期解耦與安全等級遮罩三大調和法器
+- atom-learning-prm-step-verifier：專門在推論過程中對每一步邏輯中繼步驟進行獨立打分 (Positive/Negative)，徹底消滅中間邏輯跳躍與獎勵投機 (Reward Hacking)，並執行 Exit Code 0 終點物理驗證
+- atom-learning-spin-tone-discriminator：專門執行 UCLA SPIN 內部自對弈盲測，一票否決 AI 說教套話與農場宣傳虛詞，確保對外與對內產出 100% 對齊創辦人品碩（闆仔）的實幹商人底色
+- atom-learning-synaptic-equation-engine：專職負責計算全域突觸權重調整方程，精算創辦人情感/指令浴（多巴胺強化 vs 皮質醇修剪）、PRM 物理驗證誤差、活動合格跡因果分配與溶酶體半衰期自噬衰減

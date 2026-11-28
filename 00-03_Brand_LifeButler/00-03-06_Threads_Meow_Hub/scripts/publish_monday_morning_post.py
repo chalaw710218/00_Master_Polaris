@@ -105,7 +105,7 @@ with sync_playwright() as p:
 # 更新好友帳本
 print("\n>>> 步驟五：好友帳本更新 (Social CRM Ledger) <<<")
 record_interaction("hattcoffee", "Hatt Coffee", action="comment",
-                   comment_text="早安！週一早晨開工，大家都辛苦了。生活管家默默在後排端出剛泡好的鹿野紅烏龍熱茶... 早餐記得要吃飽，配上一杯好咖啡，慢慢走，日子總會一口一口踏實過好的。🍵☕🍞",
+                   comment_text="早安！週一早晨開工，大家都辛苦了。早餐記得要吃飽，配上一杯好咖啡，慢慢走，日子總會一口一口踏實過好的。🍵☕🍞",
                    screenshot=str(SCREENSHOT_DIR / "walk_v3_clout_tea_hattcoffee.png"))
 record_interaction("chaiyuan_bakery", "柴源製菓", action="like")
 record_interaction("howhow_sweets", "好好·食甜", action="like")
@@ -129,7 +129,7 @@ walk_result = {
     ],
     "step2_clout_tea": {
         "target": "@hattcoffee (Hatt Coffee)",
-        "message": "早安！週一早晨開工，大家都辛苦了。生活管家默默在後排端出剛泡好的鹿野紅烏龍熱茶... 早餐記得要吃飽，配上一杯好咖啡，慢慢走，日子總會一口一口踏實過好的。🍵☕🍞",
+        "message": "早安！週一早晨開工，大家都辛苦了。早餐記得要吃飽，配上一杯好咖啡，慢慢走，日子總會一口一口踏實過好的。🍵☕🍞",
         "proof": str(SCREENSHOT_DIR / "walk_v3_clout_tea_hattcoffee.png")
     },
     "step3_feed_likes": 4,

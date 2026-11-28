@@ -1,6 +1,13 @@
 ---
 name: atom-linus-security-sandbox
-description: 資安金庫隔離與進程沙盒獵殺原子 (Zero-Trust Secret Vault & Process Sandbox Atom)。專門為工程長林納斯 (Linus) 執行資安與進程治理終極鐵律（Laws 11~15）：本地金庫 AES-256-GCM 隔離、Git Pre-Commit 私鑰零洩漏門禁、Google RE2 線性正則 DFA（根除 ReDoS）、爬蟲 Playwright 30s 獵殺與 85MB 記憶體硬限制、以及 Wasm 權能隔離。
+description: >-
+  資安金庫隔離與進程沙盒獵殺原子 (Zero-Trust Secret Vault & Process Sandbox Atom)。專門為工程長林納斯 (Linus) 執行資安與進程治理終極鐵律（Laws 11~15）：本地金庫 AES-256-GCM 隔離、Git Pre-Commit 私鑰零洩漏門禁、Google RE2 線性正則 DFA（根除 ReDoS）、爬蟲 Playwright 30s 獵殺與 85MB 記憶體硬限制、以及 Wasm 權能隔離。只由 bionic-learning-linus 呼叫，不單獨使用。
+metadata:
+  group: 林納斯
+  parent: bionic-learning-linus
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🛡️ atom-linus-security-sandbox (資安金庫隔離與進程沙盒獵殺原子)

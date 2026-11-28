@@ -1,0 +1,39 @@
+報告產生時間: 2026-11-28T00:31:53.725086+08:00
+============================================================
+[check] Exit Code: 0
+============================================================
+事實庫路徑: C:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\00-00_Gamification_Engine\Office_of_the_CIO_Falcon\01_Cognitive_Log\01_事實庫.md
+合格條目總數: 85 條（由程式計算）
+待簽章區條目數: 6 條（由程式計算）
+違規行總數: 0 行
+============================================================
+✅ 白名單、物理核驗與創辦人簽章全部驗證通過！
+Exit Code: 0
+------------------------------------------------------------
+[run_cases] Exit Code: 0
+=================================================================
+總案例數: 33 個 (包含 3 個人工審查案例)
+測試成功 (PASS): 30 個
+測試失敗 (FAIL): 0 個
+人工審查略過 (SKIP): 3 個
+通過率: 100.0%
+=================================================================
+❌ [SIGN_PRE_CHECK_FAIL] 簽章前驗證失敗（第 1 條「測試案例_待簽章區手貼假條目」不合規：摘句比對失敗：網頁中找不到這段摘句：「這是一條手動貼入待簽章區的假條目，快照中根本沒有這段文字」），整批拒絕簽章！
+------------------------------------------------------------
+[ledger 最後 6 行]
+{"round": 42, "topic": "電業法無照承裝業罰則條文查核", "started": "2026-11-27T23:26:42.085872+08:00", "status": "started"}
+{"round": 42, "topic": "電業法無照承裝業罰則條文查核", "started": "2026-11-27T23:26:42.085872+08:00", "ended": "2026-11-27T23:26:53.787832+08:00", "status": "completed", "add_ok": 1, "add_rejected": 0, "url": "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0030011&flno=83", "note": "成功寫入待簽章區：電業法 第83條第1項 未辦理登記經營電器承裝業處20萬至200萬罰鍰"}
+{"round": 43, "topic": "自來水法與電業法承裝商法規、用戶工程與未經許可承裝罰則查核", "started": "2026-11-27T23:56:40.187642+08:00", "status": "started"}
+{"round": 43, "topic": "自來水法與電業法承裝商法規、用戶工程與未經許可承裝罰則查核", "started": "2026-11-27T23:56:40.187642+08:00", "ended": "2026-11-27T23:57:04.384393+08:00", "status": "completed", "add_ok": 3, "add_rejected": 1, "water_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0110055", "water_snapshot_file": "7c6b69c336b5.txt", "elec_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030011", "elec_snapshot_file": "a8a3ec83da55.txt", "water_scanned_count": 133, "elec_scanned_count": 100, "note": "抓取自來水法全文（快照：7c6b69c336b5.txt）與電業法全文（快照：a8a3ec83da55.txt）；自來水法§93第1項、第2項與§107第1項成功入待簽章區；電業法§75第2項入庫被拒（原因：❌ [ADD_REJECTED] 摘句比對失敗：網頁中找不到這段摘句：「用戶用電設備工程應交由電器承裝業承裝、施作及裝修，並在向電業申報竣工供電時，應檢附相關電氣工程工業同業公會核發之申報竣工」）"}
+{"round": 41, "sub_action": "correction", "topic": "更正第 41 輪：戶籍法與施行細則全文及申辦須知查核", "started": "2026-11-28T00:26:41.554161+08:00", "ended": "2026-11-28T00:26:45.492737+08:00", "status": "not_found", "add_ok": 0, "add_rejected": 0, "detail_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030007", "detail_snapshot_file": "54f725d255af.txt", "detail_scanned_count": 36, "household_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030006", "household_snapshot_file": "8e2fe390a1f2.txt", "household_scanned_count": 83, "portal_paper_snapshot": "f5cb359d640e.txt", "portal_notice_snapshot": "73291150e0bd.txt", "note": "依程式動態掃描：戶籍法施行細則全案共掃描 36 條（條號範圍第 1 至 36 條），僅第 14 條涉及委託文件境外查驗；戶籍法本文（D0030006）共掃描 83 條，命中委託之條文為第 47 條、第 65 條第 1 項，皆僅原則規定得以書面委託，法規本文與細則全域未見針對國內申請戶籍謄本訂有法定強制格式或未依格式之裁罰條文；戶政司申辦作業頁面（快照：f5cb359d640e.txt、73291150e0bd.txt）之要件屬於行政機關內部審查流程，待向戶政事務所確認。"}
+{"round": 43, "sub_action": "correction", "topic": "更正第 43 輪：電業法§75快照原文入庫與自來水法§93第2項但書入庫", "started": "2026-11-28T00:28:29.410627+08:00", "ended": "2026-11-28T00:28:44.846582+08:00", "status": "completed", "add_ok": 2, "add_rejected": 0, "water_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0110055", "water_snapshot_file": "7c6b69c336b5.txt", "elec_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030011", "elec_snapshot_file": "a8a3ec83da55.txt", "water_scanned_count": 133, "elec_scanned_count": 100, "note": "更正第 43 輪：程式自快照 a8a3ec83da55.txt 取出電業法§75原文成功入待簽章區；自來水法§93第2項但書（免附公會證明單）獨立入待簽章區待簽"}
+------------------------------------------------------------
+[今日新建快照 2026-11-28]
+f5cb359d640e.txt | 00:26:42 | 8562 bytes
+73291150e0bd.txt | 00:26:42 | 4997 bytes
+54f725d255af.txt | 00:26:43 | 22183 bytes
+d140b3937d4e.txt | 00:26:43 | 20559 bytes
+8e2fe390a1f2.txt | 00:26:45 | 33748 bytes
+7c6b69c336b5.txt | 00:28:31 | 58425 bytes
+a8a3ec83da55.txt | 00:28:33 | 65940 bytes
+今日新建快照數: 7（由程式計算）

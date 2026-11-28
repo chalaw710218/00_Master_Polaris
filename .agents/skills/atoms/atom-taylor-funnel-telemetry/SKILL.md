@@ -1,6 +1,13 @@
 ---
 name: atom-taylor-funnel-telemetry
-description: 行銷轉化漏斗設計與共鳴遙測原子 (Marketing Funnel & Resonance Telemetry Atom)。專門為行銷長泰勒絲 (Taylor) 設計與監測四階行銷獲客轉化漏斗（公域觸達 ➔ 個人主頁引流 ➔ 私域客廳沉澱 ➔ 實體履約高 LTV），計算轉化率與受眾共鳴度，嚴格落實防騷擾推播門禁。
+description: >-
+  行銷轉化漏斗設計與共鳴遙測原子 (Marketing Funnel & Resonance Telemetry Atom)。專門為行銷長泰勒絲 (Taylor) 設計與監測四階行銷獲客轉化漏斗（公域觸達 ➔ 個人主頁引流 ➔ 私域客廳沉澱 ➔ 實體履約高 LTV），計算轉化率與受眾共鳴度，嚴格落實防騷擾推播門禁。只由 bionic-learning-taylor 呼叫，不單獨使用。
+metadata:
+  group: 泰勒絲
+  parent: bionic-learning-taylor
+  owner: 泰勒絲
+  status: draft
+  version: "1.0"
 ---
 
 # 📊 atom-taylor-funnel-telemetry (行銷轉化漏斗設計與共鳴遙測原子)

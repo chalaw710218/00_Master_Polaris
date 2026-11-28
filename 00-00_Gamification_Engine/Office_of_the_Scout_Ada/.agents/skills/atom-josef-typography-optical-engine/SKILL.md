@@ -1,11 +1,13 @@
 ---
 name: atom-josef-typography-optical-engine
-description: 首席視覺長約瑟夫·漢字排版美學與光學視錯覺補償原子 (Josef Typography & Optical Aesthetics Engine Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門掌控繁體漢字微觀光學視覺美學：菲克錯覺橫細豎粗 1:1.18 補償、交叉偷角減細 12% 消除墨斑、懸掛標點外推 0.5em 避頭尾、以及中西混排光學校正（英數放 106% + 抬升 2.5pt + 0.25em 空格），鍛造刀切般極致秩序。
-role_key: josef
-type: atomic_skill
-parent_skill: bionic-learning-josef
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席視覺長約瑟夫·漢字排版美學與光學視錯覺補償原子 (Josef Typography & Optical Aesthetics Engine Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門掌控繁體漢字微觀光學視覺美學：菲克錯覺橫細豎粗 1:1.18 補償、交叉偷角減細 12% 消除墨斑、懸掛標點外推 0.5em 避頭尾、以及中西混排光學校正（英數放 106% + 抬升 2.5pt + 0.25em 空格），鍛造刀切般極致秩序。只由 bionic-learning-josef 呼叫，不單獨使用。
+metadata:
+  group: 約瑟夫
+  parent: bionic-learning-josef
+  owner: 約瑟夫
+  status: draft
+  version: "v1.0"
 ---
 
 # ✨ 約瑟夫漢字排版美學與光學視錯覺補償原子 (Josef Optical Typography)

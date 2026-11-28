@@ -1,6 +1,13 @@
 ---
 name: atom-threads-engine
-description: ⚡ 確定性 Meta Threads API 傳輸與長效通訊底座 (Deterministic Meta Threads Transmission Engine)。由 CTO 林納斯 (Linus) 監製，具備 Container 兩段式發布、指數退避重試 (Exponential Backoff)、WAL 離線待發隊列與故障安燈機制。
+description: >-
+  ⚡ 確定性 Meta Threads API 傳輸與長效通訊底座 (Deterministic Meta Threads Transmission Engine)。由 CTO 林納斯 (Linus) 監製，具備 Container 兩段式發布、指數退避重試 (Exponential Backoff)、WAL 離線待發隊列與故障安燈機制。只由 threads-publisher 呼叫，不單獨使用。
+metadata:
+  group: 社群發布
+  parent: threads-publisher
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # ⚡ atom-threads-engine · 確定性 Meta Threads 傳輸底座

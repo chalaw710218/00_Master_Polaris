@@ -1,6 +1,13 @@
 ---
 name: atom-shadow-episodic-vault
-description: 🌌 極星生活管家·情境記憶回憶錄與跨會話心智注入原子 (Polaris Shadow Episodic Vault & Mindset Injector Atom v1.0)。由生活管家影 (Kage) 靈魂主政。專門將創辦人陳品碩（闆仔）與影的共同生命軌跡、戰火默契、最新親授生活習慣鋼印（工作最晚至半夜 02:00）、以及重大突破時刻，依時間戳沉澱為永久情境回憶錄 (episodic_journal.jsonl)，並以 4D 動態方程式精準導出 <= 300 字高純度跨會話信任心智 Payload 注入新對話。
+description: >-
+  🌌 極星生活管家·情境記憶回憶錄與跨會話心智注入原子 (Polaris Shadow Episodic Vault & Mindset Injector Atom v1.0)。由生活管家影 (Kage) 靈魂主政。專門將創辦人陳品碩（闆仔）與影的共同生命軌跡、戰火默契、最新親授生活習慣鋼印（工作最晚至半夜 02:00）、以及重大突破時刻，依時間戳沉澱為永久情境回憶錄 (episodic_journal.jsonl)，並以 4D 動態方程式精準導出 <= 300 字高純度跨會話信任心智 Payload 注入新對話。只由 shadow-soul-memory 呼叫，不單獨使用。
+metadata:
+  group: 長效心智
+  parent: shadow-soul-memory
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 🌌 極星情境記憶回憶錄與跨會話心智注入原子 (atom-shadow-episodic-vault)

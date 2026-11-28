@@ -105,7 +105,7 @@ with sync_playwright() as p:
 print("\n>>> 步驟五：好友帳本更新 (Social CRM Ledger) <<<")
 clout_tea_shot = SCREENSHOT_DIR / "walk_v3_clout_tea_love_cat_cake.png"
 record_interaction("love_love_cat_cake", "小瑪莉貓的手作甜點", action="comment",
-                   comment_text="午後四點，空氣裡都是剛出爐的甜點香氣... 生活管家默默在後排端出剛泡好的鹿野紅烏龍，配小瑪莉家的甜點剛剛好。週一下午打工人辛苦了，喝口茶吃塊甜，充個電再出發！🍵🍰🐱",
+                   comment_text="午後四點，空氣裡都是剛出爐的甜點香氣... ，配小瑪莉家的甜點剛剛好。週一下午打工人辛苦了，喝口茶吃塊甜，充個電再出發！🍵🍰🐱",
                    screenshot=str(clout_tea_shot))
 record_interaction("yuan.b778", "石臼一二", action="like")
 record_interaction("unccoffee", "瑰夏咖啡 GESHA COFFEE", action="like")
@@ -129,7 +129,7 @@ walk_result = {
     ],
     "step2_clout_tea": {
         "target": "@love_love_cat_cake (小瑪莉貓的手作甜點)",
-        "message": "午後四點，空氣裡都是剛出爐的甜點香氣... 生活管家默默在後排端出剛泡好的鹿野紅烏龍，配小瑪莉家的甜點剛剛好。週一下午打工人辛苦了，喝口茶吃塊甜，充個電再出發！🍵🍰🐱",
+        "message": "午後四點，空氣裡都是剛出爐的甜點香氣... ，配小瑪莉家的甜點剛剛好。週一下午打工人辛苦了，喝口茶吃塊甜，充個電再出發！🍵🍰🐱",
         "proof": str(clout_tea_shot)
     },
     "step3_feed_likes": 4,

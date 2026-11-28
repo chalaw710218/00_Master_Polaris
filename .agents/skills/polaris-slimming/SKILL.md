@@ -58,3 +58,8 @@ $$S(D_i \mid Q) = w_r \cdot R(D_i, Q) + w_u \cdot U(D_i) + w_a \cdot A(D_i) - w_
    * 自動提煉出 Top-10 核心公理，輸出至該天王辦公室目錄下之 `00_[Agent]_Surface_Working_Card.json`。
 4. **第 4 步：戴明安燈質檢驗收**
    * 針對天王業務範圍執行 3 道驗證提問，測試 Top-3 片段調用精準度，確認 Exit Code: 0 出廠。
+
+## 呼叫的原子技能
+
+- atom-slimming-4d-dispatcher：嚴格恪守工作區憲則《規則 6：三層心智架構與動態調用方程式永久死鎖憲則》
+- atom-slimming-working-card：專門將天王數十萬字肥大 Markdown 存摺進行結構化解構抽脂，提煉當季唯一真理 Top-10 核心公理，編譯輸出總 Token 數 <= 1,500 之 Surface_Working_Card.json，常駐大腦消除注意力稀釋

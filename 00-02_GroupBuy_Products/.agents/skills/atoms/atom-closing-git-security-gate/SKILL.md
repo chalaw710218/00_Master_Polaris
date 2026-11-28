@@ -1,6 +1,13 @@
 ---
 name: atom-closing-git-security-gate
-description: 🌙 極星收工閉環·資安脫敏審查與 Git 閉環推送原子 (Polaris EOD Git Security Gate Atom v1.0)。由 CTO 林納斯 (Linus) 代碼主政、首席品質長戴明 (Dr. Deming) 安燈監製。專門在每日收工時盤點 Git 異動檔案，嚴格審查未授權明文 API Token 與個人私密資訊，確認機密目錄 (00-07, 00-11) 受 .gitignore 隔離保護，並組裝標準 chore(daily) 格式化 Commit 訊息完成遠端同步閉環。
+description: >-
+  🌙 極星收工閉環·資安脫敏審查與 Git 閉環推送原子 (Polaris EOD Git Security Gate Atom v1.0)。由 CTO 林納斯 (Linus) 代碼主政、首席品質長戴明 (Dr. Deming) 安燈監製。專門在每日收工時盤點 Git 異動檔案，嚴格審查未授權明文 API Token 與個人私密資訊，確認機密目錄 (00-07, 00-11) 受 .gitignore 隔離保護，並組裝標準 chore(daily) 格式化 Commit 訊息完成遠端同步閉環。只由 daily-closing-sop 呼叫，不單獨使用。
+metadata:
+  group: 每日收工
+  parent: daily-closing-sop
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🌙 極星收工資安脫敏審查與 Git 閉環推送原子 (atom-closing-git-security-gate)

@@ -1,16 +1,7 @@
-"""
-極星 AI 數位店長 · 每日子夜零點全自動巡檢與回覆排程器 (Midnight Autopilot)
-執行時間：每日 00:00
-職能：
-1. 自動續期 Google Business Profile API 憑證
-2. 掃描「職人食堂」全量 Google 地圖評論
-3. 識別未回覆評論，嚴格遵循品碩兩大鐵律自動生成高情商回覆並即時推送上線
-4. 截取每日營運指標快照（評分、總評論數、新增數），存檔於 data/daily_metrics.jsonl
-"""
-
 import os
 import sys
 import json
+import time
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -37,42 +28,38 @@ def log(msg):
     with open(LOG_FILE, "a", encoding="utf-8") as f:
         f.write(line + "\n")
 
-def get_valid_credentials():
+def get_valid_credentials(max_retries=3):
     if not TOKEN_FILE.exists():
         log("❌ 找不到 token.json，請先執行 run_auth.bat 進行初始授權！")
         return None
-    try:
-        creds = Credentials.from_authorized_user_file(str(TOKEN_FILE))
-        if creds.expired and creds.refresh_token:
-            log("🔄 憑證過期，正在以 Refresh Token 自動續期...")
-            creds.refresh(Request())
-            with open(TOKEN_FILE, "w", encoding="utf-8") as f:
-                f.write(creds.to_json())
-            log("✅ 憑證續期成功！")
-        return creds
-    except Exception as e:
-        log(f"❌ 憑證刷新失敗: {e}")
-        return None
+    for attempt in range(1, max_retries + 1):
+        try:
+            creds = Credentials.from_authorized_user_file(str(TOKEN_FILE))
+            if creds.expired and creds.refresh_token:
+                log(f"🔄 憑證過期，正在以 Refresh Token 自動續期 (嘗試 {attempt}/{max_retries})...")
+                creds.refresh(Request())
+                with open(TOKEN_FILE, "w", encoding="utf-8") as f:
+                    f.write(creds.to_json())
+                log("✅ 憑證續期成功！")
+            return creds
+        except Exception as e:
+            log(f"⚠️ 憑證刷新嘗試 {attempt} 失敗: {e}")
+            if attempt < max_retries:
+                time.sleep(3)
+            else:
+                log("❌ 憑證刷新達到最大重試次數，終止本次任務。")
+                return None
 
 def generate_reply_for_review(comment, star_rating, reviewer_name):
-    """
-    遵循創辦人（品碩）兩大鐵律生成高情商回覆：
-    1. 負評不找藉口辯解、不長篇大論、虛心收下
-    2. 絕不給予承諾、不承諾折扣或補償
-    """
     c_lower = (comment or "").lower()
-    
-    # 判斷是否為外語
     has_foreign = any(c in c_lower for c in ['delicious', 'good', 'dumpling', 'great', 'super', 'lecker', 'danke', 'nice'])
     
     if star_rating in ['ONE', 'TWO', 'THREE'] or any(k in c_lower for k in ['態度', '差', '等很久', '貴', '生氣', '慢', '鹹', '油']):
-        # 負評/抱怨處理
         return f"非常感謝 {reviewer_name} 撥空留下真實的反饋。對於這次未能帶給您滿意的用餐體驗，我們虛心收下您的提醒並銘記在心，我們會持續檢討並調整現場的各項細節。感謝您的指教與包涵。"
     
     if has_foreign:
         return f"非常感謝 {reviewer_name} 的支持與推薦！很高興您喜歡我們的現蒸手作料理，祝您在台東有美好的一天！\n(Thank you so much {reviewer_name} for your kind review! We are delighted that you enjoyed our freshly handmade dishes. Wishing you a wonderful time in Taitung!)"
     
-    # 一般好評
     return f"感謝 {reviewer_name} 的溫暖肯定與喜愛！很高興現蒸的點心與熱騰騰的料理能合您的口味，老闆與闆娘會繼續堅持手作初衷，歡迎下次來安慶街再坐坐！"
 
 def run_midnight_sync():

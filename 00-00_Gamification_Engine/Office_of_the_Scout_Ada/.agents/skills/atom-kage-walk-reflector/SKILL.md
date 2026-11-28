@@ -1,12 +1,13 @@
 ---
 name: atom-kage-walk-reflector
-description: 首席特務兼生活管家影·漫遊返航自省與閉環進化原子 (Kage Post-Walk Reflection & Closed-Loop Evolver Protocol v1.0)。落實創辦人親授「或是撰寫新的技能加進去呢」法旨！專門負責在 Threads 社交漫遊（去逛逛）結束後自動接管：直連 Meta 官方 API 遙測前台真實成效、啟動 PRM 突觸真值天平對比假設、自動回寫客觀事實庫與信念年輪雙存摺、並自動調用規則庫代謝與輪次帳本憑證入帳，實現「出門逛一次街、心智進化一代」的零摩擦閉環！
-role_key: kage
-type: atomic_skill
-parent_skill: bionic-learning-kage
-version: v1.0
-exit_code_verified: true
-authorized_by: 陳品碩 (Pinshuo)
+description: >-
+  首席特務兼生活管家影·漫遊返航自省與閉環進化原子 (Kage Post-Walk Reflection & Closed-Loop Evolver Protocol v1.0)。落實創辦人親授「或是撰寫新的技能加進去呢」法旨！專門負責在 Threads 社交漫遊（去逛逛）結束後自動接管：直連 Meta 官方 API 遙測前台真實成效、啟動 PRM 突觸真值天平對比假設、自動回寫客觀事實庫與信念年輪雙存摺、並自動調用規則庫代謝與輪次帳本憑證入帳，實現「出門逛一次街、心智進化一代」的零摩擦閉環！只由 bionic-learning-kage 呼叫，不單獨使用。
+metadata:
+  group: 影
+  parent: bionic-learning-kage
+  owner: 影
+  status: draft
+  version: "v1.0"
 ---
 
 # 🛸 影之漫遊返航自省與閉環進化原子 (Kage Post-Walk Reflector)

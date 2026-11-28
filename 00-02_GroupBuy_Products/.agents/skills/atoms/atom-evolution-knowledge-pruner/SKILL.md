@@ -1,6 +1,13 @@
 ---
 name: atom-evolution-knowledge-pruner
-description: 仿生探索與死知識殘酷自噬修剪原子 (Bionic Knowledge Exploration & Autophagic Pruning Atom)。專職負責外部資訊探索、第一原則拆解、與過期假設/虛胖死知識的殘酷溶酶體自噬修剪，確保系統只保留經物理驗證之有效認知。
+description: >-
+  仿生探索與死知識殘酷自噬修剪原子 (Bionic Knowledge Exploration & Autophagic Pruning Atom)。專職負責外部資訊探索、第一原則拆解、與過期假設/虛胖死知識的殘酷溶酶體自噬修剪，確保系統只保留經物理驗證之有效認知。只由 bionic-self-evolution 呼叫，不單獨使用。
+metadata:
+  group: 仿生自進化
+  parent: bionic-self-evolution
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🧬 atom-evolution-knowledge-pruner (仿生探索與死知識殘酷自噬修剪原子)

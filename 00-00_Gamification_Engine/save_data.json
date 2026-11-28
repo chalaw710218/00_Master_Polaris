@@ -1,24 +1,24 @@
 {
   "version": "3.1",
   "player_name": "Pinshuo",
-  "level": 16,
+  "level": 17,
   "exp": {
-    "current": 115,
-    "next_level_requirement": 180,
-    "total": 3465
+    "current": 0,
+    "next_level_requirement": 190,
+    "total": 3530
   },
-  "gold": 346,
+  "gold": 353,
   "attributes": {
     "STR": 58.11,
-    "INT": 88.54,
+    "INT": 88.78,
     "AGI": 72.09,
-    "WILL": 81.28,
+    "WILL": 81.53,
     "CHA": 77.45,
-    "IMP": 82.29
+    "IMP": 82.54
   },
   "hidden_attributes": {},
   "unspent_points": {
-    "level_points": 19,
+    "level_points": 20,
     "knowledge_points": 6,
     "will_points": 4
   },
@@ -35,5 +35,5 @@
     "【生活管家真實業務從容審批】以審批者身分調度內閣，享受閉環守門員帶來的零失誤出廠品質",
     "【午後 14:00 20分鐘 NSDR 深層修復】全力修復 STR 體能短板，維持神經系統高抗逆力"
   ],
-  "notes": "【極星技能組全域重構、單一真理源(SSOT)確立、Rule Diff Checker v2.1 研製與全內閣格式規範合規大躍升】"
+  "notes": "【全內閣技能第一階段大整頓152份合規達標、全域SSOT指針建立、技能使用帳本與月度遙測閉環落成】"
 }

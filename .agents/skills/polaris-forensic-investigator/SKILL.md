@@ -177,3 +177,8 @@ sequenceDiagram
 
 ---
 *本法典由渡鴉與林納斯雙主權監製，創辦人陳品碩批准生效。*
+
+## 呼叫的原子技能
+
+- atom-forensic-judicial-audit：極星黑色調查·司法裁判全文與票據信用穿透原子 (Polaris Forensic Judicial & Bill Credit Audit Atom v1.0)
+- atom-forensic-ubo-asymmetry：專門穿透商業司多層交叉持股結構以還原 UBO (Ultimate Beneficial Owner) 實質受益人，精算資產不對稱指數 (Asymmetry Ratio)，判定配偶防火牆是否存在地下利益蓄水池，並產出符合神經離合器三階全景因果標準之絕密卷宗

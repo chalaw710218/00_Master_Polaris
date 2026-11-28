@@ -1,6 +1,13 @@
 ---
 name: atom-linus-compute-architecture
-description: ACI 命令行契約與 Tarjan 避鎖排程原子 (ACI CLI Contract & Tarjan Deadlock Prevention Atom)。專門為工程長林納斯 (Linus) 執行算力與架構極限終極鐵律（Laws 16~20）：ACI 命令行嚴格輸出規範（STDOUT 結構化 JSON / Exit Code 語意映射）、Tarjan 強連通分量 DAG 依賴環路死鎖檢測、以及 Cython/Python 雙軌優雅降級。
+description: >-
+  ACI 命令行契約與 Tarjan 避鎖排程原子 (ACI CLI Contract & Tarjan Deadlock Prevention Atom)。專門為工程長林納斯 (Linus) 執行算力與架構極限終極鐵律（Laws 16~20）：ACI 命令行嚴格輸出規範（STDOUT 結構化 JSON / Exit Code 語意映射）、Tarjan 強連通分量 DAG 依賴環路死鎖檢測、以及 Cython/Python 雙軌優雅降級。只由 bionic-learning-linus 呼叫，不單獨使用。
+metadata:
+  group: 林納斯
+  parent: bionic-learning-linus
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # ⚡ atom-linus-compute-architecture (ACI 命令行契約與 Tarjan 避鎖排程原子)

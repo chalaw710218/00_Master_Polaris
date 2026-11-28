@@ -238,12 +238,12 @@ def find_all_workspace_files(root: Path):
             # 計算鏡像技能檔數量後略過 (Junction 目錄聯結，非實體重複)
             for f in filenames:
                 if f == "SKILL.md" or (f.startswith("SKILL_") and f.endswith(".md")):
-                    if f not in ("SKILL_MAP.md", "SKILL_ISSUES.md"):
+                    if f not in ("SKILL_MAP.md", "SKILL_ISSUES.md", "SKILL_USAGE.md"):
                         mirror_skill_count += 1
             continue
 
-        # 排除 _proposed 提案留存目錄
-        if "_proposed" in posix_dir:
+        # 排除 _proposed 提案留存目錄（除非 scan_root 本身就是 _proposed 或其子目錄）
+        if "_proposed" in posix_dir and "_proposed" not in root.as_posix().lower():
             continue
 
         # 排除 00-11 逆向研究樣本（target/ 資料夾，非閣員技能）
@@ -264,7 +264,7 @@ def find_all_workspace_files(root: Path):
             p_posix = p.as_posix().lower()
 
             # 排除自產報表
-            if f in ("SKILL_MAP.md", "SKILL_ISSUES.md"):
+            if f in ("SKILL_MAP.md", "SKILL_ISSUES.md", "SKILL_USAGE.md"):
                 continue
 
             # 排除封存資料夾（規範第三條：_archive/、_master_history/ 裡的檔案，掃描程式會略過）
@@ -578,7 +578,8 @@ def generate_skill_issues(audit_res: dict, mirror_count: int, archived_count: in
     # 規範合規總覽
     lines.append("## 🎯 格式規範合規總覽 (Format Standard Compliance Summary)")
     lines.append("")
-    lines.append(f"- **完全合規技能數（0 錯誤 0 提醒）**：**{compliant}** / **{total}** ({compliant/total*100:.1f}%)")
+    pct = (compliant / total * 100) if total > 0 else 0.0
+    lines.append(f"- **完全合規技能數（0 錯誤 0 提醒）**：**{compliant}** / **{total}** ({pct:.1f}%)")
     lines.append(f"- **無嚴重錯誤技能數（0 錯誤，含過渡提醒）**：**{zero_err}** / **{total}** ({zero_err/total*100:.1f}%)")
     lines.append("")
     lines.append("### 📋 規則違規統計清冊")

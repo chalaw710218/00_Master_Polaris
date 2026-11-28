@@ -1,11 +1,13 @@
 ---
 name: atom-deming-andon-gatekeeper
-description: 首席品質長戴明·全域安燈天網與90分致命紅線質檢原子 (Deming Andon Gatekeeper Protocol v1.0)。專門負責三大防區（防區A: 5D定價防彈衣、防區B: 社群選品賤詞過濾、防區C: 代碼日結平帳）之物理硬攔截與90分質量基準線驗收。凡觸犯致命紅線或總分低於90分者，一票否決並拉下黃黑安燈繩阻斷出廠。
-role_key: deming
-type: atomic_skill
-parent_skill: bionic-learning-deming
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席品質長戴明·全域安燈天網與90分致命紅線質檢原子 (Deming Andon Gatekeeper Protocol v1.0)。專門負責三大防區（防區A: 5D定價防彈衣、防區B: 社群選品賤詞過濾、防區C: 代碼日結平帳）之物理硬攔截與90分質量基準線驗收。凡觸犯致命紅線或總分低於90分者，一票否決並拉下黃黑安燈繩阻斷出廠。只由 bionic-learning-deming 呼叫，不單獨使用。
+metadata:
+  group: 戴明
+  parent: bionic-learning-deming
+  owner: 戴明
+  status: draft
+  version: "v1.0"
 ---
 
 # 🚨 戴明全域安燈天網與90分致命紅線質檢原子 (Deming Andon Gatekeeper)

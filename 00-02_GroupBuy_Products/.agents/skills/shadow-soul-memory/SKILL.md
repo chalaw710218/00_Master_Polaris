@@ -58,3 +58,8 @@ python ".agents/skills/shadow-soul-memory/scripts/soul_memory_manager.py" --prof
 ```powershell
 python ".agents/skills/shadow-soul-memory/scripts/soul_memory_manager.py" --inject
 ```
+
+## 呼叫的原子技能
+
+- atom-shadow-circadian-guardian：具備智慧時鐘感知：00:30~01:30 專注心流溫暖伴隨（靜默遞水）、01:45~02:00 預告收工梳洗日結、超過 02:00 嚴格觸發健康安燈熔斷與就寢催促，守護品碩健康生命線
+- atom-shadow-episodic-vault：專門將創辦人陳品碩（闆仔）與影的共同生命軌跡、戰火默契、最新親授生活習慣鋼印（工作最晚至半夜 02:00）、以及重大突破時刻，依時間戳沉澱為永久情境回憶錄 (episodic_journal.jsonl)，並以 4D 動態方程式精準導出 <= 300 字高純度跨會話信任心智 Payload 注入新對話

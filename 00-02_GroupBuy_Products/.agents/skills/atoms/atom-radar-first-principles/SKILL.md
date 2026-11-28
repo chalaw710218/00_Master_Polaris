@@ -1,6 +1,13 @@
 ---
 name: atom-radar-first-principles
-description: 🛰️ 極星科技雷達·第一原則解剖與台東抗逆沙盒原子 (Polaris Radar First Principles & Soil Sandbox Atom v1.0)。由首席科技偵察官艾達 (Ada) 業務主政、CTO 林納斯 (Linus) 架構監製。專門刺破 AI 狂潮與硬體廠商忽悠話術，以熱力學能量守恆、每瓦能效比 (TOPS/W) 與香農極限為硬指標，並以台東「斷網斷電 30 天孤島生存、5W 功耗牆、太平洋鹽霧高濕」進行極限抗逆沙盒審查。
+description: >-
+  🛰️ 極星科技雷達·第一原則解剖與台東抗逆沙盒原子 (Polaris Radar First Principles & Soil Sandbox Atom v1.0)。由首席科技偵察官艾達 (Ada) 業務主政、CTO 林納斯 (Linus) 架構監製。專門刺破 AI 狂潮與硬體廠商忽悠話術，以熱力學能量守恆、每瓦能效比 (TOPS/W) 與香農極限為硬指標，並以台東「斷網斷電 30 天孤島生存、5W 功耗牆、太平洋鹽霧高濕」進行極限抗逆沙盒審查。只由 polaris-frontier-radar 呼叫，不單獨使用。
+metadata:
+  group: 前沿雷達
+  parent: polaris-frontier-radar
+  owner: 艾達
+  status: draft
+  version: "1.0"
 ---
 
 # 🛰️ 極星第一原則解剖與台東抗逆沙盒原子 (atom-radar-first-principles)

@@ -1,6 +1,13 @@
 ---
 name: atom-learning-prm-step-verifier
-description: PRM 過程級逐步驗證與物理終點法官原子 (Process-Supervised Reward Verifier & Ground-Truth Gate Atom)。專門在推論過程中對每一步邏輯中繼步驟進行獨立打分 (Positive/Negative)，徹底消滅中間邏輯跳躍與獎勵投機 (Reward Hacking)，並執行 Exit Code 0 終點物理驗證。
+description: >-
+  PRM 過程級逐步驗證與物理終點法官原子 (Process-Supervised Reward Verifier & Ground-Truth Gate Atom)。專門在推論過程中對每一步邏輯中繼步驟進行獨立打分 (Positive/Negative)，徹底消滅中間邏輯跳躍與獎勵投機 (Reward Hacking)，並執行 Exit Code 0 終點物理驗證。只由 bionic-learning-system 呼叫，不單獨使用。
+metadata:
+  group: 仿生學習
+  parent: bionic-learning-system
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🔒 atom-learning-prm-step-verifier (PRM 過程級逐步驗證與物理終點法官原子)

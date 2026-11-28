@@ -1,6 +1,13 @@
 ---
 name: atom-cognition-artifact-compiler
-description: 🧬 極星認知真值結構化產物編譯原子 (Polaris Cognition Artifact Compiler Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政、首席品質長戴明 (Dr. Deming) 安燈監製。專門接收經過 PRM 與 SPIN 去 AI 腔清洗之客觀事實與實戰信念，一鍵編譯輸出為：1. 現場不可做錯的《戴明神級防呆 SOP 檢核表》(compile-sop)、2. 扣緊在地痛點的《Threads/FB 爆款選題庫》(compile-topics)、3. 算盤 D1~D5 商業《5D 定價矩陣參數檔》(compile-pricing)。
+description: >-
+  🧬 極星認知真值結構化產物編譯原子 (Polaris Cognition Artifact Compiler Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政、首席品質長戴明 (Dr. Deming) 安燈監製。專門接收經過 PRM 與 SPIN 去 AI 腔清洗之客觀事實與實戰信念，一鍵編譯輸出為：1. 現場不可做錯的《戴明神級防呆 SOP 檢核表》(compile-sop)、2. 扣緊在地痛點的《Threads/FB 爆款選題庫》(compile-topics)、3. 算盤 D1~D5 商業《5D 定價矩陣參數檔》(compile-pricing)。只由 bionic-cognition-compiler 呼叫，不單獨使用。
+metadata:
+  group: 認知編譯
+  parent: bionic-cognition-compiler
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🧬 極星認知真值結構化產物編譯原子 (atom-cognition-artifact-compiler)

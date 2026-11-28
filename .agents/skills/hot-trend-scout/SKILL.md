@@ -103,3 +103,9 @@ description: 📡 全網時事與即時熱點雷達協議 (Hot Trend Radar & Cul
    - 依照「微戲劇入戲反差」或「手寫彩蛋便簽」規範調用 `image-generator`。
 5. **Step 4 閉環發布**：
    - 直連 Threads API 發布、首回覆點火推薦池、Playwright 截圖存證、經驗沉澱回寫。
+
+## 呼叫的原子技能
+
+- atom-trend-radar-converter：專精全網時事與台灣即時熱點嗅探
+- atom-trend-scout：專門穿透台灣全網即時 Top 5 熱搜與時事話題，深入常民集體潛意識，嚴格恪守創辦人親授之「三不三轉高階降維心法」，將冷硬外部熱點提煉為直擊心靈的常民生活情節切片 (純 JSON 輸出)
+- atom-trend-visual-parody：專精將時事熱點（股市崩跌、搶票塞爆、冷氣團）轉化為 35mm 微戲劇生活反差提示詞，並精工設計「牛皮紙手寫便簽微彩蛋」（自帶手寫幽默金句），翻倍提升社群讀者停留時間 (Dwell Time)

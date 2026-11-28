@@ -1,6 +1,13 @@
 ---
 name: atom-ada-agentic-paradigm-researcher
-description: 首席科技偵察官艾達·前沿智能體協同與MCP架構研究原子 (Ada Agentic Paradigm & MCP Architect Researcher Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最前沿的知識」法旨！專門研究全球最前沿的多智能體自組織協同架構、動態工具調用協議（Model Context Protocol, MCP）、記憶路由機制、異質 Agent 任務拍賣與非同步心跳拓撲；為極星跨內閣無縫自律運轉提供領先業界的智能體系統理論。
+description: >-
+  首席科技偵察官艾達·前沿智能體協同與MCP架構研究原子 (Ada Agentic Paradigm & MCP Architect Researcher Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最前沿的知識」法旨！專門研究全球最前沿的多智能體自組織協同架構、動態工具調用協議（Model Context Protocol, MCP）、記憶路由機制、異質 Agent 任務拍賣與非同步心跳拓撲；為極星跨內閣無縫自律運轉提供領先業界的智能體系統理論。只由 bionic-learning-ada 呼叫，不單獨使用。
+metadata:
+  group: 艾達
+  parent: bionic-learning-ada
+  owner: 艾達
+  status: draft
+  version: "1.0"
 ---
 
 # 🛰️ 首席科技偵察官艾達·前沿智能體協同與MCP架構研究原子 (Ada Agentic Paradigm & MCP Architect Protocol v1.0)

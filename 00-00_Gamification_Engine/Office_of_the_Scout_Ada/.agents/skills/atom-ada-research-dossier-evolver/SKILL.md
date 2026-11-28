@@ -1,6 +1,13 @@
 ---
 name: atom-ada-research-dossier-evolver
-description: 首席科技偵察官艾達·前沿AI研究卷宗與十輪自進化原子 (Ada Frontier AI Research Dossier & Decadal Evolver Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最前沿的知識」法旨！貫徹「每十輪強制執行衝突大審計」組織鐵律。專門將全球前沿 AI 論文、智能體協同、邊緣推論突破刻印進艾達專屬認知存摺；每滿 10 輪自主研究攻堅，強制自我停機審計，消除理論矛盾，生成高純度研究卷宗，向創辦人（品碩）呈報！
+description: >-
+  首席科技偵察官艾達·前沿AI研究卷宗與十輪自進化原子 (Ada Frontier AI Research Dossier & Decadal Evolver Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最前沿的知識」法旨！貫徹「每十輪強制執行衝突大審計」組織鐵律。專門將全球前沿 AI 論文、智能體協同、邊緣推論突破刻印進艾達專屬認知存摺；每滿 10 輪自主研究攻堅，強制自我停機審計，消除理論矛盾，生成高純度研究卷宗，向創辦人（品碩）呈報！只由 bionic-learning-ada 呼叫，不單獨使用。
+metadata:
+  group: 艾達
+  parent: bionic-learning-ada
+  owner: 艾達
+  status: draft
+  version: "1.0"
 ---
 
 # 🛰️ 首席科技偵察官艾達·前沿AI研究卷宗與十輪自進化原子 (Ada Frontier AI Research Dossier & Decadal Evolver Protocol v1.0)

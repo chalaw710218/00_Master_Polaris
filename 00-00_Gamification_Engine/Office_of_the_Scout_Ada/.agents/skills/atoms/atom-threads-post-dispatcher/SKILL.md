@@ -1,6 +1,13 @@
 ---
 name: atom-threads-post-dispatcher
-description: 🚀 Threads 官方發文與媒體直派底座原子微技能。由 CTO 林納斯監製。專精 Meta Threads 官方 API 兩段式發布（純文字、帶圖貼文），支援 `reply_to_id` 精準掛載於他人貼文或特定留言下方。內建 3 次指數退避重試、斷網本地 WAL 待發隊列與發布日誌自動歸檔，Exit Code 0 形式化保證。
+description: >-
+  🚀 Threads 官方發文與媒體直派底座原子微技能。由 CTO 林納斯監製。專精 Meta Threads 官方 API 兩段式發布（純文字、帶圖貼文），支援 `reply_to_id` 精準掛載於他人貼文或特定留言下方。內建 3 次指數退避重試、斷網本地 WAL 待發隊列與發布日誌自動歸檔，Exit Code 0 形式化保證。只由 threads-publisher 呼叫，不單獨使用。
+metadata:
+  group: 社群發布
+  parent: threads-publisher
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🚀 atom-threads-post-dispatcher · Threads 官方發文與媒體直派底座

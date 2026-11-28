@@ -1,11 +1,13 @@
 ---
 name: atom-neo-frontend-vault-evolver
-description: 首席前端與客戶端架構師尼奧·前端工程認知存摺與十輪審計自進化原子 (Neo Frontend Vault & Decadal Evolver Protocol v1.0)。落實創辦人親授「這是讓尼奧自主學習的唷！學習前端工程的」法旨！自主將前端工程架構突破與組件踩坑刻印入尼奧專屬的三本認知存摺；每滿 10 輪自主學習攻堅，強制自我停機大審計！橫向比對前端工程是否符合戴明安燈（>=90分）與林納斯低熵規範，消除架構矛盾，產出前端自進化升級卷宗！
-role_key: neo
-type: atomic_skill
-parent_skill: bionic-learning-neo
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席前端與客戶端架構師尼奧·前端工程認知存摺與十輪審計自進化原子 (Neo Frontend Vault & Decadal Evolver Protocol v1.0)。落實創辦人親授「這是讓尼奧自主學習的唷！學習前端工程的」法旨！自主將前端工程架構突破與組件踩坑刻印入尼奧專屬的三本認知存摺；每滿 10 輪自主學習攻堅，強制自我停機大審計！橫向比對前端工程是否符合戴明安燈（>=90分）與林納斯低熵規範，消除架構矛盾，產出前端自進化升級卷宗！只由 bionic-learning-neo 呼叫，不單獨使用。
+metadata:
+  group: 尼奧
+  parent: bionic-learning-neo
+  owner: 尼奧
+  status: draft
+  version: "v1.0"
 ---
 
 # 📓 尼奧前端工程認知存摺與十輪審計自進化原子 (Neo Frontend Vault Evolver)

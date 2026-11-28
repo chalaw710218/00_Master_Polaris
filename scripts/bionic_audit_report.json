@@ -1,0 +1,137 @@
+{
+  "summary": [
+    {
+      "minister": "算盤",
+      "skill_name": "bionic-learning-abacus",
+      "orig_version": "v5.2",
+      "orig_lines": 300,
+      "prop_lines": 240,
+      "retained": 150,
+      "in_master": 1,
+      "approved": 35,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "艾達",
+      "skill_name": "bionic-learning-ada",
+      "orig_version": "v6.5",
+      "orig_lines": 168,
+      "prop_lines": 163,
+      "retained": 106,
+      "in_master": 1,
+      "approved": 7,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "戴明",
+      "skill_name": "bionic-learning-deming",
+      "orig_version": "v6.5-MASTER",
+      "orig_lines": 222,
+      "prop_lines": 217,
+      "retained": 122,
+      "in_master": 2,
+      "approved": 6,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "雪柔",
+      "skill_name": "bionic-learning-falcon",
+      "orig_version": "v6.5",
+      "orig_lines": 189,
+      "prop_lines": 182,
+      "retained": 123,
+      "in_master": 1,
+      "approved": 7,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "約瑟夫",
+      "skill_name": "bionic-learning-josef",
+      "orig_version": "v5.2",
+      "orig_lines": 232,
+      "prop_lines": 127,
+      "retained": 86,
+      "in_master": 1,
+      "approved": 62,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "影",
+      "skill_name": "bionic-learning-kage",
+      "orig_version": "v6.5-MASTER",
+      "orig_lines": 164,
+      "prop_lines": 160,
+      "retained": 78,
+      "in_master": 2,
+      "approved": 9,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "林納斯",
+      "skill_name": "bionic-learning-linus",
+      "orig_version": "v6.5",
+      "orig_lines": 240,
+      "prop_lines": 237,
+      "retained": 156,
+      "in_master": 1,
+      "approved": 11,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "尼奧",
+      "skill_name": "bionic-learning-neo",
+      "orig_version": "v5.2",
+      "orig_lines": 733,
+      "prop_lines": 704,
+      "retained": 558,
+      "in_master": 1,
+      "approved": 15,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "渡鴉",
+      "skill_name": "bionic-learning-raven",
+      "orig_version": "v5.2",
+      "orig_lines": 270,
+      "prop_lines": 165,
+      "retained": 98,
+      "in_master": 1,
+      "approved": 63,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "泰勒絲",
+      "skill_name": "bionic-learning-taylor",
+      "orig_version": "v5.2",
+      "orig_lines": 778,
+      "prop_lines": 672,
+      "retained": 398,
+      "in_master": 1,
+      "approved": 59,
+      "pending": 0,
+      "scanner_errors": 0
+    },
+    {
+      "minister": "雪",
+      "skill_name": "bionic-learning-yuki",
+      "orig_version": "v6.5-MASTER",
+      "orig_lines": 205,
+      "prop_lines": 193,
+      "retained": 122,
+      "in_master": 1,
+      "approved": 11,
+      "pending": 0,
+      "scanner_errors": 0
+    }
+  ],
+  "pending": {}
+}

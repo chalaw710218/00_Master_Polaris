@@ -1,6 +1,13 @@
 ---
 name: atom-reverse-sandbox-triage
-description: 🔬 北極星核心技術研究室·逆向工程沙盒拓荒與多格式解包原子 (Polaris Reverse Engineering Sandbox Triage Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政。專門在 00-11 實驗室下自動偵測下一個流水號並建立獨立隔離沙盒 (00-11-XX_<目標>/target, extracted, analysis_notes)，依據標的類型 (Web/JS, Electron asar, HAR 封包, Android APK) 分流解包，堅決杜絕主倉庫 Git 污染。
+description: >-
+  🔬 北極星核心技術研究室·逆向工程沙盒拓荒與多格式解包原子 (Polaris Reverse Engineering Sandbox Triage Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政。專門在 00-11 實驗室下自動偵測下一個流水號並建立獨立隔離沙盒 (00-11-XX_<目標>/target, extracted, analysis_notes)，依據標的類型 (Web/JS, Electron asar, HAR 封包, Android APK) 分流解包，堅決杜絕主倉庫 Git 污染。只由 rea-reverse-engineer 呼叫，不單獨使用。
+metadata:
+  group: 逆向工程
+  parent: rea-reverse-engineer
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🔬 極星逆向工程沙盒拓荒與多格式解包原子 (atom-reverse-sandbox-triage)

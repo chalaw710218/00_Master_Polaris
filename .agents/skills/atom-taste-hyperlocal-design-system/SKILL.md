@@ -1,6 +1,13 @@
 ---
 name: atom-taste-hyperlocal-design-system
-description: 首席視覺長約瑟夫·極星在地常民風土美學與微動態設計系統原子 (Hyperlocal Visual Design System & Kinetic Tokens Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！將全球頂級設計系統（Design Tokens、和聲比例、光學校準）與台東在地風土色彩學（黑潮深藍、池上黃金稻穗、太麻里日出紅）深度融合，自動輸出可直接執行的 CSS 變數、Tailwind 設定檔與呼吸微動態 Tokens。
+description: >-
+  首席視覺長約瑟夫·極星在地常民風土美學與微動態設計系統原子 (Hyperlocal Visual Design System & Kinetic Tokens Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！將全球頂級設計系統（Design Tokens、和聲比例、光學校準）與台東在地風土色彩學（黑潮深藍、池上黃金稻穗、太麻里日出紅）深度融合，自動輸出可直接執行的 CSS 變數、Tailwind 設定檔與呼吸微動態 Tokens。只由 design-taste-frontend 呼叫，不單獨使用。
+metadata:
+  group: 前端品味
+  parent: design-taste-frontend
+  owner: 約瑟夫
+  status: draft
+  version: "1.0"
 ---
 
 # 🎨 首席視覺長約瑟夫·極星在地常民風土美學與微動態設計系統原子 (Hyperlocal Visual Design System Protocol v1.0)

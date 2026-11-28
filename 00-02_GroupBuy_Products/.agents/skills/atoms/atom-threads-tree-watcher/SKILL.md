@@ -1,6 +1,13 @@
 ---
 name: atom-threads-tree-watcher
-description: 🌳 Threads 留言樹遍歷與會話監控原子微技能。由 CTO 林納斯監製。專精遞歸解析 Meta Threads 官方 `/{media-id}/conversation` 留言樹，自動排除官方自帳發言、比對本地已回覆庫，精準萃取未讀待回覆訪客清單，提供上游決策模組使用。
+description: >-
+  🌳 Threads 留言樹遍歷與會話監控原子微技能。由 CTO 林納斯監製。專精遞歸解析 Meta Threads 官方 `/{media-id}/conversation` 留言樹，自動排除官方自帳發言、比對本地已回覆庫，精準萃取未讀待回覆訪客清單，提供上游決策模組使用。只由 threads-publisher 呼叫，不單獨使用。
+metadata:
+  group: 社群發布
+  parent: threads-publisher
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🌳 atom-threads-tree-watcher · Threads 留言樹遍歷與會話監控原子

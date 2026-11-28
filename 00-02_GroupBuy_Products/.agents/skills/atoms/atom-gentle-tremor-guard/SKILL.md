@@ -1,6 +1,13 @@
 ---
 name: atom-gentle-tremor-guard
-description: 🌸 極星常民生活設計系統·高齡手部微顫過濾與太極吸附熱區原子 (Polaris Gentle UI Tremor Guard & Magnetic Target Atom v1.0)。專門為高齡長輩、關節退化者提供觸控熱區動態擴增 (+24px 太極吸附)、<= 1.2m/s² & <= 8px 誤觸微顫過濾、>= 56px 大按鈕無挫折防呆、以及 45ms 溫暖觸覺回饋之前端無障礙中介層。
+description: >-
+  🌸 極星常民生活設計系統·高齡手部微顫過濾與太極吸附熱區原子 (Polaris Gentle UI Tremor Guard & Magnetic Target Atom v1.0)。專門為高齡長輩、關節退化者提供觸控熱區動態擴增 (+24px 太極吸附)、<= 1.2m/s² & <= 8px 誤觸微顫過濾、>= 56px 大按鈕無挫折防呆、以及 45ms 溫暖觸覺回饋之前端無障礙中介層。只由 polaris-gentle-ui 呼叫，不單獨使用。
+metadata:
+  group: 常民介面
+  parent: polaris-gentle-ui
+  owner: 尼奧
+  status: draft
+  version: "1.0"
 ---
 
 # 🌸 極星高齡手部微顫過濾與太極吸附熱區原子 (atom-gentle-tremor-guard)

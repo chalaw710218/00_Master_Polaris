@@ -1,11 +1,13 @@
 ---
 name: atom-abacus-munger-inversion-veto
-description: 財務長算盤·查理·蒙格逆向致死缺陷一票否決原子 (Munger Inversion Failure-Mode Veto Protocol v1.0)。貫徹「反向思考，永遠反向思考 (Invert, always invert)」。在採購或上架前，主動審查五大致死缺陷（解凍失水率、魚刺客訴、料理門檻、庫存死線、邊際貢獻不足）。若任一致死缺陷缺乏確定性物理防呆措施，堅決行使一票否決權！
-role_key: abacus
-type: atomic_skill
-parent_skill: bionic-learning-abacus
-version: v1.0
-exit_code_verified: true
+description: >-
+  財務長算盤·查理·蒙格逆向致死缺陷一票否決原子 (Munger Inversion Failure-Mode Veto Protocol v1.0)。貫徹「反向思考，永遠反向思考 (Invert, always invert)」。在採購或上架前，主動審查五大致死缺陷（解凍失水率、魚刺客訴、料理門檻、庫存死線、邊際貢獻不足）。若任一致死缺陷缺乏確定性物理防呆措施，堅決行使一票否決權！只由 bionic-learning-abacus 呼叫，不單獨使用。
+metadata:
+  group: 算盤
+  parent: bionic-learning-abacus
+  owner: 算盤
+  status: draft
+  version: "v1.0"
 ---
 
 # ⚔️ 查理·蒙格逆向致死缺陷一票否決原子 (Munger Inversion Veto)

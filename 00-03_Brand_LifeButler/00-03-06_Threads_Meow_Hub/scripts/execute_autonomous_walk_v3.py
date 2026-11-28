@@ -98,6 +98,9 @@ def parse_args():
 
 args = parse_args()
 
+# 🛑 創辦人緊急熔斷門禁：立即全面停止自動留言，排程逛逛只按愛心、不留言 (直到第 5 項測試通過才能恢復)
+ENABLE_AUTOMATED_COMMENTS = False
+
 # 取得當前時間與星期 (0: 週一 ... 5: 週六, 6: 週日)
 now_dt = datetime.datetime.now()
 today_weekday = now_dt.weekday()
@@ -1102,7 +1105,7 @@ with sync_playwright() as p:
             if rf:
                 print(f"   📡 [RSS 哨兵快報]: 「{rf['title'][:40]}...」")
             try:
-                if rf and rf.get("draft_reply") and friend_comment_sent < 4 and visit_and_reply_page and not args.dry_run:
+                if ENABLE_AUTOMATED_COMMENTS and rf and rf.get("draft_reply") and friend_comment_sent < 4 and visit_and_reply_page and not args.dry_run:
                     ok_c = visit_and_reply_page(page, u, custom_comment=rf["draft_reply"], post_url=rf.get("link"))
                     if ok_c:
                         friend_comment_sent += 1
@@ -1199,11 +1202,14 @@ with sync_playwright() as p:
                 }
             else:
                 try:
-                    if visit_and_reply_page:
-                        if is_cat_hero:
-                            c_msg = f"（探出毛毛頭）在台東看到 @{reciprocal_candidate} 的日常分享特別有共鳴，端上一塊剛烤好的小魚乾致敬，今天也辛苦囉！"
-                        else:
-                            c_msg = f"看到 @{reciprocal_candidate} 的分享很有感觸。在台東做生活管家也是這樣，步子慢慢走才會踏實。默默端上一杯鹿野紅烏龍致敬！🍵✨"
+                    if ENABLE_AUTOMATED_COMMENTS and visit_and_reply_page:
+                        # 創辦人親定鐵律：徹底廢除罐頭留言，改用即時生成並通過五道門禁
+                        c_msg = None
+                        try:
+                            from smart_comment_gate import verify_comment_pipeline
+                            # 此處等待動態生成，若無合格內容則放棄留言只按愛心
+                        except Exception as gate_err:
+                            print(f"   ⚠️ 門禁載入提示: {gate_err}")
                         
                         ok = visit_and_reply_page(page, reciprocal_candidate, custom_comment=c_msg)
                         if ok:

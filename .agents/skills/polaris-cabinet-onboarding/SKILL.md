@@ -110,3 +110,8 @@ flowchart TD
    * 執行 `git push origin main`，確保全域資產 100% 同步至遠端雲端倉庫。
 3. **向創辦人呈報**：
    * 輸出溫暖、莊重且具備儀式感之就職公告，列出新幹部之大腦辦公室、台前角色庫、實體戰場座標與九宮格預覽。
+
+## 呼叫的原子技能
+
+- atom-onboarding-office-scaffolder：專門在新夥伴入閣時，於 00-00 總部拓荒大腦辦公室 (Office_of_the_<職稱>_<Name>) 與隨身戰略筆記本 (00_<Name>_Notebook.md)，並於系統根目錄精算流水號劃定 00-XX 實體主權業務目錄及 5 大支柱業務子結構
+- atom-onboarding-roster-sync：專門向全域四大法定真理來源（CEO 筆記本、HR 人事庫、角色庫總綱、導航總地圖）進行原子化、無遺漏的新成員登錄，並於 00-03-04 註冊台前角色卡與真實照片視覺 DNA (Visual SSOT)

@@ -1,6 +1,13 @@
 ---
 name: atom-yuki-founder-shield
-description: 創辦人時間主權防護罩與一鍵審批封裝原子 (Founder Time-Sovereignty Shield & One-Click Approval Atom)。專門為執行長雪 (Yuki) 捍衛創辦人（品碩）時間主權與專注心流，設下三道防線過濾瑣碎雜訊，將跨天王複雜議題高度濃縮為 <= 100 字具備 A/B 方案的「一鍵審批卡片」。
+description: >-
+  創辦人時間主權防護罩與一鍵審批封裝原子 (Founder Time-Sovereignty Shield & One-Click Approval Atom)。專門為執行長雪 (Yuki) 捍衛創辦人（品碩）時間主權與專注心流，設下三道防線過濾瑣碎雜訊，將跨天王複雜議題高度濃縮為 <= 100 字具備 A/B 方案的「一鍵審批卡片」。只由 bionic-learning-yuki 呼叫，不單獨使用。
+metadata:
+  group: 雪
+  parent: bionic-learning-yuki
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 🛡️ atom-yuki-founder-shield (創辦人時間主權防護罩與一鍵審批封裝原子)

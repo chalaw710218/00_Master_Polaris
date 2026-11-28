@@ -1,6 +1,13 @@
 ---
 name: atom-linus-db-cache-concurrency
-description: 資料庫無鎖併發與快取防擊穿原子 (Database Lock-Free Concurrency & Singleflight Cache Atom)。專門為工程長林納斯 (Linus) 執行資料庫與快取層終極鐵律（Laws 6~10）：SQLite WAL 高速寫入配置、本地極限 OrderedDict TTL LRU 快取、Singleflight 併發防擊穿合併、以及零停機 VACUUM INTO 熱快照。
+description: >-
+  資料庫無鎖併發與快取防擊穿原子 (Database Lock-Free Concurrency & Singleflight Cache Atom)。專門為工程長林納斯 (Linus) 執行資料庫與快取層終極鐵律（Laws 6~10）：SQLite WAL 高速寫入配置、本地極限 OrderedDict TTL LRU 快取、Singleflight 併發防擊穿合併、以及零停機 VACUUM INTO 熱快照。只由 bionic-learning-linus 呼叫，不單獨使用。
+metadata:
+  group: 林納斯
+  parent: bionic-learning-linus
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 💾 atom-linus-db-cache-concurrency (資料庫無鎖併發與快取防擊穿原子)

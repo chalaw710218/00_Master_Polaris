@@ -1,6 +1,13 @@
 ---
 name: atom-kage-clout-tea
-description: 🍵 萬用生活管家高情商走心對話與借光端茶引擎 (Universal LifeButler Dialogue & Tea-Serving Engine)。由首席特務兼生活管家影 (Kage) 掌舵，深諳台灣人情世故與客廳溫暖對話力學。輸出 30~60 字直擊心靈、零商業推銷、如同鄰家好友端上一杯熱紅烏龍的極高情商對話，適用於 Threads 友店互動、FB 留言、LINE 生活管家諮詢與線下家訪破冰。
+description: >-
+  🍵 萬用生活管家高情商走心對話與借光端茶引擎 (Universal LifeButler Dialogue & Tea-Serving Engine)。由首席特務兼生活管家影 (Kage) 掌舵，深諳台灣人情世故與客廳溫暖對話力學。輸出 30~60 字直擊心靈、零商業推銷、如同鄰家好友端上一杯熱紅烏龍的極高情商對話，適用於 Threads 友店互動、FB 留言、LINE 生活管家諮詢與線下家訪破冰。只由 bionic-learning-kage 呼叫，不單獨使用。
+metadata:
+  group: 影
+  parent: bionic-learning-kage
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 🍵 atom-kage-clout-tea · 萬用生活管家走心對話與借光端茶引擎

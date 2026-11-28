@@ -1,6 +1,13 @@
 ---
 name: atom-learning-cognitive-vault-keeper
-description: 個人專屬三本認知存摺無鎖維護與存取原子 (Cognitive Vault Trio Keeper Atom)。專門為北極星全體內閣辦公室維護「01 客觀事實庫、02 信念修正庫、03 自發好奇心庫」三本存摺，落實標準格式防呆校驗與多進程無鎖追加 (Append-Only)。
+description: >-
+  個人專屬三本認知存摺無鎖維護與存取原子 (Cognitive Vault Trio Keeper Atom)。專門為北極星全體內閣辦公室維護「01 客觀事實庫、02 信念修正庫、03 自發好奇心庫」三本存摺，落實標準格式防呆校驗與多進程無鎖追加 (Append-Only)。只由 bionic-learning-system 呼叫，不單獨使用。
+metadata:
+  group: 仿生學習
+  parent: bionic-learning-system
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 📚 atom-learning-cognitive-vault-keeper (個人專屬三本認知存摺無鎖維護與存取原子)

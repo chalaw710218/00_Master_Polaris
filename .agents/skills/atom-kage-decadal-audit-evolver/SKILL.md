@@ -1,11 +1,13 @@
 ---
 name: atom-kage-decadal-audit-evolver
-description: 首席特務兼生活管家影·十輪衝突審計與自進化升級原子 (Kage Decadal Audit & Meta-Evolver Protocol v1.0)。落實創辦人親授「這個技能原本的用意是讓影自主學習耶」法旨！貫徹創辦人親定之「每 10 輪強制執行衝突大審計」組織鐵律。每當漫遊與發文累積滿 10 輪整數關卡，強制停機大檢討，橫向比對新學知識是否與商道法典矛盾，以時空解耦調和內耗，產出自進化升級卷宗並向品碩呈報！
-role_key: kage
-type: atomic_skill
-parent_skill: bionic-learning-kage
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席特務兼生活管家影·十輪衝突審計與自進化升級原子 (Kage Decadal Audit & Meta-Evolver Protocol v1.0)。落實創辦人親授「這個技能原本的用意是讓影自主學習耶」法旨！貫徹創辦人親定之「每 10 輪強制執行衝突大審計」組織鐵律。每當漫遊與發文累積滿 10 輪整數關卡，強制停機大檢討，橫向比對新學知識是否與商道法典矛盾，以時空解耦調和內耗，產出自進化升級卷宗並向品碩呈報！只由 bionic-learning-kage 呼叫，不單獨使用。
+metadata:
+  group: 影
+  parent: bionic-learning-kage
+  owner: 影
+  status: draft
+  version: "v1.0"
 ---
 
 # ⚖️ 影之十輪衝突審計與自進化升級原子 (Kage Decadal Evolver)

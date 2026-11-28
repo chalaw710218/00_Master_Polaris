@@ -89,3 +89,8 @@ description: ⚡ 極星 Google Colab 雲端 GPU 算力指揮官協議 (Google Co
 1. **算力點數監測**：每次調用前確認 Colab Pro 運算單元（CU）狀態，禁止無意義空轉。
 2. **自動斷線省點數**：任務執行完畢後，強制通知或釋放 GPU 核心，避免忘記關閉造成點數浪費。
 3. **資安脫敏**：上傳至 Colab 執行的代碼與數據，嚴格禁止包含個人私密密碼與未授權 Token。
+
+## 呼叫的原子技能
+
+- atom-colab-session-guardian：極星 Google Colab 算力生命週期與防浪費守護原子 (Polaris Colab Session Guardian Atom v1.0)
+- atom-colab-task-dispatcher：極星 Google Colab 遠端任務脫敏封裝與成果回傳原子 (Polaris Colab Task Dispatcher & Ingest Atom v1.0)

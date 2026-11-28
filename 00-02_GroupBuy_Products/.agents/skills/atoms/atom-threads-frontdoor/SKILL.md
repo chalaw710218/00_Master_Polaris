@@ -1,6 +1,13 @@
 ---
 name: atom-threads-frontdoor
-description: 🏠 Threads 客廳門禁與自帳新留言 100% 秒回原子微技能。由生活管家影 (Kage) 與店貓喵編掌舵。專精監控自帳最新貼文留言區，識別訪客意圖（讚美、提問、閒聊、辛勞），以極具溫度的雙主角人設秒回並贈送紅心，內建防重複回覆資料庫與戴明安燈質檢。
+description: >-
+  🏠 Threads 客廳門禁與自帳新留言 100% 秒回原子微技能。由生活管家影 (Kage) 與店貓喵編掌舵。專精監控自帳最新貼文留言區，識別訪客意圖（讚美、提問、閒聊、辛勞），以極具溫度的雙主角人設秒回並贈送紅心，內建防重複回覆資料庫與戴明安燈質檢。只由 threads-publisher 呼叫，不單獨使用。
+metadata:
+  group: 社群發布
+  parent: threads-publisher
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 🏠 atom-threads-frontdoor · Threads 客廳門禁與自帳秒回原子

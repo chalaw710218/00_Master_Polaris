@@ -1,6 +1,13 @@
 ---
 name: atom-event-intel-copy
-description: 📰 活動海報全網情報深掘與五階文案原子微技能。由行銷長泰勒絲 (Taylor) 掌舵。專精將活動海報進行外部權威背書深掘（講者生命故事、大報專題），並套用《五階段情感推進模型》（D1懸念 ➔ D2痛點 ➔ D3爆點 ➔ D4影音背書 ➔ D5極限轉換）產出全套宣傳文案矩陣，附帶實體地推話術與第一則留言私域導流設計。
+description: >-
+  📰 活動海報全網情報深掘與五階文案原子微技能。由行銷長泰勒絲 (Taylor) 掌舵。專精將活動海報進行外部權威背書深掘（講者生命故事、大報專題），並套用《五階段情感推進模型》（D1懸念 ➔ D2痛點 ➔ D3爆點 ➔ D4影音背書 ➔ D5極限轉換）產出全套宣傳文案矩陣，附帶實體地推話術與第一則留言私域導流設計。只由 one-shot-photo-marketer 呼叫，不單獨使用。
+metadata:
+  group: 單圖行銷
+  parent: one-shot-photo-marketer
+  owner: 泰勒絲
+  status: draft
+  version: "1.0"
 ---
 
 # 📰 atom-event-intel-copy · 活動海報全網情報與五階文案原子

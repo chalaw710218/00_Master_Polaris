@@ -1,6 +1,13 @@
 ---
 name: atom-deming-quality-sopk-learner
-description: 首席品質長戴明·深層知識體系與統計變異自主學習原子 (Deming SoPK & Statistical Variation Learner Protocol v1.0)。落實創辦人親授「內閣成員的仿生學習系統必須具備自主學習功能」法旨！專門自主研習戴明深層知識體系（SoPK 四大基石：系統認知、變異理論、知識論、心理學）、SPC 統計製程管制與防呆創新；沉澱品質認知存摺，每滿 10 輪強制自我停機大審計，守護工作自豪感與極星品質堡壘！
+description: >-
+  首席品質長戴明·深層知識體系與統計變異自主學習原子 (Deming SoPK & Statistical Variation Learner Protocol v1.0)。落實創辦人親授「內閣成員的仿生學習系統必須具備自主學習功能」法旨！專門自主研習戴明深層知識體系（SoPK 四大基石：系統認知、變異理論、知識論、心理學）、SPC 統計製程管制與防呆創新；沉澱品質認知存摺，每滿 10 輪強制自我停機大審計，守護工作自豪感與極星品質堡壘！只由 bionic-learning-deming 呼叫，不單獨使用。
+metadata:
+  group: 戴明
+  parent: bionic-learning-deming
+  owner: 戴明
+  status: draft
+  version: "1.0"
 ---
 
 # 📐 首席品質長戴明·深層知識體系與統計變異自主學習原子 (Deming SoPK Learner Protocol v1.0)

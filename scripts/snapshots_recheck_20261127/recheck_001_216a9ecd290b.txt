@@ -1,0 +1,90 @@
+
+
+
+<!doctype html>
+<html lang="zh-Hant">
+<head><base href="/EG_FileManager/eguploadpub/eg028221/ch08/type1/gov70/num20/"><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
+<meta name="DC.Title" content="衛生福利部公告：訂定「長照服務特定項目規定」，自即日生效" />
+<meta name="DC.Creator" content="衛生福利部" />
+<meta name="DC.Subject" content="長期照護(長照);長期照顧服務法(長服法，長照法);長期照顧機構(長照機構);居家照顧;喘息服務" />
+<meta name="DC.Description" content="依據：長期照顧服務法第十八條第一項。公告事項：訂定「長照服務特定項目規定」如附件。" />
+<meta name="DC.Publisher" content="衛生福利部" />
+<meta name="DC.Contributor" content="國家發展委員會" />
+<meta name="DC.Date.ISSUE" content="2022-11-21" />
+<meta name="DC.Date.MODIFIED" content="2022-11-21" />
+<meta name="DC.Type" content="法規:有法律授權依據...非屬中央法規標準法所列7種名稱之法規命令" />
+<meta name="DC.Format" content="TEXT" />
+<meta name="DC.Identifier" content="136599" />
+<meta name="DC.Source" content="" />
+<meta name="DC.Language" content="中文" />
+<meta name="DC.Relation" content="" />
+<meta name="DC.Coverage" content="" />
+<meta name="DC.Rights" content="國家發展委員會委員會" /><meta name="Category.Theme" content="800;850" /><meta name="Category.Cake" content="J00;J30;J32" /><meta name="Category.Service" content="G00;G20;G21" />
+	<title>行政院公報</title>
+	<!--HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries [if lt IE 9]>    <script src="/EG_FileManager/template2020/js/html5shiv.js"></script>    <script src="/EG_FileManager/template2020/js/respond.min.js"></script>    <![endif]--><!-- hyUI css -->
+	<link href="/EG_FileManager/template2020/css/hyui.css" rel="stylesheet" /><!-- favicon -->
+	<link href="/EG_FileManager/template2020/images/favicon.png" rel="icon" type="image/x-icon" />
+</head>
+<body>
+<div class="wrapper"><!-- header Start -->
+<header>
+<h1><a target="_blank" href="/egFront/detail.do?metaid=136599"><img alt="" src="/EG_FileManager/template2020/images/logo.png"></a></h1>
+
+<div class="slogan">每日即時刊登行政院及所屬各機關公布之法令規章等資訊</div>
+
+<p>對於本網站提供之相關資訊，如有任何疑義，請逕向公（發）布機關洽詢。</p>
+</header>
+<!-- header End --><!-- content Start -->
+
+<div class="content">
+<div class="information">
+<div class="dept">
+<div class="from"><span><a href="https://www.mohw.gov.tw">衛生福利部</a>公告</span></div>
+</div>
+
+<div class="announcement"><span>中華民國111年11月21日</span> <span>衛部顧字第1111962311號</span></div>
+</div>
+
+<p><span class="title">主　　旨：</span><span class="p_content">訂定「長照服務特定項目規定」，並自即日生效。</span></p>
+
+<p><span class="title">依　　據：</span><span class="p_content"><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0070040">長期照顧服務法</a>第十八條第一項。</span></p>
+
+<p><span class="title">公告事項：</span><span class="p_content">訂定「長照服務特定項目規定」如附件。</span></p>
+&nbsp;
+
+<p><span class="title">部　　長</span>　薛瑞元</p>
+&nbsp;
+
+<p class="bold">長照服務特定項目規定</p>
+
+<p class="level_0"><span class="num">一、</span><span class="p_content">長期照顧服務機構或長照特約單位針對長照服務需要者提供之身體照顧服務、日常生活照顧服務、臨時住宿服務、住宿服務、醫事照護服務。</span></p>
+
+<p class="level_0"><span class="num">二、</span><span class="p_content">長期照顧服務機構或長照特約單位提供家庭照顧者支持服務提供之喘息服務。</span></p>
+
+<p class="level_0"><span class="num">三、</span><span class="p_content">長照需要之評估服務。</span></p>
+
+<p class="level_0"><span class="num">四、</span><span class="p_content">長期照顧服務機構內執行之預防引發其他失能或加重失能之服務。</span></p>
+<!-- gotoTop begin --><br />
+<br />
+<a class="gotoTop" href="#">TOP</a><!-- gotoTop end --></div>
+<!-- content End --><!-- footer Start -->
+
+<footer>
+<p>對於本網站提供之相關資訊，如有任何疑義，請逕向公(發)布之機關洽詢<br />
+行政院公報編印中心　服務專線：02-23924146 / 傳真專線：02-23569970　電子信箱：<a href="/cdn-cgi/l/email-protection#b5d0d2daf5d2d4cfd0c1c1d09bdbd4c19bd2dac39bc1c2"><span class="__cf_email__" data-cfemail="bedbd9d1fed9dfc4dbcacadb90d0dfca90d9d1c890cac9">[email&#160;protected]</span></a><br />
+服務時間：每週一至週五上班時間AM 8:30~12:30 PM 1:30~5:30<br />
+國家發展委員會 版權所有 / 本站建議使用IE7 以上瀏覽，800x600 或1024x768 螢幕解析</p>
+</footer>
+<!-- footer End --></div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
+
+
+<script>
+document.querySelectorAll('.gotoTop').forEach(function(el){
+    el.addEventListener('click', function(e){
+        e.preventDefault(); // prevents navigation
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+});
+</script>

@@ -1,6 +1,13 @@
 ---
 name: atom-radar-edge-quantizer
-description: 🛰️ 極星科技雷達·端側邊緣量化評估與無感化轉譯原子 (Polaris Radar Edge Quantizer & Gentle Translation Atom v1.0)。由首席科技偵察官艾達 (Ada) 業務主政、首席前端架構師尼奧 (Neo) 體驗協同。專門評審 0.5B~1.8B 小型開源邊緣權重 (Edge-SLM)，精算 BitNet 1.58b / INT4 極限混合量化之 RAM 占用 (<500MB) 與首字推論延遲 (<50ms)，並堅守零攝像頭常民尊嚴防線 (全面改以毫米波/壓電微震無感感知)，導出結構化之《科技審查卷宗 (RAD-Report)》。
+description: >-
+  🛰️ 極星科技雷達·端側邊緣量化評估與無感化轉譯原子 (Polaris Radar Edge Quantizer & Gentle Translation Atom v1.0)。由首席科技偵察官艾達 (Ada) 業務主政、首席前端架構師尼奧 (Neo) 體驗協同。專門評審 0.5B~1.8B 小型開源邊緣權重 (Edge-SLM)，精算 BitNet 1.58b / INT4 極限混合量化之 RAM 占用 (<500MB) 與首字推論延遲 (<50ms)，並堅守零攝像頭常民尊嚴防線 (全面改以毫米波/壓電微震無感感知)，導出結構化之《科技審查卷宗 (RAD-Report)》。只由 polaris-frontier-radar 呼叫，不單獨使用。
+metadata:
+  group: 前沿雷達
+  parent: polaris-frontier-radar
+  owner: 艾達
+  status: draft
+  version: "1.0"
 ---
 
 # 🛰️ 極星端側邊緣量化評估與無感化轉譯原子 (atom-radar-edge-quantizer)

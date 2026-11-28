@@ -1,6 +1,13 @@
 ---
 name: atom-taylor-marketing-psychology-learner
-description: 行銷長泰勒絲·消費者心理學與爆款演算法自主學習原子 (Taylor Marketing Psychology & Algorithm Learner Protocol v1.0)。落實創辦人親授「泰勒斯其實最主要是負責行銷的」法旨！專門自主研習全球前沿商業行銷、注意力經濟、社群平台演算法分發機制、消費者神經心理學與文案轉化力學；沉澱行銷認知存摺，每滿 10 輪強制自我停機大審計，推動極星品牌行銷自進化！
+description: >-
+  行銷長泰勒絲·消費者心理學與爆款演算法自主學習原子 (Taylor Marketing Psychology & Algorithm Learner Protocol v1.0)。落實創辦人親授「泰勒斯其實最主要是負責行銷的」法旨！專門自主研習全球前沿商業行銷、注意力經濟、社群平台演算法分發機制、消費者神經心理學與文案轉化力學；沉澱行銷認知存摺，每滿 10 輪強制自我停機大審計，推動極星品牌行銷自進化！只由 bionic-learning-taylor 呼叫，不單獨使用。
+metadata:
+  group: 泰勒絲
+  parent: bionic-learning-taylor
+  owner: 泰勒絲
+  status: draft
+  version: "1.0"
 ---
 
 # 🎤 行銷長泰勒絲·消費者心理學與爆款演算法自主學習原子 (Taylor Marketing Psychology Protocol v1.0)

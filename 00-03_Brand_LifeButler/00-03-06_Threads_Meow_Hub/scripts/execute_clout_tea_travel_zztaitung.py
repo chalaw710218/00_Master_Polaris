@@ -13,7 +13,7 @@ screenshot_dir = Path("scripts/screenshots")
 screenshot_dir.mkdir(parents=True, exist_ok=True)
 
 target_handle = "travel_zztaitung"
-comment = "週一早晨看著台東的藍天與山景，真的會讓人瞬間忘記開工焦慮。生活管家默默在後排端出剛泡好的鹿野紅烏龍熱茶～祝所有在台東打拼的大家，新的一週都從從容容、元氣滿滿！🍵✨"
+comment = "週一早晨看著台東的藍天與山景，真的會讓人瞬間忘記開工焦慮。～祝所有在台東打拼的大家，新的一週都從從容容、元氣滿滿！🍵✨"
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)

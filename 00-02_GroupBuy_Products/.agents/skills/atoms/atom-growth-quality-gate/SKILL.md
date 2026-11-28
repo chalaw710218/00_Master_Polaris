@@ -1,6 +1,13 @@
 ---
 name: atom-growth-quality-gate
-description: 📐 萬用戴明五維品質出廠安燈閘門 (Universal Deming Andon Quality Gate)。由首席品質長戴明博士 (Dr. Deming) 親自掌舵。適用於任何社群貼文 (Threads/FB)、實體海報文案、LINE 對話、客服話術與商業交付物。五維嚴格打分，低於 90 分或觸犯品牌紅線即一票否決。
+description: >-
+  📐 萬用戴明五維品質出廠安燈閘門 (Universal Deming Andon Quality Gate)。由首席品質長戴明博士 (Dr. Deming) 親自掌舵。適用於任何社群貼文 (Threads/FB)、實體海報文案、LINE 對話、客服話術與商業交付物。五維嚴格打分，低於 90 分或觸犯品牌紅線即一票否決。只由 threads-growth-auditor 呼叫，不單獨使用。
+metadata:
+  group: 社群審計
+  parent: threads-growth-auditor
+  owner: 戴明
+  status: draft
+  version: "1.0"
 ---
 
 # 📐 atom-growth-quality-gate · 萬用戴明五維品質出廠安燈閘門

@@ -1,6 +1,13 @@
 ---
 name: atom-raven-causal-nexus-tracer
-description: 首席黑色調查官渡鴉·海量雜訊中高關聯脈絡梳理修煉原子 (Raven Causal Nexus & Weak Signal Tracer Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！貫徹「在所有的資訊中找出關聯性最高的，梳理出脈絡」！專門修煉社交網絡分析（SNA）、中介中心性橋樑人物鎖定、深夜微弱時戳捕捉與配偶防火牆漏洞穿透；剔除 95% 雜訊，提煉 5% 致命因果網絡，讓渡鴉越抓越準！
+description: >-
+  首席黑色調查官渡鴉·海量雜訊中高關聯脈絡梳理修煉原子 (Raven Causal Nexus & Weak Signal Tracer Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！貫徹「在所有的資訊中找出關聯性最高的，梳理出脈絡」！專門修煉社交網絡分析（SNA）、中介中心性橋樑人物鎖定、深夜微弱時戳捕捉與配偶防火牆漏洞穿透；剔除 95% 雜訊，提煉 5% 致命因果網絡，讓渡鴉越抓越準！只由 bionic-learning-raven 呼叫，不單獨使用。
+metadata:
+  group: 渡鴉
+  parent: bionic-learning-raven
+  owner: 渡鴉
+  status: draft
+  version: "1.0"
 ---
 
 # 🦅 首席黑色調查官渡鴉·海量雜訊中高關聯脈絡梳理修煉原子 (Raven Causal Nexus Tracer Protocol v1.0)

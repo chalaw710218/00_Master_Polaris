@@ -1,11 +1,13 @@
 ---
 name: atom-kage-learning-clutch-judge
-description: 首席特務兼生活管家影·脆自主學習離合器裁決原子 (Kage Autonomous Learning Clutch Judge Protocol v1.0)。落實創辦人親授「這個技能原本的用意是讓影自主學習耶」與「影目前最主要再經營脆唷」法旨！專門在 Threads 外部算法風暴中，判定「什麼該學、什麼絕不該學」：踩下離合器（隔離煽動對立、政治開撕與農場低俗詞）；半離合（審慎低成本微測試在地突發物候）；全咬合（動力鎖定，深度學習真實生活挖寶感與高情商秒回），守護大腦純淨性。
-role_key: kage
-type: atomic_skill
-parent_skill: bionic-learning-kage
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席特務兼生活管家影·脆自主學習離合器裁決原子 (Kage Autonomous Learning Clutch Judge Protocol v1.0)。落實創辦人親授「這個技能原本的用意是讓影自主學習耶」與「影目前最主要再經營脆唷」法旨！專門在 Threads 外部算法風暴中，判定「什麼該學、什麼絕不該學」：踩下離合器（隔離煽動對立、政治開撕與農場低俗詞）；半離合（審慎低成本微測試在地突發物候）；全咬合（動力鎖定，深度學習真實生活挖寶感與高情商秒回），守護大腦純淨性。只由 bionic-learning-kage 呼叫，不單獨使用。
+metadata:
+  group: 影
+  parent: bionic-learning-kage
+  owner: 影
+  status: draft
+  version: "v1.0"
 ---
 
 # 🎛️ 影之脆自主學習離合器裁決原子 (Kage Learning Clutch Judge)

@@ -34,7 +34,7 @@ NEIGHBORS = [
 CLOUT_TEA_TARGET = {
     "username": "deepcoffee241",
     "name": "Deep coffee",
-    "message": "週三早上九點半，剛走進辦公室最需要一杯深烘焙的手沖黑咖啡醒腦... 生活管家默默在後排端出剛泡好的鹿野紅烏龍熱茶。今天已經是週三小週末了，深呼吸一口氣，喝口好咖啡，離放假只剩一半路程了！🍵☕🍞",
+    "message": "週三早上九點半，剛走進辦公室最需要一杯深烘焙的手沖黑咖啡醒腦... 。今天已經是週三小週末了，深呼吸一口氣，喝口好咖啡，離放假只剩一半路程了！🍵☕🍞",
     "proof_name": "walk_v3_clout_tea_deepcoffee.png"
 }
 

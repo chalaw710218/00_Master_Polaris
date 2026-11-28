@@ -1,11 +1,13 @@
 ---
 name: atom-josef-senior-accessibility-visuals
-description: 首席視覺長約瑟夫·高齡視力平權與人因光學視覺引導原子 (Josef Senior Accessibility & Ergonomic Visuals Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門解決偏鄉長輩與高齡族群 CSF 視力衰退之視覺傳達障礙：內文字級強制 >= 12pt、全面採用高清晰黑體並嚴禁白底淺灰字；騎樓 45 度視角字寬預拉伸 118%；實體海報/傳單下方嚴留 15% 拇指避讓盲區；以及 50 公分秒級掃碼 QR Code >= 28mm 視覺導引。
-role_key: josef
-type: atomic_skill
-parent_skill: bionic-learning-josef
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席視覺長約瑟夫·高齡視力平權與人因光學視覺引導原子 (Josef Senior Accessibility & Ergonomic Visuals Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門解決偏鄉長輩與高齡族群 CSF 視力衰退之視覺傳達障礙：內文字級強制 >= 12pt、全面採用高清晰黑體並嚴禁白底淺灰字；騎樓 45 度視角字寬預拉伸 118%；實體海報/傳單下方嚴留 15% 拇指避讓盲區；以及 50 公分秒級掃碼 QR Code >= 28mm 視覺導引。只由 bionic-learning-josef 呼叫，不單獨使用。
+metadata:
+  group: 約瑟夫
+  parent: bionic-learning-josef
+  owner: 約瑟夫
+  status: draft
+  version: "v1.0"
 ---
 
 # 👁️ 約瑟夫高齡視力平權與人因視覺引導原子 (Josef Senior Accessibility Visuals)

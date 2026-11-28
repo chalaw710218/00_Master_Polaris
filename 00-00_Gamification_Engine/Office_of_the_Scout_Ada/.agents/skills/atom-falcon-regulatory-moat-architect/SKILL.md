@@ -1,6 +1,13 @@
 ---
 name: atom-falcon-regulatory-moat-architect
-description: 首席律師雪柔·特許法規防禦塔與合規工事研習原子 (Falcon Regulatory Moat & Compliance Architect Protocol v1.0)。落實創辦人親授「這是雪柔律師的自主學習技能，主要學習法律」法旨！專門研習如何「化法律限制為商業護城河」；自主設計五大特許法規防禦塔（廢清、長照、動保、水電表面耗材、風土步讀），並研習《公司法》第356條閉鎖性股權黃金股一票否決權與秘密仲裁護城河架構！
+description: >-
+  首席律師雪柔·特許法規防禦塔與合規工事研習原子 (Falcon Regulatory Moat & Compliance Architect Protocol v1.0)。落實創辦人親授「這是雪柔律師的自主學習技能，主要學習法律」法旨！專門研習如何「化法律限制為商業護城河」；自主設計五大特許法規防禦塔（廢清、長照、動保、水電表面耗材、風土步讀），並研習《公司法》第356條閉鎖性股權黃金股一票否決權與秘密仲裁護城河架構！只由 bionic-learning-falcon 呼叫，不單獨使用。
+metadata:
+  group: 雪柔
+  parent: bionic-learning-falcon
+  owner: 雪柔
+  status: draft
+  version: "1.0"
 ---
 
 # 🦅 首席律師雪柔·特許法規防禦塔與合規工事研習原子 (Falcon Regulatory Moat Architect Protocol v1.0)

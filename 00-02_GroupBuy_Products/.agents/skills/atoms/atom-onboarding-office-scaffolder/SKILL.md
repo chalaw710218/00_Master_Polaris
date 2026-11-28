@@ -1,6 +1,13 @@
 ---
 name: atom-onboarding-office-scaffolder
-description: 👑 極星新首長入閣·總部大腦辦公室與實體主權目錄拓荒原子 (Polaris Cabinet Office & Domain Scaffolder Atom v1.0)。由執行長雪 (Yuki) 組織主政、CTO 林納斯 (Linus) 架構監製。專門在新夥伴入閣時，於 00-00 總部拓荒大腦辦公室 (Office_of_the_<職稱>_<Name>) 與隨身戰略筆記本 (00_<Name>_Notebook.md)，並於系統根目錄精算流水號劃定 00-XX 實體主權業務目錄及 5 大支柱業務子結構。
+description: >-
+  👑 極星新首長入閣·總部大腦辦公室與實體主權目錄拓荒原子 (Polaris Cabinet Office & Domain Scaffolder Atom v1.0)。由執行長雪 (Yuki) 組織主政、CTO 林納斯 (Linus) 架構監製。專門在新夥伴入閣時，於 00-00 總部拓荒大腦辦公室 (Office_of_the_<職稱>_<Name>) 與隨身戰略筆記本 (00_<Name>_Notebook.md)，並於系統根目錄精算流水號劃定 00-XX 實體主權業務目錄及 5 大支柱業務子結構。只由 polaris-cabinet-onboarding 呼叫，不單獨使用。
+metadata:
+  group: 入閣拓荒
+  parent: polaris-cabinet-onboarding
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 👑 極星大腦辦公室與實體主權目錄拓荒原子 (atom-onboarding-office-scaffolder)

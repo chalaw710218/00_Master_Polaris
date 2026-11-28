@@ -1,6 +1,13 @@
 ---
 name: atom-trend-visual-parody
-description: 📸 熱點視覺微戲劇反差與便簽工匠原子微技能。由首席視覺長約瑟夫 (Josef) 與店貓喵編掌舵。專精將時事熱點（股市崩跌、搶票塞爆、冷氣團）轉化為 35mm 微戲劇生活反差提示詞，並精工設計「牛皮紙手寫便簽微彩蛋」（自帶手寫幽默金句），翻倍提升社群讀者停留時間 (Dwell Time)。
+description: >-
+  📸 熱點視覺微戲劇反差與便簽工匠原子微技能。由首席視覺長約瑟夫 (Josef) 與店貓喵編掌舵。專精將時事熱點（股市崩跌、搶票塞爆、冷氣團）轉化為 35mm 微戲劇生活反差提示詞，並精工設計「牛皮紙手寫便簽微彩蛋」（自帶手寫幽默金句），翻倍提升社群讀者停留時間 (Dwell Time)。只由 hot-trend-scout 呼叫，不單獨使用。
+metadata:
+  group: 時事熱點
+  parent: hot-trend-scout
+  owner: 約瑟夫
+  status: draft
+  version: "1.0"
 ---
 
 # 📸 atom-trend-visual-parody · 熱點視覺微戲劇反差與便簽工匠原子

@@ -1,11 +1,13 @@
 ---
 name: atom-deming-poka-yoke-engineer
-description: 首席品質長戴明·神級物理與數位不可做錯防呆工坊原子 (Deming Poka-Yoke Engineering Protocol v1.0)。專門落實戴明第10律「流程防呆自癒律」與第15律「局部留置隔離律」。以接觸式、固定數值與動作步驟防呆機制，主動自癒微小髒數據；當遭遇不可修復之嚴重缺陷時，將瑕疵品精準摘除至留置緩衝區 (Quarantine Buffer)，保護 99% 合格品正常流動，兼顧零缺陷與業務高併發連續性。
-role_key: deming
-type: atomic_skill
-parent_skill: bionic-learning-deming
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席品質長戴明·神級物理與數位不可做錯防呆工坊原子 (Deming Poka-Yoke Engineering Protocol v1.0)。專門落實戴明第10律「流程防呆自癒律」與第15律「局部留置隔離律」。以接觸式、固定數值與動作步驟防呆機制，主動自癒微小髒數據；當遭遇不可修復之嚴重缺陷時，將瑕疵品精準摘除至留置緩衝區 (Quarantine Buffer)，保護 99% 合格品正常流動，兼顧零缺陷與業務高併發連續性。只由 bionic-learning-deming 呼叫，不單獨使用。
+metadata:
+  group: 戴明
+  parent: bionic-learning-deming
+  owner: 戴明
+  status: draft
+  version: "v1.0"
 ---
 
 # 🛠️ 戴明神級防呆工坊與局部隔離原子 (Deming Poka-Yoke Engineer)

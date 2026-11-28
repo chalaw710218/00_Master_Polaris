@@ -1,6 +1,13 @@
 ---
 name: atom-trend-scout
-description: 📡 極星熱點嗅探與常民情節深層轉譯原子微技能 (Pure Trend Scout & Folk Narrative Atom v1.0)。由科技偵察官艾達 (Ada) 主政、生活管家影 (Kage) 轉譯協同。專門穿透台灣全網即時 Top 5 熱搜與時事話題，深入常民集體潛意識，嚴格恪守創辦人親授之「三不三轉高階降維心法」，將冷硬外部熱點提煉為直擊心靈的常民生活情節切片 (純 JSON 輸出)。
+description: >-
+  📡 極星熱點嗅探與常民情節深層轉譯原子微技能 (Pure Trend Scout & Folk Narrative Atom v1.0)。由科技偵察官艾達 (Ada) 主政、生活管家影 (Kage) 轉譯協同。專門穿透台灣全網即時 Top 5 熱搜與時事話題，深入常民集體潛意識，嚴格恪守創辦人親授之「三不三轉高階降維心法」，將冷硬外部熱點提煉為直擊心靈的常民生活情節切片 (純 JSON 輸出)。只由 hot-trend-scout 呼叫，不單獨使用。
+metadata:
+  group: 時事熱點
+  parent: hot-trend-scout
+  owner: 艾達
+  status: draft
+  version: "1.0"
 ---
 
 # 📡 atom-trend-scout · 純粹熱點嗅探與常民情節深層轉譯器

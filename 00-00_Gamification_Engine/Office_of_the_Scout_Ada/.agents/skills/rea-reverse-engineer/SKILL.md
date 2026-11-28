@@ -141,3 +141,8 @@ npx -y rea-agents@latest doctor
 1. **絕對禁止憑空猜測**：報告中每一項 API 路徑、結構或函式，必須在 `analysis_notes/` 或源碼中有確切行號佐證。
 2. **敏感資訊脫敏**：若逆向過程中發現目標系統中遺留的測試 Private Key、正式環境 API Key 或個資，必須在報告中馬賽克脫敏處理。
 3. **專屬資料夾純淨性**：嚴禁跨目錄污染，每個專案所有產物皆封裝在其 `00-11-XX` 專屬目錄內。
+
+## 呼叫的原子技能
+
+- atom-reverse-protocol-auditor：專門解析 API 或 HAR 網路請求頭之 Timestamp、Nonce、Authorization 與動態簽名 (X-Sign/Signature)，精確逆推出雜湊加密拼裝算法 (如 HMAC-SHA256 / MD5 Salt)，並產出具備代碼與封包佐證之標準七章節《00-11-XX 逆向拆解審計報告.md》
+- atom-reverse-sandbox-triage：專門在 00-11 實驗室下自動偵測下一個流水號並建立獨立隔離沙盒 (00-11-XX_<目標>/target, extracted, analysis_notes)，依據標的類型 (Web/JS, Electron asar, HAR 封包, Android APK) 分流解包，堅決杜絕主倉庫 Git 污染

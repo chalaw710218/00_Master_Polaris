@@ -97,27 +97,8 @@ def generate_draft_replies(post):
     
     drafts = []
     
-    # Option 1: 小編（影）· 溫暖日常共鳴
-    if is_weather:
-        drafts.append({
-            "persona": "小編（影）· 溫暖守候",
-            "text": "台東這幾天的風真的有感～出門巡店真的要小心！你們今天店裡一切都安好嗎？☕"
-        })
-    elif is_food:
-        drafts.append({
-            "persona": "小編（影）· 走心同溫層",
-            "text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
-        })
-    elif is_tired_or_busy:
-        drafts.append({
-            "persona": "小編（影）· 體貼陪伴",
-            "text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿"
-        })
-    else:
-        drafts.append({
-            "persona": "小編（影）· 真誠互動",
-            "text": "完全懂這種感覺！在台東生活最迷人的就是這些小細節，看完心裡一陣舒坦～🍃"
-        })
+    # Option 1: 小編（影）· 溫暖日常共鳴（依創辦人鐵律：全面移除死板罐頭，回歸真實互動）
+    pass
 
     # Option 2: 小編（影）· 機智幽默 / 熟人吐槽
     if is_food:

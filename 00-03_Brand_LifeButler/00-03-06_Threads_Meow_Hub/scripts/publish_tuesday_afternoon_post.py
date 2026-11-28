@@ -106,7 +106,7 @@ with sync_playwright() as p:
 print("\n>>> 步驟五：好友帳本更新 (Social CRM Ledger) <<<")
 clout_tea_shot = SCREENSHOT_DIR / "walk_v3_clout_tea_howhow_sweets.png"
 record_interaction("howhow_sweets", "好好·食甜", action="comment",
-                   comment_text="午後三點，整個辦公室都在打哈欠的時候，看到好好家的草莓生乳捲真的會一秒醒過來... 生活管家默默在後排端出剛泡好的鹿野紅烏龍，配這塊甜點剛剛好。週二打工人辛苦了，吃塊蛋糕喝杯茶，充飽電繼續往前走！🍵🍰✨",
+                   comment_text="午後三點，整個辦公室都在打哈欠的時候，看到好好家的草莓生乳捲真的會一秒醒過來... ，配這塊甜點剛剛好。週二打工人辛苦了，吃塊蛋糕喝杯茶，充飽電繼續往前走！🍵🍰✨",
                    screenshot=str(clout_tea_shot))
 record_interaction("chaiyuan_bakery", "柴源製菓", action="visit")
 record_interaction("slowfoodtaitung", "臺東慢食節", action="visit")
@@ -130,7 +130,7 @@ walk_result = {
     ],
     "step2_clout_tea": {
         "target": "@howhow_sweets (好好·食甜)",
-        "message": "午後三點，整個辦公室都在打哈欠的時候，看到好好家的草莓生乳捲真的會一秒醒過來... 生活管家默默在後排端出剛泡好的鹿野紅烏龍，配這塊甜點剛剛好。週二打工人辛苦了，吃塊蛋糕喝杯茶，充飽電繼續往前走！🍵🍰✨",
+        "message": "午後三點，整個辦公室都在打哈欠的時候，看到好好家的草莓生乳捲真的會一秒醒過來... ，配這塊甜點剛剛好。週二打工人辛苦了，吃塊蛋糕喝杯茶，充飽電繼續往前走！🍵🍰✨",
         "proof": str(clout_tea_shot)
     },
     "step3_feed_likes": 4,

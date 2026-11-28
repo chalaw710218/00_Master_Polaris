@@ -1,11 +1,13 @@
 ---
 name: atom-josef-info-hierarchy-visualizer
-description: 首席視覺長約瑟夫·資訊階層與12欄網格視覺化原子 (Josef Information Hierarchy & Modular Grid Visualizer Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！將複雜商業文案與活動內容，以12欄基線複合網格、38.2%負空間黃金留白率、以及Modular Scale 1.25字階和聲進行空間視覺化建築，在1.5秒內完成「主標題 ➔ 痛點解方 ➔ 行動呼籲」的三級視覺穿透。
-role_key: josef
-type: atomic_skill
-parent_skill: bionic-learning-josef
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席視覺長約瑟夫·資訊階層與12欄網格視覺化原子 (Josef Information Hierarchy & Modular Grid Visualizer Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！將複雜商業文案與活動內容，以12欄基線複合網格、38.2%負空間黃金留白率、以及Modular Scale 1.25字階和聲進行空間視覺化建築，在1.5秒內完成「主標題 ➔ 痛點解方 ➔ 行動呼籲」的三級視覺穿透。只由 bionic-learning-josef 呼叫，不單獨使用。
+metadata:
+  group: 約瑟夫
+  parent: bionic-learning-josef
+  owner: 約瑟夫
+  status: draft
+  version: "v1.0"
 ---
 
 # 🏛️ 約瑟夫資訊階層與12欄網格視覺化原子 (Josef Info Hierarchy Visualizer)

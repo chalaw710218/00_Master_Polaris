@@ -1,6 +1,13 @@
 ---
 name: atom-learning-decadal-conflict-auditor
-description: 十輪衝突審計里程碑與三大解耦調和原子 (Decadal Conflict Audit Checkpoint & Decoupling Arbitrator Atom)。專職負責創辦人親定「每滿 10 輪強制停機大審計 (Cycle % 10 == 0)」、跨辦公室假說與法典衝突檢索、以及啟用時空解耦、生命週期解耦與安全等級遮罩三大調和法器。
+description: >-
+  十輪衝突審計里程碑與三大解耦調和原子 (Decadal Conflict Audit Checkpoint & Decoupling Arbitrator Atom)。專職負責創辦人親定「每滿 10 輪強制停機大審計 (Cycle % 10 == 0)」、跨辦公室假說與法典衝突檢索、以及啟用時空解耦、生命週期解耦與安全等級遮罩三大調和法器。只由 bionic-learning-system 呼叫，不單獨使用。
+metadata:
+  group: 仿生學習
+  parent: bionic-learning-system
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # ⚖️ atom-learning-decadal-conflict-auditor (十輪衝突審計里程碑與三大解耦調和原子)

@@ -1,6 +1,13 @@
 ---
 name: atom-forensic-judicial-audit
-description: 🦅 極星黑色調查·司法裁判全文與票據信用穿透原子 (Polaris Forensic Judicial & Bill Credit Audit Atom v1.0)。由首席黑色調查官渡鴉 (Raven) 業務主政、CTO 林納斯 (Linus) 確定性架構監製。專門穿透全國法院司票字本票裁定、司促字支付命令、違約高利貸利率 (如年息 16%)、強制執行與拍賣抵押物記錄，並反向穿透裁判書「案外人與證人」筆錄，揪出工頭小弟頂罪、大哥幕後脫身的硬證據。
+description: >-
+  🦅 極星黑色調查·司法裁判全文與票據信用穿透原子 (Polaris Forensic Judicial & Bill Credit Audit Atom v1.0)。由首席黑色調查官渡鴉 (Raven) 業務主政、CTO 林納斯 (Linus) 確定性架構監製。專門穿透全國法院司票字本票裁定、司促字支付命令、違約高利貸利率 (如年息 16%)、強制執行與拍賣抵押物記錄，並反向穿透裁判書「案外人與證人」筆錄，揪出工頭小弟頂罪、大哥幕後脫身的硬證據。只由 polaris-forensic-investigator 呼叫，不單獨使用。
+metadata:
+  group: 黑色調查
+  parent: polaris-forensic-investigator
+  owner: 渡鴉
+  status: draft
+  version: "1.0"
 ---
 
 # 🦅 極星司法裁判全文與票據信用穿透原子 (atom-forensic-judicial-audit)

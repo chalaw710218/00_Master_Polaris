@@ -84,7 +84,7 @@ with sync_playwright() as p:
         page.screenshot(path=str(shot_clout))
         report_data["step2_clout_tea"] = {
             "target": "@hattcoffee (Hatt Coffee)",
-            "message": "早安！週一早晨開工，大家都辛苦了。生活管家默默在後排端出剛泡好的鹿野紅烏龍熱茶... 早餐記得要吃飽，配上一杯好咖啡，慢慢走，日子總會一口一口踏實過好的。🍵☕🍞",
+            "message": "早安！週一早晨開工，大家都辛苦了。早餐記得要吃飽，配上一杯好咖啡，慢慢走，日子總會一口一口踏實過好的。🍵☕🍞",
             "proof": str(shot_clout)
         }
         print(f"   🍵 借光端茶完成，存證: {shot_clout.name}")

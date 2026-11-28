@@ -1,6 +1,13 @@
 ---
 name: atom-reverse-protocol-auditor
-description: 🔬 北極星核心技術研究室·網路通訊協議簽名逆向與硬證據審計原子 (Polaris Reverse Engineering Protocol Auditor Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政。專門解析 API 或 HAR 網路請求頭之 Timestamp、Nonce、Authorization 與動態簽名 (X-Sign/Signature)，精確逆推出雜湊加密拼裝算法 (如 HMAC-SHA256 / MD5 Salt)，並產出具備代碼與封包佐證之標準七章節《00-11-XX 逆向拆解審計報告.md》。
+description: >-
+  🔬 北極星核心技術研究室·網路通訊協議簽名逆向與硬證據審計原子 (Polaris Reverse Engineering Protocol Auditor Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政。專門解析 API 或 HAR 網路請求頭之 Timestamp、Nonce、Authorization 與動態簽名 (X-Sign/Signature)，精確逆推出雜湊加密拼裝算法 (如 HMAC-SHA256 / MD5 Salt)，並產出具備代碼與封包佐證之標準七章節《00-11-XX 逆向拆解審計報告.md》。只由 rea-reverse-engineer 呼叫，不單獨使用。
+metadata:
+  group: 逆向工程
+  parent: rea-reverse-engineer
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🔬 極星網路通訊協議簽名逆向與硬證據審計原子 (atom-reverse-protocol-auditor)

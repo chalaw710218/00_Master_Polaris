@@ -1,6 +1,13 @@
 ---
 name: atom-threads-neighbor-crm
-description: 🤝 Threads 在地友店聯盟與登門回禮原子微技能。專精管理台東在地 185 家友店名冊與常客互動帳本 (`friend_interactions.json`)。執行「80% 點亮微光足跡 + 20% 看見店家苦心深度走心留言」，並主動登門常客最新貼文留下真摯回訪禮，沉澱長效生活關係人口。
+description: >-
+  🤝 Threads 在地友店聯盟與登門回禮原子微技能。專精管理台東在地 185 家友店名冊與常客互動帳本 (`friend_interactions.json`)。執行「80% 點亮微光足跡 + 20% 看見店家苦心深度走心留言」，並主動登門常客最新貼文留下真摯回訪禮，沉澱長效生活關係人口。只由 threads-rss-sentinel 呼叫，不單獨使用。
+metadata:
+  group: 友店巡邏
+  parent: threads-rss-sentinel
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 🤝 atom-threads-neighbor-crm · 在地友店聯盟與登門回禮原子

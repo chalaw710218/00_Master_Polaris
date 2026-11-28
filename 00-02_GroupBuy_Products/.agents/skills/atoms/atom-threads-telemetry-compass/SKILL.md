@@ -1,6 +1,13 @@
 ---
 name: atom-threads-telemetry-compass
-description: 🧭 Threads 發布後數據遙測與指南針原子微技能。由 CTO 林納斯與行銷長泰勒絲監製。專精發布後成效客觀遙測。直連 Meta Threads API 抓取貼文瀏覽、點讚、留言、轉發，自動扣除自帳回覆計算「真值互動率」，核定 4 階破圈評級（爆款/破圈/高互動/累積中），並自動追加快照至 `insights_history.jsonl`。
+description: >-
+  🧭 Threads 發布後數據遙測與指南針原子微技能。由 CTO 林納斯與行銷長泰勒絲監製。專精發布後成效客觀遙測。直連 Meta Threads API 抓取貼文瀏覽、點讚、留言、轉發，自動扣除自帳回覆計算「真值互動率」，核定 4 階破圈評級（爆款/破圈/高互動/累積中），並自動追加快照至 `insights_history.jsonl`。只由 threads-growth-auditor 呼叫，不單獨使用。
+metadata:
+  group: 社群審計
+  parent: threads-growth-auditor
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🧭 atom-threads-telemetry-compass · Threads 數據遙測與指南針原子

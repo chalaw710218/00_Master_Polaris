@@ -1,6 +1,13 @@
 ---
 name: atom-photo-classifier
-description: 👁️ 照片視覺語意精準分類原子微技能。由首席科技偵察官艾達 (Ada) 與首席視覺長約瑟夫監製。專精在創辦人輸入單張照片時，快速進行視覺特徵分析與 OCR 語意提煉，確定性判定三條戰術路線（EVENT_POSTER, SOURCING_PRODUCT, FOUNDER_LIFE），並輸出標準分類結構。
+description: >-
+  👁️ 照片視覺語意精準分類原子微技能。由首席科技偵察官艾達 (Ada) 與首席視覺長約瑟夫監製。專精在創辦人輸入單張照片時，快速進行視覺特徵分析與 OCR 語意提煉，確定性判定三條戰術路線（EVENT_POSTER, SOURCING_PRODUCT, FOUNDER_LIFE），並輸出標準分類結構。只由 one-shot-photo-marketer 呼叫，不單獨使用。
+metadata:
+  group: 單圖行銷
+  parent: one-shot-photo-marketer
+  owner: 艾達
+  status: draft
+  version: "1.0"
 ---
 
 # 👁️ atom-photo-classifier · 照片視覺語意精準分類原子

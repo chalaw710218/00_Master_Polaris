@@ -1,6 +1,13 @@
 ---
 name: atom-persona-concentric-compiler
-description: 🧠 極星心智逆向·五層同心圓心智建模與 Prompt 編譯原子 (Polaris Persona Concentric Compiler Atom v1.0)。由執行長雪 (Yuki) 心智主政、CTO 林納斯 (Linus) 架構監製。專門將非受迫性發言切片映射入五層同心圓模型（第一層底層哲學、第二層認知透鏡、第三層隱喻域與鬆弛狀態、第四層外顯破綻、第五層防出戲負向邊界），編譯輸出具備 `<thought>` 內部獨白思考鏈與雙向壓力測試（極限挑釁 vs 狂熱鬆弛）之生產級高保真 System Prompt Artifact。
+description: >-
+  🧠 極星心智逆向·五層同心圓心智建模與 Prompt 編譯原子 (Polaris Persona Concentric Compiler Atom v1.0)。由執行長雪 (Yuki) 心智主政、CTO 林納斯 (Linus) 架構監製。專門將非受迫性發言切片映射入五層同心圓模型（第一層底層哲學、第二層認知透鏡、第三層隱喻域與鬆弛狀態、第四層外顯破綻、第五層防出戲負向邊界），編譯輸出具備 `<thought>` 內部獨白思考鏈與雙向壓力測試（極限挑釁 vs 狂熱鬆弛）之生產級高保真 System Prompt Artifact。只由 persona-reverse-engineer 呼叫，不單獨使用。
+metadata:
+  group: 心智逆向
+  parent: persona-reverse-engineer
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 🧠 極星五層同心圓心智建模與 Prompt 編譯原子 (atom-persona-concentric-compiler)

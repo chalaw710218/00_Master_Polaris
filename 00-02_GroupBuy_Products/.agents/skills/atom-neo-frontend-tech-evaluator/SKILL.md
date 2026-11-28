@@ -1,11 +1,13 @@
 ---
 name: atom-neo-frontend-tech-evaluator
-description: 首席前端與客戶端架構師尼奧·前端前沿技術自主偵察與物理驗收原子 (Neo Frontend Tech Ingestion & Verifier Protocol v1.0)。落實創辦人親授「這是讓尼奧自主學習的唷！學習前端工程的」法旨！專門自主追蹤全球前沿前端突破（WebGPU、WASM SIMD、WebTransport、View Transitions、PWA 離線同步）；以「本機 Exit Code 0 編譯」與「台東常民實用性」為硬標準，自主過濾炒作與浮誇概念，提煉真正具備高抗逆力與低頻寬價值的工程架構！
-role_key: neo
-type: atomic_skill
-parent_skill: bionic-learning-neo
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席前端與客戶端架構師尼奧·前端前沿技術自主偵察與物理驗收原子 (Neo Frontend Tech Ingestion & Verifier Protocol v1.0)。落實創辦人親授「這是讓尼奧自主學習的唷！學習前端工程的」法旨！專門自主追蹤全球前沿前端突破（WebGPU、WASM SIMD、WebTransport、View Transitions、PWA 離線同步）；以「本機 Exit Code 0 編譯」與「台東常民實用性」為硬標準，自主過濾炒作與浮誇概念，提煉真正具備高抗逆力與低頻寬價值的工程架構！只由 bionic-learning-neo 呼叫，不單獨使用。
+metadata:
+  group: 尼奧
+  parent: bionic-learning-neo
+  owner: 尼奧
+  status: draft
+  version: "v1.0"
 ---
 
 # 🛰️ 尼奧前端前沿技術自主偵察與物理驗收原子 (Neo Frontend Tech Evaluator)

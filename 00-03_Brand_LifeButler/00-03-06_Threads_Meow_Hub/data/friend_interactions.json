@@ -1,10 +1,10 @@
 {
-  "last_updated": "2026-11-25T15:27:28.193980",
+  "last_updated": "2026-11-27T00:41:57.062014",
   "summary": {
-    "total_friends_contacted": 22,
-    "total_interactions": 43,
+    "total_friends_contacted": 23,
+    "total_interactions": 54,
     "total_likes": 38,
-    "total_comments": 43
+    "total_comments": 54
   },
   "relationship_tiers_definition": {
     "🌱 初次問候": "互動 1 次",
@@ -83,12 +83,12 @@
       "username": "hattcoffee",
       "name": "Hatt Coffee 自家烘焙",
       "category": "cat_and_lifestyle_cafes",
-      "total_interactions": 9,
+      "total_interactions": 10,
       "likes_given": 6,
-      "comments_given": 9,
+      "comments_given": 10,
       "relationship_tier": "🤝 摯友同盟",
       "first_contact_at": "2026-10-21T17:27:00+08:00",
-      "last_interaction_at": "2026-11-24T19:54:50.207192",
+      "last_interaction_at": "2026-11-27T00:38:36.761546",
       "history": [
         {
           "timestamp": "2026-10-21T17:27:00+08:00",
@@ -185,6 +185,13 @@
           "post_url": "https://www.threads.com/@hattcoffee/post/Df_GZJeko8W",
           "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
           "screenshot": "scripts\\screenshots\\reciprocal_hattcoffee_20261124_195450.png"
+        },
+        {
+          "timestamp": "2026-11-27T00:38:36.761546",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@hattcoffee/post/Df_GZJeko8W",
+          "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
+          "screenshot": "scripts\\screenshots\\reciprocal_hattcoffee_20261127_003828.png"
         }
       ]
     },
@@ -301,10 +308,10 @@
     },
     "chaiyuan_bakery": {
       "username": "chaiyuan_bakery",
-      "total_interactions": 4,
+      "total_interactions": 6,
       "likes_given": 4,
-      "comments_given": 4,
-      "relationship_tier": "☕ 熟稔常客",
+      "comments_given": 6,
+      "relationship_tier": "🤝 摯友同盟",
       "first_contact_at": "2026-11-01T12:15:51.438553",
       "history": [
         {
@@ -379,15 +386,29 @@
           "post_url": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
           "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
           "screenshot": "scripts\\screenshots\\reciprocal_chaiyuan_bakery_20261125_152246.png"
+        },
+        {
+          "timestamp": "2026-11-26T10:28:39.526391",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
+          "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
+          "screenshot": "scripts\\screenshots\\reciprocal_chaiyuan_bakery_20261126_102839.png"
+        },
+        {
+          "timestamp": "2026-11-26T15:23:16.797457",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
+          "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
+          "screenshot": "scripts\\screenshots\\reciprocal_chaiyuan_bakery_20261126_152316.png"
         }
       ],
-      "last_interaction_at": "2026-11-25T15:22:46.855465"
+      "last_interaction_at": "2026-11-26T15:23:16.797457"
     },
     "howhow_sweets": {
       "username": "howhow_sweets",
-      "total_interactions": 5,
+      "total_interactions": 7,
       "likes_given": 4,
-      "comments_given": 5,
+      "comments_given": 7,
       "relationship_tier": "🤝 摯友同盟",
       "first_contact_at": "2026-11-01T12:15:51.438553",
       "history": [
@@ -456,15 +477,29 @@
           "post_url": "https://www.threads.com/@howhow_sweets/post/DfbgPIQlHXX",
           "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
           "screenshot": "scripts\\screenshots\\reciprocal_howhow_sweets_20261125_152028.png"
+        },
+        {
+          "timestamp": "2026-11-26T10:26:22.157741",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@howhow_sweets/post/DfbgPIQlHXX",
+          "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
+          "screenshot": "scripts\\screenshots\\reciprocal_howhow_sweets_20261126_102622.png"
+        },
+        {
+          "timestamp": "2026-11-26T15:20:59.551103",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@howhow_sweets/post/DgK3l2Dkpn9",
+          "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
+          "screenshot": "scripts\\screenshots\\reciprocal_howhow_sweets_20261126_152059.png"
         }
       ],
-      "last_interaction_at": "2026-11-25T15:20:28.734764"
+      "last_interaction_at": "2026-11-26T15:20:59.551103"
     },
     "yuanlung.667": {
       "username": "yuanlung.667",
-      "total_interactions": 3,
+      "total_interactions": 4,
       "likes_given": 2,
-      "comments_given": 3,
+      "comments_given": 4,
       "relationship_tier": "☕ 熟稔常客",
       "first_contact_at": "2026-11-01T12:15:51.438553",
       "history": [
@@ -498,9 +533,16 @@
           "post_url": "https://www.threads.com/@yuanlung.667/post/DXOwVsNAYNc",
           "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
           "screenshot": "scripts\\screenshots\\reciprocal_yuanlung.667_20261125_152504.png"
+        },
+        {
+          "timestamp": "2026-11-27T00:34:12.325081",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@yuanlung.667/post/DXOwVsNAYNc",
+          "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
+          "screenshot": "scripts\\screenshots\\reciprocal_yuanlung.667_20261127_003410.png"
         }
       ],
-      "last_interaction_at": "2026-11-25T15:25:04.171096"
+      "last_interaction_at": "2026-11-27T00:34:12.325081"
     },
     "hello_cornerbook": {
       "username": "hello_cornerbook",
@@ -527,12 +569,12 @@
       "username": "sinapayan_youth",
       "name": "喜拿巴漾青年工作站",
       "category": "local_community",
-      "total_interactions": 4,
+      "total_interactions": 6,
       "likes_given": 2,
-      "comments_given": 4,
-      "relationship_tier": "☕ 熟稔常客",
+      "comments_given": 6,
+      "relationship_tier": "🤝 摯友同盟",
       "first_contact_at": "2026-11-02T01:46:44.151816",
-      "last_interaction_at": "2026-11-25T15:18:09.924859",
+      "last_interaction_at": "2026-11-26T15:18:42.589758",
       "history": [
         {
           "timestamp": "2026-11-02T01:46:44.151816",
@@ -589,6 +631,20 @@
           "post_url": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
           "comment_text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿",
           "screenshot": "scripts\\screenshots\\reciprocal_sinapayan_youth_20261125_151809.png"
+        },
+        {
+          "timestamp": "2026-11-26T10:24:04.410221",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
+          "comment_text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿",
+          "screenshot": "scripts\\screenshots\\reciprocal_sinapayan_youth_20261126_102404.png"
+        },
+        {
+          "timestamp": "2026-11-26T15:18:42.589758",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
+          "comment_text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿",
+          "screenshot": "scripts\\screenshots\\reciprocal_sinapayan_youth_20261126_151842.png"
         }
       ]
     },
@@ -880,12 +936,12 @@
       "username": "sankou_food_office",
       "name": "sankou_food_office",
       "category": "local_community",
-      "total_interactions": 2,
+      "total_interactions": 4,
       "likes_given": 0,
-      "comments_given": 2,
+      "comments_given": 4,
       "relationship_tier": "☕ 熟稔常客",
       "first_contact_at": "2026-11-24T10:29:48.126967",
-      "last_interaction_at": "2026-11-24T15:43:21.535133",
+      "last_interaction_at": "2026-11-26T15:25:34.203148",
       "history": [
         {
           "timestamp": "2026-11-24T10:29:48.126967",
@@ -900,6 +956,20 @@
           "post_url": "https://www.threads.com/@sankou_food_office/post/DDcHcl2ypxf",
           "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
           "screenshot": "scripts\\screenshots\\reciprocal_sankou_food_office_20261124_154321.png"
+        },
+        {
+          "timestamp": "2026-11-26T10:30:57.333479",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@sankou_food_office/post/DDcHcl2ypxf",
+          "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
+          "screenshot": "scripts\\screenshots\\reciprocal_sankou_food_office_20261126_103057.png"
+        },
+        {
+          "timestamp": "2026-11-26T15:25:34.203148",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@sankou_food_office/post/DDcHcl2ypxf",
+          "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨",
+          "screenshot": "scripts\\screenshots\\reciprocal_sankou_food_office_20261126_152534.png"
         }
       ]
     },
@@ -940,6 +1010,26 @@
           "post_url": "https://www.threads.net/@lee_wu_ying_chih/post/DgJe847EbeY",
           "comment_text": "（探出毛毛頭）在台東看到 @lee_wu_ying_chih 的日常分享特別有共鳴，端上一塊剛烤好的小魚乾致敬，今天也辛苦囉！",
           "screenshot": "scripts\\screenshots\\reciprocal_lee_wu_ying_chih_20261125_152728.png"
+        }
+      ]
+    },
+    "hungryyyummy": {
+      "username": "hungryyyummy",
+      "name": "hungryyyummy",
+      "category": "local_community",
+      "total_interactions": 1,
+      "likes_given": 0,
+      "comments_given": 1,
+      "relationship_tier": "🌱 初次問候",
+      "first_contact_at": "2026-11-27T00:41:57.062014",
+      "last_interaction_at": "2026-11-27T00:41:57.062014",
+      "history": [
+        {
+          "timestamp": "2026-11-27T00:41:57.062014",
+          "action": "comment",
+          "post_url": "https://www.threads.com/@hungryyyummy/post/Df_-2nNjwJw",
+          "comment_text": "台東這幾天的風真的有感～出門巡店真的要小心！你們今天店裡一切都安好嗎？☕",
+          "screenshot": "scripts\\screenshots\\reciprocal_hungryyyummy_20261127_004153.png"
         }
       ]
     }

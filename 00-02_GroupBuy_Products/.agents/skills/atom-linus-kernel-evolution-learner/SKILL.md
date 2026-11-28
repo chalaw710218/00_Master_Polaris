@@ -1,6 +1,13 @@
 ---
 name: atom-linus-kernel-evolution-learner
-description: 工程長林納斯·底層內核架構與代碼自噬自主學習原子 (Linus Kernel Evolution & Autophagy Learner Protocol v1.0)。落實創辦人親授「內閣仿生學習系統必須具備自主學習功能」法旨！專門自主研習 Linux 內核演進（Linux 6.12+ Devmem TCP、eBPF 零拷貝網卡直通）、Kani 形式化證明數學保證、垃圾代碼溶酶體自噬與二十一代十輪工程架構大審計；推動極星底層架構走向極致低熵！
+description: >-
+  工程長林納斯·底層內核架構與代碼自噬自主學習原子 (Linus Kernel Evolution & Autophagy Learner Protocol v1.0)。落實創辦人親授「內閣仿生學習系統必須具備自主學習功能」法旨！專門自主研習 Linux 內核演進（Linux 6.12+ Devmem TCP、eBPF 零拷貝網卡直通）、Kani 形式化證明數學保證、垃圾代碼溶酶體自噬與二十一代十輪工程架構大審計；推動極星底層架構走向極致低熵！只由 bionic-learning-linus 呼叫，不單獨使用。
+metadata:
+  group: 林納斯
+  parent: bionic-learning-linus
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🛠️ 工程長林納斯·底層內核架構與代碼自噬自主學習原子 (Linus Kernel Evolution Learner Protocol v1.0)

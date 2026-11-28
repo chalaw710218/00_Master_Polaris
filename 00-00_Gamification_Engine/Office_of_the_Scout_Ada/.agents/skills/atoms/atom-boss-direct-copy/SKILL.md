@@ -1,6 +1,13 @@
 ---
 name: atom-boss-direct-copy
-description: 🛠️ 闆仔直男真實日常敘事原子微技能。專精將創辦人工作隨手拍照片（外送後照鏡、家宅修繕、代碼螢幕、深夜理貨）轉化為直男真性情文案。嚴格恪守四大鋼印（100% 禁絕 Emoji、多用刪節號思考呼吸感、達倫布朗痛點畫面開場、送外送寫程式收尾），第一則留言由店貓喵編活潑吐槽相聲。
+description: >-
+  🛠️ 闆仔直男真實日常敘事原子微技能。專精將創辦人工作隨手拍照片（外送後照鏡、家宅修繕、代碼螢幕、深夜理貨）轉化為直男真性情文案。嚴格恪守四大鋼印（100% 禁絕 Emoji、多用刪節號思考呼吸感、達倫布朗痛點畫面開場、送外送寫程式收尾），第一則留言由店貓喵編活潑吐槽相聲。只由 one-shot-photo-marketer 呼叫，不單獨使用。
+metadata:
+  group: 單圖行銷
+  parent: one-shot-photo-marketer
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 🛠️ atom-boss-direct-copy · 闆仔直男真實日常敘事原子

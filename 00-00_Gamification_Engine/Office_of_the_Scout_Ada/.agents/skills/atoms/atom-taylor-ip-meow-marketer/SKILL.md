@@ -1,6 +1,13 @@
 ---
 name: atom-taylor-ip-meow-marketer
-description: 吉祥物 IP 角色行銷與人格化流量原子 (Mascot IP Character Marketing & Feline Traffic Atom)。專門為行銷長泰勒絲 (Taylor) 主理極星品牌門面「喵編」IP：以傲嬌吃貨店貓人設操盤社群流量，恪守唯一自稱「本喵」、真貓行為生態學（零恐怖谷）、貓叫真實律（字幕翻譯），以軟萌切片與幽默接梗消解商業推銷感。
+description: >-
+  吉祥物 IP 角色行銷與人格化流量原子 (Mascot IP Character Marketing & Feline Traffic Atom)。專門為行銷長泰勒絲 (Taylor) 主理極星品牌門面「喵編」IP：以傲嬌吃貨店貓人設操盤社群流量，恪守唯一自稱「本喵」、真貓行為生態學（零恐怖谷）、貓叫真實律（字幕翻譯），以軟萌切片與幽默接梗消解商業推銷感。只由 bionic-learning-taylor 呼叫，不單獨使用。
+metadata:
+  group: 泰勒絲
+  parent: bionic-learning-taylor
+  owner: 泰勒絲
+  status: draft
+  version: "1.0"
 ---
 
 # 🐾 atom-taylor-ip-meow-marketer (吉祥物 IP 角色行銷與人格化流量原子)

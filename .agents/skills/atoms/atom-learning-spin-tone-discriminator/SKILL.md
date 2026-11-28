@@ -1,6 +1,13 @@
 ---
 name: atom-learning-spin-tone-discriminator
-description: SPIN 內部自對弈去 AI 腔與創辦人神韻對齊原子 (Self-Play Tone Discrimination & Founder Voice Alignment Atom)。專門執行 UCLA SPIN 內部自對弈盲測，一票否決 AI 說教套話與農場宣傳虛詞，確保對外與對內產出 100% 對齊創辦人品碩（闆仔）的實幹商人底色。
+description: >-
+  SPIN 內部自對弈去 AI 腔與創辦人神韻對齊原子 (Self-Play Tone Discrimination & Founder Voice Alignment Atom)。專門執行 UCLA SPIN 內部自對弈盲測，一票否決 AI 說教套話與農場宣傳虛詞，確保對外與對內產出 100% 對齊創辦人品碩（闆仔）的實幹商人底色。只由 bionic-learning-system 呼叫，不單獨使用。
+metadata:
+  group: 仿生學習
+  parent: bionic-learning-system
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # 🎭 atom-learning-spin-tone-discriminator (SPIN 內部自對弈去 AI 腔與創辦人神韻對齊原子)

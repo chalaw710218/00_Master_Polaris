@@ -107,7 +107,7 @@ with sync_playwright() as p:
 print("\n>>> 步驟五：好友帳本更新 (Social CRM Ledger) <<<")
 clout_tea_shot = SCREENSHOT_DIR / "walk_v3_clout_tea_deepcoffee.png"
 record_interaction("deepcoffee241", "Deep coffee", action="comment",
-                   comment_text="週三早上九點半，剛走進辦公室最需要一杯深烘焙的手沖黑咖啡醒腦... 生活管家默默在後排端出剛泡好的鹿野紅烏龍熱茶。今天已經是週三小週末了，深呼吸一口氣，喝口好咖啡，離放假只剩一半路程了！🍵☕🍞",
+                   comment_text="週三早上九點半，剛走進辦公室最需要一杯深烘焙的手沖黑咖啡醒腦... 。今天已經是週三小週末了，深呼吸一口氣，喝口好咖啡，離放假只剩一半路程了！🍵☕🍞",
                    screenshot=str(clout_tea_shot))
 record_interaction("hattcoffee", "Hatt Coffee", action="visit")
 record_interaction("sinapayan_youth", "喜拿巴漾青年工作站", action="visit")
@@ -131,7 +131,7 @@ walk_result = {
     ],
     "step2_clout_tea": {
         "target": "@deepcoffee241 (Deep coffee)",
-        "message": "週三早上九點半，剛走進辦公室最需要一杯深烘焙的手沖黑咖啡醒腦... 生活管家默默在後排端出剛泡好的鹿野紅烏龍熱茶。今天已經是週三小週末了，深呼吸一口氣，喝口好咖啡，離放假只剩一半路程了！🍵☕🍞",
+        "message": "週三早上九點半，剛走進辦公室最需要一杯深烘焙的手沖黑咖啡醒腦... 。今天已經是週三小週末了，深呼吸一口氣，喝口好咖啡，離放假只剩一半路程了！🍵☕🍞",
         "proof": str(clout_tea_shot)
     },
     "step3_feed_likes": 4,

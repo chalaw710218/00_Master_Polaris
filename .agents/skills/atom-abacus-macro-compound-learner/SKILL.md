@@ -1,6 +1,13 @@
 ---
 name: atom-abacus-macro-compound-learner
-description: 財務長算盤·全球總體經濟與複利格柵自主學習原子 (Abacus Macro Economics & Compound Moat Learner Protocol v1.0)。落實創辦人親授「其實芒格除了精通財務之外，最主要的就是有遠見」法旨！專門自主研習查理·蒙格多元思維模型（格柵理論）、總體經濟循環、全球利率通膨波幅、跨期資本配置與百年複利護城河；沉澱財務認知存摺，每滿 10 輪強制自我停機大審計，推動極星資本堡壘自進化！
+description: >-
+  財務長算盤·全球總體經濟與複利格柵自主學習原子 (Abacus Macro Economics & Compound Moat Learner Protocol v1.0)。落實創辦人親授「其實芒格除了精通財務之外，最主要的就是有遠見」法旨！專門自主研習查理·蒙格多元思維模型（格柵理論）、總體經濟循環、全球利率通膨波幅、跨期資本配置與百年複利護城河；沉澱財務認知存摺，每滿 10 輪強制自我停機大審計，推動極星資本堡壘自進化！只由 bionic-learning-abacus 呼叫，不單獨使用。
+metadata:
+  group: 算盤
+  parent: bionic-learning-abacus
+  owner: 算盤
+  status: draft
+  version: "1.0"
 ---
 
 # 🧮 財務長算盤·全球總體經濟與複利格柵自主學習原子 (Abacus Macro Economics Protocol v1.0)

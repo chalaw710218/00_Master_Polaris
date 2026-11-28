@@ -1,6 +1,13 @@
 ---
 name: atom-falcon-statute-legislative-learner
-description: 首席律師雪柔·最新法規與行政函釋自主研習原子 (Falcon Statutory & Legislative Evolution Learner Protocol v1.0)。落實創辦人親授「這是雪柔律師的自主學習技能，主要學習法律」法旨！專門自主研習立法院最新法規修訂（電子簽章法、個資法、外送平台專法、承攬判定）與各部會行政函釋（衛福部長照、環境部廢清、農業部動保）；以第一性原理精確解構法規要件，為極星商業生態提前排查合規風險！
+description: >-
+  首席律師雪柔·最新法規與行政函釋自主研習原子 (Falcon Statutory & Legislative Evolution Learner Protocol v1.0)。落實創辦人親授「這是雪柔律師的自主學習技能，主要學習法律」法旨！專門自主研習立法院最新法規修訂（電子簽章法、個資法、外送平台專法、承攬判定）與各部會行政函釋（衛福部長照、環境部廢清、農業部動保）；以第一性原理精確解構法規要件，為極星商業生態提前排查合規風險！只由 bionic-learning-falcon 呼叫，不單獨使用。
+metadata:
+  group: 雪柔
+  parent: bionic-learning-falcon
+  owner: 雪柔
+  status: draft
+  version: "1.0"
 ---
 
 # 🦅 首席律師雪柔·最新法規與行政函釋自主研習原子 (Falcon Statutory & Legislative Learner Protocol v1.0)

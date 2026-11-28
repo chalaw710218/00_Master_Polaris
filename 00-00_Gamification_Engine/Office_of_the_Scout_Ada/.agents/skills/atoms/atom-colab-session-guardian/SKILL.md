@@ -1,6 +1,13 @@
 ---
 name: atom-colab-session-guardian
-description: ⚡ 極星 Google Colab 算力生命週期與防浪費守護原子 (Polaris Colab Session Guardian Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政、首席品質長戴明 (Dr. Deming) 安燈監製。專門守護創辦人之 Google Colab Pro 雲端 GPU 算力點數，提供 GPU 硬體規格探測 (T4/A100/L4)、連線健康檢查、任務閒置超時自動斷線 (Idle-Killer)、以及防止背景空轉燒點之戴明安燈熔斷機制。
+description: >-
+  ⚡ 極星 Google Colab 算力生命週期與防浪費守護原子 (Polaris Colab Session Guardian Atom v1.0)。由 CTO 林納斯 (Linus) 確定性架構主政、首席品質長戴明 (Dr. Deming) 安燈監製。專門守護創辦人之 Google Colab Pro 雲端 GPU 算力點數，提供 GPU 硬體規格探測 (T4/A100/L4)、連線健康檢查、任務閒置超時自動斷線 (Idle-Killer)、以及防止背景空轉燒點之戴明安燈熔斷機制。只由 google-colab-commander 呼叫，不單獨使用。
+metadata:
+  group: 雲端算力
+  parent: google-colab-commander
+  owner: 林納斯
+  status: draft
+  version: "1.0"
 ---
 
 # ⚡ 極星 Colab 算力生命週期與防浪費守護原子 (atom-colab-session-guardian)

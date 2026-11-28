@@ -1,11 +1,13 @@
 ---
 name: atom-neo-ergonomic-spin-tester
-description: 首席前端與客戶端架構師尼奧·常民人機摩擦自對弈挑刺與自癒原子 (Neo Ergonomic Self-Play & Friction Triage Protocol v1.0)。落實創辦人親授「這是讓尼奧自主學習的唷！學習前端工程的」法旨！在前端交互設計中主動分裂出「75歲台東長輩」與「烈日機車外送員」極端視角，無情挑刺按鍵熱區（<48px）、強光對比度（<7:1）與繁瑣流程；並自主推導 PRM 狀態機與樂觀 UI（Optimistic UI）修復補丁！
-role_key: neo
-type: atomic_skill
-parent_skill: bionic-learning-neo
-version: v1.0
-exit_code_verified: true
+description: >-
+  首席前端與客戶端架構師尼奧·常民人機摩擦自對弈挑刺與自癒原子 (Neo Ergonomic Self-Play & Friction Triage Protocol v1.0)。落實創辦人親授「這是讓尼奧自主學習的唷！學習前端工程的」法旨！在前端交互設計中主動分裂出「75歲台東長輩」與「烈日機車外送員」極端視角，無情挑刺按鍵熱區（<48px）、強光對比度（<7:1）與繁瑣流程；並自主推導 PRM 狀態機與樂觀 UI（Optimistic UI）修復補丁！只由 bionic-learning-neo 呼叫，不單獨使用。
+metadata:
+  group: 尼奧
+  parent: bionic-learning-neo
+  owner: 尼奧
+  status: draft
+  version: "v1.0"
 ---
 
 # 🎭 尼奧常民人機摩擦自對弈挑刺與自癒原子 (Neo Ergonomic SPIN Tester)

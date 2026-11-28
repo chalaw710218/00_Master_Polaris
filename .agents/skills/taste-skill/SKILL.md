@@ -379,3 +379,8 @@ Each line names its checks: `consistency.mjs` ids in brackets, `check.mjs` findi
 ## References
 
 All in `references/`; section 3 names the one each asset needs.
+
+## 呼叫的原子技能
+
+- atom-taste-antislop-gatekeeper：專門獵殺前端 UI 與網頁中的 AI 廉價感與塑料套版病灶（浮誇假 3D、無效卡片堆疊、過度漸層）
+- atom-taste-hyperlocal-design-system：將全球頂級設計系統（Design Tokens、和聲比例、光學校準）與台東在地風土色彩學（黑潮深藍、池上黃金稻穗、太麻里日出紅）深度融合，自動輸出可直接執行的 CSS 變數、Tailwind 設定檔與呼吸微動態 Tokens

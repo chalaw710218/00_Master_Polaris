@@ -1,6 +1,13 @@
 ---
 name: atom-raven-investigative-mind-evolver
-description: 首席黑色調查官渡鴉·調查心智存摺與十輪自進化修煉原子 (Raven Investigative Mind & Decadal Evolver Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！貫徹創辦人親定「每十輪強制執行衝突大審計」組織鐵律。專門掌管渡鴉調查本領隨實戰不斷加深、累積破案靈魂的自進化中樞；沉澱三本調查專屬認知存摺，每滿 10 輪強制自我停機審計，時空解耦調和矛盾，讓渡鴉的鷹眼越戰越強、破案本領代代相傳！
+description: >-
+  首席黑色調查官渡鴉·調查心智存摺與十輪自進化修煉原子 (Raven Investigative Mind & Decadal Evolver Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！貫徹創辦人親定「每十輪強制執行衝突大審計」組織鐵律。專門掌管渡鴉調查本領隨實戰不斷加深、累積破案靈魂的自進化中樞；沉澱三本調查專屬認知存摺，每滿 10 輪強制自我停機審計，時空解耦調和矛盾，讓渡鴉的鷹眼越戰越強、破案本領代代相傳！只由 bionic-learning-raven 呼叫，不單獨使用。
+metadata:
+  group: 渡鴉
+  parent: bionic-learning-raven
+  owner: 渡鴉
+  status: draft
+  version: "1.0"
 ---
 
 # 🦅 首席黑色調查官渡鴉·調查心智存摺與十輪自進化修煉原子 (Raven Investigative Mind Evolver Protocol v1.0)

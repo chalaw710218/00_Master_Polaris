@@ -9,7 +9,7 @@
     "created_at": "2026-11-17T09:07:53",
     "api_timestamp": "2026-11-17T01:07:49+0000",
     "metrics": {
-      "views": 32,
+      "views": 34,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
@@ -26,7 +26,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -39,7 +39,7 @@
     "created_at": "2026-11-17T13:00:52",
     "api_timestamp": "2026-11-17T05:00:44+0000",
     "metrics": {
-      "views": 107,
+      "views": 109,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
@@ -56,7 +56,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -69,7 +69,7 @@
     "created_at": "2026-11-17T15:37:57",
     "api_timestamp": "2026-11-17T07:37:49+0000",
     "metrics": {
-      "views": 66,
+      "views": 68,
       "likes": 1,
       "replies": 1,
       "reposts": 1,
@@ -86,7 +86,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -99,7 +99,7 @@
     "created_at": "2026-11-17T18:06:04",
     "api_timestamp": "2026-11-17T10:05:57+0000",
     "metrics": {
-      "views": 76,
+      "views": 79,
       "likes": 1,
       "replies": 1,
       "reposts": 0,
@@ -116,7 +116,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -127,7 +127,7 @@
     "created_at": "2026-11-17T23:34:19",
     "api_timestamp": "2026-11-17T15:34:11+0000",
     "metrics": {
-      "views": 54,
+      "views": 56,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
@@ -144,7 +144,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -172,7 +172,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -185,7 +185,7 @@
     "created_at": "2026-11-18T13:07:36",
     "api_timestamp": "2026-11-18T05:07:21+0000",
     "metrics": {
-      "views": 77,
+      "views": 78,
       "likes": 0,
       "replies": 3,
       "reposts": 0,
@@ -216,7 +216,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -229,7 +229,7 @@
     "created_at": "2026-11-18T23:58:33",
     "api_timestamp": "2026-11-18T15:58:25+0000",
     "metrics": {
-      "views": 62,
+      "views": 64,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
@@ -246,7 +246,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -257,7 +257,7 @@
     "created_at": "2026-11-19T00:15:03",
     "api_timestamp": "2026-11-18T16:14:54+0000",
     "metrics": {
-      "views": 167,
+      "views": 169,
       "likes": 1,
       "replies": 1,
       "reposts": 0,
@@ -274,7 +274,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -287,7 +287,7 @@
     "created_at": "2026-11-19T09:06:41",
     "api_timestamp": "2026-11-19T01:06:33+0000",
     "metrics": {
-      "views": 63,
+      "views": 65,
       "likes": 1,
       "replies": 1,
       "reposts": 0,
@@ -304,7 +304,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -317,7 +317,7 @@
     "created_at": "2026-11-19T12:36:50",
     "api_timestamp": "2026-11-19T04:36:38+0000",
     "metrics": {
-      "views": 57,
+      "views": 59,
       "likes": 2,
       "replies": 1,
       "reposts": 0,
@@ -334,7 +334,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -458,7 +458,7 @@
     "created_at": "2026-11-20T10:38:24",
     "api_timestamp": "2026-11-20T02:38:19+0000",
     "metrics": {
-      "views": 104,
+      "views": 106,
       "likes": 1,
       "replies": 1,
       "reposts": 0,
@@ -475,7 +475,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -488,7 +488,7 @@
     "created_at": "2026-11-20T12:36:01",
     "api_timestamp": "2026-11-20T04:35:56+0000",
     "metrics": {
-      "views": 92,
+      "views": 94,
       "likes": 3,
       "replies": 1,
       "reposts": 0,
@@ -505,7 +505,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -549,7 +549,7 @@
     "created_at": "2026-11-20T22:33:40",
     "api_timestamp": "2026-11-20T14:33:35+0000",
     "metrics": {
-      "views": 82,
+      "views": 85,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
@@ -566,7 +566,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -577,7 +577,7 @@
     "created_at": "2026-11-21T07:33:40",
     "api_timestamp": "2026-11-20T23:33:35+0000",
     "metrics": {
-      "views": 381,
+      "views": 385,
       "likes": 17,
       "replies": 3,
       "reposts": 0,
@@ -608,7 +608,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -621,7 +621,7 @@
     "created_at": "2026-11-21T10:32:43",
     "api_timestamp": "2026-11-21T02:32:39+0000",
     "metrics": {
-      "views": 63,
+      "views": 67,
       "likes": 2,
       "replies": 1,
       "reposts": 0,
@@ -638,7 +638,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -651,7 +651,7 @@
     "created_at": "2026-11-21T12:33:26",
     "api_timestamp": "2026-11-21T04:33:21+0000",
     "metrics": {
-      "views": 45,
+      "views": 48,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
@@ -668,7 +668,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -681,7 +681,7 @@
     "created_at": "2026-11-21T17:32:50",
     "api_timestamp": "2026-11-21T09:32:45+0000",
     "metrics": {
-      "views": 130,
+      "views": 134,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
@@ -698,7 +698,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -711,7 +711,7 @@
     "created_at": "2026-11-21T22:34:50",
     "api_timestamp": "2026-11-21T14:34:44+0000",
     "metrics": {
-      "views": 70,
+      "views": 77,
       "likes": 0,
       "replies": 1,
       "reposts": 0,
@@ -728,7 +728,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -739,7 +739,7 @@
     "created_at": "2026-11-22T23:23:19",
     "api_timestamp": "2026-11-22T15:23:10+0000",
     "metrics": {
-      "views": 92,
+      "views": 98,
       "likes": 2,
       "replies": 1,
       "reposts": 0,
@@ -756,7 +756,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false
   },
   {
@@ -767,7 +767,7 @@
     "content": "（把前腳折好在胸口，窩在木窗台前）\n看著外面的微風吹過街道，\n這大概就是世界上最安心的時刻喵。\n\n人類總是在忙著跟時間賽跑，\n但對本喵來說，最重要的只有兩件事：\n罐罐打開的聲音，還有陽光曬暖的毛毯。\n\n今天大家的生活還順利嗎？\n累了就學本喵一樣，原地折手手深呼吸一下喵！🐾 #台東生活",
     "created_at": "2026-11-23T14:50:43",
     "metrics": {
-      "views": 95,
+      "views": 102,
       "likes": 2,
       "replies": 1,
       "reposts": 0,
@@ -784,7 +784,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false,
     "api_timestamp": "2026-11-23T06:50:23+0000"
   },
@@ -798,7 +798,7 @@
     "content": "（兩隻白爪子按在木桌前，認真盯著桌上的小筆記本）\n生活管家最近正在規劃一個新的貼心服務喵！\n常常看到很多上班族跟小家庭，下班想自己煮頓健康晚餐，\n但想到要去菜市場挑菜、回家洗菜切菜、廚餘又堆滿垃圾桶就覺得心好累。\n\n如果生活管家每天傍晚幫大家把「當天產地直送、洗乾淨、切好的一餐份蔬菜肉片備菜盒」順路送到家，\n下班回家只要直接倒進熱鍋、開火五分鐘就能開飯。\n\n這個服務如果生活管家來做，大家會需要嗎？",
     "created_at": "2026-11-23T17:34:35",
     "metrics": {
-      "views": 54,
+      "views": 65,
       "likes": 1,
       "replies": 1,
       "reposts": 0,
@@ -815,7 +815,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false,
     "api_timestamp": "2026-11-23T09:34:31+0000"
   },
@@ -829,7 +829,7 @@
     "content": "（在店門口木地板上，把鼻尖湊近剛放下的深藍色大保溫箱與安全帽聞香）\n剛才生活管家騎車幫台東市區的客人送完午餐回來喵！\n這個深藍色大保溫箱一打開，裡面的防撞夾層把便當盒跟熱湯固定得穩穩的，湯汁一滴都沒灑出來，還飄出超香的排骨跟滷菜味喵。\n\n在台東幫大家跑腿外送熱飯、順路帶生活日用品，\n最開心的就是趁便當還燙手的時候準時送到客人手上。\n\n在台東市區吃便當，你最常點哪一家的什麼主菜？",
     "created_at": "2026-11-24T12:34:36",
     "metrics": {
-      "views": 45,
+      "views": 57,
       "likes": 1,
       "replies": 1,
       "reposts": 0,
@@ -846,7 +846,7 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false,
     "api_timestamp": "2026-11-24T04:34:31+0000"
   },
@@ -860,13 +860,27 @@
     "content": "（把兩隻白手套整整齊齊折在胸口，下巴輕輕貼在微涼的木窗框上）\n夜裡的台東老宅，磨石子地板映著室內淡淡的暖光喵。\n旁邊矮几上的粗陶茶杯剛沖入熱水，深焙紅烏龍的白煙在空氣裡慢悠悠地往上飄，帶著一點熟果與木頭的香氣。\n\n窗外的天空已經沉入一片安靜的深藍色，\n只聽得到遠處院子樹葉被夜風吹過的沙沙聲。\n\n你那邊現在窗外還聽得到風聲嗎？",
     "created_at": "2026-11-24T22:34:22",
     "metrics": {
-      "views": 0,
-      "likes": 0,
-      "replies": 1,
+      "views": 128,
+      "likes": 2,
+      "replies": 3,
       "reposts": 0,
       "quotes": 0
     },
     "replies": [
+      {
+        "id": "18232843594328560",
+        "text": "（探出毛毛頭蹭蹭）看到 @lee_wu_ying_chih 的留言本喵立刻跑來了喵～今天也一起把日子過得有滋有味喵🐾",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-25T01:07:13+0000"
+      },
+      {
+        "id": "18018693758977326",
+        "text": "聽見心聲",
+        "username": "lee_wu_ying_chih",
+        "is_self": false,
+        "timestamp": "2026-11-24T16:10:55+0000"
+      },
       {
         "id": "18241150828323465",
         "text": "（半瞇著翠綠眼睛打呼嚕）夜深了，喝口溫水把肩膀放輕鬆，準備早點休息囉。",
@@ -877,8 +891,298 @@
     ],
     "true_dialogue_replies": [],
     "true_dialogue_count": 0,
-    "last_collected_at": "2026-11-24T22:35:09",
+    "last_collected_at": "2026-11-28T22:34:30",
     "evaluated": false,
     "api_timestamp": "2026-11-24T14:34:14+0000"
+  },
+  {
+    "post_id": "18653045458044461",
+    "k_ids": [
+      "K-031"
+    ],
+    "is_control": false,
+    "hot_trend": false,
+    "content": "早晨在玄關木桌前，把幾顆全新的暖白光 LED 燈泡與電池組放進工具袋，旁邊靠著那把輕便的居家小梯子。\n在台東走訪各家時常看到一個很現實的小困擾：\n家裡走廊的高處燈泡閃爍燒壞了、或是熱水器電池沒電，找水電行專程跑一趟划不來，長輩自己搬梯子爬高又讓人捏把冷汗。\n\n生活管家正在評估推出「順路居家耗材微更換服務」：\n幫忙換高處燈泡、替換熱水器與遙控器電池、更換簡易濾網。\n\n如果我們推出這項順路到府微修服務，你或家裡的長輩會需要嗎？",
+    "created_at": "2026-11-26T09:07:41",
+    "metrics": {
+      "views": 39,
+      "likes": 0,
+      "replies": 1,
+      "reposts": 0,
+      "quotes": 0
+    },
+    "replies": [
+      {
+        "id": "18124006163596436",
+        "text": "早安！居家安全往往藏在換一顆燈泡的小細節裡。你家裡最常遇到哪種懶得修的小麻煩？🍵",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-26T01:07:49+0000"
+      }
+    ],
+    "true_dialogue_replies": [],
+    "true_dialogue_count": 0,
+    "last_collected_at": "2026-11-28T22:34:30",
+    "evaluated": false,
+    "api_timestamp": "2026-11-26T01:07:36+0000"
+  },
+  {
+    "post_id": "17880071859651092",
+    "k_ids": [
+      "K-014"
+    ],
+    "is_control": false,
+    "hot_trend": false,
+    "content": "推開老宅長廊的木窗，正午帶著陽光溫度的微風吹過磨石子地板。\n矮木几上的粗陶茶杯剛沖入熱水，琥珀色的鹿野紅烏龍冒著細細白煙，在光束裡慢悠悠地散開。\n\n遠處中央山脈的稜線在晴空下顯得格外立體，\n院子裡的樹葉偶爾隨風翻動，發出乾淨的沙沙聲。\n\n今天中午你那邊的天空也是這麼亮的藍色嗎？",
+    "created_at": "2026-11-26T12:34:37",
+    "metrics": {
+      "views": 50,
+      "likes": 0,
+      "replies": 1,
+      "reposts": 0,
+      "quotes": 0
+    },
+    "replies": [
+      {
+        "id": "18083250080734765",
+        "text": "午安。給自己倒一杯溫茶，看著窗外放空五分鐘，下午的步調會從容許多。🍵",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-26T04:34:45+0000"
+      }
+    ],
+    "true_dialogue_replies": [],
+    "true_dialogue_count": 0,
+    "last_collected_at": "2026-11-28T22:34:30",
+    "evaluated": false,
+    "api_timestamp": "2026-11-26T04:34:31+0000"
+  },
+  {
+    "post_id": "17997831138026016",
+    "k_ids": [],
+    "is_control": true,
+    "hot_trend": false,
+    "content": "傍晚五點半，窗外的天色正由金黃慢慢沉入溫柔的暮色。\n把在爐上慢火煨好的家常蔬菜排骨湯端上老木餐桌，掀開陶鍋蓋的那一刻，帶著白蘿蔔清甜的熱氣立刻撲面而來。\n\n在台東的生活節奏裡，\n不管白天的行程有多緊湊，只要餐桌上有一鍋熱湯，心就安穩了一半。\n\n今晚你的餐桌上準備了什麼湯或熱菜呢？",
+    "created_at": "2026-11-26T17:36:48",
+    "metrics": {
+      "views": 177,
+      "likes": 0,
+      "replies": 1,
+      "reposts": 2,
+      "quotes": 0
+    },
+    "replies": [
+      {
+        "id": "18026024087952737",
+        "text": "下班辛苦了！先洗個手坐下來喝口熱湯，把一整天的疲憊都卸下來吧。🍲",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-26T09:36:55+0000"
+      }
+    ],
+    "true_dialogue_replies": [],
+    "true_dialogue_count": 0,
+    "last_collected_at": "2026-11-28T22:34:30",
+    "evaluated": false,
+    "api_timestamp": "2026-11-26T09:36:44+0000"
+  },
+  {
+    "post_id": "17979383958150473",
+    "k_ids": [
+      "K-025"
+    ],
+    "is_control": false,
+    "hot_trend": false,
+    "content": "早晨在老木屋門前，把深藍色外送保溫箱牢牢扣緊在機車後座架上，低頭核對夾板上的今日跑腿路線：先去市場幫長輩帶新鮮魚貨，接著順路幫上班族送熱早餐與包裹。\n\n在台東做生活管家，每天的路線都是由街坊鄰居真實的生活需求串起來的：\n外送餐食、日常代跑腿、傍晚順手代追垃圾車。\n\n平常上班日裡，哪一件生活雜事最常讓你覺得分身乏術？",
+    "created_at": "2026-11-27T09:09:20",
+    "metrics": {
+      "views": 98,
+      "likes": 0,
+      "replies": 1,
+      "reposts": 0,
+      "quotes": 0
+    },
+    "replies": [
+      {
+        "id": "18139228975678825",
+        "text": "週五早安！把瑣碎的跑腿交給我們，今天大家專心把工作收個漂亮的尾吧。🌿",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-27T01:09:35+0000"
+      }
+    ],
+    "true_dialogue_replies": [],
+    "true_dialogue_count": 0,
+    "last_collected_at": "2026-11-28T22:34:30",
+    "evaluated": false,
+    "api_timestamp": "2026-11-27T01:09:12+0000"
+  },
+  {
+    "post_id": "18138132244679066",
+    "k_ids": [
+      "K-031"
+    ],
+    "is_control": false,
+    "hot_trend": false,
+    "content": "中午在木質料理檯前，把剛從台東在地菜攤挑回來的新鮮青菜、鮮菇與肉片一一洗淨瀝乾，切成適口大小，整齊分裝進透明保鮮備菜盒裡。\n很多朋友跟我們聊過，其實很懷念自己在家炒兩道熱菜的味道，只是下班後想到洗菜、切菜、處理菜葉廚餘就卻步了。\n\n我們正在規劃「免動腦一餐份鮮切備菜盒」配送服務：\n傍晚幫你把洗切好的新鮮食材送到家，下鍋五分鐘就能熱騰騰開飯。\n\n如果生活管家推出這項鮮切備菜盒服務，你一週大約會想訂幾天？",
+    "created_at": "2026-11-27T12:37:14",
+    "metrics": {
+      "views": 838,
+      "likes": 11,
+      "replies": 6,
+      "reposts": 0,
+      "quotes": 0
+    },
+    "replies": [
+      {
+        "id": "18105893090544622",
+        "text": "看到 yanntyan531 的分享很暖心。台東的日子慢慢走，給自己留一段安靜的呼吸時光，隨時歡迎來坐坐！🍵✨",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-28T14:33:18+0000"
+      },
+      {
+        "id": "18162999520506268",
+        "text": "看到 yanntyan531 的分享很暖心。台東的日子慢慢走，給自己留一段安靜的呼吸時光，隨時歡迎來坐坐！🍵✨",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-27T14:33:53+0000"
+      },
+      {
+        "id": "18021572237976503",
+        "text": "很好的想法，想知道價位在哪裡",
+        "username": "yanntyan531",
+        "is_self": false,
+        "timestamp": "2026-11-27T11:58:28+0000"
+      },
+      {
+        "id": "18150773008565065",
+        "text": "看到 @h031008240327 的分享很暖心。台東的日子慢慢走，給自己留一段安靜的呼吸時光，隨時歡迎來坐坐！🍵✨",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-27T07:30:07+0000"
+      },
+      {
+        "id": "18178173799456895",
+        "text": "農會就有賣了誒 我個人其實不會想買 因為不知道新不新鮮",
+        "username": "h031008240327",
+        "is_self": false,
+        "timestamp": "2026-11-27T05:37:46+0000"
+      },
+      {
+        "id": "17991016500092011",
+        "text": "午安！省下洗菜切菜的半小時，下班後的夜晚就能多留一點給自己與家人。🥗",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-27T04:37:44+0000"
+      }
+    ],
+    "true_dialogue_replies": [
+      {
+        "username": "yanntyan531",
+        "text": "很好的想法，想知道價位在哪裡",
+        "timestamp": "2026-11-27T11:58:28+0000"
+      },
+      {
+        "username": "h031008240327",
+        "text": "農會就有賣了誒 我個人其實不會想買 因為不知道新不新鮮",
+        "timestamp": "2026-11-27T05:37:46+0000"
+      }
+    ],
+    "true_dialogue_count": 2,
+    "last_collected_at": "2026-11-28T22:34:30",
+    "evaluated": false,
+    "api_timestamp": "2026-11-27T04:37:04+0000"
+  },
+  {
+    "post_id": "18108746147263147",
+    "k_ids": [
+      "K-014"
+    ],
+    "is_control": false,
+    "hot_trend": false,
+    "content": "傍晚站在老宅的木走廊邊，遠方中央山脈的稜線在暮色裡漸漸染上一層沉靜的深黛色。\n木欄杆上的粗陶茶杯還留著一點餘溫，微弱的白煙被太平洋吹來的晚風輕輕吹散。\n\n巷弄裡沒有急促的車聲，\n只有微涼的空氣拂過臉頰，帶著傍晚特有的草木氣息。\n\n你今天下班抬頭看天空時，是什麼顏色呢？",
+    "created_at": "2026-11-27T17:37:39",
+    "metrics": {
+      "views": 43,
+      "likes": 1,
+      "replies": 1,
+      "reposts": 0,
+      "quotes": 0
+    },
+    "replies": [
+      {
+        "id": "18118617227005675",
+        "text": "週五傍晚好。深呼吸一口台東清涼的晚風，祝大家有個安靜放鬆的週末夜。🍵",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-27T09:37:55+0000"
+      }
+    ],
+    "true_dialogue_replies": [],
+    "true_dialogue_count": 0,
+    "last_collected_at": "2026-11-28T22:34:30",
+    "evaluated": false,
+    "api_timestamp": "2026-11-27T09:37:30+0000"
+  },
+  {
+    "post_id": "18646221184052833",
+    "k_ids": [],
+    "is_control": true,
+    "hot_trend": false,
+    "content": "深夜十點半，在老木書桌前把這一週最後一頁筆記輕輕闔上。\n琥珀色的桌燈照著桌面溫潤的木紋，雙手捧著剛倒好的溫開水，掌心傳來的熱度讓人整個人都慢了下來。\n\n真正的休息，不是等所有事情都完美無缺才開始，\n而是允許自己在週五的夜晚安心按下暫停鍵。\n\n今晚你準備幾點放下手機去睡覺呢？",
+    "created_at": "2026-11-27T22:42:08",
+    "metrics": {
+      "views": 14,
+      "likes": 0,
+      "replies": 1,
+      "reposts": 0,
+      "quotes": 0
+    },
+    "replies": [
+      {
+        "id": "18222107041355811",
+        "text": "把桌燈調暗，一週的忙碌就停在這裡吧。晚安，祝大家今晚睡個好覺。🌙",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-27T14:42:24+0000"
+      }
+    ],
+    "true_dialogue_replies": [],
+    "true_dialogue_count": 0,
+    "last_collected_at": "2026-11-28T22:34:30",
+    "evaluated": false,
+    "api_timestamp": "2026-11-27T14:41:57+0000"
+  },
+  {
+    "post_id": "18122789372002137",
+    "k_ids": [
+      "K-014"
+    ],
+    "is_control": false,
+    "hot_trend": false,
+    "content": "推開老木窗，午後帶著海鹽鹹味的微風吹進長廊。\n老宅的磨石子地板泛著淡淡的光澤，\n矮几上一只粗陶茶杯，熱水剛沖下去，茶煙在光影裡慢悠悠地打轉。\n\n中央山脈的稜線在暮色裡漸漸被勾勒成一層深黛色。\n沒有喇叭聲，只有遠處傳來兩聲狗吠與落葉刮過路面的聲響。\n\n你那邊現在天黑了嗎？",
+    "created_at": "2026-11-28T22:34:00",
+    "metrics": {
+      "views": 0,
+      "likes": 0,
+      "replies": 1,
+      "reposts": 0,
+      "quotes": 0
+    },
+    "replies": [
+      {
+        "id": "17917582944517504",
+        "text": "（輕輕遞上一只溫熱杯盞）深呼吸一口清涼空氣，給今天一個安靜的落幕。🍵✨",
+        "username": "hellotaitung",
+        "is_self": true,
+        "timestamp": "2026-11-28T14:34:08+0000"
+      }
+    ],
+    "true_dialogue_replies": [],
+    "true_dialogue_count": 0,
+    "last_collected_at": "2026-11-28T22:34:30",
+    "evaluated": false,
+    "api_timestamp": "2026-11-28T14:33:54+0000"
   }
 ]

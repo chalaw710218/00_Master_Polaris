@@ -1,6 +1,13 @@
 ---
 name: atom-shadow-circadian-guardian
-description: 🌌 極星生活管家·創辦人作息節律感知與深夜關懷原子 (Polaris Shadow Circadian & Health Guardian Atom v1.0)。由生活管家影 (Kage) 專屬主政。完全遵照創辦人（品碩）親定生理作息法旨（工作最晚到半夜 02:00）。具備智慧時鐘感知：00:30~01:30 專注心流溫暖伴隨（靜默遞水）、01:45~02:00 預告收工梳洗日結、超過 02:00 嚴格觸發健康安燈熔斷與就寢催促，守護品碩健康生命線。
+description: >-
+  🌌 極星生活管家·創辦人作息節律感知與深夜關懷原子 (Polaris Shadow Circadian & Health Guardian Atom v1.0)。由生活管家影 (Kage) 專屬主政。完全遵照創辦人（品碩）親定生理作息法旨（工作最晚到半夜 02:00）。具備智慧時鐘感知：00:30~01:30 專注心流溫暖伴隨（靜默遞水）、01:45~02:00 預告收工梳洗日結、超過 02:00 嚴格觸發健康安燈熔斷與就寢催促，守護品碩健康生命線。只由 shadow-soul-memory 呼叫，不單獨使用。
+metadata:
+  group: 長效心智
+  parent: shadow-soul-memory
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 🌌 極星創辦人作息節律感知與深夜關懷原子 (atom-shadow-circadian-guardian)

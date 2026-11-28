@@ -1,6 +1,13 @@
 ---
 name: atom-yuki-hyperlocal-artisan
-description: 台東微型實體生態守護與非標服務產品化原子 (Taitung Hyperlocal Ecosystem & Living Service Artisan Atom)。專門為執行長雪 (Yuki) 落實台東在地實體商業守護新律（大醫治未病紅外掃描、6分鐘到府救命、客流工具共享零成本槓桿、高齡尊嚴修容與口述傳家回憶錄、平戰結合社區儲能）。
+description: >-
+  台東微型實體生態守護與非標服務產品化原子 (Taitung Hyperlocal Ecosystem & Living Service Artisan Atom)。專門為執行長雪 (Yuki) 落實台東在地實體商業守護新律（大醫治未病紅外掃描、6分鐘到府救命、客流工具共享零成本槓桿、高齡尊嚴修容與口述傳家回憶錄、平戰結合社區儲能）。只由 bionic-learning-yuki 呼叫，不單獨使用。
+metadata:
+  group: 雪
+  parent: bionic-learning-yuki
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 🌸 atom-yuki-hyperlocal-artisan (台東微型實體生態守護與非標服務產品化原子)

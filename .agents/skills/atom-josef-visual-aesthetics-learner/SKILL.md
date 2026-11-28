@@ -1,6 +1,13 @@
 ---
 name: atom-josef-visual-aesthetics-learner
-description: 首席視覺長約瑟夫·前沿設計系統與人因光學自主學習原子 (Josef Visual Aesthetics & Ergonomics Learner Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門自主研習全球前沿設計系統（Design Tokens、Figma/Apple HIG 規範）、漢字排版微觀光學校準、常民色彩心理學與偏鄉高齡人因光學；沉澱視覺認知存摺，每滿 10 輪強制自我停機大審計，推動極星視覺美學自進化！
+description: >-
+  首席視覺長約瑟夫·前沿設計系統與人因光學自主學習原子 (Josef Visual Aesthetics & Ergonomics Learner Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門自主研習全球前沿設計系統（Design Tokens、Figma/Apple HIG 規範）、漢字排版微觀光學校準、常民色彩心理學與偏鄉高齡人因光學；沉澱視覺認知存摺，每滿 10 輪強制自我停機大審計，推動極星視覺美學自進化！只由 bionic-learning-josef 呼叫，不單獨使用。
+metadata:
+  group: 約瑟夫
+  parent: bionic-learning-josef
+  owner: 約瑟夫
+  status: draft
+  version: "1.0"
 ---
 
 # 🎨 首席視覺長約瑟夫·前沿設計系統與人因光學自主學習原子 (Josef Visual Aesthetics Protocol v1.0)

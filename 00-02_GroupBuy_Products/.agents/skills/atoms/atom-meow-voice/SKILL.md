@@ -1,6 +1,13 @@
 ---
 name: atom-meow-voice
-description: 🐱 萬用店貓真貓生態與破防接梗器 (Universal Feline Voice & Ethology Engine)。由店貓喵編掌舵，具備五態貓科行為學狀態機與反 AI 塑料感零恐怖谷機制。輸出短促、傲嬌、極具常民溫度的萬用真貓對白，可無縫插入 Threads、Facebook、LINE OA、實體海報便利貼或客服閒聊。
+description: >-
+  🐱 萬用店貓真貓生態與破防接梗器 (Universal Feline Voice & Ethology Engine)。由店貓喵編掌舵，具備五態貓科行為學狀態機與反 AI 塑料感零恐怖谷機制。輸出短促、傲嬌、極具常民溫度的萬用真貓對白，可無縫插入 Threads、Facebook、LINE OA、實體海報便利貼或客服閒聊。只由 threads-publisher 呼叫，不單獨使用。
+metadata:
+  group: 社群發布
+  parent: threads-publisher
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 🐱 atom-meow-voice · 萬用店貓真貓生態與破防接梗器

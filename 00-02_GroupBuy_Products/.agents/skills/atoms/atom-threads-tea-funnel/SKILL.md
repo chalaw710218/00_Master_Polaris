@@ -1,6 +1,13 @@
 ---
 name: atom-threads-tea-funnel
-description: 🍵 Threads 公域借光端茶與獲客引流原子微技能。由生活管家影與店貓喵編掌舵。專精嗅探 Threads 熱門公域大串（打工焦慮、加班厭世、流量焦慮），以「反差體溫」姿態在吵鬧中奉上熱茶或真貓解構，不說教、不促銷、不求回追，純粹以極高情商與常民煙火氣吸引疲憊讀者自發點擊頭貼回訪。
+description: >-
+  🍵 Threads 公域借光端茶與獲客引流原子微技能。由生活管家影與店貓喵編掌舵。專精嗅探 Threads 熱門公域大串（打工焦慮、加班厭世、流量焦慮），以「反差體溫」姿態在吵鬧中奉上熱茶或真貓解構，不說教、不促銷、不求回追，純粹以極高情商與常民煙火氣吸引疲憊讀者自發點擊頭貼回訪。只由 threads-autonomous-walker 呼叫，不單獨使用。
+metadata:
+  group: 自主漫遊
+  parent: threads-autonomous-walker
+  owner: 影
+  status: draft
+  version: "1.0"
 ---
 
 # 🍵 atom-threads-tea-funnel · Threads 公域借光端茶與獲客引流原子

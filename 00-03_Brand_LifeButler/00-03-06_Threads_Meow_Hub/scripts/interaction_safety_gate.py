@@ -34,6 +34,9 @@ DEFAULT_MAX_COMMENTS = 15
 DEFAULT_MAX_LIKES = 60
 DEFAULT_MIN_COMMENT_INTERVAL = 120  # 秒
 
+# 🛑 創辦人緊急熔斷門禁：立即全面停止自動留言，排程逛逛只按愛心、不留言 (直到第 5 項測試通過才能恢復)
+EMERGENCY_COMMENT_DISABLED = True
+
 
 def _get_today_str() -> str:
     return date.today().isoformat()
@@ -101,6 +104,9 @@ def can_comment(max_comments: int = None) -> tuple[bool, str]:
     檢查是否允許發送走心留言
     返回 (是否允許, 原因說明)
     """
+    if EMERGENCY_COMMENT_DISABLED:
+        return False, "🛑 [創辦人緊急熔斷生效] 依品碩指示全面停止自動留言，排程逛逛只按愛心、不留言 (直到第 5 項測試通過才能恢復)"
+
     state = load_safety_state()
     max_c = max_comments if max_comments is not None else state.get("max_comments", DEFAULT_MAX_COMMENTS)
     count = state.get("comments_count", 0)

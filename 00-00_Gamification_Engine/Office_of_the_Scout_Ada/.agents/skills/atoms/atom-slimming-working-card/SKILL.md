@@ -1,6 +1,13 @@
 ---
 name: atom-slimming-working-card
-description: 🧘‍♀️ 極星三層心智·天王存摺抽脂切片與表層工作卡編譯原子 (Polaris Cognitive Working Card Scaffolder Atom v1.0)。創辦人（品碩）親自賜名「瘦身」。由執行長雪 (Yuki) 率先試驗、CTO 林納斯 (Linus) 架構監製。專門將天王數十萬字肥大 Markdown 存摺進行結構化解構抽脂，提煉當季唯一真理 Top-10 核心公理，編譯輸出總 Token 數 <= 1,500 之 Surface_Working_Card.json，常駐大腦消除注意力稀釋。
+description: >-
+  🧘‍♀️ 極星三層心智·天王存摺抽脂切片與表層工作卡編譯原子 (Polaris Cognitive Working Card Scaffolder Atom v1.0)。創辦人（品碩）親自賜名「瘦身」。由執行長雪 (Yuki) 率先試驗、CTO 林納斯 (Linus) 架構監製。專門將天王數十萬字肥大 Markdown 存摺進行結構化解構抽脂，提煉當季唯一真理 Top-10 核心公理，編譯輸出總 Token 數 <= 1,500 之 Surface_Working_Card.json，常駐大腦消除注意力稀釋。只由 polaris-slimming 呼叫，不單獨使用。
+metadata:
+  group: 心智瘦身
+  parent: polaris-slimming
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 🧘‍♀️ 極星天王存摺抽脂切片與表層工作卡編譯原子 (atom-slimming-working-card)

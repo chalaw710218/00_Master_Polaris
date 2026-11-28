@@ -1,6 +1,13 @@
 ---
 name: atom-deming-pokayoke-joy
-description: 👑 戴明品質·神級不可做錯防呆機關與心流工作譜原子 (Polaris Deming Poka-Yoke & Joy-in-Work Atom v1.0)。由首席品質長戴明博士 (Dr. Deming) 靈魂主政、CTO 林納斯 (Linus) 架構協同。拒絕寫 10 頁死板文字 SOP！專門針對失誤點憑空發明巧奪天工、令人拍案叫絕的物理或數位防呆機關 (Poka-Yoke)，讓你想做錯都做不到；並以「四部和聲工作譜」調和內閣各聲部，找回工作自豪感與樂趣 (Joy Score >= 90)。
+description: >-
+  👑 戴明品質·神級不可做錯防呆機關與心流工作譜原子 (Polaris Deming Poka-Yoke & Joy-in-Work Atom v1.0)。由首席品質長戴明博士 (Dr. Deming) 靈魂主政、CTO 林納斯 (Linus) 架構協同。拒絕寫 10 頁死板文字 SOP！專門針對失誤點憑空發明巧奪天工、令人拍案叫絕的物理或數位防呆機關 (Poka-Yoke)，讓你想做錯都做不到；並以「四部和聲工作譜」調和內閣各聲部，找回工作自豪感與樂趣 (Joy Score >= 90)。只由 bionic-learning-deming 呼叫，不單獨使用。
+metadata:
+  group: 戴明
+  parent: bionic-learning-deming
+  owner: 戴明
+  status: draft
+  version: "1.0"
 ---
 
 # 👑 極星神級不可做錯防呆機關與心流工作譜原子 (atom-deming-pokayoke-joy)

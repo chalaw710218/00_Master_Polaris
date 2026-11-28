@@ -95,3 +95,9 @@ python ".agents/skills/threads-rss-sentinel/scripts/rss_sentinel.py" --reset-cac
 * **快照位置**：`data/sentinel_cache.json`（避免重覆打擾友店）
 * **最新產出**：`data/latest_findings.json`（結構化 JSON 供後續自動化串接）
 * **零封號風險**：採用公開 RSS 協定與靜態抓取，無須登入帳號密碼，絕不觸碰 Meta 私有封包防禦紅線。
+
+## 呼叫的原子技能
+
+- atom-threads-neighbor-crm：專精管理台東在地 185 家友店名冊與常客互動帳本 (`friend_interactions.json`)
+- atom-threads-rss-watcher：專精以零封號風險之公開協定，無感巡邏台東在地友店或指定 Threads 帳號
+- atom-threads-trio-crafter：專精針對在地友店貼文內容語意，同時生成「溫暖慢活影」、「幽默鄰里影」與「傲嬌吃貨喵編」3 組極高情商留言草稿，並輸出帶有 `reply_to_id=友店貼文ID` 的標準發送 payload，供一鍵登門回覆

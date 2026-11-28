@@ -75,3 +75,9 @@ threads-growth-auditor/
 ```
 
 金鑰僅讀取自 `.secrets.env`，**嚴禁**把 Token 寫入本技能任何檔案或提交至 GitHub。
+
+## 呼叫的原子技能
+
+- atom-growth-quality-gate：五維嚴格打分，低於 90 分或觸犯品牌紅線即一票否決
+- atom-threads-preflight-gate：專精在貼文發布前進行毫秒級本地質量防呆
+- atom-threads-telemetry-compass：專精發布後成效客觀遙測

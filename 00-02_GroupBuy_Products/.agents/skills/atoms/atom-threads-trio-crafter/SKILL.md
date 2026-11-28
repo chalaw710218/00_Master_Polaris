@@ -1,6 +1,13 @@
 ---
 name: atom-threads-trio-crafter
-description: 🎭 友店互動三風格走心擬稿工匠原子微技能。專精針對在地友店貼文內容語意，同時生成「溫暖慢活影」、「幽默鄰里影」與「傲嬌吃貨喵編」3 組極高情商留言草稿，並輸出帶有 `reply_to_id=友店貼文ID` 的標準發送 payload，供一鍵登門回覆。
+description: >-
+  🎭 友店互動三風格走心擬稿工匠原子微技能。專精針對在地友店貼文內容語意，同時生成「溫暖慢活影」、「幽默鄰里影」與「傲嬌吃貨喵編」3 組極高情商留言草稿，並輸出帶有 `reply_to_id=友店貼文ID` 的標準發送 payload，供一鍵登門回覆。只由 threads-rss-sentinel 呼叫，不單獨使用。
+metadata:
+  group: 友店巡邏
+  parent: threads-rss-sentinel
+  owner: 泰勒絲
+  status: draft
+  version: "1.0"
 ---
 
 # 🎭 atom-threads-trio-crafter · 友店互動三風格走心擬稿工匠

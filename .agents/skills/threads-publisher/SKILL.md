@@ -144,3 +144,13 @@ def publish_thread(text, image_url=None):
 1. **金鑰安全**：金鑰必須存放在 `.secrets.env`，嚴禁任何 Token 出現在公開檔案或提交至 GitHub。
 2. **文字排版**：每段文字換行留白，維持「短句、有呼吸感」的道地脆味。
 3. **無硬廣**：內文零購買連結，引流一律以俏皮口吻引導至個人簡介 (Bio) 傳送門。
+
+## 呼叫的原子技能
+
+- atom-meow-voice：萬用店貓真貓生態與破防接梗器 (Universal Feline Voice & Ethology Engine)
+- atom-threads-bi-protagonist：嚴格遵循生理週率（週一至週三灰虎斑喵編、週四至週日知性女性影）
+- atom-threads-engine：確定性 Meta Threads API 傳輸與長效通訊底座 (Deterministic Meta Threads Transmission Engine)
+- atom-threads-frontdoor：專精監控自帳最新貼文留言區，識別訪客意圖（讚美、提問、閒聊、辛勞），以極具溫度的雙主角人設秒回並贈送紅心，內建防重複回覆資料庫與戴明安燈質檢
+- atom-threads-post-dispatcher：專精 Meta Threads 官方 API 兩段式發布（純文字、帶圖貼文），支援 `reply_to_id` 精準掛載於他人貼文或特定留言下方
+- atom-threads-reply-bridge：專精在貼文發布後 1 分鐘內，由作者身分發表第一則公開款待留言
+- atom-threads-tree-watcher：專精遞歸解析 Meta Threads 官方 `/{media-id}/conversation` 留言樹，自動排除官方自帳發言、比對本地已回覆庫，精準萃取未讀待回覆訪客清單，提供上游決策模組使用

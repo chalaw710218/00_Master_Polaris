@@ -1,6 +1,13 @@
 ---
 name: atom-taylor-four-prism-copy
-description: 四面向高轉化行銷長文與文案矩陣原子 (Four-Prism Copywriting & Marketing Matrix Atom)。專門為行銷長泰勒絲 (Taylor) 貫徹創辦人親定「四大面向折射輸出鐵律」：將單一選品或業務硬事實，秒級折射為【專業知識】、【成長歷程】、【三觀哲學】、【選品宣告】四篇高轉化長文矩陣，一票否決廉價叫賣詞。
+description: >-
+  四面向高轉化行銷長文與文案矩陣原子 (Four-Prism Copywriting & Marketing Matrix Atom)。專門為行銷長泰勒絲 (Taylor) 貫徹創辦人親定「四大面向折射輸出鐵律」：將單一選品或業務硬事實，秒級折射為【專業知識】、【成長歷程】、【三觀哲學】、【選品宣告】四篇高轉化長文矩陣，一票否決廉價叫賣詞。只由 bionic-learning-taylor 呼叫，不單獨使用。
+metadata:
+  group: 泰勒絲
+  parent: bionic-learning-taylor
+  owner: 泰勒絲
+  status: draft
+  version: "1.0"
 ---
 
 # ✍️ atom-taylor-four-prism-copy (四面向高轉化行銷長文與文案矩陣原子)

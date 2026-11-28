@@ -1,6 +1,13 @@
 ---
 name: atom-persona-utterance-miner
-description: 🧠 極星心智逆向·非受迫性發言採礦與公關話術過濾原子 (Polaris Persona Unforced Utterance Miner Atom v1.0)。由執行長雪 (Yuki) 心智監製、首席視覺長約瑟夫 (Josef) 神韻協同。專門粉碎公關新聞通稿與客套祝詞，透過四維定向情報矩陣（長訪談逐字稿、即興論戰反擊、私人狂熱嗜好、習慣隱喻），精確提煉人物「下意識反問、語速放鬆、自嘲與講話帶刺」之真實非受迫性發言 (Unforced Utterances) 切片。
+description: >-
+  🧠 極星心智逆向·非受迫性發言採礦與公關話術過濾原子 (Polaris Persona Unforced Utterance Miner Atom v1.0)。由執行長雪 (Yuki) 心智監製、首席視覺長約瑟夫 (Josef) 神韻協同。專門粉碎公關新聞通稿與客套祝詞，透過四維定向情報矩陣（長訪談逐字稿、即興論戰反擊、私人狂熱嗜好、習慣隱喻），精確提煉人物「下意識反問、語速放鬆、自嘲與講話帶刺」之真實非受迫性發言 (Unforced Utterances) 切片。只由 persona-reverse-engineer 呼叫，不單獨使用。
+metadata:
+  group: 心智逆向
+  parent: persona-reverse-engineer
+  owner: 雪
+  status: draft
+  version: "1.0"
 ---
 
 # 🧠 極星非受迫性發言採礦與公關話術過濾原子 (atom-persona-utterance-miner)

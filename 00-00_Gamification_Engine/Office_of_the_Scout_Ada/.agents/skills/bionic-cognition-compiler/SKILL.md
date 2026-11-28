@@ -119,3 +119,8 @@ flowchart TD
    - 編譯產出的任何 SOP、社群選題或對外腳本，**經正則表達式硬性過濾，絕對禁止含有「極星」內部研發代號**。
 3. **戴明 90 分出廠閘門**：
    - 編譯產出物必須具備完整性與可執行性，未達到戴明安燈 90 分標準者強制打回重編。
+
+## 呼叫的原子技能
+
+- atom-cognition-artifact-compiler：專門接收經過 PRM 與 SPIN 去 AI 腔清洗之客觀事實與實戰信念，一鍵編譯輸出為：1. 現場不可做錯的《戴明神級防呆 SOP 檢核表》(compile-sop)、2. 扣緊在地痛點的《Threads/FB 爆款選題庫》(compile-topics)、3. 算盤 D1~D5 商業《5D 定價矩陣參數檔》(compile-pricing)
+- atom-cognition-vault-auditor：專門遞歸巡邏全域內閣辦公室之認知存摺，盤點客觀事實 (Facts)、深層信念 (Beliefs) 與前瞻好奇心 (Curiosities) 累積量，並透過 PRM 置信度打分與 SPIN 自對弈機制，徹底濾除「在當今瞬息萬變的世界中」、「總之」等空洞 AI 腔浮誇廢話，確保知識純度

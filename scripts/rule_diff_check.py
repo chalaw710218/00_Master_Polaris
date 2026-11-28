@@ -3,23 +3,27 @@
 """
 scripts/rule_diff_check.py
 ======================================================================
-極星技能重構「規則不遺失」審查工具 (Rule Diff & Zero-Loss Checker v2.1)
+極星技能重構「規則不遺失」審查工具 (Rule Diff & Zero-Loss Checker v2.2)
 ======================================================================
-專門驗證母體技能拆分至原子技能（atom-*）過程中，所有物理參數、
-工程數值、單位、比例、色票、閘門代碼與實質規則是否 100% 被保留（只能搬家，不可遺失）。
+專門驗證母體技能拆分至原子技能（atom-*）或特化版委託母版過程中，
+所有物理參數、工程數值、單位、比例、色票、閘門代碼與實質規則是否 100% 被保留。
 
-特性 (v2.1):
+特性 (v2.2):
 1. 【完整邊界比對】：精確鎖定前後邊界，防範偽匹配（例如「50%」絕不因提案中有「250%」而誤判通過）。
 2. 【4-gram 逐行語義比對】：
    - 提取原始檔案每一行（去除空白與標點後長度 >= 12 字者），切分成 4 字片段。
    - 計算在提案檔案中的覆蓋比例，比例 < 0.6 之行視為潛在遺失規則。
-3. 【嚴格白名單審批狀態機】：
+3. 【--master 母版繼承審查模式】：
+   - 當傳入 --master 時，逐行分類為三類：
+     類別 1：在新提案中找得到 (ratio >= 0.6) ➔ 保留
+     類別 2：提案中沒有，但在母版找得到 (ratio >= 0.6) ➔ 自動標為「已在母版」，不需要核准
+     類別 3：兩邊都沒有 ➔ 列出並按章節分組，標「待品碩核准」
+4. 【嚴格白名單審批狀態機】：
    - 標註「品碩核准刪除」：判定為合法刪除，通過。
    - 標註「待品碩核准」：列出為待審批項目，一律視為未通過 (Exit Code 1)。
    - 未在白名單中者：列為違規遺失，一律視為未通過 (Exit Code 1)。
-4. 【通用參數介面】：
-   python scripts/rule_diff_check.py --orig 原檔1 原檔2 ... --prop 提案1 提案2 ...
-   若未帶參數，預設檢查「做海報組」。
+5. 【通用參數介面】：
+   python scripts/rule_diff_check.py --orig 原檔1 ... --prop 提案1 ... [--master 母版路徑]
 """
 
 import sys
@@ -45,12 +49,12 @@ def extract_tokens(text: str) -> dict:
     """從文本中抽取所有規則、參數、代碼與數值"""
     norm = normalize_latex(text)
 
-    pcts = set(re.findall(r'\b\d+(?:\.\d+)?%', norm))
-    unit_pattern = r'\b\d+(?:\.\d+)?\s*(?:pt|mm|cm|gsm|px|DPI|dpi|deg|em)\b'
+    pcts = set(re.findall(r'(?<![0-9a-zA-Z.])\d+(?:\.\d+)?%', norm))
+    unit_pattern = r'(?<![0-9a-zA-Z.])\d+(?:\.\d+)?\s*(?:pt|mm|cm|gsm|px|DPI|dpi|deg|em)\b'
     units = set(re.findall(unit_pattern, norm, re.IGNORECASE))
-    zh_pattern = r'\d+(?:\.\d+)?\s*(?:公尺|公分|度|模組)'
+    zh_pattern = r'(?<![0-9a-zA-Z.])\d+(?:\.\d+)?\s*(?:公尺|公分|度|模組)'
     zh_units = set(re.findall(zh_pattern, norm))
-    ratios = set(re.findall(r'\b\d+(?:\.\d+)?:\d+(?:\.\d+)?\b', norm))
+    ratios = set(re.findall(r'(?<![0-9a-zA-Z.])\d+(?:\.\d+)?:\d+(?:\.\d+)?\b', norm))
     hex_codes = set(re.findall(r'#[0-9a-fA-F]{6}\b', norm))
     g_codes = set(re.findall(r'\bG-\d{2}\b', norm))
 
@@ -65,33 +69,22 @@ def extract_tokens(text: str) -> dict:
 
 
 def is_token_in_text_exact(token: str, target_norm: str) -> bool:
-    """
-    完整邊界精確匹配：
-    確保「50%」不會因為目標中有「250%」或「150%」而誤判匹配；
-    確保「4mm」不會因為有「24mm」而誤判匹配。
-    支援數字與單位間有或無空白 (例如 '300 DPI' 與 '300DPI')。
-    """
+    """完整邊界精確匹配"""
     clean_token = re.sub(r'\s+', '', token)
 
-    # 1. 色票代碼 (例如 #1A1D20, #F8F9FA)
     if token.startswith('#'):
         pattern = r'(?<![0-9a-zA-Z])' + re.escape(token) + r'(?![0-9a-zA-Z])'
-    # 2. 安燈閘門代碼 (例如 G-01, G-11)
     elif token.startswith('G-'):
         pattern = r'(?<![0-9a-zA-Z])' + re.escape(token) + r'(?![0-9a-zA-Z])'
-    # 3. 比例 (例如 1:1.18, 7:1, 4:5)
     elif ':' in token:
         pattern = r'(?<![0-9a-zA-Z])' + re.escape(token) + r'(?![0-9a-zA-Z])'
-    # 4. 數值加英文/百分比單位 (例如 50%, 300 DPI, 4mm, 12pt, 0.5em)
     elif re.match(r'^(\d+(?:\.\d+)?)\s*([a-zA-Z%]+)$', token):
         num, unit = re.match(r'^(\d+(?:\.\d+)?)\s*([a-zA-Z%]+)$', token).groups()
         suffix_boundary = r'(?![0-9a-zA-Z%])' if unit.endswith('%') else r'(?![0-9a-zA-Z])'
         pattern = r'(?<![0-9a-zA-Z.])' + re.escape(num) + r'\s*' + re.escape(unit) + suffix_boundary
-    # 5. 數值加中文單位 (例如 3 公尺, 4 模組, 45 度)
     elif re.match(r'^(\d+(?:\.\d+)?)\s*([\u4e00-\u9fff]+)$', token):
         num, unit = re.match(r'^(\d+(?:\.\d+)?)\s*([\u4e00-\u9fff]+)$', token).groups()
         pattern = r'(?<![0-9a-zA-Z.])' + re.escape(num) + r'\s*' + re.escape(unit) + r'(?![0-9a-zA-Z])'
-    # 6. 其他通用代碼
     else:
         pattern = r'(?<![0-9a-zA-Z])' + re.escape(clean_token) + r'(?![0-9a-zA-Z])'
 
@@ -99,17 +92,17 @@ def is_token_in_text_exact(token: str, target_norm: str) -> bool:
 
 
 def load_allowlist(allowlist_path: Path) -> list:
-    """
-    載入核准刪除白名單：
-    解析每一行及其狀態（'APPROVED': 品碩核准刪除, 'PENDING': 待品碩核准）
-    """
+    """載入核准刪除白名單"""
     if not allowlist_path.exists():
         return []
     entries = []
     lines = allowlist_path.read_text(encoding="utf-8").splitlines()
     for l in lines:
         l_str = l.strip()
-        if not l_str or l_str.startswith("#"):
+        if not l_str:
+            continue
+        # 只有純註解行（以 # 開頭且不含審批狀態標記者）才略過；Markdown 標題條目（如 ## 第二章）正常載入
+        if l_str.startswith("#") and "品碩核准刪除" not in l_str and "待品碩核准" not in l_str:
             continue
         if "品碩核准刪除" in l_str:
             entries.append({'raw': l_str, 'status': 'APPROVED'})
@@ -119,14 +112,13 @@ def load_allowlist(allowlist_path: Path) -> list:
 
 
 def is_secret_token_line(line: str) -> bool:
-    """判斷是否為敏感密鑰行（如 Meta Access Token, API Key 等）"""
+    """判斷是否為敏感密鑰行"""
     norm = line.strip()
     return bool(re.search(r"^\s*TOKEN\s*=\s*['\"][A-Za-z0-9_-]{30,}['\"]", norm))
 
 
 def match_line_against_allowlist(raw_line: str, allowlist_entries: list) -> tuple:
     """檢查某行是否命中白名單，回傳 (狀態, 條目內容)"""
-    # 支援敏感金鑰脫敏匹配
     if is_secret_token_line(raw_line):
         for entry in allowlist_entries:
             if "REDACTED" in entry['raw'] and "TOKEN" in entry['raw']:
@@ -142,15 +134,17 @@ def match_line_against_allowlist(raw_line: str, allowlist_entries: list) -> tupl
     return 'UNAUTHORIZED', None
 
 
-def check_rule_diff(orig_paths: list, prop_paths: list, allowlist_path: Path) -> tuple:
+def check_rule_diff(orig_paths: list, prop_paths: list, allowlist_path: Path, master_path: Path = None) -> tuple:
     """
     執行規則比對，回傳 (is_success, stats_dict)
     """
     print("=" * 75)
-    print("🔍 極星技能重構「規則不遺失」審查工具 (Rule Diff Checker v2.1)")
+    print("🔍 極星技能重構「規則不遺失」審查工具 (Rule Diff Checker v2.2)")
+    if master_path:
+        print(f"🏛️ 啟用母版比對模式 (Master: {master_path.name})")
     print("=" * 75)
 
-    # 零密鑰洩漏安全檢查 (Zero-Secret-Leak Gate)
+    # 零密鑰洩漏安全檢查
     secret_pattern = re.compile(r"EAA[0-9a-zA-Z]{30,}")
     for p in prop_paths:
         p_obj = Path(p)
@@ -181,6 +175,13 @@ def check_rule_diff(orig_paths: list, prop_paths: list, allowlist_path: Path) ->
     prop_norm = normalize_latex(prop_text_combined)
     prop_clean_all = clean_text_for_shingles(prop_text_combined)
 
+    master_norm = ""
+    master_clean_all = ""
+    if master_path and master_path.exists():
+        m_text = master_path.read_text(encoding="utf-8")
+        master_norm = normalize_latex(m_text)
+        master_clean_all = clean_text_for_shingles(m_text)
+
     allowlist_entries = load_allowlist(allowlist_path)
     print(f"📄 已載入白名單條目：{len(allowlist_entries)} 項")
 
@@ -193,11 +194,17 @@ def check_rule_diff(orig_paths: list, prop_paths: list, allowlist_path: Path) ->
     print(f"📋 原始技能抽取規則代碼總數：{all_orig_count} 項")
 
     missing_tokens_by_cat = {}
+    master_inherited_tokens = 0
     for cat, tokens in orig_tokens_by_cat.items():
         missing_in_cat = []
         for token in sorted(tokens):
-            if not is_token_in_text_exact(token, prop_norm):
-                missing_in_cat.append(token)
+            in_prop = is_token_in_text_exact(token, prop_norm)
+            in_master = master_norm and is_token_in_text_exact(token, master_norm)
+            if not in_prop:
+                if in_master:
+                    master_inherited_tokens += 1
+                else:
+                    missing_in_cat.append(token)
         if missing_in_cat:
             missing_tokens_by_cat[cat] = missing_in_cat
 
@@ -208,7 +215,7 @@ def check_rule_diff(orig_paths: list, prop_paths: list, allowlist_path: Path) ->
         print(f"  • {cat:<16}: {len(tokens) - len(missing)}/{len(tokens)} 通過 [{status}]")
 
     if missing_tokens_by_cat:
-        print("\n🚨【第一階段未通過：以下物理參數未在提案中完整保留】：")
+        print("\n🚨【第一階段未通過：以下物理參數未在提案或母版中保留】：")
         for cat, missing in missing_tokens_by_cat.items():
             print(f"  [{cat}]")
             for m in missing:
@@ -218,96 +225,137 @@ def check_rule_diff(orig_paths: list, prop_paths: list, allowlist_path: Path) ->
     print("\n----------------------------------------------------------------------")
     print("📝【第二階段：4-gram 逐行語義完整度比對 (閾值 0.6)】")
 
-    failing_lines = []
-    allowed_lines = []
-    pending_lines = []
+    retained_lines = []       # 類別 1: 在提案中保留
+    in_master_lines = []      # 類別 2: 已在母版中
+    pending_lines = []        # 類別 3: 待品碩核准 (兩邊都沒有)
+    approved_lines = []       # 白名單核准刪除
     total_evaluated_lines = 0
 
     for path_obj, content in orig_files_data:
         lines = content.splitlines()
+        current_chapter = "引言／未分區"
         for idx, line in enumerate(lines, 1):
+            line_str = line.strip()
+            # 章節標題追蹤
+            if line_str.startswith("#"):
+                current_chapter = line_str
+
             cl = clean_text_for_shingles(line)
             if len(cl) >= 12:
                 total_evaluated_lines += 1
                 shingles = [cl[i:i+4] for i in range(len(cl) - 3)]
-                matches = sum(1 for s in shingles if s in prop_clean_all)
-                ratio = matches / len(shingles) if shingles else 1.0
+                prop_matches = sum(1 for s in shingles if s in prop_clean_all)
+                prop_ratio = prop_matches / len(shingles) if shingles else 1.0
 
-                if ratio < 0.6:
-                    status, reason = match_line_against_allowlist(line, allowlist_entries)
-                    item_info = {
+                if prop_ratio >= 0.6:
+                    # 類別 1：在新提案中找得到
+                    retained_lines.append({
                         'file': path_obj.name,
                         'line_num': idx,
-                        'ratio': ratio,
-                        'text': line.strip(),
-                        'reason': reason
-                    }
-                    if status == 'APPROVED':
-                        allowed_lines.append(item_info)
-                    elif status == 'PENDING':
-                        pending_lines.append(item_info)
+                        'chapter': current_chapter,
+                        'ratio': prop_ratio,
+                        'text': line_str
+                    })
+                else:
+                    # 提案中沒有，檢查是否在母版中
+                    master_ratio = 0.0
+                    if master_clean_all:
+                        m_matches = sum(1 for s in shingles if s in master_clean_all)
+                        master_ratio = m_matches / len(shingles) if shingles else 1.0
+
+                    if master_clean_all and master_ratio >= 0.6:
+                        # 類別 2：在母版中找得到 (自動標為已在母版，不需要核准)
+                        in_master_lines.append({
+                            'file': path_obj.name,
+                            'line_num': idx,
+                            'chapter': current_chapter,
+                            'prop_ratio': prop_ratio,
+                            'master_ratio': master_ratio,
+                            'text': line_str
+                        })
                     else:
-                        failing_lines.append(item_info)
+                        # 兩邊都沒有，比對白名單
+                        status, reason = match_line_against_allowlist(line, allowlist_entries)
+                        item_info = {
+                            'file': path_obj.name,
+                            'line_num': idx,
+                            'chapter': current_chapter,
+                            'prop_ratio': prop_ratio,
+                            'master_ratio': master_ratio,
+                            'text': line_str,
+                            'reason': reason
+                        }
+                        if status == 'APPROVED':
+                            approved_lines.append(item_info)
+                        else:
+                            # 類別 3：待品碩核准
+                            pending_lines.append(item_info)
 
     print(f"📋 逐行審查評估行數 (長度>=12)：{total_evaluated_lines} 行")
-    print(f"  • 匹配率 >= 0.6 完全保留    : {total_evaluated_lines - len(failing_lines) - len(allowed_lines) - len(pending_lines)} 行 [✅ PASS]")
-    print(f"  • 匹配率 < 0.6 經品碩核准刪除: {len(allowed_lines)} 行 [✅ APPROVED]")
-    print(f"  • 匹配率 < 0.6 標註待品碩核准: {len(pending_lines)} 行 [⏳ PENDING]")
-    print(f"  • 匹配率 < 0.6 未經核准遺失  : {len(failing_lines)} 行 [{'❌ FAIL' if failing_lines else '✅ 0'}]")
+    print(f"  • 類別 1【提案保留】 (匹配率 >= 0.6)        : {len(retained_lines)} 行 [✅ PASS]")
+    if master_path:
+        print(f"  • 類別 2【已在母版】 (母版匹配率 >= 0.6)    : {len(in_master_lines)} 行 [✅ AUTO PASS]")
+    print(f"  • 白名單【核准刪除】 (品碩已簽准)          : {len(approved_lines)} 行 [✅ APPROVED]")
+    print(f"  • 類別 3【待品碩核准】 (兩邊皆無，待審批)  : {len(pending_lines)} 行 [{'⏳ PENDING' if pending_lines else '✅ 0'}]")
 
-    print("\n----------------------------------------------------------------------")
-    print("📋【所有匹配率低於 0.6 之行清單】：")
-    if not allowed_lines and not pending_lines and not failing_lines:
-        print("  (無任何低於 0.6 之行，100% 行文語義皆已保留)")
-    else:
-        for item in allowed_lines:
-            print(f"  [✅ 核准刪除] [{item['file']}:L{item['line_num']}] (比率 {item['ratio']:.2f}): {item['text']}")
+    # 按章節分組列出類別 3（待品碩核准）
+    if pending_lines:
+        print("\n----------------------------------------------------------------------")
+        print("⏳【類別 3：待品碩核准清單（兩邊皆無，按章節分組）】：")
+        grouped = {}
         for item in pending_lines:
-            print(f"  [⏳ 待品碩核准] [{item['file']}:L{item['line_num']}] (比率 {item['ratio']:.2f}): {item['text']}")
-            if item['reason']:
-                print(f"      ↳ 白名單待審項: {item['reason']}")
-        for item in failing_lines:
-            print(f"  [❌ 違規遺失] [{item['file']}:L{item['line_num']}] (比率 {item['ratio']:.2f}): {item['text']}")
+            ch = item['chapter']
+            if ch not in grouped:
+                grouped[ch] = []
+            grouped[ch].append(item)
+
+        for ch, items in grouped.items():
+            print(f"\n📂 章節：{ch} (共 {len(items)} 行)")
+            for it in items:
+                print(f"  • [{it['file']}:L{it['line_num']}] {it['text']}")
 
     # 3. 決策輸出
-    print("=" * 75)
-    success = token_pass and len(failing_lines) == 0 and len(pending_lines) == 0
+    print("\n" + "=" * 75)
+    success = token_pass and len(pending_lines) == 0
 
     stats = {
         'total_tokens': all_orig_count,
         'missing_tokens': len(missing_tokens_by_cat),
+        'master_inherited_tokens': master_inherited_tokens,
         'total_evaluated_lines': total_evaluated_lines,
-        'approved_lines': len(allowed_lines),
+        'retained_lines': len(retained_lines),
+        'in_master_lines': len(in_master_lines),
+        'approved_lines': len(approved_lines),
         'pending_lines': len(pending_lines),
-        'failing_lines': len(failing_lines),
+        'pending_items': pending_lines
     }
 
     if success:
         print("🎉【零遺失驗收通過 (Exit Code 0)】")
-        print(f"  1. 所有 {all_orig_count} 項物理數值、色票、比例與閘門代碼 100% 完整匹配！")
-        print(f"  2. 全文 {total_evaluated_lines} 條重要規則語義比對通過（{len(allowed_lines)} 條格式行經品碩核准刪除）！")
+        print(f"  1. 所有物理數值、色票、比例與閘門代碼 100% 完整匹配！")
+        print(f"  2. 全文規則皆已在提案或母版中完整保留！")
         print("=" * 75)
         return True, stats
     else:
-        print("❌【驗收未通過 (Exit Code 1)】")
+        print("⏳【審查未通過 / 待品碩核准 (Exit Code 1)】")
         if not token_pass:
             print("  - 第一階段有物理數值遺失。")
         if pending_lines:
             print(f"  - 第二階段有 {len(pending_lines)} 條標註「待品碩核准」，需創辦人親自審批後方可生效。")
-        if failing_lines:
-            print(f"  - 第二階段有 {len(failing_lines)} 條文字規則未經核准刪除，嚴禁出廠！")
         print("=" * 75)
         return False, stats
 
 
 def main():
-    parser = argparse.ArgumentParser(description="極星技能重構「規則不遺失」審查工具 (Rule Diff & Zero-Loss Checker v2.1)")
+    parser = argparse.ArgumentParser(description="極星技能重構「規則不遺失」審查工具 (Rule Diff & Zero-Loss Checker v2.2)")
     parser.add_argument("--orig", nargs="+", help="原始檔案清單")
     parser.add_argument("--prop", nargs="+", help="提案檔案清單")
+    parser.add_argument("--master", help="指向母版 SKILL.md 路徑 (用於仿生學習特化版比對)")
     parser.add_argument("--allowlist", default="scripts/rule_diff_allowlist.txt", help="核准刪除白名單路徑")
 
     args = parser.parse_args()
     allowlist_path = Path(args.allowlist)
+    master_path = Path(args.master) if args.master else None
 
     if args.orig and args.prop:
         orig_files = args.orig
@@ -325,7 +373,7 @@ def main():
             "_proposed/poster/atom-poster-grid-architect/SKILL.md",
         ]
 
-    success, _ = check_rule_diff(orig_files, prop_files, allowlist_path)
+    success, _ = check_rule_diff(orig_files, prop_files, allowlist_path, master_path)
     sys.exit(0 if success else 1)
 
 
