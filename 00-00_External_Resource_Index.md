@@ -108,6 +108,14 @@
     *   **Google Business Profile (GBP) API 存取權限申請案**：
         *   **正式審核案件 ID (Case ID)**：`8-2264000041757`（已於 2026-11-01 正式遞交 Basic Access 表單，官方審核週期約 7~10 工作天）。
         *   **前置申訴案件 ID**：`1-8524000041258`（由專員 Sriram 指引完成新專案分流）。
+    *   **GCP OAuth 同意畫面／應用程式品牌設定（2026-12-02 創辦人建檔）**：
+        *   **應用程式名稱**：`生活管家`
+        *   **使用者支援電子郵件**：`chalaw710218@gmail.com`
+        *   **應用程式標誌**：`IMG_4627.jpg`（「創始夥伴・寶桑物流代送中」虎斑貓叼魚 Logo）
+        *   **應用程式首頁**：`https://chalaw710218.github.io/lifebutler-gbp/`
+        *   **隱私權政策連結**：`https://chalaw710218.github.io/lifebutler-gbp/privacy.html`
+        *   **服務條款連結**：`https://chalaw710218.github.io/lifebutler-gbp/terms.html`
+        *   **已授權網域 1**：`chalaw710218.github.io`
     *   **說明**：透過 Google 官方服務帳號 (polaris-bot)，賦予全體內閣夥伴自由建立、讀取、修改與追加 Google 試算表與 Google 文件的完整自動化能力。
 *   [📊 寶桑物流生活商行 · 系統化管理 V2 原生 Google 試算表 (真實帳務底座)](https://docs.google.com/spreadsheets/d/1srOVCLlOIgS1QIOudMB7AmIiRCLXVREz-08jGiv7udA/edit)
     *   **說明**：【創辦人親定法定帳務中樞】寶桑物流生活商行之唯一正式真實帳務系統。涵蓋 10 張核心工作表：0-營運總部儀表板、1-訂單紀錄、2-客戶資料庫、3-品項單價表、4-進貨紀錄、5-每日對帳與理貨面板、6-現金流分析、7-每日結算紀錄、8-設備內裝、9-BOM物料轉換表。所有即時收支、金流核算、庫存進出與利潤分析皆以此表為最高真值。

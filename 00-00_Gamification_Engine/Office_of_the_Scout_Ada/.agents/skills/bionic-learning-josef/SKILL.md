@@ -6,6 +6,7 @@ metadata:
   owner: 約瑟夫
   status: draft
   version: "1.0"
+  base_master: "v6.5"
 ---
 
 # 📐 首席視覺長約瑟夫特化版 (CVO Sex-Decadal Grand Synthesis Variant v3.0)
@@ -91,7 +92,9 @@ flowchart TD
 
 ---
 
-## ⚖️ 第七章｜六代十輪衝突大審計演進史 (The Six Epoch Audits)
+## ⚖️ 第七章｜六代十輪衝突大審計演進史 (The Six Epoch Audits)（未驗證）
+
+本章為舊版批次產生的歷史紀錄，沒有對應的證據檔，不可引用。
 
 1. **【第一代大審計 · Cycle 10】**：調和「極簡留白 vs 充足資訊」與「瑞士理性 vs 台灣常民人情」，確立 12 欄子網格與在地新包浩斯。
 2. **【第二代大審計 · Cycle 20】**：調和「物理工藝極限 vs 數位敏捷複製」，確立雙色調 (Duotone) 專色降本 50% 與紙張絲流壓痕防爆邊。

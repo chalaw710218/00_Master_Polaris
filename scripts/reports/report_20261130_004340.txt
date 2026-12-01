@@ -1,0 +1,34 @@
+報告產生時間: 2026-11-30T00:43:40.005473+08:00
+============================================================
+[check] Exit Code: 0
+============================================================
+事實庫路徑: C:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\00-00_Gamification_Engine\Office_of_the_CIO_Falcon\01_Cognitive_Log\01_事實庫.md
+合格條目總數: 92 條（由程式計算）
+待簽章區條目數: 6 條（由程式計算）
+違規行總數: 0 行
+============================================================
+✅ 白名單、物理核驗與創辦人簽章全部驗證通過！
+Exit Code: 0
+------------------------------------------------------------
+[run_cases] Exit Code: 0
+=================================================================
+總案例數: 36 個 (包含 3 個人工審查案例)
+測試成功 (PASS): 33 個
+測試失敗 (FAIL): 0 個
+人工審查略過 (SKIP): 3 個
+通過率: 100.0%
+=================================================================
+❌ [SIGN_PRE_CHECK_FAIL] 簽章前驗證失敗（第 1 條「測試案例_待簽章區手貼假條目」不合規：摘句比對失敗：網頁中找不到這段摘句：「這是一條手動貼入待簽章區的假條目，快照中根本沒有這段文字」），整批拒絕簽章！
+------------------------------------------------------------
+[ledger 最後 6 行]
+{"round": 43, "sub_action": "correction", "topic": "更正第 43 輪：電業法§75快照原文入庫與自來水法§93第2項但書入庫", "started": "2026-11-28T00:28:29.410627+08:00", "ended": "2026-11-28T00:28:44.846582+08:00", "status": "completed", "add_ok": 2, "add_rejected": 0, "water_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0110055", "water_snapshot_file": "7c6b69c336b5.txt", "elec_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030011", "elec_snapshot_file": "a8a3ec83da55.txt", "water_scanned_count": 133, "elec_scanned_count": 100, "note": "更正第 43 輪：程式自快照 a8a3ec83da55.txt 取出電業法§75原文成功入待簽章區；自來水法§93第2項但書（免附公會證明單）獨立入待簽章區待簽"}
+{"round": 43, "sub_action": "correction", "topic": "更正第 43 輪：現行電業法§59第2項用戶用電設備由承裝業承裝入庫", "started": "2026-11-28T23:18:16.015877+08:00", "ended": "2026-11-28T23:18:16.475410+08:00", "status": "completed", "add_ok": 1, "add_rejected": 0, "elec_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0030011", "elec_snapshot_file": "a8a3ec83da55.txt", "note": "更正第 43 輪：從快照 a8a3ec83da55.txt 掃描含電器承裝業與用戶用電設備之條號，列出第 59 條各項，核對後將第 59 條第 2 項（用戶用電設備工程應交由電器承裝業承裝）成功寫入待簽章區。"}
+{"round": 41, "sub_action": "correction", "topic": "更正第 41 輪：戶籍法與施行細則全文動態條號掃描及申辦要件查核", "started": "2026-11-28T23:18:53.579223+08:00", "ended": "2026-11-28T23:18:55.886930+08:00", "status": "completed", "add_ok": 0, "add_rejected": 0, "detail_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030007", "detail_snapshot_file": "54f725d255af.txt", "detail_scanned_count": 36, "household_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030006", "household_snapshot_file": "8e2fe390a1f2.txt", "household_scanned_count": 83, "portal_pages": {"現戶全戶紙本戶籍謄本申請": "無法取得", "現戶部分紙本戶籍謄本申請": "無法取得", "線上填寫委託書或同意書": "無法取得"}, "note": "依程式動態掃描：戶籍法施行細則全案共掃描 36 條（範圍第 1 至 36 條，命中條號：相關段落）；戶籍法本文共掃描 83 條（範圍第 1 至 83 條，命中條號：相關段落、相關段落、相關段落、相關段落、相關段落、相關段落、相關段落、相關段落），兩法規皆僅原則規定得以書面委託，未見代領戶籍謄本之法定強制格式或未依格式之行政罰則條文。戶政司「現戶全戶紙本戶籍謄本申請」與「現戶部分紙本戶籍謄本申請」兩頁快照無申辦要件內容（頁面為動態載入或僅有選單），無法確認戶政事務所對委託書的要求；「線上填寫委託書或同意書」頁面已取得實質要件，確認委託人與受託人須為在臺現有戶籍國人且須臨櫃核對身分。"}
+{"round": 41, "sub_action": "correction", "topic": "更正第 41 輪：戶籍法與施行細則全文動態條號掃描及申辦要件查核", "started": "2026-11-28T23:20:00.797875+08:00", "ended": "2026-11-28T23:20:02.806048+08:00", "status": "completed", "add_ok": 0, "add_rejected": 0, "detail_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030007", "detail_snapshot_file": "54f725d255af.txt", "detail_scanned_count": 37, "household_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0030006", "household_snapshot_file": "8e2fe390a1f2.txt", "household_scanned_count": 90, "portal_pages": {"現戶全戶紙本戶籍謄本申請": "無法取得", "現戶部分紙本戶籍謄本申請": "無法取得", "線上填寫委託書或同意書": "已取得"}, "note": "依程式動態掃描：戶籍法施行細則全案共掃描 37 條（範圍第 1 至 36 條，命中條號：第14條）；戶籍法本文共掃描 90 條（範圍第 1 至 83 條，命中條號：第11條、第26條、第47條、第60條、第63條、第65條、第65-1條、第66-1條），兩法規皆僅原則規定得以書面委託，未見代領戶籍謄本之法定強制格式或未依格式之行政罰則條文。兩頁快照無申辦要件內容（頁面為動態載入或僅有選單），無法確認戶政事務所對委託書的要求；「線上填寫委託書或同意書」頁面已取得實質要件，確認委託人與受託人須為在臺現有戶籍國人且須臨櫃核對身分。"}
+{"round": 44, "topic": "生活管家跑腿代買與藥品法規界限（處方藥/指示藥/甲乙類成藥/維他命C）查核", "started": "2026-11-30T00:09:55.063308+08:00", "ended": "2026-11-30T00:10:29.610232+08:00", "status": "completed", "add_ok": 4, "add_rejected": 0, "pharma_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030001", "pharma_snapshot_file": "10235c93e91b.txt", "prep_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030021", "prep_snapshot_file": "865beede9ff8.txt", "note": "抓取藥事法與成藥及固有成方製劑管理辦法全文；藥事法§8第2項、§50第1項，以及成藥管理辦法§2、§16共4條條文已成功寫入待簽章區待創辦人品碩簽章入庫；明確區分處方藥、指示藥、甲類成藥、乙類成藥及食品級維他命C之代買適法性邊界。"}
+{"round": 44, "sub_action": "correction", "topic": "更正第 44 輪：修補 LawAll 條號切分門禁並重新自快照切出 5 條藥事法規入待簽章區", "started": "2026-11-30T00:40:15.335450+08:00", "ended": "2026-11-30T00:40:59.669601+08:00", "status": "completed", "add_ok": 5, "add_rejected": 0, "prep_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030021", "prep_snapshot_file": "865beede9ff8.txt", "pharma_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030001", "pharma_snapshot_file": "10235c93e91b.txt", "note": "更正第 44 輪：修補 bionic_knowledge_gate.py LawAll 全文頁條號切分漏洞並新增 case_035/036；退回誤植之 3 條並由程式直接從快照 865beede9ff8.txt 與 10235c93e91b.txt 切出成藥辦法§12、藥事法§8第2項、§50第1項、§65、§91第1項重新入待簽章區（成藥及固有成方製劑管理辦法 第12條: OK；藥事法 第8條第2項: OK；藥事法 第50條第1項: OK；藥事法 第65條: OK；藥事法 第91條第1項: OK）。"}
+------------------------------------------------------------
+[今日新建快照 2026-11-30]
+10235c93e91b.txt | 00:09:57 | 71043 bytes
+865beede9ff8.txt | 00:09:58 | 18513 bytes
+今日新建快照數: 2（由程式計算）

@@ -17,6 +17,7 @@ import os
 import sys
 import re
 import argparse
+import subprocess
 import zipfile
 import xml.etree.ElementTree as ET
 from decimal import Decimal
@@ -24,6 +25,7 @@ from pathlib import Path
 from datetime import datetime
 
 AUDIT_LOG_DIR = Path(r"c:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\00-00_Gamification_Engine\Office_of_the_CQO_Deming\04_Audit_Certificates")
+FORENSIC_CLI_PATH = Path(__file__).resolve().parents[3] / "00-13_Cyber_Forensics_and_Investigation" / "scripts" / "polaris_forensic_cli.py"
 
 class SelfReviewProhibitedError(Exception):
     """當試圖審查自己寫的文件時拋出"""
@@ -144,6 +146,7 @@ class ThreeGatesAuditor:
             "gate2": {"name": "重算關 (Recalculation Gate)", "passed": True, "details": []},
             "gate3": {"name": "禁語關 (Forbidden Words Gate)", "passed": True, "details": []},
             "gate4": {"name": "防區 A 5D 報價風控關 (Zone A Pricing Gate)", "passed": True, "details": []},
+            "gate5": {"name": "卷宗關 (Dossier Forensic Gate)", "passed": True, "details": []},
             "final_verdict": "UNKNOWN",
             "reasons": []
         }
@@ -555,18 +558,97 @@ class ThreeGatesAuditor:
         self.records["gate4"]["details"] = details
         return passed
 
+    def is_dossier(self) -> bool:
+        """判斷受審文件是否為公開資料盡職調查卷宗"""
+        if self.filename.startswith("DOSSIER_"):
+            return True
+        if self.doc.lines:
+            first_line = self.doc.lines[0][1].lstrip("\ufeff").strip()
+            if first_line == "# 公開資料盡職調查卷宗":
+                return True
+        return False
+
+    def run_gate5_dossier(self) -> bool:
+        """
+        第五道關：卷宗關（公開資料盡職調查卷宗專用）
+        呼叫 polaris_forensic_cli.py --check-dossier <檔案>，逾時 60 秒。
+        exit 0 通過；其他結果一律退件，並將 check-dossier 原文輸出寫進審查紀錄單。
+        """
+        details = []
+        passed = True
+        cmd = [sys.executable, str(FORENSIC_CLI_PATH), "--check-dossier", str(self.filepath)]
+        try:
+            proc = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=60,
+            )
+            raw_output = (proc.stdout or "") + ("\n" + proc.stderr if proc.stderr else "")
+            out_lines = [ln.rstrip() for ln in raw_output.splitlines() if ln.strip()]
+
+            if proc.returncode == 0:
+                if out_lines:
+                    details.extend(out_lines)
+                else:
+                    details.append("卷宗零腦補門禁檢查通過 (Exit Code 0)。")
+            else:
+                passed = False
+                if out_lines:
+                    details.extend(out_lines)
+                    fail_reason_text = "；".join(ln.strip() for ln in out_lines)
+                    self.records["reasons"].append(f"卷宗關退回（Exit {proc.returncode}）：{fail_reason_text}")
+                else:
+                    msg = f"polaris_forensic_cli.py --check-dossier 失敗（Exit Code {proc.returncode}，無輸出）"
+                    details.append(f"❌ {msg}")
+                    self.records["reasons"].append(f"卷宗關退回：{msg}")
+        except subprocess.TimeoutExpired:
+            passed = False
+            msg = "polaris_forensic_cli.py --check-dossier 執行逾時（超過 60 秒）"
+            details.append(f"❌ {msg}")
+            self.records["reasons"].append(f"卷宗關退回：{msg}")
+        except Exception as e:
+            passed = False
+            msg = f"polaris_forensic_cli.py --check-dossier 執行異常：{e}"
+            details.append(f"❌ {msg}")
+            self.records["reasons"].append(f"卷宗關退回：{msg}")
+
+        if not passed:
+            self.records["gate5"]["passed"] = False
+        self.records["gate5"]["details"] = details
+        return passed
+
     def audit_all(self) -> str:
         self.check_self_review()
 
-        g1_ok = self.run_gate1_provenance()
-        g2_ok = self.run_gate2_recalculation()
-        g3_ok = self.run_gate3_forbidden_words()
-        g4_ok = self.run_gate4_pricing_zone_a()
+        if self.is_dossier():
+            for gk in ("gate1", "gate2", "gate4"):
+                self.records[gk]["passed"] = None
+                self.records[gk]["status_label"] = "不適用（卷宗）"
+                self.records[gk]["details"] = ["不適用（卷宗）"]
 
-        if g1_ok and g2_ok and g3_ok and g4_ok:
-            self.records["final_verdict"] = "PASSED (審查通過)"
+            g5_ok = self.run_gate5_dossier()
+            g3_ok = self.run_gate3_forbidden_words()
+
+            if g5_ok and g3_ok:
+                self.records["final_verdict"] = "PASSED (審查通過)"
+            else:
+                self.records["final_verdict"] = "REJECTED (審查退回)"
         else:
-            self.records["final_verdict"] = "REJECTED (審查退回)"
+            g1_ok = self.run_gate1_provenance()
+            g2_ok = self.run_gate2_recalculation()
+            g3_ok = self.run_gate3_forbidden_words()
+            g4_ok = self.run_gate4_pricing_zone_a()
+            self.records["gate5"]["passed"] = None
+            self.records["gate5"]["status_label"] = "不適用（非卷宗）"
+            self.records["gate5"]["details"] = ["【免檢】非公開資料盡職調查卷宗，略過卷宗關審查。"]
+
+            if g1_ok and g2_ok and g3_ok and g4_ok:
+                self.records["final_verdict"] = "PASSED (審查通過)"
+            else:
+                self.records["final_verdict"] = "REJECTED (審查退回)"
 
         record_path = self._generate_certificate()
         return self.records["final_verdict"], record_path
@@ -576,6 +658,11 @@ class ThreeGatesAuditor:
         timestamp_str = datetime.now().strftime("%Y%m%d_%H%M%S")
         filename = f"Audit_Record_{timestamp_str}_{self.filepath.stem}.md"
         record_path = AUDIT_LOG_DIR / filename
+
+        def _status_text(gate_rec: dict) -> str:
+            if gate_rec.get("status_label"):
+                return gate_rec["status_label"]
+            return "通過" if gate_rec["passed"] else "退回"
 
         md_content = f"""# 📋 戴明品質審查紀錄單 (Quality Audit Certificate)
 
@@ -593,39 +680,51 @@ class ThreeGatesAuditor:
             for r in self.records["reasons"]:
                 md_content += f"- ❌ {r}\n"
         else:
-            md_content += "- ✅ 全數三道把關檢驗通過，無退件事由。\n"
+            md_content += "- ✅ 全數適用把關檢驗通過，無退件事由。\n"
 
         md_content += f"""
 ---
 
-## 🔍 三道把關程式審查明細
+## 🔍 各道把關程式審查明細
 
-### 1. {self.records['gate1']['name']} —— 【{'通過' if self.records['gate1']['passed'] else '退回'}】
+### 1. {self.records['gate1']['name']} —— 【{_status_text(self.records['gate1'])}】
 """
         for d in self.records['gate1']['details']:
             md_content += f"- {d}\n"
 
         md_content += f"""
-### 2. {self.records['gate2']['name']} —— 【{'通過' if self.records['gate2']['passed'] else '退回'}】
+### 2. {self.records['gate2']['name']} —— 【{_status_text(self.records['gate2'])}】
 """
         for d in self.records['gate2']['details']:
             md_content += f"- {d}\n"
 
         md_content += f"""
-### 3. {self.records['gate3']['name']} —— 【{'通過' if self.records['gate3']['passed'] else '退回'}】
+### 3. {self.records['gate3']['name']} —— 【{_status_text(self.records['gate3'])}】
 """
         for d in self.records['gate3']['details']:
             md_content += f"- {d}\n"
 
         md_content += f"""
+### 4. {self.records['gate4']['name']} —— 【{_status_text(self.records['gate4'])}】
+"""
+        for d in self.records['gate4']['details']:
+            md_content += f"- {d}\n"
+
+        md_content += f"""
+### 5. {self.records['gate5']['name']} —— 【{_status_text(self.records['gate5'])}】
+"""
+        for d in self.records['gate5']['details']:
+            md_content += f"- {d}\n"
+
+        md_content += f"""
 ---
-*本紀錄由戴明三道審查把關程式 (three_gates_auditor.py) 自動產生，具備確定性客觀效力。*
+*本紀錄由戴明品質審查把關程式 (three_gates_auditor.py) 自動產生，具備確定性客觀效力。*
 """
         record_path.write_text(md_content, encoding="utf-8")
         return record_path
 
 def main():
-    parser = argparse.ArgumentParser(description="戴明通用三道審查把關程式")
+    parser = argparse.ArgumentParser(description="戴明通用審查把關程式")
     parser.add_argument("file", help="受審文件路徑")
     args = parser.parse_args()
 
@@ -638,9 +737,12 @@ def main():
     print(f"   紀錄存檔：{record_path}")
     print(f"=======================================================\n")
 
-    for gate_key in ["gate1", "gate2", "gate3"]:
+    for gate_key in ["gate1", "gate2", "gate3", "gate4", "gate5"]:
         g = auditor.records[gate_key]
-        status = "PASSED" if g["passed"] else "REJECTED"
+        if g.get("status_label"):
+            status = f"N/A - {g['status_label']}"
+        else:
+            status = "PASSED" if g["passed"] else "REJECTED"
         print(f"[{status}] {g['name']}:")
         for d in g["details"]:
             print(f"  {d}")

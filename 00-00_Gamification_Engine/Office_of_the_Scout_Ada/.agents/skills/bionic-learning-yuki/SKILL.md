@@ -4,8 +4,9 @@ description: 執行長雪仿生學習特化版。自主研習戰略導航、多�
 metadata:
   parent: bionic-learning-system
   owner: 雪
-  status: draft
+  status: active
   version: "1.0"
+  base_master: "v6.5"
 ---
 
 # ❄️ 執行長雪特化版 (CEO Strategic Navigation Variant v6.5)

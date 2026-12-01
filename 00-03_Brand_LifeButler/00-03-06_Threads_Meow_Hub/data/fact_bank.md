@@ -70,12 +70,6 @@
   - **證據網址**：https://www.w3.org/WAI/fundamentals/accessibility-intro/
   - **原文摘句**：Web accessibility means that websites, tools, and technologies are designed and developed so that people with disabilities can use them.
 
-12. **第 05 輪｜聯合國 SDG 11 包容性與永續人居目標**：
-  - **核心事實**：可持續發展目標核心宗旨在於使城市與人類聚落具備包容性、安全性、韌性與永續性。
-  - **出處**：https://sdgs.un.org/goals/goal11
-  - **證據網址**：https://sdgs.un.org/goals/goal11
-  - **原文摘句**：Make cities and human settlements inclusive, safe, resilient and sustainable
-
 13. **第 06 輪｜史丹佛哲學百科信任作為合作核心基石**：
   - **核心事實**：史丹佛哲學百科指出，當承諾具備關鍵作用時，信任使得合作成為可能，而不僅僅是讓合作變得更容易。
   - **出處**：https://plato.stanford.edu/entries/trust/
@@ -339,3 +333,9 @@
   - **出處**：https://en.wikipedia.org/wiki/Active_listening
   - **證據網址**：https://en.wikipedia.org/wiki/Active_listening
   - **原文摘句**：The proper use of active listening results in getting people to open up, avoiding misunderstandings, resolving conflict, and building trust.
+
+57. **第 05 輪｜聯合國永續發展目標第 11 項：包容安全韌性永續的城市與人居**：
+  - **核心事實**：可持續發展目標核心宗旨在於使城市與人類聚落具備包容性、安全性、韌性與永續性。
+  - **出處**：https://metadata.un.org/sdg/11
+  - **證據網址**：https://metadata.un.org/sdg/11
+  - **原文摘句**：Make cities and human settlements inclusive, safe, resilient and sustainable

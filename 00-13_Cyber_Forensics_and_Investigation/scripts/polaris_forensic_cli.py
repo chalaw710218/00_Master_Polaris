@@ -2,157 +2,102 @@
 # -*- coding: utf-8 -*-
 """
 ================================================================================
-🦅 ✕ 🛠️ Polaris Forensic & Cyber Reconnaissance CLI (極星黑色穿透調查套件)
+Polaris Forensic Public-Record CLI (極星公開資料盡職調查套件 v3.0)
 ================================================================================
 業務定義: 首席黑色調查官 渡鴉 (Raven)
 工程架構: 技術工程長 林納斯 (Linus Torvalds)
 最高授權: 極星創辦人 陳品碩 (Pinshuo)
-版本: v2.0 (Full-Spectrum Deep-Water Forensic Edition · 全域深水區黑色穿透旗艦版)
-規範: RFC #001 三態熔斷 / 60秒超時防禦 / UTF-8 強制編碼 / Exit Code 0 / 神經離合器三階呈報
+版本: v3.0 (Public-Record Due Diligence Edition)
+status: draft
+規範: 遵守 bionic-learning-raven 第六章十條 / UTF-8 強制編碼 / 零腦補門禁
 ================================================================================
 """
 
-import sys
+import argparse
+import json
 import os
 import re
-import json
-import argparse
-import subprocess
+import ssl
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
 from datetime import datetime
-from typing import Dict, List, Optional, Tuple, Any
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
 
-# 確保 Windows PowerShell 下標準輸出與錯誤輸出為 UTF-8
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
 
+GCIS_COMPANY_API_BASE = (
+    "https://data.gcis.nat.gov.tw/od/data/api/"
+    "5F64D864-61CB-4D0D-8AD9-492047CC1EA6"
+)
+
+
 class LinusDeterministicValidator:
-    """林納斯確定性身分與代碼校驗器 (Zero-Hallucination Ground-Truth)"""
+    """確定性格式校驗器（僅保留統編校驗）"""
 
     @staticmethod
     def validate_taiwan_tax_id(tax_id: str) -> bool:
         """
-        台灣統一編號 (8碼) 加權模數校驗算法
-        加權數: [1, 2, 1, 2, 1, 2, 4, 1]
+        台灣營利事業統一編號（8 碼）檢查碼邏輯（112 年 4 月 1 日起適用新制）。
+        規則查證來源（財政部財政資訊中心《營利事業統一編號檢查碼邏輯修正說明》）：
+        https://www.fia.gov.tw/singlehtml/3?cntId=c4d9cff38c8642ef8872774ee9987283 （查詢日期 2026-11-30）
+        - 權數固定為 [1, 2, 1, 2, 1, 2, 4, 1]
+        - 各碼乘以權數後，將乘積十位數與個位數相加並加總得 Z
+        - 新制判定條件：Z 可被 5 整除（向下相容舊制可被 10 整除）
+        - 特例：第 7 碼為 7 時（7*4=28 -> 2+8=10），拆解值可取 0 或 1，
+          故 Z % 5 == 0 或 (Z + 1) % 5 == 0 皆屬有效。
         """
         if not re.match(r"^\d{8}$", tax_id):
             return False
         weights = [1, 2, 1, 2, 1, 2, 4, 1]
         digits = [int(c) for c in tax_id]
-        
-        sums = []
-        for d, w in zip(digits, weights):
-            prod = d * w
-            sums.append((prod // 10) + (prod % 10))
-            
-        total = sum(sums)
-        if total % 10 == 0:
+        total = sum((d * w) // 10 + (d * w) % 10 for d, w in zip(digits, weights))
+        if total % 5 == 0:
             return True
-        # 若第七位數是 7，可有另一種餘數特例
-        if digits[6] == 7 and (total + 1) % 10 == 0:
+        if digits[6] == 7 and (total + 1) % 5 == 0:
             return True
         return False
 
-    @staticmethod
-    def validate_taiwan_national_id(id_str: str) -> bool:
-        """
-        台灣身分證字號 (1碼英文 + 9碼數字) 校驗算法
-        """
-        if not re.match(r"^[A-Z][12]\d{8}$", id_str):
-            return False
-        letter_map = {
-            'A': 10, 'B': 11, 'C': 12, 'D': 13, 'E': 14, 'F': 15, 'G': 16, 'H': 17,
-            'I': 34, 'J': 18, 'K': 19, 'L': 20, 'M': 21, 'N': 22, 'O': 35, 'P': 23,
-            'Q': 24, 'R': 25, 'S': 26, 'T': 27, 'U': 28, 'V': 29, 'W': 32, 'X': 30,
-            'Y': 31, 'Z': 33
-        }
-        first_num = letter_map[id_str[0]]
-        digits = [first_num // 10, first_num % 10] + [int(c) for c in id_str[1:]]
-        weights = [1, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1]
-        check_sum = sum(d * w for d, w in zip(digits, weights))
-        return check_sum % 10 == 0
-
-
-class RavenPinyinDetector:
-    """渡鴉漢語拼音漏洞偵測器 (Chinese Pinyin Heuristic Mask Stripper)"""
-
-    PINYIN_SYLLABLES = {
-        "teng", "jing", "xue", "nai", "chen", "huang", "lin", "li", "zhang", "wang",
-        "liu", "yang", "zhao", "wu", "zhou", "xu", "sun", "ma", "zhu", "hu", "guo",
-        "he", "gao", "luo", "zheng", "liang", "xie", "song", "tang", "xu", "han",
-        "feng", "deng", "cao", "peng", "zeng", "xiao", "tian", "dong", "yuan", "pan",
-        "yu", "jiang", "cai", "yu", "du", "su", "ye", "cheng", "lv", "wei", "shi",
-        "bai", "fan", "jin", "long", "hao", "wen", "ming", "hua", "jun", "xin", "yi"
-    }
-
-    @classmethod
-    def analyze_handle(cls, handle: str) -> Dict[str, Any]:
-        """
-        分析帳號 Handle 是否含有漢語拼音特徵（戳破假洋人、假日本人偽裝）
-        """
-        cleaned = re.sub(r"[^a-zA-Z]", "", handle).lower()
-        if not cleaned:
-            return {"is_pinyin_suspect": False, "score": 0.0, "matched_syllables": []}
-
-        matched = []
-        remainder = cleaned
-        for syl in sorted(cls.PINYIN_SYLLABLES, key=len, reverse=True):
-            if syl in remainder:
-                matched.append(syl)
-                remainder = remainder.replace(syl, "")
-
-        matched_len = sum(len(s) for s in matched)
-        total_len = len(cleaned)
-        ratio = matched_len / total_len if total_len > 0 else 0
-
-        is_suspect = ratio >= 0.5 or len(matched) >= 2
-        return {
-            "handle": handle,
-            "cleaned": cleaned,
-            "matched_syllables": matched,
-            "coverage_ratio": round(ratio, 2),
-            "is_pinyin_suspect": is_suspect,
-            "verdict": "⚠️ 高度疑似華人拼音偽裝" if is_suspect else "純外文/正常英文縮寫"
-        }
-
 
 class RavenJudicialParser:
-    """司法院裁判書案號與案由解析器 (Judicial Case Lexer)"""
+    """司法院裁判書案號解析器（民國轉西元）"""
 
     CASE_TYPE_MAP = {
-        "司票": ("本票裁定", "極高金融信用風險 (跳票/拖欠貸款)"),
-        "司促": ("支付命令", "高債務違約風險 (民間借貸/卡債)"),
-        "重訴": ("重大民事訴訟", "高度商業合約糾紛 (標的通常超過500萬)"),
-        "訴": ("一般訴訟", "常態民事或刑事第一審訴訟"),
-        "簡": ("簡易判決", "案情明確之輕微案件或快速審決"),
-        "金訴": ("金融犯罪訴訟", "重大洗錢、銀行法、證交法案件"),
-        "矚訴": ("重大矚目案件", "社會矚目貪污、黑金組織或特許弊案"),
-        "選訴": ("選罷法訴訟", "賄選、當選無效、幽靈人口案件")
+        "司票": ("本票裁定", "票據裁定案件"),
+        "司促": ("支付命令", "督促程序債務案件"),
+        "重訴": ("重大民事訴訟", "重大民事第一審訴訟"),
+        "訴": ("一般訴訟", "一般民事或刑事第一審訴訟"),
+        "簡": ("簡易判決", "簡易程序裁判"),
+        "金訴": ("金融犯罪訴訟", "金融法規相關刑事訴訟"),
+        "矚訴": ("重大矚目案件", "社會矚目案件"),
+        "選訴": ("選罷法訴訟", "選舉罷免法相關訴訟"),
     }
 
     @classmethod
     def parse_case_number(cls, raw_case_str: str) -> Dict[str, Any]:
-        """
-        解析臺灣法院案號字別 (例如 '112年度司票字第1026號')
-        """
-        pattern = r"(?:臺灣)?(\S+?地方法院)?\s*(\d{2,3})\s*年度\s*([a-zA-Z\u4e00-\u9fa5]+?)\s*字第\s*(\d+)\s*號"
+        """解析台灣法院案號字別（例如虛構測試資料 '臺灣台北地方法院 113年度司促字第99999號'）"""
+        pattern = (
+            r"(?:臺灣)?(\S+?地方法院)?\s*(\d{2,3})\s*年度\s*"
+            r"([a-zA-Z\u4e00-\u9fa5]+?)\s*字第\s*(\d+)\s*號"
+        )
         match = re.search(pattern, raw_case_str)
         if not match:
             return {
                 "raw": raw_case_str,
                 "valid": False,
-                "error": "無法識別之台灣裁判書案號格式"
+                "error": "無法識別之台灣裁判書案號格式",
             }
-
         court = match.group(1) or "未知地方法院"
         year = int(match.group(2))
         case_type = match.group(3)
         case_num = match.group(4)
-
         type_desc, risk_eval = cls.CASE_TYPE_MAP.get(case_type, ("一般裁判", "常態性法律程序"))
-
         return {
             "raw": raw_case_str,
             "valid": True,
@@ -163,348 +108,421 @@ class RavenJudicialParser:
             "case_type_name": type_desc,
             "case_number": case_num,
             "risk_assessment": risk_eval,
-            "normalized_case_number": f"{year}年度{case_type}字第{case_num}號"
+            "normalized_case_number": f"{year}年度{case_type}字第{case_num}號",
         }
 
 
-class RavenDeepWaterAnalyzer:
-    """渡鴉深水區法醫分析器 (Deep-Water Asymmetry & Spouse Firewall Engine)"""
+def query_company_opendata(tax_id: str, timeout: int = 15) -> Tuple[bool, str]:
+    """
+    查詢經濟部商工登記官方 OpenData API（逾時 15 秒，失敗重試 1 次）。
+    成功回傳 (True, A 級 Markdown 表格列)；失敗回傳 (False, 缺口訊息)。
+    """
+    if not LinusDeterministicValidator.validate_taiwan_tax_id(tax_id):
+        return False, f"統編校驗失敗：{tax_id} 不符合財政部現行統編檢查碼規則"
 
-    @staticmethod
-    def calculate_asymmetry_index(public_influence_years: int, declared_net_worth: float) -> Dict[str, Any]:
-        """
-        資產不對稱指數 (Asymmetry Index) 計算:
-        公職年資長、影響力巨大，但申報淨值趨近於零或微額負債，自動判定深水區蓄水池等級。
-        """
-        # 門檻值: 年資每多1年，正常預期淨資產至少應有 50 萬
-        expected_min_worth = max(500000.0, public_influence_years * 500000.0)
-        
-        ratio = declared_net_worth / expected_min_worth if expected_min_worth > 0 else 1.0
-        
-        if ratio < 0.2 and public_influence_years >= 4:
-            level = "CRITICAL_ASYMMETRY (極高不對稱 · 99% 存在地下關係人蓄水池)"
-            is_warning = True
-        elif ratio < 0.5:
-            level = "MODERATE_ASYMMETRY (中度不對稱 · 需清查非公開代墊金流)"
-            is_warning = True
-        else:
-            level = "SYMMETRIC (資產與身分權勢基本相稱)"
-            is_warning = False
+    query_str = urllib.parse.urlencode(
+        {"$format": "json", "$filter": f"Business_Accounting_NO eq {tax_id}"}
+    )
+    api_url = f"{GCIS_COMPANY_API_BASE}?{query_str}"
+    today = datetime.now().strftime("%Y-%m-%d")
 
-        return {
-            "public_influence_years": public_influence_years,
-            "declared_net_worth": declared_net_worth,
-            "expected_min_worth": expected_min_worth,
-            "asymmetry_ratio": round(ratio, 3),
-            "threat_level": level,
-            "is_warning": is_warning
-        }
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    req = urllib.request.Request(
+        api_url,
+        headers={
+            "User-Agent": "PolarisForensicCLI/3.0",
+            "Accept": "application/json",
+        },
+    )
 
-    @staticmethod
-    def evaluate_spouse_firewall(spouse_declared_wealth: float, spouse_has_companies: bool, target_is_politician: bool) -> Dict[str, Any]:
-        """
-        配偶防火牆判定器 (Spouse Firewall Detector):
-        若政治人物之法定配偶名下完全無公司、無標案、申報財產極低，
-        則觸發「非配偶親密關係人 (女助理/地下女友/司機人頭)」深度排查指針。
-        """
-        if target_is_politician and spouse_declared_wealth < 500000.0 and not spouse_has_companies:
-            firewall_triggered = True
-            diagnosis = "🚨 命中【配偶防火牆】典型特徵：正宮極致純白，利益必由非配偶親密關係人承接！"
-        else:
-            firewall_triggered = False
-            diagnosis = "未觸發配偶防火牆特徵或屬常態公務家庭。"
+    last_err = ""
+    raw_body = ""
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+                raw_body = resp.read().decode("utf-8", errors="replace")
+                last_err = ""
+                break
+        except Exception as e:
+            last_err = f"{type(e).__name__}: {e}"
 
-        return {
-            "spouse_declared_wealth": spouse_declared_wealth,
-            "spouse_has_companies": spouse_has_companies,
-            "firewall_triggered": firewall_triggered,
-            "diagnosis": diagnosis
-        }
+    if last_err:
+        return False, f"缺口：商工 API 查無／連線失敗（{last_err}）"
+
+    try:
+        data = json.loads(raw_body)
+    except Exception as e:
+        return False, f"缺口：商工 API 查無／連線失敗（JSON 解析失敗: {e}）"
+
+    if not isinstance(data, list) or len(data) == 0:
+        return False, f"缺口：商工 API 查無／連線失敗（統編 {tax_id} 查無登記紀錄）"
+
+    row = data[0]
+    name = row.get("Company_Name", "查無")
+    ban = row.get("Business_Accounting_NO", tax_id)
+    rep = row.get("Responsible_Name", "查無")
+    cap = row.get("Capital_Stock_Amount", "查無")
+    addr = row.get("Company_Location", "查無")
+    status = row.get("Company_Status_Desc", "查無")
+
+    md_row = (
+        f"| A 級 | {name} | {ban} | {rep} | {cap} | {addr} | {status} | {api_url} | {today} |"
+    )
+    return True, md_row
 
 
-class PolarisDossierBuilder:
-    """極星全景穿透式因果卷宗生成器 v2.0 (Three-Tier Neural Reporting Engine)"""
+def generate_playbook_dossier_template(
+    target_name: str, target_type: str, threat_tier: int
+) -> str:
+    """輸出與 Taiwan_Public_Records_Playbook.md 第三節一致之卷宗範本"""
+    today = datetime.now().strftime("%Y-%m-%d")
+    type_map = {"person": "個人", "company": "公司", "org": "法人"}
+    t_label = type_map.get(target_type, target_type)
+    return f"""# 公開資料盡職調查卷宗
 
-    @classmethod
-    def generate_dossier_markdown(
-        cls,
-        target_name: str,
-        target_type: str,
-        threat_tier: int,
-        judicial_records: List[Dict[str, Any]],
-        social_footprints: List[Dict[str, Any]],
-        pinyin_analysis: Optional[Dict[str, Any]] = None,
-        deep_water_analysis: Optional[Dict[str, Any]] = None,
-        timeline_events: Optional[List[Dict[str, str]]] = None,
-        core_motive: str = "評估商業信用與實質背景真實性",
-        top_risk_summary: str = "查無重大公法案號，仍需留意非公開往來"
-    ) -> str:
-        date_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        case_id = f"DOSSIER-{datetime.now().strftime('%Y%m%d')}-{target_name}-AUTO"
+- **調查標的**：{target_name}
+- **標的類型**：{t_label}
+- **威脅分流**：Tier {threat_tier}
+- **查詢日期**：{today}
+- **同一性確認結果**：未成立（疑似同名）
 
-        tier_labels = {
-            1: "Tier 1 (核心高危 · 涉資/核心決策)",
-            2: "Tier 2 (一般往來 · 常態合作審計)",
-            3: "Tier 3 (社交防火牆 · 邊界防禦)"
-        }
+---
 
-        md = []
-        md.append("# 【機密鑑識卷宗 · STRICTLY CONFIDENTIAL】")
-        md.append(f"## 案號：{case_id}")
-        md.append(f"### 調查標的：{target_name}（類型：{target_type} ｜ 威脅分流：Tier {threat_tier}）")
-        md.append(f"- **主辦調查官**：渡鴉 (Raven)（業務情報定義 v4.0）")
-        md.append(f"- **架構監製**：林納斯 (Linus)（確定性工程驗證 v2.0）")
-        md.append(f"- **最高呈報對象**：創辦人 陳品碩（品碩）")
-        md.append(f"- **生成時間**：{date_str} (UTC+8)")
-        md.append(f"- **安全級別**：極星最高機密（受 .gitignore 永久物理屏蔽，嚴禁外流）")
-        md.append("\n---\n")
+## 一、 30 秒決策摘要
+- **證據等級總覽**：A 級 0 筆 ｜ B 級 0 筆 ｜ C 級 0 筆
+- **核心缺口摘要**：尚未填入實查紀錄
+- **防禦與處置建議**：完成公開資料五步查核後更新
 
-        # 第一層：30秒極速決策層 (Executive Decision Summary)
-        md.append("## ⚡ 第一層｜30秒極速決策層 (Executive Summary)")
-        md.append(f"> 🎯 **核心威脅評級**：`{tier_labels.get(threat_tier, '未知')}`  ")
-        md.append(f"> 🚨 **法醫穿透定性**：{top_risk_summary}  ")
-        md.append(f"> 🛡️ **創辦人一票否決建言**：保持法定社交禮儀，阻絕私人金流過水與未公開代墊款。")
-        md.append("\n---\n")
+---
 
-        # 第二層：全域因果脈絡拓撲圖譜 (Mermaid Topology & Motive)
-        md.append("## 🏛️ 第二層｜全域因果脈絡拓撲圖譜 (High-Correlation Topology)")
-        md.append(f"* **底層動機診斷**：{core_motive}")
-        
-        md.append("\n```mermaid\ngraph TD")
-        md.append(f'    TargetNode["🎯 標的: {target_name}\\n(類型: {target_type} / Tier {threat_tier})"]')
-        md.append(f'    AuditAction["🔍 渡鴉三維立體穿透\\n(法定明網 ⇋ 私域社交 ⇋ 地下實體)"]')
-        md.append(f'    BossDecision["👑 創辦人陳品碩\\n(掌握全貌 / 定海神針獨立裁決)"]')
-        md.append('    TargetNode --> AuditAction')
-        md.append('    AuditAction ==> BossDecision')
-        md.append("```\n")
+## 二、 A／B／C 分級證據表（事實與推論分欄）
 
-        if deep_water_analysis:
-            md.append("### 🌊 深水區法醫專項診斷 (Deep-Water Analysis)")
-            asym = deep_water_analysis.get("asymmetry")
-            if asym and asym.get("is_warning"):
-                md.append(f"- **資產不對稱預警**：申報淨值僅 {asym.get('declared_net_worth')} 元，相對於 {asym.get('public_influence_years')} 年公職權勢嚴重不對稱！")
-            firewall = deep_water_analysis.get("firewall")
-            if firewall and firewall.get("firewall_triggered"):
-                md.append(f"- **配偶防火牆預警**：{firewall.get('diagnosis')}")
+### 【A 級｜已查證事實（法定公開文件）】
+| 項目 | 具體內容（含案號／統編／期別） | 來源名稱 | 來源網址 | 查詢日期 |
+| :--- | :--- | :--- | :--- | :--- |
 
-        if pinyin_analysis and pinyin_analysis.get("is_pinyin_suspect"):
-            md.append(f"\n* **核心破綻診斷**：帳號 `{pinyin_analysis.get('handle')}` 經語義演算法檢出華語拼音音節 `{pinyin_analysis.get('matched_syllables')}`（覆蓋率 {pinyin_analysis.get('coverage_ratio')}），打破外籍偽裝面具。")
+### 【B 級｜具名新聞報導（僅供佐證，非已查證事實）】
+| 媒體與記者 | 報導日期 | 報導摘要 | 來源網址 | 查詢日期 |
+| :--- | :--- | :--- | :--- | :--- |
 
-        md.append("\n---\n")
+### 【C 級｜待查假設與推論（與事實嚴格分欄）】
+| 假設／待查事項 | 觸發依據（對應哪筆 A/B 紀錄） | 尚缺何種法定公開文件 |
+| :--- | :--- | :--- |
 
-        # 第三層：微觀全景硬證據庫 (折疊式設計，保護心流)
-        md.append("## 🔍 第三層｜微觀全景硬證據庫 (Micro Ground-Truth Chain · 折疊式硬憑證)")
-        md.append("<details><summary>👉 點擊展開：查看百分之百客觀司法案號、商業登記與完整時空時間軸 (供品碩親自檢驗)</summary>\n")
-        
-        # 1. 司法裁判明細
-        md.append("### 1. 司法裁判與票據執行案號全景")
-        if judicial_records:
-            md.append("| 裁判年份 | 承辦法院 | 完整案號 | 案由性質 | 風險定性評級 | 裁定金額/標的 |")
-            md.append("| :--- | :--- | :--- | :--- | :--- | :--- |")
-            for rec in judicial_records:
-                md.append(f"| {rec.get('year', '-')} | {rec.get('court', '-')} | {rec.get('case_no', '-')} | {rec.get('type', '-')} | {rec.get('risk', '-')} | {rec.get('amount', '待強制執行查估')} |")
-        else:
-            md.append("*目前資料庫查無一審以上高風險裁判案號。*")
+---
 
-        # 2. 數位足跡與社群碰撞
-        md.append("\n### 2. 數位足跡與跨域社群碰撞紀錄")
-        if social_footprints:
-            md.append("| 平台名稱 | 帳號 Handle | 註冊時戳/狀態 | 語義破綻/關聯依據 | 連結/來源 |")
-            md.append("| :--- | :--- | :--- | :--- | :--- |")
-            for soc in social_footprints:
-                md.append(f"| {soc.get('platform', '-')} | `{soc.get('handle', '-')}` | {soc.get('timestamp', '-')} | {soc.get('notes', '-')} | {soc.get('url', '-')} |")
-        else:
-            md.append("*未發現公開外洩社交帳號或無公開足跡。*")
+## 三、 缺口清單（必填）
+- 缺口：尚未執行公開資料查詢（查詢日期：{today}）
+"""
 
-        # 3. 因果時間軸重構
-        md.append("\n### 3. 因果時空演進時間軸 (Timeline Reconstruction)")
-        if timeline_events:
-            md.append("| 精確日期 (年月日) | 關鍵事件節點 | 微觀事實與推導依據 |")
-            md.append("| :--- | :--- | :--- |")
-            for evt in timeline_events:
-                md.append(f"| {evt.get('date')} | **{evt.get('title')}** | {evt.get('desc')} |")
-        else:
-            md.append("*時間軸節點不足，等待增量資料。*")
 
-        md.append("\n</details>\n")
+def _extract_section(text: str, start_pattern: str, end_pattern: str) -> str:
+    m_start = re.search(start_pattern, text, re.MULTILINE)
+    if not m_start:
+        return ""
+    rest = text[m_start.end():]
+    m_end = re.search(end_pattern, rest, re.MULTILINE)
+    return rest[: m_end.start()] if m_end else rest
 
-        # 呈報建言
-        md.append("\n---\n")
-        md.append("## 👑 第四層｜呈報創辦人品碩之防禦決策建言")
-        md.append("1. **金流鐵壁阻絕**：嚴禁任何私下借貸、代墊款、帳戶過水，全數推由公司標準會計流程審核。")
-        md.append("2. **知情威壓儲備**：已將上述客觀法院案號與時序整理成法定證據包，品碩需要時可隨時調用。")
-        md.append("3. **看透不說破**：維持社交體面，不主動激化矛盾，將風險隔絕在極星水庫之外。")
-        md.append("\n---\n*本卷宗已完成本地物理隔離封存。*")
 
-        return "\n".join(md)
+def _parse_md_table_rows(section_text: str) -> List[List[str]]:
+    rows: List[List[str]] = []
+    for raw_line in section_text.splitlines():
+        line = raw_line.strip()
+        if not (line.startswith("|") and line.endswith("|")):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if all(re.match(r"^:?-{2,}:?$", c) for c in cells if c):
+            continue
+        # 略過表頭列
+        if cells and cells[0] in ("項目", "媒體與記者", "假設／待查事項"):
+            continue
+        # 略過完全空白列
+        if all(c == "" for c in cells):
+            continue
+        rows.append(cells)
+    return rows
+
+
+def check_dossier_text(text: str) -> Tuple[bool, List[str]]:
+    """
+    零腦補門禁（6 項檢查）：
+    1. 必須有 A 級、B 級、C 級、缺口清單 四個區塊。
+    2. A 級每一列都要有 http 開頭的來源網址和 YYYY-MM-DD 格式的查詢日期。
+    3. B 級每一列都要有 http 開頭的來源網址和 YYYY-MM-DD 格式的查詢日期。
+    4. 「同一性確認結果」要寫出至少 2 個吻合欄位，否則必須寫「疑似同名」。
+    5. 摘要中的 A／B／C 筆數，要和表格實際列數一致。
+    6. 缺口清單不可以空白；若無缺口須寫「缺口：無（已逐項查核）」。
+    """
+    errors: List[str] = []
+
+    # 1. 四個區塊檢查
+    sec_a = _extract_section(text, r"^###\s*.*A\s*級.*$", r"^###\s|^##\s")
+    sec_b = _extract_section(text, r"^###\s*.*B\s*級.*$", r"^###\s|^##\s")
+    sec_c = _extract_section(text, r"^###\s*.*C\s*級.*$", r"^###\s|^##\s")
+    sec_gap = _extract_section(text, r"^##\s*.*缺口清單.*$", r"^##\s")
+
+    has_a = bool(re.search(r"^###\s*.*A\s*級", text, re.MULTILINE))
+    has_b = bool(re.search(r"^###\s*.*B\s*級", text, re.MULTILINE))
+    has_c = bool(re.search(r"^###\s*.*C\s*級", text, re.MULTILINE))
+    has_gap = bool(re.search(r"^##\s*.*缺口清單", text, re.MULTILINE))
+    if not (has_a and has_b and has_c and has_gap):
+        missing = [
+            name
+            for name, ok in [("A 級", has_a), ("B 級", has_b), ("C 級", has_c), ("缺口清單", has_gap)]
+            if not ok
+        ]
+        errors.append(f"[項目 1 不通過] 缺少必填區塊：{', '.join(missing)}")
+
+    # 2. A 級每列網址與日期檢查
+    rows_a = _parse_md_table_rows(sec_a)
+    for idx, cells in enumerate(rows_a, 1):
+        row_joined = " | ".join(cells)
+        has_url = bool(re.search(r"https?://\S+", row_joined))
+        has_date = bool(re.search(r"\b\d{4}-\d{2}-\d{2}\b", row_joined))
+        if not has_url or not has_date:
+            errors.append(
+                f"[項目 2 不通過] A 級第 {idx} 列缺少 http 來源網址或 YYYY-MM-DD 查詢日期"
+            )
+
+    # 3. B 級每列網址與日期檢查
+    rows_b = _parse_md_table_rows(sec_b)
+    for idx, cells in enumerate(rows_b, 1):
+        row_joined = " | ".join(cells)
+        has_url = bool(re.search(r"https?://\S+", row_joined))
+        has_date = bool(re.search(r"\b\d{4}-\d{2}-\d{2}\b", row_joined))
+        if not has_url or not has_date:
+            errors.append(
+                f"[項目 3 不通過] B 級第 {idx} 列缺少 http 來源網址或 YYYY-MM-DD 查詢日期"
+            )
+
+    rows_c = _parse_md_table_rows(sec_c)
+
+    # 4. 同一性確認結果檢查（接受：已成立含至少2吻合欄位 / 疑似同名 / 查無標的）
+    m_id = re.search(r"同一性確認結果[：:\*]*\s*(.+)", text)
+    if not m_id:
+        errors.append("[項目 4 不通過] 缺少「同一性確認結果」欄位")
+    else:
+        val = m_id.group(1).strip()
+        if "疑似同名" not in val and "查無標的" not in val:
+            m_fields = re.search(r"吻合欄位[：:]\s*([^）\)]+)", val)
+            fields = []
+            if m_fields:
+                raw_f = m_fields.group(1)
+                fields = [
+                    x.strip()
+                    for x in re.split(r"[、,，/＋+]", raw_f)
+                    if x.strip() and not re.match(r"^[＿_]+$", x.strip())
+                ]
+            if len(fields) < 2:
+                errors.append(
+                    "[項目 4 不通過] 「同一性確認結果」須為「已成立（至少 2 個吻合欄位）」、「疑似同名」或「查無標的」"
+                )
+
+    # 5. 摘要筆數與實際列數一致性檢查
+    m_sum = re.search(
+        r"A\s*級\s*(\d+)\s*筆\s*[｜|]\s*B\s*級\s*(\d+)\s*筆\s*[｜|]\s*C\s*級\s*(\d+)\s*筆",
+        text,
+    )
+    if not m_sum:
+        errors.append("[項目 5 不通過] 摘要缺少「A 級 X 筆 ｜ B 級 Y 筆 ｜ C 級 Z 筆」格式")
+    else:
+        sa, sb, sc = int(m_sum.group(1)), int(m_sum.group(2)), int(m_sum.group(3))
+        if (sa, sb, sc) != (len(rows_a), len(rows_b), len(rows_c)):
+            errors.append(
+                f"[項目 5 不通過] 摘要筆數 (A={sa}, B={sb}, C={sc}) 與表格實際列數 "
+                f"(A={len(rows_a)}, B={len(rows_b)}, C={len(rows_c)}) 不一致"
+            )
+
+    # 6. 缺口清單不可空白檢查
+    gap_items = [
+        ln.strip()
+        for ln in sec_gap.splitlines()
+        if ln.strip().startswith("-") and "缺口：" in ln and not re.search(r"缺口：[＿_\s]*查無", ln)
+    ]
+    if not gap_items:
+        errors.append(
+            "[項目 6 不通過] 缺口清單為空白或未填寫實際缺口（無缺口請寫「缺口：無（已逐項查核）」）"
+        )
+
+    return len(errors) == 0, errors
 
 
 def run_self_test() -> int:
-    """林納斯 DOD 確定性單元測試套件 v2.0"""
+    """離線確定性單元測試（不需要連網，共 8 項）"""
     print("=" * 60)
-    print("🛠️ 正在執行林納斯工程驗收與確定性單元測試 v2.0 (Linus DOD Test Suite)...")
+    print("執行 polaris_forensic_cli.py v3.0 離線單元測試（8 項）...")
     print("=" * 60)
 
-    # 1. 測試統一編號驗證 (以台積電 22099131 為例)
-    assert LinusDeterministicValidator.validate_taiwan_tax_id("22099131") is True, "統編驗證失敗"
-    assert LinusDeterministicValidator.validate_taiwan_tax_id("12345678") is False, "無效統編誤判"
-    print("  [PASS] 台灣統一編號 (Tax ID) 加權模數算法驗證通過")
+    # 1. 統編校驗：03795904 通過，03795905 失敗，新制 04595252 通過
+    assert LinusDeterministicValidator.validate_taiwan_tax_id("03795904") is True, "03795904 應通過"
+    assert LinusDeterministicValidator.validate_taiwan_tax_id("03795905") is False, "03795905 應失敗"
+    assert LinusDeterministicValidator.validate_taiwan_tax_id("04595252") is True, "新制 04595252 應通過"
+    print("  [PASS] 1. 統編校驗：03795904 通過、03795905 失敗、新制 04595252 通過")
 
-    # 2. 測試身分證字號驗證
-    assert LinusDeterministicValidator.validate_taiwan_national_id("A123456789") is True, "身分證驗證失敗"
-    assert LinusDeterministicValidator.validate_taiwan_national_id("A123456788") is False, "無效身分證誤判"
-    print("  [PASS] 台灣身分證字號 (National ID) 算法驗證通過")
+    # 2. 案號解析一例（虛構測試資料）
+    res_case = RavenJudicialParser.parse_case_number("臺灣台北地方法院 113年度司促字第99999號")  # 虛構測試資料
+    assert res_case["valid"] is True and res_case["ad_year"] == 2024 and res_case["case_type"] == "司促"
+    print(f"  [PASS] 2. 案號解析（虛構測試資料）：{res_case['normalized_case_number']} -> 西元 {res_case['ad_year']} 年 ({res_case['case_type_name']})")
 
-    # 3. 測試漢語拼音漏洞偵測 (以藤井雪奈 tengjingxuenai1 為例)
-    res_pinyin = RavenPinyinDetector.analyze_handle("tengjingxuenai1")
-    assert res_pinyin["is_pinyin_suspect"] is True, "藤井雪奈拼音漏抓"
-    assert "teng" in res_pinyin["matched_syllables"], "音節匹配遺漏"
-    print(f"  [PASS] 渡鴉拼音撕裂器 (Pinyin Stripper) 驗證通過: {res_pinyin['verdict']}")
+    # 3. 合格範例卷宗 -> check-dossier 通過
+    valid_dossier = """# 公開資料盡職調查卷宗
+- **調查標的**：台灣電力股份有限公司
+- **同一性確認結果**：已成立（吻合欄位：統一編號、登記地址）
+## 一、 30 秒決策摘要
+- **證據等級總覽**：A 級 1 筆 ｜ B 級 1 筆 ｜ C 級 0 筆
+## 二、 A／B／C 分級證據表
+### 【A 級｜已查證事實（法定公開文件）】
+| 項目 | 具體內容（含案號／統編／期別） | 來源名稱 | 來源網址 | 查詢日期 |
+| :--- | :--- | :--- | :--- | :--- |
+| 商工登記 | 統編 03795904 台灣電力股份有限公司 | 經濟部 API | https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6 | 2026-11-30 |
+### 【B 級｜具名新聞報導（僅供佐證，非已查證事實）】
+| 媒體與記者 | 報導日期 | 報導摘要 | 來源網址 | 查詢日期 |
+| :--- | :--- | :--- | :--- | :--- |
+| 中央社 | 2026-11-30 | 測試新聞摘要 | https://www.cna.com.tw/ | 2026-11-30 |
+### 【C 級｜待查假設與推論（與事實嚴格分欄）】
+| 假設／待查事項 | 觸發依據（對應哪筆 A/B 紀錄） | 尚缺何種法定公開文件 |
+| :--- | :--- | :--- |
+## 三、 缺口清單（必填）
+- 缺口：政府電子採購網本輪未實測（查詢日期：2026-11-30）
+"""
+    ok_valid, errs_valid = check_dossier_text(valid_dossier)
+    assert ok_valid is True, f"合格卷宗不應失敗: {errs_valid}"
+    print("  [PASS] 3. 合格範例卷宗 -> check-dossier 通過")
 
-    # 4. 測試司法裁判案號解析 (以 112年度司票字第1026號 為例)
-    res_case = RavenJudicialParser.parse_case_number("臺灣高雄地方法院 112年度司票字第1026號")
-    assert res_case["valid"] is True, "案號解析失敗"
-    assert res_case["case_type"] == "司票", "案由字別解析錯誤"
-    assert res_case["ad_year"] == 2023, "民國轉西元計算錯誤"
-    print(f"  [PASS] 司法裁判案號解析器驗證通過: {res_case['normalized_case_number']} -> {res_case['risk_assessment']}")
-
-    # 5. 測試深水區資產不對稱與配偶防火牆分析器
-    res_asym = RavenDeepWaterAnalyzer.calculate_asymmetry_index(public_influence_years=8, declared_net_worth=416152.0)
-    assert res_asym["is_warning"] is True, "資產不對稱漏警報"
-    print(f"  [PASS] 資產不對稱指數驗證通過: {res_asym['threat_level']}")
-
-    res_firewall = RavenDeepWaterAnalyzer.evaluate_spouse_firewall(spouse_declared_wealth=416152.0, spouse_has_companies=False, target_is_politician=True)
-    assert res_firewall["firewall_triggered"] is True, "配偶防火牆判定失敗"
-    print(f"  [PASS] 配偶防火牆判定器驗證通過: {res_firewall['diagnosis']}")
-
-    # 6. 測試三階卷宗生成器 v2.0
-    sample_dossier = PolarisDossierBuilder.generate_dossier_markdown(
-        target_name="測試標的",
-        target_type="person",
-        threat_tier=1,
-        judicial_records=[{"year": "112", "court": "高雄地院", "case_no": "112年度司票字第1026號", "type": "本票裁定", "risk": "極高風險", "amount": "NT$22,420"}],
-        social_footprints=[{"platform": "Twitter/X", "handle": "tengjingxuenai1", "timestamp": "2022-04", "notes": "漢語拼音假外籍破綻", "url": "https://x.com"}],
-        pinyin_analysis=res_pinyin,
-        deep_water_analysis={"asymmetry": res_asym, "firewall": res_firewall},
-        timeline_events=[
-            {"date": "2022-03-10", "title": "簽署小額分期本票", "desc": "裕富數位資融 67,260 元"},
-            {"date": "2022-04-01", "title": "建立推特分身", "desc": "帳號 @tengjingxuenai1"},
-            {"date": "2023-02-04", "title": "法院強制執行裁定", "desc": "剩餘 22,420 元欠款准予扣押"}
-        ]
+    # 4. A 級缺來源網址 -> check-dossier 不通過
+    missing_url_dossier = valid_dossier.replace(
+        "https://data.gcis.nat.gov.tw/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6",
+        "經濟部網站",
     )
-    assert "# 【機密鑑識卷宗 · STRICTLY CONFIDENTIAL】" in sample_dossier
-    assert "112年度司票字第1026號" in sample_dossier
-    assert "<details><summary>" in sample_dossier
-    print("  [PASS] 神經離合器三階全景卷宗生成器 (Three-Tier Dossier Builder) 驗證通過")
+    ok_url, errs_url = check_dossier_text(missing_url_dossier)
+    assert ok_url is False and any("項目 2" in e for e in errs_url), "應攔截 A 級缺網址"
+    print(f"  [PASS] 4. A 級缺來源網址卷宗 -> check-dossier 成功攔截 ({errs_url[0]})")
 
-    print("\n" + "=" * 60)
-    print("🎯 林納斯 DOD 確定性全套驗收 100% 通過！(v2.0 Exit Code 0)")
+    # 5. 缺口清單空白 -> check-dossier 不通過
+    empty_gap_dossier = valid_dossier.replace(
+        "- 缺口：政府電子採購網本輪未實測（查詢日期：2026-11-30）",
+        "",
+    )
+    ok_gap, errs_gap = check_dossier_text(empty_gap_dossier)
+    assert ok_gap is False and any("項目 6" in e for e in errs_gap), "應攔截缺口清單空白"
+    print(f"  [PASS] 5. 缺口清單空白卷宗 -> check-dossier 成功攔截 ({errs_gap[0]})")
+
+    # 6. 同一性只寫 1 個欄位且未寫「疑似同名」 -> check-dossier 不通過
+    weak_id_dossier = valid_dossier.replace(
+        "已成立（吻合欄位：統一編號、登記地址）",
+        "已成立（吻合欄位：統一編號）",
+    )
+    ok_id, errs_id = check_dossier_text(weak_id_dossier)
+    assert ok_id is False and any("項目 4" in e for e in errs_id), "應攔截同一性僅 1 欄位"
+    print(f"  [PASS] 6. 同一性僅 1 欄位且未標疑似同名 -> check-dossier 成功攔截 ({errs_id[0]})")
+
+    # 7. 摘要寫 A 級 2 筆，但表格只有 1 列 -> check-dossier 不通過
+    mismatch_cnt_dossier = valid_dossier.replace(
+        "A 級 1 筆 ｜ B 級 1 筆 ｜ C 級 0 筆",
+        "A 級 2 筆 ｜ B 級 1 筆 ｜ C 級 0 筆",
+    )
+    ok_cnt, errs_cnt = check_dossier_text(mismatch_cnt_dossier)
+    assert ok_cnt is False and any("項目 5" in e for e in errs_cnt), "應攔截筆數不一致"
+    print(f"  [PASS] 7. 摘要與表格筆數不一致 -> check-dossier 成功攔截 ({errs_cnt[0]})")
+
+    # 8. 查無標的之卷宗 -> check-dossier 通過
+    not_found_dossier = """# 公開資料盡職調查卷宗
+- **調查標的**：虛構不存在測試股份有限公司
+- **同一性確認結果**：查無標的（商工 API 全部狀態皆查無紀錄）
+## 一、 30 秒決策摘要
+- **證據等級總覽**：A 級 0 筆 ｜ B 級 0 筆 ｜ C 級 0 筆
+## 二、 A／B／C 分級證據表
+### 【A 級｜已查證事實（法定公開文件）】
+| 項目 | 具體內容（含案號／統編／期別） | 來源名稱 | 來源網址 | 查詢日期 |
+| :--- | :--- | :--- | :--- | :--- |
+### 【B 級｜具名新聞報導（僅供佐證，非已查證事實）】
+| 媒體與記者 | 報導日期 | 報導摘要 | 來源網址 | 查詢日期 |
+| :--- | :--- | :--- | :--- | :--- |
+### 【C 級｜待查假設與推論（與事實嚴格分欄）】
+| 假設／待查事項 | 觸發依據（對應哪筆 A/B 紀錄） | 尚缺何種法定公開文件 |
+| :--- | :--- | :--- |
+## 三、 缺口清單（必填）
+- 缺口：經濟部商工 OpenData API 查詢全部狀態回傳 0 筆（查詢日期：2026-11-30）
+"""
+    ok_nf, errs_nf = check_dossier_text(not_found_dossier)
+    assert ok_nf is True, f"查無標的卷宗應通過: {errs_nf}"
+    print("  [PASS] 8. 查無標的卷宗 -> check-dossier 通過")
+
+    print("=" * 60)
+    print("離線單元測試 8/8 全部通過 (Exit Code 0)")
     print("=" * 60)
     return 0
 
 
-def main():
+def main() -> int:
     parser = argparse.ArgumentParser(
-        description="🦅 ✕ 🛠️ Polaris Forensic & Cyber Reconnaissance CLI (極星黑色穿透調查套件 v2.0)"
+        description="Polaris Forensic Public-Record CLI v3.0 (公開資料盡職調查套件)"
     )
-    parser.add_argument("--self-test", action="store_true", help="執行林納斯 DOD 確定性單元測試與自我診斷")
-    parser.add_argument("--target", type=str, help="調查標的名稱 (人名 / 公司名 / 案件名)")
-    parser.add_argument("--type", choices=["person", "company", "handle"], default="person", help="標的類型")
-    parser.add_argument("--tier", type=int, choices=[1, 2, 3], default=2, help="動態威脅分級 (1:核心高危, 2:一般快篩, 3:社交防火牆)")
-    parser.add_argument("--handle", type=str, help="社群帳號 Handle (進行拼音漏洞與社群碰撞)")
-    parser.add_argument("--tax-id", type=str, help="台灣統一編號 (驗證並進行商工穿透)")
-    parser.add_argument("--case-no", type=str, help="司法裁判案號 (如 '112年度司票字第1026號')")
-    parser.add_argument("--deep-water", action="store_true", help="啟動深水區專項分析 (資產不對稱與配偶防火牆)")
-    parser.add_argument("--influence-years", type=int, default=0, help="公職或社會影響力年資 (計算資產不對稱)")
-    parser.add_argument("--declared-wealth", type=float, default=0.0, help="申報資產淨值 (計算資產不對稱)")
-    parser.add_argument("--output-dossier", action="store_true", help="自動輸出標準三階全景因果卷宗到 05_Case_Dossiers/")
+    parser.add_argument("--self-test", action="store_true", help="執行離線單元測試（不連網）")
+    parser.add_argument("--company", type=str, help="以 8 碼統編查詢經濟部商工 OpenData API")
+    parser.add_argument("--check-dossier", type=str, help="對指定卷宗 .md 執行 6 項零腦補門禁檢查")
+    parser.add_argument("--case-no", type=str, help="解析台灣法院裁判書案號（民國轉西元）")
+    parser.add_argument("--target", type=str, help="搭配 --output-dossier 使用：調查標的名稱")
+    parser.add_argument("--type", choices=["person", "company", "org"], default="person", help="標的類型")
+    parser.add_argument("--tier", type=int, choices=[1, 2, 3], default=2, help="威脅分流 (1/2/3)")
+    parser.add_argument("--output-dossier", action="store_true", help="輸出 Playbook 第三節空白卷宗範本")
 
     args = parser.parse_args()
 
     if args.self_test:
-        sys.exit(run_self_test())
+        return run_self_test()
 
-    if not args.target:
-        parser.print_help()
-        sys.exit(1)
+    if args.company:
+        ok, output = query_company_opendata(args.company.strip())
+        if ok:
+            print("| 證據等級 | 公司名稱 | 統一編號 | 代表人 | 資本額 | 登記地址 | 公司狀態 | 來源網址 | 查詢日期 |")
+            print("| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |")
+            print(output)
+            return 0
+        print(output)
+        return 1
 
-    print(f"🦅 [渡鴉] 正在啟動極星穿透調查: 標的【{args.target}】 ｜ 威脅等級: Tier {args.tier} ｜ 類型: {args.type}")
+    if args.check_dossier:
+        p = Path(args.check_dossier)
+        if not p.exists():
+            print(f"[ERROR] 找不到卷宗檔案：{p}")
+            return 1
+        ok, errs = check_dossier_text(p.read_text(encoding="utf-8"))
+        if ok:
+            print(f"[PASS] 卷宗零腦補門禁 6 項全數通過：{p}")
+            return 0
+        print(f"[FAIL] 卷宗門禁未通過：{p}")
+        for e in errs:
+            print(f"  - {e}")
+        return 1
 
-    # 1. 拼音分析
-    pinyin_result = None
-    if args.handle:
-        pinyin_result = RavenPinyinDetector.analyze_handle(args.handle)
-        print(f"  * Handle 拼音漏洞檢測: {pinyin_result['verdict']} (匹配音節: {pinyin_result['matched_syllables']})")
-
-    # 2. 統編分析
-    if args.tax_id:
-        tax_valid = LinusDeterministicValidator.validate_taiwan_tax_id(args.tax_id)
-        status_text = "合法統編" if tax_valid else "無效/偽造統編"
-        print(f"  * 統一編號檢驗: {args.tax_id} -> {status_text}")
-
-    # 3. 司法案號解析
-    judicial_list = []
     if args.case_no:
-        case_info = RavenJudicialParser.parse_case_number(args.case_no)
-        if case_info["valid"]:
-            print(f"  * 司法裁判案號: {case_info['normalized_case_number']} (案由: {case_info['case_type_name']} ｜ 評級: {case_info['risk_assessment']})")
-            judicial_list.append({
-                "year": str(case_info["republic_year"]),
-                "court": case_info["court"],
-                "case_no": case_info["normalized_case_number"],
-                "type": case_info["case_type_name"],
-                "risk": case_info["risk_assessment"],
-                "amount": "依法強制執行中"
-            })
+        info = RavenJudicialParser.parse_case_number(args.case_no)
+        print(json.dumps(info, ensure_ascii=False, indent=2))
+        return 0 if info.get("valid") else 1
 
-    # 4. 深水區分析
-    deep_water_result = None
-    if args.deep_water:
-        asym_res = RavenDeepWaterAnalyzer.calculate_asymmetry_index(
-            public_influence_years=args.influence_years,
-            declared_net_worth=args.declared_wealth
-        )
-        firewall_res = RavenDeepWaterAnalyzer.evaluate_spouse_firewall(
-            spouse_declared_wealth=args.declared_wealth,
-            spouse_has_companies=False,
-            target_is_politician=(args.influence_years > 0)
-        )
-        deep_water_result = {"asymmetry": asym_res, "firewall": firewall_res}
-        print(f"  * 深水區資產不對稱判定: {asym_res['threat_level']}")
-        if firewall_res["firewall_triggered"]:
-            print(f"  * 配偶防火牆預警: {firewall_res['diagnosis']}")
-
-    # 5. 輸出卷宗
     if args.output_dossier:
-        dossiers_dir = os.path.abspath(
-            os.path.join(os.path.dirname(__file__), "..", "05_Case_Dossiers")
-        )
-        os.makedirs(dossiers_dir, exist_ok=True)
+        if not args.target:
+            print("[ERROR] 使用 --output-dossier 時必須提供 --target")
+            return 1
+        dossiers_dir = Path(__file__).resolve().parent.parent / "05_Case_Dossiers"
+        dossiers_dir.mkdir(parents=True, exist_ok=True)
         file_date = datetime.now().strftime("%Y%m%d")
         safe_name = re.sub(r'[\\/*?:"<>| ]', "_", args.target)
-        file_path = os.path.join(dossiers_dir, f"DOSSIER_{file_date}_{safe_name}.md")
-
-        content = PolarisDossierBuilder.generate_dossier_markdown(
-            target_name=args.target,
-            target_type=args.type,
-            threat_tier=args.tier,
-            judicial_records=judicial_list,
-            social_footprints=[{"platform": "OSINT Target", "handle": args.handle or args.target, "timestamp": "動態抓取", "notes": "跨域足跡碰撞", "url": "-"}] if args.handle else [],
-            pinyin_analysis=pinyin_result,
-            deep_water_analysis=deep_water_result,
-            timeline_events=[
-                {"date": datetime.now().strftime("%Y-%m-%d"), "title": "極星穿透調查建檔", "desc": f"發起 Tier {args.tier} 黑色背景審查"}
-            ]
+        out_path = dossiers_dir / f"DOSSIER_{file_date}_{safe_name}.md"
+        out_path.write_text(
+            generate_playbook_dossier_template(args.target, args.type, args.tier),
+            encoding="utf-8",
         )
+        print(f"已產生 Playbook 第三節卷宗範本：{out_path}")
+        return 0
 
-        with open(file_path, "w", encoding="utf-8") as f:
-            f.write(content)
-
-        print(f"🛠️ [林納斯] 全景穿透因果卷宗已生成並物理封存: {file_path}")
-
-    print("🦅 ✕ 🛠️ 調查管線執行完畢 (v2.0 Exit Code 0)。")
-    return 0
+    parser.print_help()
+    return 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

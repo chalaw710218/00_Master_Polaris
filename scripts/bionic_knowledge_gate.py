@@ -17,6 +17,7 @@ bionic_knowledge_gate.py
 import argparse
 import datetime
 import hashlib
+import html
 import json
 import re
 import sys
@@ -79,13 +80,80 @@ def extract_page_title(page_text: str) -> str:
     return ""
 
 
-def validate_entry(source: str, url: str, quote: str, page_text: str) -> (bool, str):
+def extract_lawall_article(page_text: str, art_no: str) -> str | None:
+    """從 LawAll / LawOldVer 全文頁切出指定條號（第 N 條）到下一個「第 X 條」之前的文字"""
+    pat = re.compile(r"(?m)^[ \t]*(?:本條文有附件[ \t]+)?第[ \t]*([0-9]+(?:-[0-9]+)?)[ \t]*條(?:[ \t]*$|[ \t]{2,})")
+    matches = list(pat.finditer(page_text))
+    if not matches:
+        return None
+    target_no = re.sub(r"\s+", "", art_no)
+    for i, m in enumerate(matches):
+        if m.group(1) == target_no:
+            start = m.end()
+            end = matches[i + 1].start() if i + 1 < len(matches) else len(page_text)
+            body = page_text[start:end]
+            body = re.split(r"(?m)^[ \t]*第[ \t]*[一二三四五六七八九十百]+[ \t]*章", body)[0]
+            return body.strip()
+    return None
+
+
+def extract_not_yet_effective_articles(page_text: str) -> set[str]:
+    """若快照包含「尚未生效」或「尚未施行」，自生效狀態段解析尚未生效之條號集合"""
+    m_flag = re.search(r"尚未生效|尚未施行", page_text)
+    if not m_flag:
+        return set()
+    # 截取生效狀態區塊（至「法規類別：」或「第 1 條」前，最多 3000 字元）
+    tail = page_text[m_flag.start():m_flag.start() + 3000]
+    m_end = re.search(r"法規類別：|第\s*1\s*條", tail)
+    block = tail[:m_end.start()] if m_end else tail
+    block = html.unescape(block)
+
+    result: set[str] = set()
+    # 僅收集「整條」尚未生效/施行之條號；若條號後緊接「第X項/第X款」（僅部分項款特定情形未生效）則不誤判整條未生效
+    for m in re.finditer(r"第\s*([0-9\-、，,～~至\s]+?)\s*條(?!\s*第\s*[0-9一二三四五六七八九十]+\s*[項款])", block):
+        raw_list = re.sub(r"\s+", "", m.group(1))
+        for token in re.split(r"[、，,]", raw_list):
+            if not token:
+                continue
+            m_range = re.match(r"^(\d+)(?:-(\d+))?[～~至](\d+)(?:-(\d+))?$", token)
+            if m_range:
+                s_main, s_sub, e_main, e_sub = m_range.groups()
+                if s_sub is None and e_sub is None:
+                    for n in range(int(s_main), int(e_main) + 1):
+                        result.add(str(n))
+                elif s_main == e_main and s_sub is not None and e_sub is not None:
+                    for n in range(int(s_sub), int(e_sub) + 1):
+                        result.add(f"{s_main}-{n}")
+                else:
+                    result.add(f"{s_main}-{s_sub}" if s_sub else s_main)
+                    result.add(f"{e_main}-{e_sub}" if e_sub else e_main)
+            elif re.match(r"^\d+(?:-\d+)?$", token):
+                result.add(token)
+    return result
+
+
+def extract_qa_item(page_text: str, qa_code: str) -> str | None:
+    """從問答集文件切出指定問答編號（如 A1-2、Q6-15）到下一個問答編號之前的文字"""
+    pat = re.compile(r"(?m)^[ \t]*([AQ]\d+(?:-\d+)+)[ \t]*[：:︰]")
+    matches = list(pat.finditer(page_text))
+    if not matches:
+        return None
+    target = qa_code.strip().upper()
+    for i, m in enumerate(matches):
+        if m.group(1).upper() == target:
+            start = m.end()
+            end = matches[i + 1].start() if i + 1 < len(matches) else len(page_text)
+            return page_text[start:end].strip()
+    return None
+
+
+def validate_entry(source: str, url: str, quote: str, page_text: str, title: str = "") -> (bool, str):
     """
     統一驗證知識條目（add 與 check 共用）：
     1. 參數完整性
     2. 黑名單部分比對（網路、待補、N/A、無、-、空白）
     3. 法規名稱檢查：比對網頁標題行（防範導覽列熱門詞彙滲漏與不完整簡稱）
-    4. 條號連續性檢查
+    4. 條號連續性檢查；若為 LawAll 全文頁，限定切出該條號區間再核驗摘句
     5. quote_in_page 原文摘句物理核驗
     """
     if not source or not source.strip():
@@ -117,11 +185,14 @@ def validate_entry(source: str, url: str, quote: str, page_text: str) -> (bool, 
     clean_title = re.sub(r"\s+", "", page_title)
     clean_page = re.sub(r"\s+", "", page_text)
 
+    extracted_art_no = None
+
     # 出處包含「法規名稱 第 N 條」
     m_law_art = re.search(r"^(.+?)\s*第\s*([0-9\-一二三四五六七八九十]+)\s*條", s)
     if m_law_art:
         law_name = m_law_art.group(1).strip()
         art_no = m_law_art.group(2).strip()
+        extracted_art_no = art_no
         clean_law = re.sub(r"\s+", "", law_name)
         target_art = f"第{art_no}條"
 
@@ -143,13 +214,51 @@ def validate_entry(source: str, url: str, quote: str, page_text: str) -> (bool, 
     else:
         m_article = re.search(r"第\s*([0-9\-一二三四五六七八九十]+)\s*條", s)
         if m_article:
-            target_art = f"第{m_article.group(1)}條"
+            extracted_art_no = m_article.group(1).strip()
+            target_art = f"第{extracted_art_no}條"
             if target_art not in clean_page:
                 return False, f"出處所載條號 '{target_art}' 去除空白後未在網頁文字中連續出現"
 
-    # 3. quote_in_page 物理摘句核驗
-    ok, why = quote_in_page(q, page_text)
+    # 3. 檢查「尚未生效 / 尚未施行」條文標記要求
+    if extracted_art_no:
+        not_eff_set = extract_not_yet_effective_articles(page_text)
+        norm_art_no = re.sub(r"\s+", "", extracted_art_no)
+        if norm_art_no in not_eff_set:
+            if "（已公布未施行）" not in (title or "") and "(已公布未施行)" not in (title or ""):
+                return False, f"條文「第{norm_art_no}條」屬於已公布尚未生效/施行之條文，標題必須加上「（已公布未施行）」"
+
+    # 4. LawAll / LawOldVer 全文頁強制切出該條號文字區間，防止跨條錯位；問答編號強制切出該編號區間
+    is_lawall = "lawall" in u.lower() or "lawoldver" in u.lower()
+    search_text = page_text
+    qa_code = None
+    if is_lawall and extracted_art_no:
+        article_text = extract_lawall_article(page_text, extracted_art_no)
+        if article_text is None:
+            return False, f"LawAll 全文頁中無法切出出處所載「第{extracted_art_no}條」之條文區塊"
+        search_text = article_text
+    else:
+        m_qa = re.search(r"(?<![A-Za-z0-9])([AQ]\d+(?:-\d+)+)(?![A-Za-z0-9\-])", s)
+        if m_qa:
+            qa_code = m_qa.group(1)
+            qa_block = extract_qa_item(page_text, qa_code)
+            if qa_block is None:
+                return False, f"問答集文件中無法切出出處所載編號「{qa_code}」之區塊"
+            search_text = qa_block
+
+    # 5. quote_in_page 物理摘句核驗
+    ok, why = quote_in_page(q, search_text)
+    if not ok and "摘句太短" in why and is_lawall and extracted_art_no:
+        # 若該單條條文全文即短於 20 字（如藥事法第65條僅11字），且摘句完全等於該條全文（≥5字）則放行
+        norm_q = _normalize(q)
+        norm_art = _normalize(search_text)
+        if len(norm_art) < 20 and len(norm_q) >= 5 and norm_q == norm_art:
+            ok, why = quote_in_page(q, search_text, min_fragment=len(norm_q))
+
     if not ok:
+        if is_lawall and extracted_art_no:
+            return False, f"摘句比對失敗（LawAll 已限定於第{extracted_art_no}條內核驗）：{why}"
+        if qa_code:
+            return False, f"摘句比對失敗（已限定於問答編號 {qa_code} 內核驗）：{why}"
         return False, f"摘句比對失敗：{why}"
 
     return True, "驗證合格"
@@ -258,7 +367,7 @@ def cmd_add(title: str, url: str, quote: str, source: str) -> (bool, str):
         return False, f"抓不到網頁（{e}），拒絕入庫"
 
     # 呼叫統一驗證函式
-    ok, msg = validate_entry(source, url, quote, page_text)
+    ok, msg = validate_entry(source, url, quote, page_text, title=t)
     if not ok:
         return False, msg
 
@@ -366,7 +475,7 @@ def cmd_sign(
             print(f"❌ [SIGN_PRE_CHECK_FAIL] {msg}", file=sys.stderr)
             return False, msg
         snap_text = snap.read_text(encoding="utf-8")
-        ok, why = validate_entry(e["source"], e["url"], e["quote"], snap_text)
+        ok, why = validate_entry(e["source"], e["url"], e["quote"], snap_text, title=e["title"])
         if not ok:
             msg = f"簽章前驗證失敗（第 {idx} 條「{e['title']}」不合規：{why}），整批拒絕簽章！"
             print(f"❌ [SIGN_PRE_CHECK_FAIL] {msg}", file=sys.stderr)
@@ -485,7 +594,7 @@ def cmd_check(
                     illegal_lines.append((url_line_no, f"找不到出處對應的快照檔案（URL: {current_url}，預期快照: {snap.name}）"))
                 else:
                     snap_text = snap.read_text(encoding="utf-8")
-                    ok, why = validate_entry(current_source, current_url, current_quote, snap_text)
+                    ok, why = validate_entry(current_source, current_url, current_quote, snap_text, title=current_title)
                     if not ok:
                         illegal_lines.append((quote_line_no, f"條目核驗失敗（法規名稱/條號/摘句不符）：{why}"))
 
@@ -547,7 +656,7 @@ def cmd_check(
             illegal_lines.append((url_line_no, f"找不到出處對應的快照檔案（URL: {current_url}）"))
         else:
             snap_text = snap.read_text(encoding="utf-8")
-            ok, why = validate_entry(current_source, current_url, current_quote, snap_text)
+            ok, why = validate_entry(current_source, current_url, current_quote, snap_text, title=current_title)
             if not ok:
                 illegal_lines.append((quote_line_no, f"條目核驗失敗（法規名稱/條號/摘句不符）：{why}"))
         sha = compute_entry_sha256(current_title, current_source, current_url, current_quote)
@@ -569,7 +678,7 @@ def cmd_check(
                 illegal_lines.append((pe["url_line"], f"待簽章區條目找不到出處對應的快照檔案（標題: {pe['title']}，URL: {pe['url']}）"))
             else:
                 snap_text = snap.read_text(encoding="utf-8")
-                ok, why = validate_entry(pe["source"], pe["url"], pe["quote"], snap_text)
+                ok, why = validate_entry(pe["source"], pe["url"], pe["quote"], snap_text, title=pe["title"])
                 if not ok:
                     illegal_lines.append((pe["quote_line"], f"待簽章區條目核驗失敗（標題: {pe['title']}）：{why}"))
 

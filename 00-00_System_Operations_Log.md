@@ -1966,3 +1966,21 @@ aven (調查官 渡鴉)：.agents/skills/bionic-learning-raven/SKILL.md
 
 ---
 職稱更正：雪柔自 2026-11-24 起為首席法務顧問兼市場情報長
+
+### [2026-12-02 00:45] [ROLE: Yuki (CEO)] [ACTION: DAILY_CLOSING_BIONIC_DUAL_SYSTEM_UPGRADE_AND_GCP_OAUTH_REGISTRATION]
+- **核心成果（2026-11-29 ～ 2026-12-02 累計閉環）**：
+  1. **五層盤點第 21 項「教訓轉經驗規則」正式上線**：
+     - 建置教訓帳本（`vaults/lessons.jsonl`）與 `scripts/lesson_to_rule.py`，支援同類已解決問題 ≥ 2 次自動提案至 `_proposed/rules/`（跨閣員／跨類別自動提案至 `AGENTS.md`）。
+     - 核准寫入 `daily-closing-sop/SKILL.md` 追加 Step 8，每日收工自動檢查新規則草案並呈報品碩「收／退」。
+  2. **仿生學習母版 B 規則引擎升級與停機鎖歸零**：
+     - 完成母版 `rule_store.py`、`enforce.py`、`verifier_registry.json` SHA256 核對、`.bak_20261130` 封存與「自我判斷規則」換版上線。
+     - 戴明與約瑟夫舊格式帳本移至 `bionic_core/vaults/_封存/`（不執行 `migrate`），全內閣 B 系統停機鎖歸零（0 位）。
+     - 雪、雪柔、艾達、影四位子版狀態升級為 `status: active`。
+  3. **四位閣員（尼奧、泰勒絲、算盤、約瑟夫）A 知識門禁上線與全量反查**：
+     - 安裝 `bionic_knowledge_gate.py` v4.1，舊事實庫整份封存，新事實庫全數完成公開網頁原文反查與線上逐字驗證（尼奧 18 條、泰勒絲 11 條、算盤 13 條、約瑟夫 17 條，全數 Exit Code 0），並註冊至 `verifier_registry.json`。
+     - 完成四位子版 `SKILL.md` 歷史輪次章節「（未驗證）」標註（0 實質刪除），並確立第 7 步精準標準（僅標註輪次歷史章節，工作流程與法典不標）。
+  4. **影（`kage`）事實庫 56 條全綠與全內閣盤點表補齊**：
+     - 影第 05 輪聯合國 SDG 11 因 `sdgs.un.org` 連線逾時，封存原條目並改用 `https://metadata.un.org/sdg/11` 與純中文標題重新 `prepare` ＋ `check`，56/56 條全數通過（Exit Code 0）。
+     - `scripts/cabinet_inventory.py` 補齊 `GATE_MAP`（納入 `neo`、`taylor`、`abacus`、`josef`，不動渡鴉），全內閣盤點表更新為 **A 知識門禁上線 10/11 位、停機鎖 0 位**。
+  5. **GCP OAuth 同意畫面／生活管家應用程式設定建檔**：
+     - 同步記錄應用程式名稱、支援信箱、Logo、首頁、隱私權政策、服務條款與已授權網域至 `00-00_External_Resource_Index.md` 與 `00_CEO_Notebook.md`。

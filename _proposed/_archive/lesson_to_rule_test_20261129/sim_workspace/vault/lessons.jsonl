@@ -1,0 +1,2 @@
+{"lesson_id": "L-20261129-001", "task_id": "T-20261129-e3893a", "round": 1, "author": "abacus", "category": "防區A報價審查", "reason": "戴明人工複核退回：交付物缺少檔頭（未依格式規範寫標題與摘要）", "date": "2026-11-29", "status": "已解決", "fix_note": "於前三行補齊標題、摘要與狀態檔頭", "resolved_date": "2026-11-29", "resolved_round": 2}
+{"lesson_id": "L-20261129-002", "task_id": "T-20261129-31fd0c", "round": 1, "author": "abacus", "category": "防區A報價審查", "reason": "戴明人工複核退回：交付物缺少檔頭：缺少摘要與狀態行", "date": "2026-11-29", "status": "已解決", "fix_note": "依00-00格式規範補上標準前三行檔頭", "resolved_date": "2026-11-29", "resolved_round": 2}

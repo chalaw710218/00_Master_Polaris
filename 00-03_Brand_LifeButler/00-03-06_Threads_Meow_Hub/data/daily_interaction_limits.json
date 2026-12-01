@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-12-01",
   "max_comments": 15,
   "max_likes": 60,
   "min_comment_interval_seconds": 120,
-  "comments_count": 3,
+  "comments_count": 0,
   "likes_count": 15,
   "last_comment_timestamp": 1795711317.0180912,
   "history": [
@@ -468,6 +468,264 @@
     },
     {
       "timestamp": "2026-11-27T20:01:08.092566",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-11-29T20:11:18.585260",
+      "type": "like",
+      "target_user": "howhow_sweets",
+      "post_url": "https://www.threads.net/@howhow_sweets"
+    },
+    {
+      "timestamp": "2026-11-29T20:12:00.184041",
+      "type": "like",
+      "target_user": "956leissmoker",
+      "post_url": "https://www.threads.net/@956leissmoker"
+    },
+    {
+      "timestamp": "2026-11-29T20:12:11.269224",
+      "type": "like",
+      "target_user": "hattcoffee",
+      "post_url": "https://www.threads.net/@hattcoffee"
+    },
+    {
+      "timestamp": "2026-11-29T20:12:24.880683",
+      "type": "like",
+      "target_user": "hungryyyummy",
+      "post_url": "https://www.threads.net/@hungryyyummy"
+    },
+    {
+      "timestamp": "2026-11-29T20:12:39.665087",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-11-29T20:17:23.046804",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-11-30T00:19:27.607885",
+      "type": "like",
+      "target_user": "hattcoffee",
+      "post_url": "https://www.threads.net/@hattcoffee"
+    },
+    {
+      "timestamp": "2026-11-30T00:22:51.987461",
+      "type": "like",
+      "target_user": "956leissmoker",
+      "post_url": "https://www.threads.net/@956leissmoker"
+    },
+    {
+      "timestamp": "2026-11-30T00:23:06.596808",
+      "type": "like",
+      "target_user": "hattcoffee",
+      "post_url": "https://www.threads.net/@hattcoffee"
+    },
+    {
+      "timestamp": "2026-11-30T10:17:58.030775",
+      "type": "like",
+      "target_user": "howhow_sweets",
+      "post_url": "https://www.threads.net/@howhow_sweets"
+    },
+    {
+      "timestamp": "2026-11-30T10:18:29.219791",
+      "type": "like",
+      "target_user": "956leissmoker",
+      "post_url": "https://www.threads.net/@956leissmoker"
+    },
+    {
+      "timestamp": "2026-11-30T10:18:38.661844",
+      "type": "like",
+      "target_user": "hattcoffee",
+      "post_url": "https://www.threads.net/@hattcoffee"
+    },
+    {
+      "timestamp": "2026-11-30T10:18:56.715695",
+      "type": "like",
+      "target_user": "hungryyyummy",
+      "post_url": "https://www.threads.net/@hungryyyummy"
+    },
+    {
+      "timestamp": "2026-11-30T10:19:09.497356",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-11-30T10:25:14.397449",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-11-30T10:25:48.065115",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-11-30T15:39:20.273617",
+      "type": "like",
+      "target_user": "howhow_sweets",
+      "post_url": "https://www.threads.net/@howhow_sweets"
+    },
+    {
+      "timestamp": "2026-11-30T15:39:45.977261",
+      "type": "like",
+      "target_user": "956leissmoker",
+      "post_url": "https://www.threads.net/@956leissmoker"
+    },
+    {
+      "timestamp": "2026-11-30T15:39:53.821943",
+      "type": "like",
+      "target_user": "hattcoffee",
+      "post_url": "https://www.threads.net/@hattcoffee"
+    },
+    {
+      "timestamp": "2026-11-30T15:40:15.039245",
+      "type": "like",
+      "target_user": "hungryyyummy",
+      "post_url": "https://www.threads.net/@hungryyyummy"
+    },
+    {
+      "timestamp": "2026-11-30T15:40:31.797412",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-11-30T15:45:06.227489",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-11-30T19:42:02.764579",
+      "type": "like",
+      "target_user": "howhow_sweets",
+      "post_url": "https://www.threads.net/@howhow_sweets"
+    },
+    {
+      "timestamp": "2026-11-30T19:42:46.200611",
+      "type": "like",
+      "target_user": "956leissmoker",
+      "post_url": "https://www.threads.net/@956leissmoker"
+    },
+    {
+      "timestamp": "2026-11-30T19:42:56.974975",
+      "type": "like",
+      "target_user": "hattcoffee",
+      "post_url": "https://www.threads.net/@hattcoffee"
+    },
+    {
+      "timestamp": "2026-11-30T19:43:17.210504",
+      "type": "like",
+      "target_user": "hungryyyummy",
+      "post_url": "https://www.threads.net/@hungryyyummy"
+    },
+    {
+      "timestamp": "2026-11-30T19:50:14.451102",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-11-30T19:50:47.601641",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-12-01T10:31:23.808790",
+      "type": "like",
+      "target_user": "howhow_sweets",
+      "post_url": "https://www.threads.net/@howhow_sweets"
+    },
+    {
+      "timestamp": "2026-12-01T10:32:06.807942",
+      "type": "like",
+      "target_user": "956leissmoker",
+      "post_url": "https://www.threads.net/@956leissmoker"
+    },
+    {
+      "timestamp": "2026-12-01T10:32:55.240351",
+      "type": "like",
+      "target_user": "hattcoffee",
+      "post_url": "https://www.threads.net/@hattcoffee"
+    },
+    {
+      "timestamp": "2026-12-01T10:40:29.631135",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-12-01T10:41:05.017610",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-12-01T10:41:06.713244",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-12-01T15:26:25.840523",
+      "type": "like",
+      "target_user": "howhow_sweets",
+      "post_url": "https://www.threads.net/@howhow_sweets"
+    },
+    {
+      "timestamp": "2026-12-01T15:27:11.344490",
+      "type": "like",
+      "target_user": "956leissmoker",
+      "post_url": "https://www.threads.net/@956leissmoker"
+    },
+    {
+      "timestamp": "2026-12-01T15:27:23.731213",
+      "type": "like",
+      "target_user": "hattcoffee",
+      "post_url": "https://www.threads.net/@hattcoffee"
+    },
+    {
+      "timestamp": "2026-12-01T15:28:02.151136",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-12-01T15:32:41.443643",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-12-01T15:33:14.526436",
+      "type": "like",
+      "target_user": "taitung_search",
+      "post_url": "https://www.threads.net/search?q=台東生活"
+    },
+    {
+      "timestamp": "2026-12-01T20:07:17.608833",
+      "type": "like",
+      "target_user": "howhow_sweets",
+      "post_url": "https://www.threads.net/@howhow_sweets"
+    },
+    {
+      "timestamp": "2026-12-01T20:08:00.403725",
+      "type": "like",
+      "target_user": "956leissmoker",
+      "post_url": "https://www.threads.net/@956leissmoker"
+    },
+    {
+      "timestamp": "2026-12-01T20:11:20.292073",
       "type": "like",
       "target_user": "taitung_search",
       "post_url": "https://www.threads.net/search?q=台東生活"

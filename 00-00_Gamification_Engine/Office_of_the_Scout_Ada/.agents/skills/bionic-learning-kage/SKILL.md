@@ -4,8 +4,9 @@ description: 首席特務兼生活管家影仿生學習特化版。自主研習T
 metadata:
   parent: bionic-learning-system
   owner: 影
-  status: draft
+  status: active
   version: "1.0"
+  base_master: "v6.5"
 ---
 
 # 👤 首席特務兼生活管家影特化版 (Shadow Lifestyle Growth Variant v6.5 · 零信任硬化閉環旗艦版)

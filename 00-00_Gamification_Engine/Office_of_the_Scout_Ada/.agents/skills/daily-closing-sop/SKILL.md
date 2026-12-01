@@ -70,6 +70,10 @@ python .agents\skills\daily-closing-sop\scripts\gamification_settler.py `
 1. 執行 `python scripts/skill_usage_ledger.py`，自動讀取全量對話日誌更新根目錄之 `SKILL_USAGE.md`。
 2. 保持技能使用次數、最後使用日期與「學習類 vs 業務類」調用佔比為最新狀態，為每月技能審定與淘汰提供客觀依據。
 
+### 【Step 8：教訓轉經驗規則草案檢查 (Lessons-to-Rules Auto-Proposal)】
+1. 執行 `python scripts/lesson_to_rule.py`，掃描教訓帳本（`vaults/lessons.jsonl`）中同類且已解決累積 2 次以上之問題。
+2. 若有新產出之規則草案於 `_proposed/rules/`，於收工戰報中逐條列出（含規則內容、依據任務編號與建議寫入技能），呈請創辦人（品碩）裁示「收／退」；未獲品碩「收」前絕不寫入任何正式 `SKILL.md`。
+
 ---
 
 ## 📋 最終交付：每日收工結算戰報範本（含幕僚長反問）

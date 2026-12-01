@@ -56,6 +56,8 @@ def compile_constraints(rules: list[dict]) -> str:
             lines.append(f"🏛️ 合規基準標準：{pat} {tag}｜{ev}")
         elif kind == "route":
             lines.append(f"🧭 幕僚長派工路由建議：{pat} {tag}｜{ev}")
+        elif kind == "judgment":
+            lines.append(f"🧭 自我判斷規則：{pat}（適用：{r.get('applies_to', '')}） [{r['rule_id']} 創辦人簽核]｜{ev}")
     return "\n".join(lines)
 
 

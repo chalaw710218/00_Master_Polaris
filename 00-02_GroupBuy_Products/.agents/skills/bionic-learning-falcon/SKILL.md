@@ -4,8 +4,9 @@ description: 首席法務顧問雪柔仿生學習特化版。自主研習最新�
 metadata:
   parent: bionic-learning-system
   owner: 雪柔
-  status: draft
+  status: active
   version: "1.0"
+  base_master: "v6.5"
 ---
 
 # 🦅 首席法務顧問兼市場情報長特化版 (Chief Legal & Strategic Radar Variant)

@@ -1,0 +1,38 @@
+報告產生時間: 2026-11-30T07:14:03.430088+08:00
+============================================================
+[check] Exit Code: 0
+============================================================
+事實庫路徑: C:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\00-00_Gamification_Engine\Office_of_the_CIO_Falcon\01_Cognitive_Log\01_事實庫.md
+合格條目總數: 92 條（由程式計算）
+待簽章區條目數: 20 條（由程式計算）
+違規行總數: 0 行
+============================================================
+✅ 白名單、物理核驗與創辦人簽章全部驗證通過！
+Exit Code: 0
+------------------------------------------------------------
+[run_cases] Exit Code: 0
+=================================================================
+總案例數: 43 個 (包含 3 個人工審查案例)
+測試成功 (PASS): 40 個
+測試失敗 (FAIL): 0 個
+人工審查略過 (SKIP): 3 個
+通過率: 100.0%
+=================================================================
+❌ [SIGN_PRE_CHECK_FAIL] 簽章前驗證失敗（第 1 條「測試案例_待簽章區手貼假條目」不合規：摘句比對失敗：網頁中找不到這段摘句：「這是一條手動貼入待簽章區的假條目，快照中根本沒有這段文字」），整批拒絕簽章！
+------------------------------------------------------------
+[ledger 最後 6 行]
+{"round": 44, "sub_action": "vitc_pdf_check", "topic": "第 44 輪補件：查核含維生素或礦物質之口服藥品基準表 PDF", "started": "2026-11-30T01:23:42.254140+08:00", "ended": "2026-11-30T01:23:43.515949+08:00", "status": "無法取得", "add_ok": 0, "add_rejected": 0, "target_url": "https://www.laws.taipei.gov.tw/lawatt/SLaw/191537/含維生素或礦物質之口服藥品基準表.pdf", "error": "HTTP Error 404: Not Found", "note": "嘗試抓取 https://www.laws.taipei.gov.tw/lawatt/SLaw/191537/含維生素或礦物質之口服藥品基準表.pdf 結果：無法取得（錯誤訊息：HTTP Error 404: Not Found）；未取得 PDF 內容，已依規範於看法 014 註明無法取得，待取得官方全文後補入庫。"}
+{"round": 45, "topic": "生活管家代購食品之食品業者登錄類別與規模門檻查核", "started": "2026-11-30T01:44:04.829538+08:00", "ended": "2026-11-30T01:44:18.931695+08:00", "status": "completed", "add_ok": 3, "add_rejected": 0, "qa_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639148068152572079&type=1", "qa_snapshot_file": "ba61fda896c7.txt", "fda_zone_url": "https://www.fda.gov.tw/TC/siteList.aspx?sid=3867", "fda_zone_snapshot_file": "72311985e9c0.txt", "note": "依食安法§8第3項授權公告及食藥署食品業者登錄問答集（快照 ba61fda896c7.txt），販售業規模門檻為具工廠/商業/公司/稅籍登記、農產初級加工場或經許可攤販（無論有無實體店鋪皆須登錄）；物流業規模門檻為具工廠/商業/公司登記。程式自快照切出 A1-63、A1-62、A1-2 共 3 條入待簽章區（衛生福利部食品藥物管理署 食品業者登錄問答集 A1-63: OK；衛生福利部食品藥物管理署 食品業者登錄問答集 A1-62: OK；衛生福利部食品藥物管理署 食品業者登錄問答集 A1-2: OK）。"}
+{"round": 45, "sub_action": "correction", "topic": "更正第 45 輪：補齊問答編號門禁並重新入庫 A1-7、A6-15、A6-3 第 1 點", "started": "2026-11-30T01:52:52.762249+08:00", "ended": "2026-11-30T01:53:05.865357+08:00", "status": "completed", "add_ok": 3, "add_rejected": 0, "qa_url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639148068152572079&type=1", "qa_snapshot_file": "ba61fda896c7.txt", "note": "更正第 45 輪：修補 bionic_knowledge_gate.py 問答編號區塊切分門禁並新增 case_039/040；退回誤標之 A1-2，並由程式自快照 ba61fda896c7.txt 切出 A1-7、A6-15、A6-3 第 1 點重新入待簽章區（衛生福利部食品藥物管理署 食品業者登錄問答集 A1-7: OK；衛生福利部食品藥物管理署 食品業者登錄問答集 A6-15: OK；衛生福利部食品藥物管理署 食品業者登錄問答集 A6-3: OK）。"}
+{"round": 46, "topic": "專員保管客戶家鑰匙、地址、門鎖密碼之個資法安全維護義務查核", "started": "2026-11-30T02:02:37.812947+08:00", "ended": "2026-11-30T02:03:06.442449+08:00", "status": "completed", "add_ok": 5, "add_rejected": 0, "pdpa_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050021", "pdpa_snapshot_file": "d1fb02c68226.txt", "pdpa_scanned_count": 66, "rules_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=I0050022", "rules_snapshot_file": "cf8c29e8aaf5.txt", "rules_scanned_count": 33, "key_lock_pwd_scan": {"pdpa": {"鑰匙": [], "門鎖": [], "密碼": []}, "rules": {"鑰匙": [], "門鎖": [], "密碼": []}}, "note": "動態掃描個資法 66 條與施行細則 33 條：原第27條已刪除，非公務機關安全維護現行規定於第20-1條第1項，罰則於第48條第3項；兩法規皆找不到「鑰匙」「門鎖」「密碼」明文。程式自快照切出5條入待簽章區（個人資料保護法 第20-1條第1項: OK；個人資料保護法 第11條第3項: OK；個人資料保護法 第12條第1項: OK；個人資料保護法 第48條第3項: OK；個人資料保護法施行細則 第12條第2項: OK）。"}
+{"round": 46, "sub_action": "correction", "topic": "更正第 46 輪：補齊未施行條文門禁、退回未施行 3 條並自舊法快照入庫現行有效 §27 第 1 項與 §48 第 2 項", "started": "2026-11-30T07:04:17.156854+08:00", "ended": "2026-11-30T07:04:23.914422+08:00", "status": "completed", "add_ok": 2, "add_rejected": 0, "old_pdpa_url": "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050021", "old_pdpa_snapshot_file": "6401b1d309fb.txt", "note": "更正第 46 輪：補齊 bionic_knowledge_gate.py 尚未生效/尚未施行條文檢核（未於標題加註「（已公布未施行）」即退回）並新增 case_041~043；退回尚未施行之 §20-1、§12、§48 三條；自 LawOldVer 舊法快照（6401b1d309fb.txt）切出現行有效之 §27 第 1 項與 §48 第 2 項入待簽章區（個人資料保護法 第27條第1項: OK；個人資料保護法 第48條第2項: OK）。"}
+{"round": 47, "topic": "指示藥販賣場所法規查核：是否只能在有藥師之藥局或藥商購買", "started": "2026-11-30T07:13:40.639916+08:00", "ended": "2026-11-30T07:13:59.037941+08:00", "status": "completed", "add_ok": 5, "add_rejected": 0, "pharma_law_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=L0030001", "pharma_snapshot_file": "10235c93e91b.txt", "pharma_scanned_count": 149, "indication_drug_hits": ["第8條"], "note": "動態掃描藥事法全 149 條（快照 10235c93e91b.txt），僅 ['第8條'] 出現「指示藥」，找不到直接寫明「指示藥只能在某處販賣」之單一條文；已自快照切出 §15、§19 第 1 項、§19 第 2 項、§27 第 1 項、§28 第 1 項共 5 條入待簽章區，供綜合推論指示藥零售通路資格（藥事法 第15條: OK；藥事法 第19條第1項: OK；藥事法 第19條第2項: OK；藥事法 第27條第1項: OK；藥事法 第28條第1項: OK）。"}
+------------------------------------------------------------
+[今日新建快照 2026-11-30]
+10235c93e91b.txt | 00:09:57 | 71043 bytes
+865beede9ff8.txt | 00:09:58 | 18513 bytes
+72311985e9c0.txt | 01:44:05 | 21714 bytes
+d1fb02c68226.txt | 01:57:49 | 44823 bytes
+cf8c29e8aaf5.txt | 01:57:49 | 20591 bytes
+6401b1d309fb.txt | 02:09:37 | 35252 bytes
+今日新建快照數: 6（由程式計算）

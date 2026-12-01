@@ -1,0 +1,15 @@
+✅ 高風險規則僅帶布林旗標 founder_approved 被 fold() 識破未簽章並打入 tampered_rejected
+✅ 高風險規則轉正輸入錯誤口令被拒絕
+✅ 高風險規則反盲簽綁定簽章成功轉正
+✅ 審批畫面不出現 None 且 holdout 顯示 PASS
+✅ 創辦人公鑰指紋 (Fingerprint) 核驗通過
+✅ 留出集遵守組只有 1 筆時，holdout_passed 為 False 且拒絕轉正
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\.agents\skills\bionic-learning-system\bionic_core\selftest.py", line 454, in <module>
+    main()
+  File "C:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\.agents\skills\bionic-learning-system\bionic_core\selftest.py", line 246, in main
+    cycle_ledger.tick(o_cycle, f"round {i}", str(ep))
+  File "C:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\.agents\skills\bionic-learning-system\bionic_core\cycle_ledger.py", line 232, in tick
+    raise ValueError("入帳拒絕：" + "；".join(reasons))
+ValueError: 入帳拒絕：缺少有效的 source_url；quote_status 必須是 verbatim 或 summary_only；quote 是空的

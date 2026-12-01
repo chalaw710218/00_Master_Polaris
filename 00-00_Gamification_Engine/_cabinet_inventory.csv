@@ -1,0 +1,12 @@
+閣員,子版技能路徑,子版 base_master 版本,子版 status,【A 知識門禁】有無 bionic_knowledge_gate.py,門禁版本,add/prepare 是否強制 --url --quote,事實庫條目數,含網址條目數,有無 ingest_signatures.jsonl,門禁 check 的 Exit Code,【B 規則引擎】有無 Adapter,標準樣本筆數,cycle_ledger 輪數,cycle_ledger 有無停機鎖,active 規則數
+尼奧 (neo),.agents/skills/bionic-learning-neo/SKILL.md,v6.5,draft,有,v4.1,否,18,18,無,0,無,讀不到,0,無,0
+雪 (yuki),.agents/skills/bionic-learning-yuki/SKILL.md,v6.5,active,有,v4.1,否,51,51,有,0,有,讀不到,23,否,0
+算盤 (abacus),.agents/skills/bionic-learning-abacus/SKILL.md,v6.5,draft,有,v4.1,否,13,13,無,0,無,讀不到,0,無,0
+雪柔 (falcon),.agents/skills/bionic-learning-falcon/SKILL.md,v6.5,active,有,v4.0,是,92,92,有 (01_事實庫.sigs.jsonl),0,無,讀不到,0,無,0
+泰勒絲 (taylor),.agents/skills/bionic-learning-taylor/SKILL.md,v6.5,draft,有,v4.1,否,11,11,無,0,有,19,2,否,0
+戴明 (deming),.agents/skills/bionic-learning-deming/SKILL.md,v6.5,draft,有,v4.1,否,28,28,無,0,有,1,0,無,0
+林納斯 (linus),.agents/skills/bionic-learning-linus/SKILL.md,讀不到,draft,有,v4.1,否,155,155,有,0,無,讀不到,0,無,0
+約瑟夫 (josef),.agents/skills/bionic-learning-josef/SKILL.md,v6.5,draft,有,v4.1,否,17,17,無,0,有,4,0,無,0
+渡鴉 (raven),.agents/skills/bionic-learning-raven/SKILL.md,v6.5,draft,無,無門禁,無門禁,7,0,無,無門禁,無,讀不到,0,無,0
+影 (kage),.agents/skills/bionic-learning-kage/SKILL.md,v6.5,active,有,v4.1,否,56,56,無,1,有,19,64,否,2
+艾達 (ada),.agents/skills/bionic-learning-ada/SKILL.md,v6.5,active,有,v4.1,否,62,62,無,0,無,讀不到,0,無,0

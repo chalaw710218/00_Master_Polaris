@@ -1,31 +1,349 @@
 {
-  "calculated_at": "2026-11-23T22:31:41.618055",
+  "calculated_at": "2026-11-29T23:40:18.000127",
   "week_start": "2026-11-23",
-  "week_end": "2026-11-23",
+  "week_end": "2026-11-29",
   "metrics": {
-    "1_heartfelt_comments_sent": 0,
+    "1_heartfelt_comments_sent": 33,
     "2_replies_received_unique_comments": 0,
-    "3_return_commenters_unique_users_10chars": 0,
-    "4_familiar_regulars_cumulative": 6,
-    "4_familiar_regulars_new_this_week": 0
+    "3_return_commenters_unique_users_10chars": 6,
+    "4_familiar_regulars_cumulative": 11,
+    "4_familiar_regulars_new_this_week": 5
   },
   "details": {
-    "heartfelt_comments": [],
+    "heartfelt_comments": [
+      {
+        "timestamp": "2026-11-23T22:40:06.938344",
+        "type": "comment",
+        "target_user": "hattcoffee",
+        "post_url": "https://www.threads.net/@hattcoffee/post/Df_FO_fkiMg",
+        "comment_text": "這幾天台東早晚風吹起來真的有涼意喵！冷冷的天氣能吃到熱呼呼的可頌配早午餐最幸福了，本喵都想鑽進被窩偷聞香氣了喵🥐🐾"
+      },
+      {
+        "timestamp": "2026-11-23T22:42:26.790500",
+        "type": "comment",
+        "target_user": "956leissmoker",
+        "post_url": "https://www.threads.net/@956leissmoker/post/DgCZce9ktWB",
+        "comment_text": "從花蓮出完車馬上殺回台東老地方接著出攤，這體力本喵真的佩服得五體投地喵！跑長途辛苦了，今晚收攤一定要好好休息補眠喵🍖🐾"
+      },
+      {
+        "timestamp": "2026-11-23T22:44:45.828418",
+        "type": "comment",
+        "target_user": "love_love_cat_cake",
+        "post_url": "https://www.threads.net/@love_love_cat_cake/post/DgCWcphEeBv",
+        "comment_text": "忍了十天終於喝到心心念念的波霸鮮奶茶，第一口下去一定超療癒喵！做甜點忙完來一杯手搖飲完全是最佳充電喵🧋🐾"
+      },
+      {
+        "timestamp": "2026-11-23T22:47:04.355793",
+        "type": "comment",
+        "target_user": "howhow_sweets",
+        "post_url": "https://www.threads.net/@howhow_sweets/post/DfbgPIQlHXX",
+        "comment_text": "備料真的像在跟天氣還有客人猜拳一樣難捉摸喵！但大家吃過你們家甜點一定會再回頭的，老闆不要氣餒，本喵幫你加油打氣喵🍰🐾"
+      },
+      {
+        "timestamp": "2026-11-24T10:22:54.825940",
+        "type": "comment",
+        "target_user": "sinapayan_youth",
+        "post_url": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
+        "comment_text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿"
+      },
+      {
+        "timestamp": "2026-11-24T10:25:12.721284",
+        "type": "comment",
+        "target_user": "howhow_sweets",
+        "post_url": "https://www.threads.com/@howhow_sweets/post/DfbgPIQlHXX",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-24T10:27:29.959305",
+        "type": "comment",
+        "target_user": "chaiyuan_bakery",
+        "post_url": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-24T10:29:48.120253",
+        "type": "comment",
+        "target_user": "sankou_food_office",
+        "post_url": "https://www.threads.com/@sankou_food_office/post/DDcHcl2ypxf",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-24T10:32:12.144185",
+        "type": "comment",
+        "target_user": "trader_lens",
+        "post_url": "https://www.threads.net/@trader_lens/post/DNr5O8bUlmB",
+        "comment_text": "（探出毛毛頭）在台東看到 @trader_lens 的日常分享特別有共鳴，端上一塊剛烤好的小魚乾致敬，今天也辛苦囉！"
+      },
+      {
+        "timestamp": "2026-11-24T15:36:30.390769",
+        "type": "comment",
+        "target_user": "sinapayan_youth",
+        "post_url": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
+        "comment_text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿"
+      },
+      {
+        "timestamp": "2026-11-24T15:38:47.191244",
+        "type": "comment",
+        "target_user": "howhow_sweets",
+        "post_url": "https://www.threads.com/@howhow_sweets/post/DfbgPIQlHXX",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-24T15:41:04.795779",
+        "type": "comment",
+        "target_user": "chaiyuan_bakery",
+        "post_url": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-24T15:43:21.531820",
+        "type": "comment",
+        "target_user": "sankou_food_office",
+        "post_url": "https://www.threads.com/@sankou_food_office/post/DDcHcl2ypxf",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-24T19:47:57.858674",
+        "type": "comment",
+        "target_user": "sinapayan_youth",
+        "post_url": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
+        "comment_text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿"
+      },
+      {
+        "timestamp": "2026-11-24T19:50:15.896464",
+        "type": "comment",
+        "target_user": "chaiyuan_bakery",
+        "post_url": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-24T19:52:33.191021",
+        "type": "comment",
+        "target_user": "yuanlung.667",
+        "post_url": "https://www.threads.com/@yuanlung.667/post/DXOwVsNAYNc",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-24T19:54:50.202501",
+        "type": "comment",
+        "target_user": "hattcoffee",
+        "post_url": "https://www.threads.com/@hattcoffee/post/Df_GZJeko8W",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-25T15:18:09.903870",
+        "type": "comment",
+        "target_user": "sinapayan_youth",
+        "post_url": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
+        "comment_text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿"
+      },
+      {
+        "timestamp": "2026-11-25T15:20:28.730764",
+        "type": "comment",
+        "target_user": "howhow_sweets",
+        "post_url": "https://www.threads.com/@howhow_sweets/post/DfbgPIQlHXX",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-25T15:22:46.853467",
+        "type": "comment",
+        "target_user": "chaiyuan_bakery",
+        "post_url": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-25T15:25:04.168100",
+        "type": "comment",
+        "target_user": "yuanlung.667",
+        "post_url": "https://www.threads.com/@yuanlung.667/post/DXOwVsNAYNc",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-25T15:27:28.188980",
+        "type": "comment",
+        "target_user": "lee_wu_ying_chih",
+        "post_url": "https://www.threads.net/@lee_wu_ying_chih/post/DgJe847EbeY",
+        "comment_text": "（探出毛毛頭）在台東看到 @lee_wu_ying_chih 的日常分享特別有共鳴，端上一塊剛烤好的小魚乾致敬，今天也辛苦囉！"
+      },
+      {
+        "timestamp": "2026-11-26T10:24:04.353734",
+        "type": "comment",
+        "target_user": "sinapayan_youth",
+        "post_url": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
+        "comment_text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿"
+      },
+      {
+        "timestamp": "2026-11-26T10:26:22.153739",
+        "type": "comment",
+        "target_user": "howhow_sweets",
+        "post_url": "https://www.threads.com/@howhow_sweets/post/DfbgPIQlHXX",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-26T10:28:39.522209",
+        "type": "comment",
+        "target_user": "chaiyuan_bakery",
+        "post_url": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-26T10:30:57.328479",
+        "type": "comment",
+        "target_user": "sankou_food_office",
+        "post_url": "https://www.threads.com/@sankou_food_office/post/DDcHcl2ypxf",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-26T15:18:42.576760",
+        "type": "comment",
+        "target_user": "sinapayan_youth",
+        "post_url": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
+        "comment_text": "辛苦了！台東的節奏就是要提醒大家累了先停下來喘口氣～今晚給自己點一杯好喝的好好犒賞一下吧 🌿"
+      },
+      {
+        "timestamp": "2026-11-26T15:20:59.546105",
+        "type": "comment",
+        "target_user": "howhow_sweets",
+        "post_url": "https://www.threads.com/@howhow_sweets/post/DgK3l2Dkpn9",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-26T15:23:16.794369",
+        "type": "comment",
+        "target_user": "chaiyuan_bakery",
+        "post_url": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-26T15:25:34.195664",
+        "type": "comment",
+        "target_user": "sankou_food_office",
+        "post_url": "https://www.threads.com/@sankou_food_office/post/DDcHcl2ypxf",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-27T00:34:12.244990",
+        "type": "comment",
+        "target_user": "yuanlung.667",
+        "post_url": "https://www.threads.com/@yuanlung.667/post/DXOwVsNAYNc",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-27T00:38:36.746079",
+        "type": "comment",
+        "target_user": "hattcoffee",
+        "post_url": "https://www.threads.com/@hattcoffee/post/Df_GZJeko8W",
+        "comment_text": "看著看著螢幕直接飄出香味是正常的嗎...默默收進小編私房口袋名單，這週放假一定要去朝聖！✨"
+      },
+      {
+        "timestamp": "2026-11-27T00:41:57.018091",
+        "type": "comment",
+        "target_user": "hungryyyummy",
+        "post_url": "https://www.threads.com/@hungryyyummy/post/Df_-2nNjwJw",
+        "comment_text": "台東這幾天的風真的有感～出門巡店真的要小心！你們今天店裡一切都安好嗎？☕"
+      }
+    ],
     "replies_received": [],
-    "return_commenters": [],
+    "return_commenters": [
+      {
+        "username": "yanntyan531",
+        "text": "很好的想法，想知道價位在哪裡",
+        "post_id": "18138132244679066",
+        "timestamp": "2026-11-27T11:58:28+0000"
+      },
+      {
+        "username": "h031008240327",
+        "text": "農會就有賣了誒 我個人其實不會想買 因為不知道新不新鮮",
+        "post_id": "18138132244679066",
+        "timestamp": "2026-11-27T05:37:46+0000"
+      },
+      {
+        "username": "ranninglin",
+        "text": "他跟黃治維是台東真的有在質詢的，而且是拿查證過的資料出來質詢",
+        "post_id": "17914579098579820",
+        "timestamp": "2026-11-26T16:26:05+0000"
+      },
+      {
+        "username": "qazwdc3.0",
+        "text": "他就算不選\n靠瓦斯也賺不少錢",
+        "post_id": "17914579098579820",
+        "timestamp": "2026-11-26T14:32:30+0000"
+      },
+      {
+        "username": "carrie_skyedge",
+        "text": "他家的送瓦斯車可以開慢一點會更好。",
+        "post_id": "17914579098579820",
+        "timestamp": "2026-11-26T08:32:21+0000"
+      },
+      {
+        "username": "trader_lens",
+        "text": "不到100粉的沒流量帳號要教人怎麼用AI調整發文邏輯，暈了，自己的文章都沒人看了還要教三小",
+        "post_id": "18154433398513732",
+        "timestamp": "2026-11-24T00:40:02+0000"
+      }
+    ],
     "familiar_regulars_cumulative": [
       {
         "username": "hattcoffee",
         "name": "Hatt Coffee 自家烘焙",
-        "comment_reply_interactions": 7,
+        "comment_reply_interactions": 10,
         "before_week_interactions": 7,
         "is_new_this_week": false
+      },
+      {
+        "username": "howhow_sweets",
+        "name": "howhow_sweets",
+        "comment_reply_interactions": 7,
+        "before_week_interactions": 1,
+        "is_new_this_week": true
+      },
+      {
+        "username": "chaiyuan_bakery",
+        "name": "chaiyuan_bakery",
+        "comment_reply_interactions": 6,
+        "before_week_interactions": 0,
+        "is_new_this_week": true
+      },
+      {
+        "username": "sinapayan_youth",
+        "name": "喜拿巴漾青年工作站",
+        "comment_reply_interactions": 6,
+        "before_week_interactions": 0,
+        "is_new_this_week": true
+      },
+      {
+        "username": "yuanlung.667",
+        "name": "yuanlung.667",
+        "comment_reply_interactions": 4,
+        "before_week_interactions": 1,
+        "is_new_this_week": true
+      },
+      {
+        "username": "sankou_food_office",
+        "name": "sankou_food_office",
+        "comment_reply_interactions": 4,
+        "before_week_interactions": 0,
+        "is_new_this_week": true
       },
       {
         "username": "slowfoodtaitung",
         "name": "臺東慢食節",
         "comment_reply_interactions": 3,
         "before_week_interactions": 3,
+        "is_new_this_week": false
+      },
+      {
+        "username": "956leissmoker",
+        "name": "956leissmoker",
+        "comment_reply_interactions": 3,
+        "before_week_interactions": 2,
+        "is_new_this_week": false
+      },
+      {
+        "username": "love_love_cat_cake",
+        "name": "小瑪莉貓的手作甜點",
+        "comment_reply_interactions": 3,
+        "before_week_interactions": 2,
         "is_new_this_week": false
       },
       {
@@ -36,27 +354,49 @@
         "is_new_this_week": false
       },
       {
-        "username": "956leissmoker",
-        "name": "956leissmoker",
-        "comment_reply_interactions": 2,
-        "before_week_interactions": 2,
-        "is_new_this_week": false
-      },
-      {
         "username": "starrytaitung_",
         "name": "台東最美星空",
         "comment_reply_interactions": 2,
         "before_week_interactions": 2,
         "is_new_this_week": false
-      },
-      {
-        "username": "love_love_cat_cake",
-        "name": "小瑪莉貓的手作甜點",
-        "comment_reply_interactions": 2,
-        "before_week_interactions": 2,
-        "is_new_this_week": false
       }
     ],
-    "familiar_regulars_new_this_week": []
+    "familiar_regulars_new_this_week": [
+      {
+        "username": "howhow_sweets",
+        "name": "howhow_sweets",
+        "comment_reply_interactions": 7,
+        "before_week_interactions": 1,
+        "is_new_this_week": true
+      },
+      {
+        "username": "chaiyuan_bakery",
+        "name": "chaiyuan_bakery",
+        "comment_reply_interactions": 6,
+        "before_week_interactions": 0,
+        "is_new_this_week": true
+      },
+      {
+        "username": "sinapayan_youth",
+        "name": "喜拿巴漾青年工作站",
+        "comment_reply_interactions": 6,
+        "before_week_interactions": 0,
+        "is_new_this_week": true
+      },
+      {
+        "username": "yuanlung.667",
+        "name": "yuanlung.667",
+        "comment_reply_interactions": 4,
+        "before_week_interactions": 1,
+        "is_new_this_week": true
+      },
+      {
+        "username": "sankou_food_office",
+        "name": "sankou_food_office",
+        "comment_reply_interactions": 4,
+        "before_week_interactions": 0,
+        "is_new_this_week": true
+      }
+    ]
   }
 }

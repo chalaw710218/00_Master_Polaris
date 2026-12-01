@@ -969,70 +969,74 @@ except Exception:
 
 # --- 步驟一：看家門 (自帳最新留言動態掃描 ＋ 100% 走心秒回門禁) ---
 print("\n>>> 步驟一：看家門 (自帳近期貼文動態掃描 ＋ 100% 秒回門禁) <<<")
-STATE_FILE = SCRIPT_DIR / "replied_ids.json"
-replied_ids = set()
-if STATE_FILE.exists():
-    try:
-        with open(STATE_FILE, "r", encoding="utf-8") as rf:
-            replied_ids = set(json.load(rf))
-    except Exception:
-        pass
-
+ENABLE_HOME_REPLIES = False
 home_replied_count = 0
 active_commenters = []
-if THREADS_ACCESS_TOKEN and THREADS_USER_ID:
-    try:
-        t_url = f"{API_BASE}/{THREADS_USER_ID}/threads?fields=id,text,permalink,timestamp&limit=10&access_token={THREADS_ACCESS_TOKEN}"
-        t_res = requests.get(t_url, timeout=20).json()
-        my_recent_posts = t_res.get("data", [])
-        print(f"📡 成功動態拉取自帳最近 {len(my_recent_posts)} 篇貼文，準備逐篇掃描留言...")
-        
-        for mp in my_recent_posts:
-            pid = mp["id"]
-            c_url = f"{API_BASE}/{pid}/conversation?fields=id,text,timestamp,username,permalink&access_token={THREADS_ACCESS_TOKEN}"
-            c_res = requests.get(c_url, timeout=15).json()
-            comments = c_res.get("data", [])
-            for c in comments:
-                cid = c.get("id")
-                uname = c.get("username")
-                ctext = c.get("text", "")
-                if uname == "hellotaitung":
-                    continue
-                if uname and uname not in active_commenters:
-                    active_commenters.append(uname)
-                if cid not in replied_ids:
-                    print(f"🚨 [看家門捕獲未回留言] 來自 @{uname} (ID: {cid}):\n   「{ctext}」")
-                    if args.dry_run:
-                        print(f"   🧪 [Dry Run] 模擬回覆 @{uname} 完畢")
-                        home_replied_count += 1
-                        replied_ids.add(cid)
-                    else:
-                        # 依當前主角產生高體溫回覆
-                        if is_cat_hero:
-                            reply_content = f"（探出毛毛頭蹭蹭）看到 @{uname} 的留言本喵立刻跑來了喵～今天也一起把日子過得有滋有味喵🐾"
-                        else:
-                            reply_content = f"看到 @{uname} 的分享很暖心。台東的日子慢慢走，給自己留一段安靜的呼吸時光，隨時歡迎來坐坐！🍵✨"
-                        
-                        if publish_thread:
-                            r_id = publish_thread(text=reply_content, reply_to_id=cid)
-                            if r_id:
-                                print(f"   ✅ 已成功秒回 @{uname}！Reply ID: {r_id}")
-                                replied_ids.add(cid)
-                                home_replied_count += 1
-                                time.sleep(2)
-        
-        with open(STATE_FILE, "w", encoding="utf-8") as wf:
-            json.dump(list(replied_ids), wf, ensure_ascii=False, indent=2)
-            
-    except Exception as e:
-        print(f"⚠️ 看家門掃描過程提示: {e}")
-
-if home_replied_count == 0:
-    print("✅ [看家門安全] 目前所有貼文下之網友留言均已 100% 覆蓋完畢，無任何滯留！")
+if not ENABLE_HOME_REPLIES:
+    print("看家門回覆已暫停（品碩 2026-11-30）")
+    report_data["step1_home_replies"] = 0
 else:
-    print(f"🎉 [看家門大捷] 本次出門前已成功覆蓋回覆 {home_replied_count} 則網友留言！")
+    STATE_FILE = SCRIPT_DIR / "replied_ids.json"
+    replied_ids = set()
+    if STATE_FILE.exists():
+        try:
+            with open(STATE_FILE, "r", encoding="utf-8") as rf:
+                replied_ids = set(json.load(rf))
+        except Exception:
+            pass
+    if THREADS_ACCESS_TOKEN and THREADS_USER_ID:
+        try:
+            t_url = f"{API_BASE}/{THREADS_USER_ID}/threads?fields=id,text,permalink,timestamp&limit=10&access_token={THREADS_ACCESS_TOKEN}"
+            t_res = requests.get(t_url, timeout=20).json()
+            my_recent_posts = t_res.get("data", [])
+            print(f"📡 成功動態拉取自帳最近 {len(my_recent_posts)} 篇貼文，準備逐篇掃描留言...")
+            
+            for mp in my_recent_posts:
+                pid = mp["id"]
+                c_url = f"{API_BASE}/{pid}/conversation?fields=id,text,timestamp,username,permalink&access_token={THREADS_ACCESS_TOKEN}"
+                c_res = requests.get(c_url, timeout=15).json()
+                comments = c_res.get("data", [])
+                for c in comments:
+                    cid = c.get("id")
+                    uname = c.get("username")
+                    ctext = c.get("text", "")
+                    if uname == "hellotaitung":
+                        continue
+                    if uname and uname not in active_commenters:
+                        active_commenters.append(uname)
+                    if cid not in replied_ids:
+                        print(f"🚨 [看家門捕獲未回留言] 來自 @{uname} (ID: {cid}):\n   「{ctext}」")
+                        if args.dry_run:
+                            print(f"   🧪 [Dry Run] 模擬回覆 @{uname} 完畢")
+                            home_replied_count += 1
+                            replied_ids.add(cid)
+                        else:
+                            # 依當前主角產生高體溫回覆
+                            if is_cat_hero:
+                                reply_content = f"（探出毛毛頭蹭蹭）看到 @{uname} 的留言本喵立刻跑來了喵～今天也一起把日子過得有滋有味喵🐾"
+                            else:
+                                reply_content = f"看到 @{uname} 的分享很暖心。台東的日子慢慢走，給自己留一段安靜的呼吸時光，隨時歡迎來坐坐！🍵✨"
+                            
+                            if publish_thread:
+                                r_id = publish_thread(text=reply_content, reply_to_id=cid)
+                                if r_id:
+                                    print(f"   ✅ 已成功秒回 @{uname}！Reply ID: {r_id}")
+                                    replied_ids.add(cid)
+                                    home_replied_count += 1
+                                    time.sleep(2)
+            
+            with open(STATE_FILE, "w", encoding="utf-8") as wf:
+                json.dump(list(replied_ids), wf, ensure_ascii=False, indent=2)
+                
+        except Exception as e:
+            print(f"⚠️ 看家門掃描過程提示: {e}")
 
-report_data["step1_home_replies"] = home_replied_count
+    if home_replied_count == 0:
+        print("✅ [看家門安全] 目前所有貼文下之網友留言均已 100% 覆蓋完畢，無任何滯留！")
+    else:
+        print(f"🎉 [看家門大捷] 本次出門前已成功覆蓋回覆 {home_replied_count} 則網友留言！")
+
+    report_data["step1_home_replies"] = home_replied_count
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
@@ -1423,7 +1427,10 @@ with sync_playwright() as p:
 
     # --- 步驟四點五：首回覆橋接 (Reply-First Bridge 容器機制) ---
     print("\n>>> 步驟四點五：首回覆橋接 (Reply-First Bridge) <<<")
-    if new_post_id and publish_thread and not args.dry_run:
+    ENABLE_FIRST_REPLY = False
+    if not ENABLE_FIRST_REPLY:
+        print("首回覆已暫停（品碩 2026-11-30）")
+    elif new_post_id and publish_thread and not args.dry_run:
         print(f"   💬 調用 publish_thread(reply_to_id={new_post_id})...")
         reply_id = publish_thread(text=first_reply, reply_to_id=new_post_id)
         if reply_id:
@@ -1456,7 +1463,10 @@ with sync_playwright() as p:
             print(f"   ⚠️ 貼文存證截圖提示: {e}")
 
     # --- 步驟五點五：發文後黃金聽診 (Post-Publish Golden Sweep) ---
-    if new_post_id and not args.dry_run and THREADS_ACCESS_TOKEN:
+    if not ENABLE_HOME_REPLIES:
+        print("\n>>> 步驟五點五：發文後黃金聽診 <<<")
+        print("黃金聽診回覆已暫停（品碩 2026-11-30）")
+    elif new_post_id and not args.dry_run and THREADS_ACCESS_TOKEN:
         print("\n>>> 步驟五點五：發文後黃金聽診 (即時接住剛留言的脆友) <<<")
         try:
             time.sleep(3)

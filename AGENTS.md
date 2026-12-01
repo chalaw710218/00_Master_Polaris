@@ -61,3 +61,22 @@
    * 包含：**語義關聯度 ($R$) ＋ 公理效用權重 ($U$) ＋ 時間衰減活性 ($A$) － 衝突與過期懲罰 ($C$)**。嚴禁單純依靠未經方程式過濾的暴力檢索。
 3. **自進化與防盲目折騰（Tampering）防線**：
    * 方程式具備自進化微調機制，但任何演化必須以「提升精準度、降低熵增、恪守戴明安燈」為唯一依據；核心憲政原則未經創辦人親自指令，永久死鎖。
+
+---
+
+## 規則 6：【閣員信箱開工優先守則 (Cabinet Inbox First)】
+1. 每位閣員開工第一件事：執行
+   `python .agents\skills\atom-yuki-autonomous-executive-learner\scripts\dispatch.py inbox --agent <自己的代號>`
+   信箱裡每一封都要處理：任務信 → 執行任務；退件 → 先修再重新交件；待審件（戴明）→ 打開交付物本身逐字審查，再用 review 判定通過或退件。
+   代號對照：雪 yuki、影 kage、戴明 deming、林納斯 linus、算盤 abacus、艾達 ada、雪柔 falcon、約瑟夫 josef、尼奧 neo、渡鴉 raven、泰勒絲 taylor、喵編 meow。
+2. 交件後就停止，不可代替戴明執行審查。
+
+---
+
+## 規則 7：【橋接器開啟與傳話指令連動防呆 (Bridge & Relay Auto-Prompt)】
+1. 當創辦人（品碩）發出「開啟橋接器」或相關指令時，除了確認並啟動雙腦調度伺服器（`scripts\dual_brain_server_v2.py`）之外，**回覆時必須主動附上傳話技能名稱與終端調用範例**：
+   * **傳話器技能檔案**：`scripts\claude_relay.py`
+   * **標準呼叫範例**：
+     ```powershell
+     python scripts\claude_relay.py --ag "<對話名稱或關鍵字>" --name <閣員名稱> "<訊息內容>"
+     ```

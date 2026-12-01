@@ -6,6 +6,7 @@ metadata:
   owner: 戴明
   status: draft
   version: "1.0"
+  base_master: "v6.5"
 ---
 
 # 📐 首席品質長戴明特化版 (CQO Total Quality Management & Andon Governance Variant v2.0)

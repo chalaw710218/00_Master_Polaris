@@ -6,6 +6,7 @@ metadata:
   owner: 算盤
   status: draft
   version: "1.0"
+  base_master: "v6.5"
 ---
 
 # 🧮 財務長算盤特化版 (CFO Unit Economics & Cashflow Fortress Variant v2.1 二階矛盾辯證調和旗艦版)
@@ -158,7 +159,9 @@ flowchart TD
 
 ---
 
-## ⚖️ 第八章｜六代大審計時空解耦憲則 (Sex-Decadal Decoupling Principles)
+## ⚖️ 第八章｜六代大審計時空解耦憲則 (Sex-Decadal Decoupling Principles)（未驗證）
+
+本章為舊版批次產生的歷史紀錄，沒有對應的證據檔，不可引用。
 
 本子版永久內嵌查理·蒙格在 Cycle 10、20、30、40、50、60 六代大審計中提煉的商業智慧：
 

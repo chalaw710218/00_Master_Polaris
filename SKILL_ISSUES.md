@@ -2,7 +2,7 @@
 
 > ⚠️ **本檔由 `skill_scanner.py` 自動產生，請勿手改**  
 > 執行者：**執行長 雪 (Yuki)** ｜ 依據：《00-00 極星格式規範 v1.0》  
-> 掃描檔案總數：現役 **174** 份（已排除鏡像 **750** 份、封存 **204** 份）
+> 掃描檔案總數：現役 **174** 份（已排除鏡像 **752** 份、封存 **205** 份）
 
 ---
 
@@ -28,7 +28,7 @@
 | **W2** | 缺少 metadata.owner 或 metadata.version | ⚠️ 提醒 | `22` 份 | 補齊負責閣員與版本標籤 |
 | **W3** | frontmatter 存在自訂欄位未收入 metadata | ⚠️ 提醒 | `6` 份 | 將自訂鍵搬入 metadata 底下 |
 | **W4** | SKILL.md 內文超過 500 行 | ⚠️ 提醒 | `2` 份 | 將理論背景拆分至 references/ |
-| **W5** | 工作資料夾存在殘留檔案 (.bak/.pyc/__pycache__) | ⚠️ 提醒 | `42` 處 | 執行清理或封存 |
+| **W5** | 工作資料夾存在殘留檔案 (.bak/.pyc/__pycache__) | ⚠️ 提醒 | `46` 處 | 執行清理或封存 |
 
 ---
 
@@ -487,6 +487,8 @@
 
 | 殘留類型 | 檔案相對路徑 | 建議動作 |
 | :--- | :--- | :--- |
+| __pycache__ 快取資料夾 | [.agents/skills/atom-yuki-autonomous-executive-learner/scripts/__pycache__](.agents/skills/atom-yuki-autonomous-executive-learner/scripts/__pycache__) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.pyc) | [.agents/skills/atom-yuki-autonomous-executive-learner/scripts/__pycache__/dispatch.cpython-312.pyc](.agents/skills/atom-yuki-autonomous-executive-learner/scripts/__pycache__/dispatch.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [.agents/skills/bionic-learning-system/bionic_core/__pycache__](.agents/skills/bionic-learning-system/bionic_core/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [.agents/skills/bionic-learning-system/bionic_core/__pycache__/cycle_ledger.cpython-312.pyc](.agents/skills/bionic-learning-system/bionic_core/__pycache__/cycle_ledger.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [.agents/skills/bionic-learning-system/bionic_core/__pycache__/enforce.cpython-312.pyc](.agents/skills/bionic-learning-system/bionic_core/__pycache__/enforce.cpython-312.pyc) | 刪除或移至 _archive/ |
@@ -498,6 +500,8 @@
 | __pycache__ 快取資料夾 | [.agents/skills/threads-rss-sentinel/scripts/__pycache__](.agents/skills/threads-rss-sentinel/scripts/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [.agents/skills/threads-rss-sentinel/scripts/__pycache__/rss_sentinel.cpython-312.pyc](.agents/skills/threads-rss-sentinel/scripts/__pycache__/rss_sentinel.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [00-00_Gamification_Engine/__pycache__](00-00_Gamification_Engine/__pycache__) | 刪除或移至 _archive/ |
+| __pycache__ 快取資料夾 | [00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__](00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__/three_gates_auditor.cpython-312.pyc](00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__/three_gates_auditor.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [00-00_Gamification_Engine/Office_of_the_Scout_Ada/scripts/__pycache__](00-00_Gamification_Engine/Office_of_the_Scout_Ada/scripts/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/Office_of_the_Scout_Ada/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc](00-00_Gamification_Engine/Office_of_the_Scout_Ada/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/__pycache__/email_manager.cpython-312.pyc](00-00_Gamification_Engine/__pycache__/email_manager.cpython-312.pyc) | 刪除或移至 _archive/ |

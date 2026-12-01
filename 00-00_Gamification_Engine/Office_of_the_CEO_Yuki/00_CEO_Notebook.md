@@ -101,6 +101,14 @@
   * 管理腳本：`00-00_Gamification_Engine/calendar_manager.py`
   * 讀取：私人 iCal 密鑰（零帳密）
   * 寫入：GAS Webhook 端點 (`exec`)
+* **GCP OAuth 同意畫面／應用程式設定（2026-12-02 創辦人建檔）**：
+  * 應用程式名稱：`生活管家`
+  * 使用者支援電子郵件：`chalaw710218@gmail.com`
+  * 應用程式標誌：`IMG_4627.jpg`（「創始夥伴・寶桑物流代送中」虎斑貓叼魚 Logo）
+  * 應用程式首頁：`https://chalaw710218.github.io/lifebutler-gbp/`
+  * 隱私權政策連結：`https://chalaw710218.github.io/lifebutler-gbp/privacy.html`
+  * 服務條款連結：`https://chalaw710218.github.io/lifebutler-gbp/terms.html`
+  * 已授權網域 1：`chalaw710218.github.io`
 
 ---
 

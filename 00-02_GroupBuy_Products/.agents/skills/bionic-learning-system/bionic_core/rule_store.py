@@ -12,6 +12,14 @@ v6.5 核心升級（外部紅隊審計全面硬化）：
      - 文字規則與路由規則之後半段留出集，**強制要求遵守組與對照組每組皆須 `>= 3` 筆**（`len(h_with) >= 3 and len(h_without) >= 3`），否則 `holdout_passed` 維持 `False` 拒絕轉正！
   5. 預覽與寫入解耦 (`preview_evaluation`)：
      - 提供無副作用之指標試算，供調度器在確認輪次無重複後才正式寫入帳本與快照。
+
+v6.6 新增「自我判斷規則」(kind=judgment，2026-11-30 品碩核定)：
+  - 規則由閣員自己提出，只約束閣員自己；母版不設共用規則。
+  - 提案必填：規則內容 (--pattern)、適用範圍 (--applies-to)、依據 (--basis，可多個)。
+  - 依據必須是「該閣員自己事實庫」裡的條目標題（路徑登記在 verifier_registry.json 的 fact_bank）；
+    找不到、或只存在於別人的事實庫，一律拒絕。沒有登記事實庫（尚未裝 A 門禁）的閣員不能提。
+  - 轉正不比數據，改由創辦人在真實終端機看完整提案後以口令簽章；簽章綁定規則內容、適用範圍與依據條目雜湊。
+  - 轉正當下重新核對依據仍在事實庫且內容未變；sweep 時依據消失或內容變動的 active 規則自動退場。
 """
 from __future__ import annotations
 
@@ -55,7 +63,9 @@ VALID_KINDS = (
     "metric_max",
     "baseline_standard",
     "route",
+    "judgment",
 )
+JUDGMENT = "judgment"
 
 
 def resolve_default_dataset(office: str) -> Path | None:
@@ -69,6 +79,65 @@ def resolve_default_dataset(office: str) -> Path | None:
     except Exception:
         pass
     return None
+
+
+def resolve_fact_bank(office: str) -> Path | None:
+    """讀取 verifier_registry.json 中該閣員登記的事實庫路徑（A 門禁事實庫）。"""
+    if not REGISTRY_FILE.exists():
+        return None
+    try:
+        reg = json.loads(REGISTRY_FILE.read_text(encoding="utf-8")).get("registry", {})
+        rel = reg.get(office, {}).get("fact_bank")
+        if rel:
+            return ROOT_DIR / rel
+    except Exception:
+        pass
+    return None
+
+
+_ENTRY_HEAD = re.compile(r"^\s*\d+\.\s+\*\*(.+?)\*\*")
+_ENTRY_STOP = re.compile(r"^(#{1,6}\s|---\s*$)")
+
+
+def read_fact_entries(fact_bank: Path) -> dict[str, str]:
+    """回傳 {條目標題: 條目內容雜湊}。雜湊不含行首編號，重新編號不影響。"""
+    entries: dict[str, str] = {}
+    cur_title: str | None = None
+    cur_lines: list[str] = []
+
+    def flush() -> None:
+        if cur_title is not None:
+            body = "\n".join(x.rstrip() for x in cur_lines).strip()
+            entries[cur_title] = hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+    for line in fact_bank.read_text(encoding="utf-8").splitlines():
+        m = _ENTRY_HEAD.match(line)
+        if m:
+            flush()
+            cur_title = m.group(1).strip()
+            cur_lines = [re.sub(r"^\s*\d+\.\s+", "", line)]
+        elif cur_title is not None and _ENTRY_STOP.match(line):
+            flush()
+            cur_title, cur_lines = None, []
+        elif cur_title is not None:
+            cur_lines.append(line)
+    flush()
+    return entries
+
+
+def check_judgment_basis(office: str, basis: list[dict]) -> tuple[bool, str]:
+    """核對依據條目仍在該閣員自己的事實庫，且內容雜湊未變。"""
+    fb = resolve_fact_bank(office)
+    if fb is None or not fb.is_file():
+        return False, f"{office} 沒有可讀的事實庫（verifier_registry.json 未登記 fact_bank 或檔案不存在）"
+    entries = read_fact_entries(fb)
+    for b in basis:
+        t = b.get("title", "")
+        if t not in entries:
+            return False, f"依據「{t}」已不在 {office} 的事實庫"
+        if entries[t] != b.get("entry_sha256"):
+            return False, f"依據「{t}」內容已變動（雜湊不符）"
+    return True, f"依據 {len(basis)} 條皆在 {office} 自己的事實庫且內容未變"
 
 
 def _path(office: str) -> Path:
@@ -355,6 +424,8 @@ def preview_evaluation(office: str, rule_id: str, dataset_path: Path | None = No
     r = rules.get(rule_id)
     if not r:
         return False, "找不到規則", {}
+    if r.get("kind") == JUDGMENT:
+        return False, "自我判斷規則不做數據驗算，轉正由創辦人簽章", {}
     ds = Path(dataset_path) if dataset_path else resolve_default_dataset(office)
     return _compute_metrics_from_dataset(r, ds)  # type: ignore[arg-type]
 
@@ -365,6 +436,8 @@ def evaluate_rule(office: str, rule_id: str, dataset_path: Path | None = None) -
     r = rules.get(rule_id)
     if not r:
         return False, "找不到規則", {}
+    if r.get("kind") == JUDGMENT:
+        return False, "自我判斷規則不做數據驗算，轉正由創辦人簽章", {}
 
     ds = Path(dataset_path) if dataset_path else resolve_default_dataset(office)
     ok_calc, why_calc, ev = _compute_metrics_from_dataset(r, ds)  # type: ignore[arg-type]
@@ -396,6 +469,8 @@ def evaluate_rule(office: str, rule_id: str, dataset_path: Path | None = None) -
 
 
 def trial_ok(rule: dict) -> tuple[bool, str]:
+    if rule.get("kind") == JUDGMENT:
+        return check_judgment_basis(rule.get("office", ""), rule.get("basis", []))
     if rule.get("kind") == "baseline_standard":
         if not rule["trials"]:
             return False, "合規基準標準尚無基線盤點紀錄"
@@ -421,6 +496,17 @@ def trial_ok(rule: dict) -> tuple[bool, str]:
 
 def build_promote_payload(office: str, r: dict) -> dict:
     """構造高風險轉正簽章與反盲簽審批畫面共用之完整 Payload（防盲簽、防欄位缺失為 None）。"""
+    if r.get("kind") == JUDGMENT:
+        return {
+            "action": "promote_judgment",
+            "office": office,
+            "rule_id": r.get("rule_id", ""),
+            "kind": JUDGMENT,
+            "pattern": r.get("pattern", ""),
+            "applies_to": r.get("applies_to", ""),
+            "basis": [{"title": b.get("title", ""), "entry_sha256": b.get("entry_sha256", "")} for b in r.get("basis", [])],
+            "evidence": str(r.get("evidence", "")),
+        }
     latest_t = r["trials"][-1] if r.get("trials") else {}
     return {
         "action": "promote",
@@ -475,6 +561,10 @@ def fold(office: str) -> dict[str, dict]:
         elif rid in rules:
             r = rules[rid]
             if r["status"] == "tampered_rejected":
+                continue
+            if t == "trial" and r.get("kind") == JUDGMENT:
+                r["status"] = "tampered_rejected"
+                r["tampered_reason"] = "自我判斷規則不應有數據驗算紀錄"
                 continue
             if t == "trial":
                 ds_sha = ev.get("dataset_sha256", "")
@@ -536,13 +626,14 @@ def fold(office: str) -> dict[str, dict]:
                     r["tampered_reason"] = f"規則當前狀態為 {r['status']}（非 candidate），禁止重放轉正事件"
                     continue
 
-                ok_t, why_t = trial_ok(r)
-                if not ok_t:
-                    r["status"] = "tampered_rejected"
-                    r["tampered_reason"] = f"未通過驗算即偽造轉正 ({why_t})"
-                    continue
+                if r.get("kind") != JUDGMENT:
+                    ok_t, why_t = trial_ok(r)
+                    if not ok_t:
+                        r["status"] = "tampered_rejected"
+                        r["tampered_reason"] = f"未通過驗算即偽造轉正 ({why_t})"
+                        continue
 
-                if r.get("risk") == HIGH_RISK:
+                if r.get("risk") == HIGH_RISK or r.get("kind") == JUDGMENT:
                     sig_payload = build_promote_payload(office, r)
                     ok_sig, why_sig = founder_auth.verify_founder_action(
                         sig_payload,
@@ -562,6 +653,73 @@ def fold(office: str) -> dict[str, dict]:
     return rules
 
 
+def _propose_judgment(
+    office: str,
+    pattern: str,
+    applies_to: str,
+    basis_titles: list[str],
+    evidence: str,
+    confidence: float,
+    ttl_days: int,
+) -> str:
+    if not pattern.strip():
+        raise ValueError("規則內容 (--pattern) 不得為空")
+    if not applies_to.strip():
+        raise ValueError("自我判斷規則必須寫適用範圍 (--applies-to)")
+    titles = [t.strip() for t in basis_titles if t and t.strip()]
+    if not titles:
+        raise ValueError("自我判斷規則必須至少一條依據 (--basis 事實庫條目標題)")
+    fb = resolve_fact_bank(office)
+    if fb is None or not fb.is_file():
+        raise ValueError(f"{office} 沒有登記可讀的事實庫（需先裝 A 知識門禁並在 verifier_registry.json 登記 fact_bank）")
+    entries = read_fact_entries(fb)
+    basis = []
+    for t in titles:
+        if t not in entries:
+            raise ValueError(f"依據「{t}」不在 {office} 自己的事實庫（只能引用自己的事實庫條目，標題需完全相同）")
+        basis.append({"title": t, "entry_sha256": entries[t]})
+
+    for rid, r in fold(office).items():
+        if r["status"] in ("candidate", "active") and r["kind"] == JUDGMENT and r["pattern"] == pattern.strip():
+            return rid
+
+    rid = "R-" + datetime.now().strftime("%Y%m%d") + "-" + uuid.uuid4().hex[:6]
+    append_event(
+        office,
+        {
+            "type": "propose",
+            "rule_id": rid,
+            "kind": JUDGMENT,
+            "pattern": pattern.strip(),
+            "applies_to": applies_to.strip(),
+            "basis": basis,
+            "scope": "any",
+            "risk": HIGH_RISK,
+            "source_url": "",
+            "source_tier": "self",
+            "evidence": evidence,
+            "confidence": confidence,
+            "ttl_days": ttl_days,
+        },
+    )
+    return rid
+
+
+def _print_judgment_dossier(office: str, r: dict) -> None:
+    print("\n" + "=" * 65)
+    print(f"📝 自我判斷規則提案（{office} / {r.get('rule_id')}）")
+    print("=" * 65)
+    print(f"規則內容：{r.get('pattern')}")
+    print(f"適用範圍：{r.get('applies_to')}")
+    print(f"提案說明：{r.get('evidence')}")
+    print("依據（皆來自本人事實庫）：")
+    fb = resolve_fact_bank(office)
+    for i, b in enumerate(r.get("basis", []), 1):
+        print(f"  {i}. {b.get('title')}")
+    print(f"事實庫：{fb}")
+    print("-" * 65)
+
+
 def propose(
     office: str,
     kind: str,
@@ -573,9 +731,15 @@ def propose(
     confidence: float,
     ttl_days: int = 90,
     scope: str = "any",
+    applies_to: str = "",
+    basis_titles: list[str] | None = None,
 ) -> str:
     if kind not in VALID_KINDS:
         raise ValueError(f"不支援的規則型態：{kind}")
+    if kind == JUDGMENT:
+        return _propose_judgment(office, pattern, applies_to, basis_titles or [], evidence, confidence, ttl_days)
+    if not source_url or not tier:
+        raise ValueError("非自我判斷規則必須提供 --source-url 與 --tier")
     if tier == "D":
         raise ValueError("D 級來源僅作訊號，不得作為規則依據")
     if scope not in ("any", "prefix"):
@@ -626,7 +790,9 @@ def promote(
         return False, why
 
     ev_body: dict = {"type": "promote", "rule_id": rule_id}
-    if r["risk"] == HIGH_RISK:
+    if r.get("kind") == JUDGMENT and _test_passphrase is None:
+        _print_judgment_dossier(office, r)
+    if r["risk"] == HIGH_RISK or r.get("kind") == JUDGMENT:
         sig_payload = build_promote_payload(office, r)
         try:
             sig_bundle = founder_auth.sign_founder_action(
@@ -653,6 +819,11 @@ def sweep() -> list[str]:
                 if datetime.now() > born + timedelta(days=int(r.get("ttl_days", 90))):
                     append_event(office, {"type": "retire", "rule_id": rid, "reason": "TTL 到期未再獲證據支持"})
                     retired.append(rid)
+                elif r["status"] == "active" and r.get("kind") == JUDGMENT:
+                    ok_b, why_b = check_judgment_basis(office, r.get("basis", []))
+                    if not ok_b:
+                        append_event(office, {"type": "retire", "rule_id": rid, "reason": f"依據失效：{why_b}"})
+                        retired.append(rid)
                 elif r["status"] == "active" and r.get("kind") != "baseline_standard" and r["trials"]:
                     latest = r["trials"][-1]
                     if float(latest["with_metric"]) <= float(latest["without_metric"]):
@@ -670,8 +841,10 @@ def main() -> None:
     p.add_argument("--pattern", required=True)
     p.add_argument("--scope", choices=["any", "prefix"], default="any")
     p.add_argument("--risk", choices=["low", "high"], default="low")
-    p.add_argument("--source-url", required=True)
-    p.add_argument("--tier", choices=["A", "B", "C", "D"], required=True)
+    p.add_argument("--source-url", default="")
+    p.add_argument("--tier", choices=["A", "B", "C", "D"], default="")
+    p.add_argument("--applies-to", default="", help="judgment 必填：適用範圍")
+    p.add_argument("--basis", action="append", default=[], help="judgment 必填：自己事實庫的條目標題，可重複")
     p.add_argument("--evidence", required=True)
     p.add_argument("--confidence", type=float, default=0.3)
     p.add_argument("--ttl-days", type=int, default=90)
@@ -704,6 +877,8 @@ def main() -> None:
                 a.confidence,
                 a.ttl_days,
                 a.scope,
+                a.applies_to,
+                a.basis,
             )
             print(f"✅ 已登記 candidate：{rid}")
         elif a.cmd == "evaluate":
@@ -719,6 +894,9 @@ def main() -> None:
                 if a.status and r["status"] != a.status:
                     continue
                 n_last = r["trials"][-1]["n"] if r["trials"] else 0
+                if r["kind"] == JUDGMENT:
+                    print(f"{rid} [{r['status']}] judgment:{r['pattern']}｜適用：{r.get('applies_to','')}｜依據 {len(r.get('basis', []))} 條")
+                    continue
                 print(
                     f"{rid} [{r['status']}] {r['kind']}({r.get('scope','any')}):{r['pattern']} risk={r['risk']} tier={r['source_tier']} 真實樣本N={n_last}"
                 )

@@ -155,6 +155,10 @@ def run_walk():
                     cid = c.get("id")
                     uname = c.get("username")
                     if uname and uname != "hellotaitung" and cid not in replied_ids:
+                        ENABLE_HOME_REPLIES = False
+                        if not ENABLE_HOME_REPLIES:
+                            print("看家門回覆已暫停（品碩 2026-11-30）", flush=True)
+                            continue
                         reply_txt = f"（探出毛毛頭）謝謝 @{uname} 來我們家留言喵！台東晚風涼涼的，今晚也要吃飽睡好喵🐾"
                         rid = publish_thread(text=reply_txt, reply_to_id=cid)
                         if rid:
