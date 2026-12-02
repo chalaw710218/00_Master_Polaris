@@ -96,11 +96,11 @@ def resolve_fact_bank(office: str) -> Path | None:
 
 
 _ENTRY_HEAD = re.compile(r"^\s*\d+\.\s+\*\*(.+?)\*\*")
+_ENTRY_HEAD_H3 = re.compile(r"^###\s+(.+?)\s*$")
 _ENTRY_STOP = re.compile(r"^(#{1,6}\s|---\s*$)")
 
 
-def read_fact_entries(fact_bank: Path) -> dict[str, str]:
-    """回傳 {條目標題: 條目內容雜湊}。雜湊不含行首編號，重新編號不影響。"""
+def _parse_fact_entries(lines: list[str], head_pat: re.Pattern, strip_num: bool) -> dict[str, str]:
     entries: dict[str, str] = {}
     cur_title: str | None = None
     cur_lines: list[str] = []
@@ -110,18 +110,27 @@ def read_fact_entries(fact_bank: Path) -> dict[str, str]:
             body = "\n".join(x.rstrip() for x in cur_lines).strip()
             entries[cur_title] = hashlib.sha256(body.encode("utf-8")).hexdigest()
 
-    for line in fact_bank.read_text(encoding="utf-8").splitlines():
-        m = _ENTRY_HEAD.match(line)
+    for line in lines:
+        m = head_pat.match(line)
         if m:
             flush()
             cur_title = m.group(1).strip()
-            cur_lines = [re.sub(r"^\s*\d+\.\s+", "", line)]
+            cur_lines = [re.sub(r"^\s*\d+\.\s+", "", line) if strip_num else line]
         elif cur_title is not None and _ENTRY_STOP.match(line):
             flush()
             cur_title, cur_lines = None, []
         elif cur_title is not None:
             cur_lines.append(line)
     flush()
+    return entries
+
+
+def read_fact_entries(fact_bank: Path) -> dict[str, str]:
+    """回傳 {條目標題: 條目內容雜湊}。雜湊不含行首編號，重新編號不影響。支援「1. **標題**」與「### 標題」格式。"""
+    lines = fact_bank.read_text(encoding="utf-8").splitlines()
+    entries = _parse_fact_entries(lines, _ENTRY_HEAD, strip_num=True)
+    if not entries:
+        entries = _parse_fact_entries(lines, _ENTRY_HEAD_H3, strip_num=False)
     return entries
 
 

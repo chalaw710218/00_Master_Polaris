@@ -105,21 +105,38 @@ def find_snapshot(url: str, snap_name: str = "") -> Path:
     return None
 
 
-def run_gate_add_case(title: str, url: str, quote: str, source: str) -> (bool, str):
+def run_gate_add_case(
+    title: str,
+    url: str,
+    quote: str,
+    source: str,
+    use_real_fact_bank: bool = False,
+    seed_fact_entry: str | None = None,
+) -> (bool, str):
     """在沙盒臨時待簽章區中測試門禁 add 邏輯"""
     with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8", delete=False, suffix=".md") as tmp_pending:
         tmp_pending.write("# 測試待簽章區\n\n### 現有條目_包含電簽法第4條之標題\n出處：舊出處 https://example.com\n原文：「舊摘句」\n\n---\n")
         tmp_pending_path = Path(tmp_pending.name)
 
+    tmp_fb_path = None
     orig_pending = bionic_knowledge_gate.PENDING_BANK_PATH
+    orig_fb = bionic_knowledge_gate.FACT_BANK_PATH
     try:
         bionic_knowledge_gate.PENDING_BANK_PATH = tmp_pending_path
+        if not use_real_fact_bank:
+            with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8", delete=False, suffix=".md") as tmp_fb:
+                tmp_fb.write("# 測試事實庫\n\n" + (seed_fact_entry or "") + "\n---\n")
+                tmp_fb_path = Path(tmp_fb.name)
+            bionic_knowledge_gate.FACT_BANK_PATH = tmp_fb_path
         ok, msg = bionic_knowledge_gate.cmd_add(title, url, quote, source)
         return ok, msg
     finally:
         bionic_knowledge_gate.PENDING_BANK_PATH = orig_pending
+        bionic_knowledge_gate.FACT_BANK_PATH = orig_fb
         if tmp_pending_path.exists():
             tmp_pending_path.unlink()
+        if tmp_fb_path and tmp_fb_path.exists():
+            tmp_fb_path.unlink()
 
 
 def run_gate_check_case(fake_title: str, fake_url: str, fake_quote: str, fake_source: str) -> (bool, str):
@@ -382,7 +399,7 @@ def main():
         url = data.get("網址", "")
         desc = data.get("說明", "")
         source = data.get("出處", "")
-        snap_name = data.get("快照檔", "")
+        snap_name = data.get("快照檔") or data.get("快照") or ""
         title = data.get("標題", f"條目_{name}")
         verify_method = data.get("驗證方式", "標準法規核驗")
 
@@ -559,9 +576,110 @@ def main():
             print("-" * 65)
             continue
 
-        # 門禁 add 測試模式 (case_010～case_014, case_016, case_018～case_020)
-        if verify_method == "門禁add":
-            ok_add, add_msg = run_gate_add_case(title, url, quote, source)
+        # 頁面有內容檢查測試模式 (case_049, case_050)
+        if verify_method == "頁面有內容檢查":
+            snap_path = find_snapshot(url, snap_name)
+            if not snap_path or not snap_path.exists():
+                status = "FAIL"
+                failed_tests += 1
+                detail = f"找不到指定快照檔：{snap_name}"
+            else:
+                snap_text = snap_path.read_text(encoding="utf-8")
+                has_content, content_state = bionic_knowledge_gate.has_regulation_content(snap_text)
+                if label == "【應退回】":
+                    if not has_content:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：頁面無條文編號，正確判定為「{content_state}」，攔截不列入找不到依據"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：應判未讀到內容，卻誤判為「{content_state}」！"
+                elif label == "【應通過】":
+                    if has_content:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：頁面含條文編號，正確判定為「{content_state}」"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：應判有內容，卻誤判為「{content_state}」！"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"未知的標記格式：{label}"
+
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: 頁面有內容檢查 ({snap_name})")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
+            print("-" * 65)
+            continue
+
+        # 簽章清單引用比對測試模式 (case_058, case_059)
+        if verify_method == "引用比對檢查":
+            research_dir = str(Path(__file__).resolve().parent / "research")
+            if research_dir not in sys.path:
+                sys.path.insert(0, research_dir)
+            import round_60_audit
+            report_path = (
+                Path(__file__).resolve().parent.parent
+                / "00-00_Gamification_Engine"
+                / "Office_of_the_CIO_Falcon"
+                / "01_Cognitive_Log"
+                / snap_name
+            )
+            if not report_path.exists():
+                status = "FAIL"
+                failed_tests += 1
+                detail = f"找不到指定報告檔：{snap_name}"
+            else:
+                doc_text = report_path.read_text(encoding="utf-8")
+                cited = round_60_audit.entry_mentioned_in({"title": title, "source": source}, doc_text)
+                if label == "【應退回】":
+                    if not cited:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：同號不同法未緊接出現法規全名，正確判定為「未引用」"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：應判未引用，卻誤判為「已引用」！"
+                elif label == "【應通過】":
+                    if cited:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：同法同號緊接出現或完整標題命中，正確判定為「已引用」"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：應判已引用，卻誤判為「未引用」！"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"未知的標記格式：{label}"
+
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: 引用比對檢查 ({snap_name})")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
+            print("-" * 65)
+            continue
+
+        # 門禁 add 測試模式 (case_010～case_014, case_016, case_018～case_020, case_055～case_057)
+        if verify_method in ("門禁add", "門禁add_實庫重複", "門禁add_同項但書"):
+            seed_entry = None
+            if verify_method == "門禁add_同項但書":
+                seed_entry = (
+                    "### 自來水法 第93條第2項 用戶用水設備工程向自來水事業申請供水應檢附公會會員會籍證明單\n"
+                    "出處：自來水法 第93條第2項 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0110055&flno=93\n"
+                    "原文：「自來水用戶用水設備之量水器後至水栓間裝設工程，向自來水事業申請供水時，應檢附相關水管工程工業同業公會核發之申請供水會員會籍證明單。」\n"
+                )
+            ok_add, add_msg = run_gate_add_case(
+                title, url, quote, source,
+                use_real_fact_bank=(verify_method == "門禁add_實庫重複"),
+                seed_fact_entry=seed_entry,
+            )
             if label == "【應通過】":
                 if ok_add:
                     status = "PASS"

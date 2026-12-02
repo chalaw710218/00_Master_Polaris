@@ -1,28 +1,148 @@
 {
-  "timestamp": "2026-12-01 17:36:06",
+  "timestamp": "2026-12-02 20:01:58",
   "step1_home_replies": 0,
-  "step2_friends_visited": [],
+  "step2_friends_visited": [
+    {
+      "username": "sinapayan_youth",
+      "name": "喜拿巴漾青年工作站",
+      "action": "visited"
+    },
+    {
+      "username": "howhow_sweets",
+      "name": "好好·食甜",
+      "action": "liked",
+      "rss_post": "票記得要投，甜點也要吃！"
+    },
+    {
+      "username": "chaiyuan_bakery",
+      "name": "柴源製菓",
+      "action": "already_liked",
+      "rss_post": "感謝晴晴的分享推薦！！！ 店休日老闆備足了全部泡芙材料 暑假週三～週一天天12:30開賣"
+    },
+    {
+      "username": "sankou_food_office",
+      "name": "仨口食事處",
+      "action": "already_liked",
+      "rss_post": "還在煩惱要吃什麼嗎🥹 有喜歡吃咖哩的朋友嗎～～"
+    },
+    {
+      "username": "yuanlung.667",
+      "name": "緣龍無骨鹽酥雞",
+      "action": "visited"
+    },
+    {
+      "username": "956leissmoker",
+      "name": "雨田燻",
+      "action": "liked",
+      "rss_post": "🌵馜享空間｜CAMA CAFE鐵花村店旁 ▫️11/27~29 _ 17:30-售完"
+    },
+    {
+      "username": "hattcoffee",
+      "name": "Hatt Coffee",
+      "action": "liked",
+      "rss_post": "𝑲𝑬𝑬𝑷 𝑮𝑶𝑰𝑵𝑮 𝑶𝑵 !"
+    },
+    {
+      "username": "hungryyyummy",
+      "name": "台東餓人 ✶ 台東美食",
+      "action": "liked",
+      "rss_post": "購買連結在這呦bio.site/shanh…"
+    }
+  ],
   "step2_reciprocal_visit": null,
-  "step2_clout_tea": null,
-  "step3_feed_likes": 0,
+  "step2_clout_tea": {
+    "target": "N/A (公域熱門大串)",
+    "commented_count": 0,
+    "note": "友店巡邏已全數歸入第二步『訪鄰居』，2.5 僅統計熱門大串"
+  },
+  "step3_feed_likes": 3,
   "step4_post": {
-    "post_id": "18154240108562232",
-    "permalink": "https://www.threads.com/@hellotaitung/post/DgZrDGQksQc",
-    "title": "K-014 感官白描・藺草蓆茶香篇",
+    "post_id": "SKIPPED_PATROL_ONLY",
+    "title": "巡邏漫遊模式（跳過發文）",
     "hero": "喵編 (店貓)",
-    "topic_tag": "耍廢日常",
-    "image": "meow_20261125_slot3_night_k031_lightbulb_battery_helper.jpg",
-    "image_reason": "DNA驗證庫存命中: 智慧匹配命中 (加權分: 50, 檔名: meow_20261125_slot3_night_k031_lightbulb_battery_helper.jpg)",
-    "k_ids": [
-      "K-014"
-    ],
-    "screenshot": "C:\\Users\\lenovo\\我的雲端硬碟\\00_Master_Polaris\\00-03_Brand_LifeButler\\00-03-06_Threads_Meow_Hub\\scripts\\screenshots\\walk_v3_18154240108562232_verified.png"
+    "topic_tag": "耍廢日常"
   },
   "step45_first_reply": null,
   "step5_friend_ledger": null,
   "step6_cognitive_sync": true,
-  "hot_trends_applied": null,
-  "rss_sentinel_scout": [],
+  "hot_trends_applied": {
+    "keyword": "d one 第 一 大 天地 停工",
+    "category": "節日與連假",
+    "traffic": "2000+",
+    "news_sample": "台中高鐵「D-ONE」驚爆停工、欠薪！鋼骨鏽蝕恐成爛尾樓 交通部長撂話「最重直接解約」",
+    "event_context": "返鄉與假期即將到來，交通與出遊話題熱絡。",
+    "life_pain_point": "返鄉團聚或出遠門時，家中的日常垃圾與門戶打理需要安心支援",
+    "meow_hook": "準備放假的心情是不是已經飛到太平洋了喵！放假出遠門前，記得把家裡的垃圾清乾淨，才不會回來聞到驚喜的味道喔喵～🐾",
+    "shadow_hook": "假期將近，街上的腳步好像都輕快了起來。出門遠行前，把家裡的瑣事打理整齊，門窗關妥，才能放心地享受屬於自己的時光。生活管家一直都在。🍵",
+    "hashtag_allowed": false,
+    "hot_trend": true
+  },
+  "rss_sentinel_scout": [
+    {
+      "username": "sinapayan_youth",
+      "name": "喜拿巴漾青年工作站",
+      "title": "《kisusu｜依據；依循；跟著》 ：謝謝正興村。 ：謝謝愛我們的哥哥姐姐。 也謝謝你們的到來，讓我們能成就這一些美好的事。很開心在大家的陪伴下，能夠長成自己喜",
+      "link": "https://www.threads.com/@sinapayan_youth/post/Ddjb15-E4hQ",
+      "pub_date": "Mon, 21 Sep 2026 15:01:52 GMT",
+      "draft_reply": "這篇不能只有我看到！台東在地人的默契真的都在這篇貼文裡了 💯"
+    },
+    {
+      "username": "howhow_sweets",
+      "name": "好好·食甜",
+      "title": "票記得要投，甜點也要吃！",
+      "link": "https://www.threads.com/@howhow_sweets/post/DgRnHjMErPz",
+      "pub_date": "Sat, 28 Nov 2026 06:28:13 GMT",
+      "draft_reply": "這個時間點發這個太犯規了吧！闆仔在旁邊看著螢幕已經開始翻冰箱了啦 🤣"
+    },
+    {
+      "username": "chaiyuan_bakery",
+      "name": "柴源製菓",
+      "title": "感謝晴晴的分享推薦！！！ 店休日老闆備足了全部泡芙材料 暑假週三～週一天天12:30開賣",
+      "link": "https://www.threads.com/@chaiyuan_bakery/post/Db5yi00Ee-7",
+      "pub_date": "Tue, 11 Aug 2026 14:20:42 GMT",
+      "draft_reply": "這個時間點發這個太犯規了吧！闆仔在旁邊看著螢幕已經開始翻冰箱了啦 🤣"
+    },
+    {
+      "username": "sankou_food_office",
+      "name": "仨口食事處",
+      "title": "還在煩惱要吃什麼嗎🥹 有喜歡吃咖哩的朋友嗎～～",
+      "link": "https://www.threads.com/@sankou_food_office/post/DDcHcl2ypxf",
+      "pub_date": "Wed, 11 Dec 2024 13:12:41 GMT",
+      "draft_reply": "這個時間點發這個太犯規了吧！闆仔在旁邊看著螢幕已經開始翻冰箱了啦 🤣"
+    },
+    {
+      "username": "yuanlung.667",
+      "name": "緣龍無骨鹽酥雞",
+      "title": "你～們～吃～過～嗎～",
+      "link": "https://www.threads.com/@yuanlung.667/post/DXOwVsNAYNc",
+      "pub_date": "Fri, 17 Apr 2026 11:08:31 GMT",
+      "draft_reply": "這個時間點發這個太犯規了吧！闆仔在旁邊看著螢幕已經開始翻冰箱了啦 🤣"
+    },
+    {
+      "username": "956leissmoker",
+      "name": "雨田燻",
+      "title": "🌵馜享空間｜CAMA CAFE鐵花村店旁 ▫️11/27~29 _ 17:30-售完",
+      "link": "https://www.threads.com/@956leissmoker/post/DgRjjj5EtgJ",
+      "pub_date": "Sat, 28 Nov 2026 05:57:05 GMT",
+      "draft_reply": "這個時間點發這個太犯規了吧！闆仔在旁邊看著螢幕已經開始翻冰箱了啦 🤣"
+    },
+    {
+      "username": "hattcoffee",
+      "name": "Hatt Coffee",
+      "title": "𝑲𝑬𝑬𝑷 𝑮𝑶𝑰𝑵𝑮 𝑶𝑵 !",
+      "link": "https://www.threads.com/@hattcoffee/post/DgTsRU2EqOC",
+      "pub_date": "Sun, 29 Nov 2026 01:51:43 GMT",
+      "draft_reply": "這個時間點發這個太犯規了吧！闆仔在旁邊看著螢幕已經開始翻冰箱了啦 🤣"
+    },
+    {
+      "username": "hungryyyummy",
+      "name": "台東餓人 ✶ 台東美食",
+      "title": "購買連結在這呦bio.site/shanh…",
+      "link": "https://www.threads.com/@hungryyyummy/post/DgPgT_0j5Ij",
+      "pub_date": "Fri, 27 Nov 2026 10:50:16 GMT",
+      "draft_reply": "這篇不能只有我看到！台東在地人的默契真的都在這篇貼文裡了 💯"
+    }
+  ],
   "person_dialogue_audit": "✅ 純淨環境感官/工作白描，無虛構人物對話或歷史事件",
   "yesterday_activity_inspected": true
 }

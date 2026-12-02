@@ -55,15 +55,14 @@ if not snap_pharma.exists():
 text_pharma = snap_pharma.read_text(encoding="utf-8")
 print(f"使用既有藥事法快照: {snap_pharma.name} ({snap_pharma.stat().st_size} bytes)")
 
-# 1. 動態掃描全法條號與「指示藥」命中情形
+# 1. 動態掃描全法條號與「指示藥」命中情形（一律呼叫 bionic_knowledge_gate.extract_lawall_article）
 pat = re.compile(r"(?m)^[ \t]*(?:本條文有附件[ \t]+)?第[ \t]*([0-9]+(?:-[0-9]+)?)[ \t]*條(?:[ \t]*$|[ \t]{2,})")
-ms = list(pat.finditer(text_pharma))
-all_arts = [m.group(1) for m in ms]
+all_arts = list(dict.fromkeys(m.group(1) for m in pat.finditer(text_pharma)))
 ind_hits = []
-for i, m in enumerate(ms):
-    body = text_pharma[m.end():ms[i+1].start() if i+1 < len(ms) else len(text_pharma)]
+for art_no in all_arts:
+    body = bkg.extract_lawall_article(text_pharma, art_no) or ""
     if "指示藥" in body:
-        ind_hits.append(f"第{m.group(1)}條")
+        ind_hits.append(f"第{art_no}條")
 
 print(f"實際掃描條數: {len(all_arts)} 條 (範圍: 第{all_arts[0]}條 ~ 第{all_arts[-1]}條)")
 print(f"命中「指示藥」條號: {ind_hits} (共 {len(ind_hits)} 條)")

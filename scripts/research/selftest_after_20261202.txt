@@ -1,0 +1,28 @@
+[EXIT_CODE]=1
+--- STDOUT ---
+✅ 重複 propose 相同 pattern 與 kind 具備幂等性（回傳相同 rule_id）
+✅ 無 evaluate 紀錄直接 promote 被拒絕
+✅ evaluate_rule 驗算成功並自動建立不可篡改之快照檔案
+✅ 完整滿足後半段留出集雙組各>=3筆且優於對照後可轉正
+✅ 無快照檔案之假 trial（即使手寫 64 碼雜湊）被 fold() 識破並打入 tampered_rejected
+✅ 手填假 trial 指標數值（即使快照存在）被 fold() 現場重算識破並打入 tampered_rejected
+✅ 錯誤雜湊的偽造 trial 被 fold() 打入 tampered_rejected
+✅ 過寬正則導致好文誤傷率過高 (>35%) 標記 collateral_rejected 且拒絕轉正
+✅ 規則被 retire 後狀態為 retired
+✅ 對已 retired 規則重貼 promote 事件後狀態仍維持 retired
+✅ 高風險規則僅帶布林旗標 founder_approved 被 fold() 識破未簽章並打入 tampered_rejected
+✅ 高風險規則轉正輸入錯誤口令被拒絕
+✅ 高風險規則反盲簽綁定簽章成功轉正
+✅ 審批畫面不出現 None 且 holdout 顯示 PASS
+✅ 創辦人公鑰指紋 (Fingerprint) 核驗通過
+✅ 留出集遵守組只有 1 筆時，holdout_passed 為 False 且拒絕轉正
+
+--- STDERR ---
+Traceback (most recent call last):
+  File "C:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\.agents\skills\bionic-learning-system\bionic_core\selftest.py", line 454, in <module>
+    main()
+  File "C:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\.agents\skills\bionic-learning-system\bionic_core\selftest.py", line 246, in main
+    cycle_ledger.tick(o_cycle, f"round {i}", str(ep))
+  File "C:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\.agents\skills\bionic-learning-system\bionic_core\cycle_ledger.py", line 232, in tick
+    raise ValueError("入帳拒絕：" + "；".join(reasons))
+ValueError: 入帳拒絕：缺少有效的 source_url；quote_status 必須是 verbatim 或 summary_only；quote 是空的

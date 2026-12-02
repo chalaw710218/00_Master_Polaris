@@ -44,16 +44,15 @@ def run_gate_add(title, source, url, quote):
     return p.returncode, p.stdout.strip(), p.stderr.strip()
 
 def scan_articles(text: str, keywords: list[str]):
-    pat = re.compile(r"(?m)^[ \t]*(?:本條文有附件[ \t]+)?第[ \t]*([0-9]+(?:-[0-9]+)?)[ \t]*條[ \t]*$")
-    ms = list(pat.finditer(text))
-    scanned = [m.group(1) for m in ms]
+    pat = re.compile(r"(?m)^[ \t]*(?:本條文有附件[ \t]+)?第[ \t]*([0-9]+(?:-[0-9]+)?)[ \t]*條(?:[ \t]*$|[ \t]{2,})")
+    scanned = list(dict.fromkeys(m.group(1) for m in pat.finditer(text)))
     hits = {}
     for kw in keywords:
         hits[kw] = []
-        for i, m in enumerate(ms):
-            body = text[m.end():ms[i+1].start() if i+1 < len(ms) else len(text)]
+        for art_no in scanned:
+            body = bkg.extract_lawall_article(text, art_no) or ""
             if kw in body:
-                hits[kw].append(f"第{m.group(1)}條")
+                hits[kw].append(f"第{art_no}條")
     return scanned, hits
 
 print("=" * 65)

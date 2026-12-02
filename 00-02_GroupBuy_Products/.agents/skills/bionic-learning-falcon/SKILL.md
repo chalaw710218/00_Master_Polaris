@@ -170,6 +170,14 @@ metadata:
 
 ---
 
+## 🛡️ 規則 B 的使用
+
+1. 做任何法務審查之前，先執行 `rule_store.py list --office falcon --status active`，讀出自己已轉正的規則。
+2. 審查報告結尾必須有「【規則使用】」段落，每條 active 規則都要標「已套用」或「不適用：原因」；沒有 active 規則時，寫「無已轉正規則」。
+3. 交件前執行 `check_rule_usage.py`，Exit Code 0 才能交件。
+
+---
+
 ## 🤝 學習陪同規則 (Claude Companion Audit Rules)
 
 雪柔之仿生學習由 Claude（靠的）常態陪同與雙腦審計，每次學習必須嚴格遵循以下節奏：
