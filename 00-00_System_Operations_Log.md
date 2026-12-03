@@ -1995,3 +1995,14 @@ aven (調查官 渡鴉)：.agents/skills/bionic-learning-raven/SKILL.md
   3. **執行長雪（`yuki`）信箱清零與派工歸檔防呆盤點**：
      - 核實 `yuki_dispatch.jsonl` 內 `T-20261130-5b3c5e`（渡鴉大同盡職調查卷宗）與 `T-20261129-460963`（影初冬早晨草稿）皆已完成創辦人簽收（`收`），將兩封信件歸檔至 `inbox/yuki/_done/`，達成雪信箱清零（0 封）。
      - 定位 `dispatch.py` 之 `signoff()` 尚未自動移動 `inbox/yuki/` 已簽收信件至 `_done/` 之防呆補強點，待次日開工補齊。
+
+### [2026-12-04 00:55] [ROLE: Yuki (CEO)] [ACTION: DAILY_CLOSING_TELEGRAM_DUAL_TRACK_APPROVAL_LIVE]
+- **核心成果（Telegram 一鍵批示與雙軌簽核上線）**：
+  1. **雙軌簽核設計定稿與核心實作（`scripts/tg_approval.py`）**：
+     - 完成 `_proposed/tg_approval_v1_design.md` 設計定稿並落地 `scripts/tg_approval.py`。
+     - **高風險硬防線**：技術上強制拒收任何非終端機 Schnorr 簽章的高風險核准（`b_rule_promote` / `cycle_audit_unlock`），綁定唯一 `approval_id` 防搬移重用，且硬碟只存公鑰指紋、不持久化完整簽章。
+     - **雙軌原子結案**：Telegram 與終端機共用 `vaults/approval_state.json`，以 Windows `msvcrt.LK_NBLCK` 跨進程鎖與「先寫憑證、再更新狀態」序列化，通過同進程、雙進程 `subprocess` 連跑 3 輪搶簽及搬移重放測試（全部 PASS）。
+  2. **Bot 連線與全線接線實機驗收**：
+     - 建立 `@lifebutler_boss_bot` 並綁定創辦人唯一私人 `chat_id`（憑證存於受 `.gitignore` 保護之 `.secrets.env`）。
+     - 接線至 `dispatch.py`、`lesson_to_rule.py` 與 `daily-closing-sop/SKILL.md` Step 8。
+     - 完成實機手機按鈕點擊測試（`APR-LIVE-TEST-001`），連點測試僅產出 1 張憑證 `CERT-APR-LIVE-TEST-001`，其餘自動失效。

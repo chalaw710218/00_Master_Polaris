@@ -1,0 +1,17 @@
+{
+  "items": {
+    "APR-LIVE-TEST-001": {
+      "approval_id": "APR-LIVE-TEST-001",
+      "item_type": "dispatch_signoff",
+      "risk": "daily",
+      "title": "實機測試：Telegram 一鍵批示驗收卡片",
+      "summary": "品碩請點選下方按鈕測試手機一鍵同意／退回（高風險項目仍須回終端機 Schnorr 簽章）",
+      "payload": {},
+      "status": "approved",
+      "created_at": "2026-12-04T00:51:16",
+      "decided_at": "2026-12-04T00:53:29",
+      "decided_by": "telegram",
+      "cert_id": "CERT-APR-LIVE-TEST-001"
+    }
+  }
+}

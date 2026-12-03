@@ -666,14 +666,285 @@ def main():
             print("-" * 65)
             continue
 
-        # 門禁 add 測試模式 (case_010～case_014, case_016, case_018～case_020, case_055～case_057)
-        if verify_method in ("門禁add", "門禁add_實庫重複", "門禁add_同項但書"):
+        # 檢查表完整性檢查測試模式 (case_065, case_066)
+        if verify_method == "檢查表完整性檢查":
+            research_dir = str(Path(__file__).resolve().parent / "research")
+            if research_dir not in sys.path:
+                sys.path.insert(0, research_dir)
+            import round_66_fix
+            if snap_name == "截斷測試字串":
+                md_text = quote
+            else:
+                cl_path = (
+                    Path(__file__).resolve().parent.parent
+                    / "00-00_Gamification_Engine"
+                    / "Office_of_the_CIO_Falcon"
+                    / "01_Cognitive_Log"
+                    / snap_name
+                )
+                md_text = cl_path.read_text(encoding="utf-8") if cl_path.is_file() else ""
+            ok_cl, cl_msg = round_66_fix.check_checklist_completeness(md_text)
+            if label == "【應退回】":
+                if not ok_cl:
+                    status = "PASS"
+                    passed_tests += 1
+                    detail = f"符合預期：檢查表截斷被攔截（{cl_msg}）"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"不符預期：應退回卻放行（{cl_msg}）"
+            elif label == "【應通過】":
+                if ok_cl:
+                    status = "PASS"
+                    passed_tests += 1
+                    detail = f"符合預期：{cl_msg}"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"不符預期：應通過卻退回（{cl_msg}）"
+            else:
+                status = "FAIL"
+                failed_tests += 1
+                detail = f"未知的標記格式：{label}"
+
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: 檢查表完整性檢查 ({snap_name})")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
+            print("-" * 65)
+            continue
+
+        # 公平會／規章內文關鍵字計數檢查測試模式 (case_067, case_068)
+        if verify_method == "內文關鍵字計數檢查":
+            import unicodedata
+            research_dir = str(Path(__file__).resolve().parent / "research")
+            if research_dir not in sys.path:
+                sys.path.insert(0, research_dir)
+            import round_66_research
+            snap_path = find_snapshot(url, snap_name)
+            if not snap_path or not snap_path.exists():
+                status = "FAIL"
+                failed_tests += 1
+                detail = f"找不到快照檔：{snap_name}"
+            else:
+                raw_txt = snap_path.read_text(encoding="utf-8")
+                pts = round_66_research.split_points(raw_txt)
+                body_only = "\n".join(unicodedata.normalize("NFKC", b) for _, b in pts)
+                cnt = body_only.count(quote)
+                if label == "【應退回】":
+                    if cnt == 0:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：僅在選單出現的「{quote}」於第一～六點內文命中 {cnt} 次"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：選單字詞「{quote}」竟於內文誤命中 {cnt} 次！"
+                elif label == "【應通過】":
+                    if cnt > 0:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：內文字詞「{quote}」於第一～六點內文命中 {cnt} 次"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：內文字詞「{quote}」應命中卻為 0 次！"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"未知的標記格式：{label}"
+
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: 內文關鍵字計數檢查 ({snap_name})")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
+            print("-" * 65)
+            continue
+
+        # 過度斷言與大綱復活錯誤檢查測試模式 (case_071, case_072, case_078, case_079)
+        if verify_method in ("過度斷言檢查", "大綱復活錯誤檢查"):
+            import verify_opinions_fields
+            if verify_method == "大綱復活錯誤檢查":
+                ok_oc, oc_hits = verify_opinions_fields.check_outline_text(quote)
+            else:
+                ok_oc, oc_hits = verify_opinions_fields.check_overclaim_words(quote)
+            if label == "【應退回】":
+                if not ok_oc:
+                    status = "PASS"
+                    passed_tests += 1
+                    detail = f"符合預期：成功攔截違規字詞 {oc_hits}"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = "不符預期：應攔截違規字詞卻放行！"
+            elif label == "【應通過】":
+                if ok_oc:
+                    status = "PASS"
+                    passed_tests += 1
+                    detail = "符合預期：未含過度斷言或復活錯誤用語，放行通過"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"不符預期：應通過卻誤攔截 {oc_hits}！"
+            else:
+                status = "FAIL"
+                failed_tests += 1
+                detail = f"未知的標記格式：{label}"
+
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: {verify_method}")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
+            print("-" * 65)
+            continue
+
+        # 門禁 --replaces 取代與無取代案測試模式 (case_073～case_075)
+        if verify_method in ("門禁add_取代", "門禁check_無取代案"):
+            init_test_auth()
+            replaces_target = data.get("取代", "")
+            old_spaced_title = "個人資料保護法 第27條第1項 非公務機關保有個資檔案應採行適當安全措施防止竊取洩漏"
+            old_spaced_src = "個人資料保護法 第27條第1項"
+            old_spaced_url = "https://law.moj.gov.tw/LawClass/LawOldVer.aspx?pcode=I0050021"
+            old_spaced_quote = "非公務機關保有個人資料檔案者，應採行適當之安全措施，防止個人資料 被竊取、竄改、毀損、滅失或洩漏。"
+
+            with tempfile.TemporaryDirectory() as tmpdir:
+                td = Path(tmpdir)
+                tmp_fb = td / "01_事實庫.md"
+                tmp_pb = td / "00_待簽章區.md"
+                tmp_sig = td / "01_事實庫.sigs.jsonl"
+                tmp_arch = td / "_舊條目封存.md"
+
+                tmp_fb.write_text(
+                    "# 測試事實庫\n\n"
+                    f"### {old_spaced_title}\n"
+                    f"出處：{old_spaced_src} {old_spaced_url}\n"
+                    f"原文：「{old_spaced_quote}」\n\n---\n",
+                    encoding="utf-8",
+                )
+                tmp_pb.write_text("# 測試待簽章區\n\n---\n", encoding="utf-8")
+
+                # 為舊條目建立合法測試簽章，確保 check 聚焦在物理核驗與取代機制
+                old_sha = bionic_knowledge_gate.compute_entry_sha256(
+                    old_spaced_title, old_spaced_src, old_spaced_url, old_spaced_quote
+                )
+                old_payload = {"action": "fact_ingest", "office": "falcon", "entries_sha256": [old_sha]}
+                old_sig_bundle = founder_auth.sign_founder_action(
+                    old_payload, meta_path=TEST_META_PATH, _test_passphrase=TEST_PASSPHRASE
+                )
+                tmp_sig.write_text(
+                    json.dumps({"payload": old_payload, "sig_bundle": old_sig_bundle}, ensure_ascii=False) + "\n",
+                    encoding="utf-8",
+                )
+
+                orig_pb = bionic_knowledge_gate.PENDING_BANK_PATH
+                orig_fb = bionic_knowledge_gate.FACT_BANK_PATH
+                try:
+                    bionic_knowledge_gate.PENDING_BANK_PATH = tmp_pb
+                    bionic_knowledge_gate.FACT_BANK_PATH = tmp_fb
+
+                    if verify_method == "門禁add_取代":
+                        ok_add, add_msg = bionic_knowledge_gate.cmd_add(
+                            title, url, quote, source, replaces=(replaces_target or None)
+                        )
+                        if label == "【應退回】":
+                            if not ok_add:
+                                status = "PASS"
+                                passed_tests += 1
+                                detail = f"符合預期：遭門禁退回（{add_msg}）"
+                            else:
+                                status = "FAIL"
+                                failed_tests += 1
+                                detail = "不符預期：應退回竟被放行！"
+                        elif label == "【應通過】":
+                            if not ok_add:
+                                status = "FAIL"
+                                failed_tests += 1
+                                detail = f"不符預期：add --replaces 失敗（{add_msg}）"
+                            else:
+                                pb_txt = tmp_pb.read_text(encoding="utf-8")
+                                ok_chk, _, ill_chk = bionic_knowledge_gate.cmd_check(
+                                    fact_bank_path=tmp_fb,
+                                    sigs_path=tmp_sig,
+                                    meta_path=TEST_META_PATH,
+                                    pending_bank_path=tmp_pb,
+                                )
+                                warn_ok = any("待品碩簽章取代" in w for _, w in bionic_knowledge_gate.LAST_CHECK_WARNINGS)
+                                ok_sign, sign_msg = bionic_knowledge_gate.cmd_sign(
+                                    meta_path=TEST_META_PATH,
+                                    _test_passphrase=TEST_PASSPHRASE,
+                                    pending_path=tmp_pb,
+                                    fact_path=tmp_fb,
+                                    sigs_path=tmp_sig,
+                                    archive_path=tmp_arch,
+                                )
+                                ok_chk2, _, ill_chk2 = bionic_knowledge_gate.cmd_check(
+                                    fact_bank_path=tmp_fb,
+                                    sigs_path=tmp_sig,
+                                    meta_path=TEST_META_PATH,
+                                    pending_bank_path=tmp_pb,
+                                )
+                                fb_after = tmp_fb.read_text(encoding="utf-8")
+                                arch_has_old = tmp_arch.exists() and (old_spaced_quote in tmp_arch.read_text(encoding="utf-8"))
+                                fb_has_new = (title in fb_after) and (quote in fb_after)
+                                fb_no_old = old_spaced_quote not in fb_after
+                                if (
+                                    f"取代：{replaces_target}" in pb_txt
+                                    and ok_chk and warn_ok
+                                    and ok_sign and arch_has_old and fb_has_new and fb_no_old
+                                    and ok_chk2 and not bionic_knowledge_gate.LAST_CHECK_WARNINGS
+                                ):
+                                    status = "PASS"
+                                    passed_tests += 1
+                                    detail = f"符合預期：add --replaces、check 警告 Exit 0、sign 原子移舊入新與簽後 check 全數通過（{sign_msg}）"
+                                else:
+                                    status = "FAIL"
+                                    failed_tests += 1
+                                    detail = (
+                                        f"不符預期：pb_mark={f'取代：{replaces_target}' in pb_txt}, "
+                                        f"ok_chk={ok_chk}, warn_ok={warn_ok}, ok_sign={ok_sign}({sign_msg}), "
+                                        f"arch_has_old={arch_has_old}, fb_has_new={fb_has_new}, fb_no_old={fb_no_old}, ok_chk2={ok_chk2}"
+                                    )
+                    else:
+                        # 門禁check_無取代案：無取代案時含空格舊條目仍必判違規
+                        ok_chk, _, ill_chk = bionic_knowledge_gate.cmd_check(
+                            fact_bank_path=tmp_fb,
+                            sigs_path=tmp_sig,
+                            meta_path=TEST_META_PATH,
+                            pending_bank_path=tmp_pb,
+                        )
+                        if not ok_chk and ill_chk:
+                            status = "PASS"
+                            passed_tests += 1
+                            detail = f"符合預期：無取代案之含空格條目仍判違規（{ill_chk[0][1]}）"
+                        else:
+                            status = "FAIL"
+                            failed_tests += 1
+                            detail = "不符預期：無取代案之含空格條目竟未判違規！"
+                finally:
+                    bionic_knowledge_gate.PENDING_BANK_PATH = orig_pb
+                    bionic_knowledge_gate.FACT_BANK_PATH = orig_fb
+
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: {verify_method}")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
+            print("-" * 65)
+            continue
+
+        # 門禁 add 測試模式 (case_010～case_014, case_016, case_018～case_020, case_055～case_057, case_061～case_064)
+        if verify_method in ("門禁add", "門禁add_實庫重複", "門禁add_同項但書", "門禁add_同條不同項"):
             seed_entry = None
             if verify_method == "門禁add_同項但書":
                 seed_entry = (
                     "### 自來水法 第93條第2項 用戶用水設備工程向自來水事業申請供水應檢附公會會員會籍證明單\n"
                     "出處：自來水法 第93條第2項 https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=J0110055&flno=93\n"
                     "原文：「自來水用戶用水設備之量水器後至水栓間裝設工程，向自來水事業申請供水時，應檢附相關水管工程工業同業公會核發之申請供水會員會籍證明單。」\n"
+                )
+            elif verify_method == "門禁add_同條不同項":
+                seed_entry = (
+                    "### 民法 第188條 受僱人執行職務侵害他人權利者僱用人負連帶賠償責任\n"
+                    "出處：民法 第188條 https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=B0000001\n"
+                    "原文：「受僱人因執行職務，不法侵害他人之權利者，由僱用人與行為人連帶負損害賠償責任。」\n"
                 )
             ok_add, add_msg = run_gate_add_case(
                 title, url, quote, source,

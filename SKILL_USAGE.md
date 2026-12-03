@@ -17,7 +17,7 @@
 - **現役技能總數**：174 份
 - **正式曾使用技能**：49 份 (28.2%)
 - **從未正式使用技能**：125 份 (71.8%)
-- **對話日誌母體**：245 段對話紀錄（含整頓期排除 24 段，正式對話 221 段）
+- **對話日誌母體**：248 段對話紀錄（含整頓期排除 24 段，正式對話 224 段）
 
 ### 📅 各月份技能調用率（有使用至少一個技能之對話數／總對話數）
 > 排除整頓期 (2026-11-24 至 2026-11-28，共 24 段對話)，依月份分開列出：
@@ -29,7 +29,8 @@
 | **2026-09** | 2 | 6 | 33.3% |
 | **2026-10** | 12 | 75 | 16.0% |
 | **2026-11** | 6 | 137 | 4.4% |
-| **總計 (正式)** | **20** | **221** | **9.0%** |
+| **2026-12** | 0 | 3 | 0.0% |
+| **總計 (正式)** | **20** | **224** | **8.9%** |
 
 ### 🏷️ 技能類別調用比例（正式使用對話數）
 
@@ -48,13 +49,13 @@
 | 1 | `facebook-publisher` | **7** | 1 | 2026-11-21 | 林納斯 | 業務類 |
 | 2 | `bionic-learning-system` | **6** | 1 | 2026-12-01 | 全域 | 學習類 |
 | 3 | `threads-publisher` | **6** | 0 | 2026-11-22 | 全域 | 業務類 |
-| 4 | `bionic-learning-raven` | **5** | 0 | 2026-11-30 | 渡鴉 | 學習類 |
+| 4 | `bionic-learning-raven` | **5** | 0 | 2026-12-03 | 渡鴉 | 學習類 |
 | 5 | `bionic-self-evolution` | **5** | 0 | 2026-11-13 | 全域 | 學習類 |
 | 6 | `bionic-learning-falcon` | **4** | 2 | 2026-12-01 | 雪柔 | 學習類 |
 | 7 | `bionic-learning-yuki` | **4** | 0 | 2026-11-21 | 雪 | 學習類 |
 | 8 | `bionic-learning-linus` | **4** | 0 | 2026-11-13 | 林納斯 | 學習類 |
-| 9 | `daily-closing-sop` | **3** | 1 | 2026-12-01 | 全域 | 業務類 |
-| 10 | `polaris-forensic-investigator` | **3** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
+| 9 | `polaris-forensic-investigator` | **3** | 0 | 2026-12-03 | 渡鴉 | 業務類 |
+| 10 | `daily-closing-sop` | **3** | 1 | 2026-12-01 | 全域 | 業務類 |
 | 11 | `threads-autonomous-walker` | **3** | 0 | 2026-11-23 | 全域 | 業務類 |
 | 12 | `bionic-learning-deming` | **3** | 1 | 2026-11-19 | 戴明 | 學習類 |
 | 13 | `shadow-soul-memory` | **3** | 0 | 2026-11-14 | 全域 | 業務類 |
@@ -81,10 +82,10 @@
 | 34 | `bionic-learning-neo` | **2** | 0 | 2026-11-13 | 尼奧 | 學習類 |
 | 35 | `bionic-learning-abacus` | **2** | 0 | 2026-11-13 | 算盤 | 學習類 |
 | 36 | `bionic-cognition-compiler` | **2** | 0 | 2026-11-13 | 全域 | 學習類 |
-| 37 | `atom-raven-shadow-finance-forensics` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
-| 38 | `atom-raven-investigative-mind-evolver` | **1** | 0 | 2026-11-29 | 渡鴉 | 學習類 |
-| 39 | `atom-raven-deep-barrier-breaker` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
-| 40 | `atom-raven-causal-nexus-tracer` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
+| 37 | `atom-raven-causal-nexus-tracer` | **1** | 0 | 2026-12-03 | 渡鴉 | 業務類 |
+| 38 | `atom-raven-shadow-finance-forensics` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
+| 39 | `atom-raven-investigative-mind-evolver` | **1** | 0 | 2026-11-29 | 渡鴉 | 學習類 |
+| 40 | `atom-raven-deep-barrier-breaker` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
 | 41 | `atom-kage-walk-reflector` | **1** | 0 | 2026-11-16 | 影 | 學習類 |
 | 42 | `atom-kage-vault-hypothesis-reflector` | **1** | 0 | 2026-11-16 | 影 | 學習類 |
 | 43 | `polaris-slimming` | **1** | 0 | 2026-11-13 | 全域 | 業務類 |

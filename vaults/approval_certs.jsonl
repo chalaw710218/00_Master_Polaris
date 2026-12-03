@@ -1,0 +1,1 @@
+{"cert_id": "CERT-APR-LIVE-TEST-001", "approval_id": "APR-LIVE-TEST-001", "item_type": "dispatch_signoff", "risk": "daily", "title": "實機測試：Telegram 一鍵批示驗收卡片", "decision": "approved", "decided_by": "telegram", "decided_at": "2026-12-04T00:53:29", "sig_verified": "日常核准項目（免 Schnorr）", "schnorr_fingerprint": null}

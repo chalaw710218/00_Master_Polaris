@@ -1,10 +1,10 @@
 ---
 name: polaris-forensic-investigator
-description: 極星公開資料盡職調查實戰操作協議 v2.1。由渡鴉主導、林納斯架構監製，依公開紀錄五步 SOP、三級威脅分流與 A/B/C 證據分級輸出可查證卷宗，查無即報缺口。
+description: 極星公開資料盡職調查實戰操作協議 v2.2。由渡鴉主導、林納斯架構監製，依公開紀錄五步 SOP、三級威脅分流與 A/B/C/D 證據分級輸出可查證卷宗，查無即報缺口。
 metadata:
   owner: 渡鴉
   status: active
-  version: "2.1"
+  version: "2.2"
   authorized_by: 陳品碩 (Pinshuo)
   co_owner: 林納斯 (Linus)
 ---
@@ -15,10 +15,11 @@ metadata:
 - 審查紀錄：00-00_Gamification_Engine/Office_of_the_CQO_Deming/04_Audit_Certificates/Audit_Record_20261130_172817_DOSSIER_20261130_大同股份有限公司.md
 - 結果：戴明 R1 退件（同一性不足）→ R2 修正後通過
 - 核准人：品碩
+- 2.2 修改：Cycle 108 新增人物可信度評估，品碩核准
 
-# 🦅 ✕ 🛠️ 極星公開資料盡職調查實戰操作協議 (Polaris Forensic Protocol v2.1)
+# 🦅 ✕ 🛠️ 極星公開資料盡職調查實戰操作協議 (Polaris Forensic Protocol v2.2)
 
-> **版本定位**：`v2.1 (Public-Record Due Diligence Protocol · 公開資料盡職調查版)`  
+> **版本定位**：`v2.2 (Public-Record Due Diligence Protocol · 公開資料盡職調查版)`  
 > **雙主權監製**：業務與情報定義 · **渡鴉 (Raven)** ｜ 底層工程與確定性架構 · **林納斯 (Linus)**  
 > **最高授權**：極星創辦人 · **陳品碩 (Pinshuo)**  
 > **法定作戰領地**：[`00-13_Cyber_Forensics_and_Investigation/`](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-13_Cyber_Forensics_and_Investigation/README.md)  
@@ -46,7 +47,7 @@ flowchart TD
    - **Tier 1（核心高危 · 涉資 10 萬以上 / 重要合約 / 關鍵夥伴）**：完整執行公開紀錄五步。
    - **Tier 2（一般往來 · 常態商戶 / 供應商評估）**：執行統編、商工登記與司法院裁判快篩。
    - **Tier 3（一般社交邊界）**：守住零借貸、零隱私原則，不進行調查。
-2. **確定性代碼校驗**：調用 `polaris_forensic_cli.py` 驗證台灣統一編號（加權模數 10 法則）。
+2. **確定性代碼校驗**：調用 `polaris_forensic_cli.py` 驗證台灣統一編號（財政部現行規則（可被 5 整除））。
 3. **同一性確認門檻**：統編、登記地址、負責人年齡或出生年、登記資料，至少 **2 項吻合** 才可判定為同一人或同一家公司，否則一律標示「疑似同名」。
 
 ---
@@ -82,25 +83,62 @@ flowchart TD
 
 ---
 
-## ⚡ 第二章｜調查鐵律
+## ⚡ 第二章｜調查鐵律與人物可信度雙向評估模式
 
 調查規則以 `bionic-learning-raven` 第六章十條為準。
 
+當創辦人品碩要求針對「一個人能否作為決策參考」或特定傳聞／風險疑慮進行深入評估時，除執行五步建檔外，須加掛以下**人物可信度雙向評估規範**（只評估、不下最終判斷，判斷權歸創辦人）：
+
+1. **身分錨定第一關**：鎖不定唯一具體對象（職稱、所屬、公開身分）即停止，回報「身分無法唯一鎖定」；同名多人逐一區隔。
+2. **拆命題（禁用模糊標籤）**：將籠統評語拆成彼此獨立、可分別查證的子命題各自評分（例如：不可只寫「有爭議」，須拆為行政裁罰／司法訴訟／股權關聯等獨立命題）。
+3. **雙向取證（正反並陳，缺一視為未完成）**：
+   - **正方**：不利證據（前科、起訴、裁罰、違規、判決敗訴）。
+   - **反方**：有利證據與反證（否認說明、不起訴、行政簽結、未定讞、可排除疑點）。
+4. **統一分級對齊**：**A 級**＝法定公開文件且符合跨來源同一性（或 `≥2` 獨立網域含官方）；**B 級**＝具名新聞報導與官方公開粉專（須核對 2 項同一性欄位）；**C 級**＝單一來源或待查假設（未經證實）；**D 級**＝無來源（不得採信）。
+5. **誠實信心機率＋數字來源說明**：
+   - 每個命題給出百分比時，須標明主要靠**「對象本人硬證據」**還是**「背景機率／推測」**；
+   - 若主要靠背景機率或單一未證實來源，必須明講**「此數很軟、多為推測」**；
+   - 估不出來就寫**「無從估計」**，禁止懶惰填 `50%`。
+6. **鐵則與固定結尾**：證據不支持時，直接回報「證據不支持」；逐命題輸出 `論斷 / 正方證據 / 反方證據 / 來源分級 / 信心% / 一句數字來源說明`，結尾固定註明：**「信與不信、如何運用，由創辦人判斷。」**
+7. **關係網絡加掛**：深度評估時可呼叫 `.agents/skills/atom-raven-causal-nexus-tracer/SKILL.md` 做關係網絡交叉比對。
+
+### 判讀心法補遺（四原則）
+1. **【查不到的對稱中性】**：「查不到」只等於資料不足，兩個方向都不推定——不代表那個人有問題，也不代表沒問題。
+2. **【發現範圍要精確】**：否證一個「特定命題」，不等於替那個人整體洗清；坐實一條「關聯」，不等於替那個人定罪。卷宗不定罪、也不開脫。
+3. **【雙鏡頭搜索、單一標準紀錄】**：關係人（如配偶）可「合看」也可「分看」，那是擴大搜索的兩個角度，都要用；但寫進卷宗時仍各自獨立、各自分級，不得因關係而併為同一結論。角度盡量放，紀錄盡量嚴。
+4. **【關係繼承的界線】**：關係可繼承「網絡與脈絡」（他身邊有哪些人），不得繼承「罪與品行」（他人的前科不因關係而歸給另一人）——禁止連坐。
+
 ---
 
-## 🛠️ 第三章｜底層命令列工具調用指引 (CLI Usage)
+## 🛠️ 第三章｜底層命令列工具調用指引 (CLI Usage · v3.1)
 
-> 目前 CLI 只做統編與案號格式校驗、產生卷宗骨架，不會查詢任何資料庫；查詢須以瀏覽器或手動完成，並逐條記錄來源網址。
+`polaris_forensic_cli.py` v3.1 實際支援以下功能（於 `00-13_Cyber_Forensics_and_Investigation/` 目錄執行）：
+- `--self-test`：離線確定性單元測試（9 項：統編、案號、6 項門禁、民國日期與當事人萃取）。
+- `--company <統編>`：先執行統編校驗，再查詢經濟部商工登記 OpenData API 並輸出 A 級 Markdown 表格列。
+- `--company-name <公司名>`：以公司名稱查詢經濟部商工登記 OpenData API（涵蓋狀態 01～06；**僅限公司登記，目前不含商號查詢**）。
+- `--judicial <關鍵字>`：以 Playwright Chromium 實查司法院裁判書系統並自動萃取當事人／法定代理人摘要（供同名排除）。
+- `--check-dossier <卷宗.md>`：執行 6 項零腦補門禁檢查，任一不通過即 `Exit Code 1`。
+- `--case-no <案號>`：解析台灣法院裁判書案號字別與民國轉西元。
+- `--output-dossier`：產生 Playbook 第三節空白卷宗範本。
 
 ```powershell
-# 1. 執行確定性單元測試
+# 1. 執行 9 項離線單元測試
 python scripts/polaris_forensic_cli.py --self-test
 
-# 2. 針對個人進行建檔與三階卷宗骨架生成
-python scripts/polaris_forensic_cli.py --target "標的姓名" --type person --tier 1 --output-dossier
+# 2. 以 8 碼統編實查經濟部商工 OpenData API
+python scripts/polaris_forensic_cli.py --company 03795904
 
-# 3. 針對公司統編進行校驗與卷宗骨架生成
-python scripts/polaris_forensic_cli.py --target "公司名稱" --tax-id "22099131" --type company --tier 1 --output-dossier
+# 3. 以公司名稱實查經濟部商工 OpenData API（含狀態 01~06）
+python scripts/polaris_forensic_cli.py --company-name "台灣電力股份有限公司" --limit 2
+
+# 4. 以 Playwright Chromium 實查司法院裁判書並萃取當事人摘要
+python scripts/polaris_forensic_cli.py --judicial "台灣電力股份有限公司" --limit 2
+
+# 5. 解析法院案號（虛構測試資料）
+python scripts/polaris_forensic_cli.py --case-no "臺灣台北地方法院 113年度司促字第99999號"
+
+# 6. 執行卷宗零腦補門禁檢查
+python scripts/polaris_forensic_cli.py --check-dossier "05_Case_Dossiers/DOSSIER_20261202_賴彥廷.md"
 ```
 
 ---

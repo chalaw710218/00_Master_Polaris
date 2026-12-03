@@ -533,6 +533,19 @@ def main() -> None:
                 print(f"無符合條件（同因且已解決 >= {a.min_count} 次）之新規則草案。（教訓來源：{a.lessons}）")
             else:
                 print(f"共產出 {len(gen)} 份經驗規則草案（待品碩「收／退」）：")
+                try:
+                    import tg_approval
+                    for g in gen:
+                        aid = f"LESSON-{g['target_key']}"
+                        tg_approval.create_pending_item(
+                            item_type="lesson_rule",
+                            title=f"教訓規則草案：{g['target_label']}",
+                            summary=f"草案 {g['draft_path'].name}（含 {len(g['entries'])} 條規則），待裁示收／退。",
+                            approval_id=aid,
+                        )
+                        tg_approval.send_telegram_card(aid)
+                except Exception:
+                    pass
                 for g in gen:
                     print(f"  - 草案檔案：{g['draft_path']}")
                     for ent in g["entries"]:

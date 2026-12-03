@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02 20:01:58",
+  "timestamp": "2026-12-03 19:43:09",
   "step1_home_replies": 0,
   "step2_friends_visited": [
     {
@@ -16,8 +16,7 @@
     {
       "username": "chaiyuan_bakery",
       "name": "柴源製菓",
-      "action": "already_liked",
-      "rss_post": "感謝晴晴的分享推薦！！！ 店休日老闆備足了全部泡芙材料 暑假週三～週一天天12:30開賣"
+      "action": "visited"
     },
     {
       "username": "sankou_food_office",
@@ -33,14 +32,14 @@
     {
       "username": "956leissmoker",
       "name": "雨田燻",
-      "action": "liked",
+      "action": "already_liked",
       "rss_post": "🌵馜享空間｜CAMA CAFE鐵花村店旁 ▫️11/27~29 _ 17:30-售完"
     },
     {
       "username": "hattcoffee",
       "name": "Hatt Coffee",
       "action": "liked",
-      "rss_post": "𝑲𝑬𝑬𝑷 𝑮𝑶𝑰𝑵𝑮 𝑶𝑵 !"
+      "rss_post": "都沒有人覺得今年過的特別快嗎！？！ 還是是海編老了⋯⋯"
     },
     {
       "username": "hungryyyummy",
@@ -55,28 +54,17 @@
     "commented_count": 0,
     "note": "友店巡邏已全數歸入第二步『訪鄰居』，2.5 僅統計熱門大串"
   },
-  "step3_feed_likes": 3,
+  "step3_feed_likes": 1,
   "step4_post": {
     "post_id": "SKIPPED_PATROL_ONLY",
     "title": "巡邏漫遊模式（跳過發文）",
-    "hero": "喵編 (店貓)",
-    "topic_tag": "耍廢日常"
+    "hero": "生活管家 (影)",
+    "topic_tag": "台東生活"
   },
   "step45_first_reply": null,
   "step5_friend_ledger": null,
   "step6_cognitive_sync": true,
-  "hot_trends_applied": {
-    "keyword": "d one 第 一 大 天地 停工",
-    "category": "節日與連假",
-    "traffic": "2000+",
-    "news_sample": "台中高鐵「D-ONE」驚爆停工、欠薪！鋼骨鏽蝕恐成爛尾樓 交通部長撂話「最重直接解約」",
-    "event_context": "返鄉與假期即將到來，交通與出遊話題熱絡。",
-    "life_pain_point": "返鄉團聚或出遠門時，家中的日常垃圾與門戶打理需要安心支援",
-    "meow_hook": "準備放假的心情是不是已經飛到太平洋了喵！放假出遠門前，記得把家裡的垃圾清乾淨，才不會回來聞到驚喜的味道喔喵～🐾",
-    "shadow_hook": "假期將近，街上的腳步好像都輕快了起來。出門遠行前，把家裡的瑣事打理整齊，門窗關妥，才能放心地享受屬於自己的時光。生活管家一直都在。🍵",
-    "hashtag_allowed": false,
-    "hot_trend": true
-  },
+  "hot_trends_applied": null,
   "rss_sentinel_scout": [
     {
       "username": "sinapayan_youth",
@@ -129,9 +117,9 @@
     {
       "username": "hattcoffee",
       "name": "Hatt Coffee",
-      "title": "𝑲𝑬𝑬𝑷 𝑮𝑶𝑰𝑵𝑮 𝑶𝑵 !",
-      "link": "https://www.threads.com/@hattcoffee/post/DgTsRU2EqOC",
-      "pub_date": "Sun, 29 Nov 2026 01:51:43 GMT",
+      "title": "都沒有人覺得今年過的特別快嗎！？！ 還是是海編老了⋯⋯",
+      "link": "https://www.threads.com/@hattcoffee/post/DgcPRRkEhcy",
+      "pub_date": "Wed, 02 Dec 2026 09:31:28 GMT",
       "draft_reply": "這個時間點發這個太犯規了吧！闆仔在旁邊看著螢幕已經開始翻冰箱了啦 🤣"
     },
     {

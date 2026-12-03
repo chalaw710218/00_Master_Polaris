@@ -611,6 +611,20 @@ def review_submission(task_id: str, audit_log_dir: Path | None = None, reject_re
         mail_type = "approve"
         to_agent = "yuki"
         verdict_code = "PASSED"
+        try:
+            tg_mod_dir = _find_workspace_root() / "scripts"
+            if str(tg_mod_dir) not in sys.path:
+                sys.path.insert(0, str(tg_mod_dir))
+            import tg_approval  # noqa: E402
+            tg_approval.create_pending_item(
+                item_type="dispatch_signoff",
+                title=f"{d['category']}（{author} 第 {round_no} 輪）",
+                summary=f"任務 {task_id} 已通過戴明審查，交付物：{deliv_str}",
+                approval_id=task_id,
+            )
+            tg_approval.send_telegram_card(task_id)
+        except Exception:
+            pass
     else:
         manual_block = f"- 戴明人工複核退件事由：{manual_reject}\n" if manual_reject else ""
         body = (
@@ -1161,6 +1175,24 @@ def main() -> None:
             print(f"任務 {a.task}：{d0['category']} -> {','.join(d0['assigned'])}（{d0['mode']}）{d0['note']}")
             signoff(a.task, a.word, getpass.getpass("創辦人簽收口令："))
             print(f"已簽收：{a.word}")
+            # 雙軌同步：自動將 inbox/yuki/ 對應待簽收信件移入 _done/，並同步 tg_approval 狀態
+            yuki_inbox = _inbox_root() / "yuki"
+            if yuki_inbox.exists():
+                for f in yuki_inbox.glob(f"{a.task}_approved_*.md"):
+                    _move_to_done(f)
+            if a.word in ("收", "退"):
+                try:
+                    tg_mod_dir = _find_workspace_root() / "scripts"
+                    if str(tg_mod_dir) not in sys.path:
+                        sys.path.insert(0, str(tg_mod_dir))
+                    import tg_approval  # noqa: E402
+                    tg_approval.decide_atomic(
+                        approval_id=a.task,
+                        decision="approved" if a.word == "收" else "rejected",
+                        channel="tty",
+                    )
+                except Exception:
+                    pass
         elif a.cmd == "stats":
             _require_tty()
             events = read_events()

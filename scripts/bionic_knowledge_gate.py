@@ -41,6 +41,9 @@ PENDING_BANK_PATH = LOG_DIR / "00_待簽章區.md"
 REJECTED_BANK_PATH = LOG_DIR / "00_退回區.md"
 FACT_BANK_PATH = LOG_DIR / "01_事實庫.md"
 SIGS_PATH = LOG_DIR / "01_事實庫.sigs.jsonl"
+ARCHIVE_BANK_PATH = LOG_DIR / "_舊條目封存.md"
+
+LAST_CHECK_WARNINGS: list[tuple[int, str]] = []
 
 
 def canon_entry_text(title: str, source: str, url: str, quote: str) -> str:
@@ -78,6 +81,11 @@ def extract_page_title(page_text: str) -> str:
         if line and not line.startswith("<!--") and not re.fullmatch(r"\d+", line):
             return line
     return ""
+
+
+def join_lawoldver_wraps(text: str) -> str:
+    """將 LawOldVer 舊版法規頁單條內的硬換行直接接合（不補空格），避免中文字中間夾雜多餘空格。"""
+    return re.sub(r"[ \t]*\r?\n[ \t]*", "", text).strip()
 
 
 def extract_lawall_article(page_text: str, art_no: str) -> str | None:
@@ -252,6 +260,8 @@ def validate_entry(source: str, url: str, quote: str, page_text: str, title: str
         article_text = extract_lawall_article(page_text, extracted_art_no)
         if article_text is None:
             return False, f"LawAll 全文頁中無法切出出處所載「第{extracted_art_no}條」之條文區塊"
+        if "lawoldver" in u.lower():
+            article_text = join_lawoldver_wraps(article_text)
         search_text = article_text
     elif extracted_art_no:
         # 針對含多條獨立條號標題之全文文件（如 PDF 營業規章），同樣切出該條區間防止跨條錯位
@@ -355,11 +365,19 @@ def parse_entries_from_markdown(content: str) -> list[dict]:
     url_line = 0
     quote_line = 0
 
+    just_appended = False
     for idx, raw_line in enumerate(lines, 1):
         line = raw_line.strip()
         if not line:
             continue
+        if line == "---":
+            just_appended = False
+            continue
+        if line.startswith("取代：") and just_appended and entries:
+            entries[-1]["replaces"] = line[3:].strip()
+            continue
         if line.startswith("### "):
+            just_appended = False
             current_title = line[4:].strip()
             title_line = idx
             current_source = None
@@ -386,8 +404,10 @@ def parse_entries_from_markdown(content: str) -> list[dict]:
                     "title_line": title_line,
                     "url_line": url_line,
                     "quote_line": quote_line,
-                    "sha256": sha256
+                    "sha256": sha256,
+                    "replaces": None,
                 })
+                just_appended = True
                 current_title = None
                 current_source = None
                 current_url = None
@@ -498,11 +518,17 @@ def find_overlaps_and_duplicates(
     for (law, art, para), grp in sorted(by_exact.items()):
         if len(grp) <= 1:
             continue
-        # 檢查組內是否有任兩筆原文互相包含
+        # 檢查組內是否有任兩筆原文互相包含（排除「待簽章區取代案 vs 事實庫被取代舊條目」之合法取代關係）
         has_contain = False
         for i in range(len(grp)):
             for j in range(i + 1, len(grp)):
-                if _quotes_overlap_contain(grp[i][1]["quote"], grp[j][1]["quote"]):
+                loc_i, e_i = grp[i]
+                loc_j, e_j = grp[j]
+                if (loc_i == "待簽章區" and loc_j == "事實庫" and e_i.get("replaces") == e_j["title"]) or (
+                    loc_j == "待簽章區" and loc_i == "事實庫" and e_j.get("replaces") == e_i["title"]
+                ):
+                    continue
+                if _quotes_overlap_contain(e_i["quote"], e_j["quote"]):
                     has_contain = True
                     break
             if has_contain:
@@ -513,7 +539,13 @@ def find_overlaps_and_duplicates(
             duplicates.append(f"[重複] {law} 第{art}條{p_str} ({len(grp)} 筆): {desc}")
             dup_art_keys.add((law, art))
         else:
-            same_para_diff_quote_arts.add((law, art))
+            # 若整組只有「被取代舊條目＋取代案」，不列為同項不同段重疊
+            non_replaced = [
+                (loc, e) for loc, e in grp
+                if not (loc == "事實庫" and any(l2 == "待簽章區" and e2.get("replaces") == e["title"] for l2, e2 in grp))
+            ]
+            if len(non_replaced) > 1:
+                same_para_diff_quote_arts.add((law, art))
 
     overlaps = []
     for (law, art), grp in sorted(by_art.items()):
@@ -526,17 +558,26 @@ def find_overlaps_and_duplicates(
     return duplicates, overlaps
 
 
-def cmd_add(title: str, url: str, quote: str, source: str) -> (bool, str):
+def cmd_add(title: str, url: str, quote: str, source: str, replaces: str | None = None) -> (bool, str):
     init_buffers()
 
     if not title or not title.strip():
         return False, "標題不得為空"
     t = title.strip()
+    replaces_title = replaces.strip() if replaces and replaces.strip() else None
 
-    # 1. 標題重複檢查（待簽章區與事實庫都不准重複）
+    # 1. 標題重複檢查（待簽章區與事實庫都不准重複；帶 --replaces 時對被取代之舊條目豁免）
     target_header = f"### {t}"
     pb_entries = parse_entries_from_markdown(PENDING_BANK_PATH.read_text(encoding="utf-8")) if PENDING_BANK_PATH.exists() else []
     fb_entries = parse_entries_from_markdown(FACT_BANK_PATH.read_text(encoding="utf-8")) if FACT_BANK_PATH.exists() else []
+
+    if replaces_title is not None:
+        fb_titles = {e["title"] for e in fb_entries}
+        if replaces_title not in fb_titles:
+            return False, f"取代目標不存在於事實庫：{replaces_title}"
+        for pe in pb_entries:
+            if pe.get("replaces") == replaces_title:
+                return False, f"待簽章區已有條目（{pe['title']}）宣告取代：{replaces_title}"
 
     if PENDING_BANK_PATH.exists():
         for line in PENDING_BANK_PATH.read_text(encoding="utf-8").splitlines():
@@ -546,15 +587,19 @@ def cmd_add(title: str, url: str, quote: str, source: str) -> (bool, str):
     if FACT_BANK_PATH.exists():
         for line in FACT_BANK_PATH.read_text(encoding="utf-8").splitlines():
             if line.strip() == target_header:
+                if replaces_title is not None and t == replaces_title:
+                    continue
                 return False, f"標題重複：'{t}' 已存在於事實庫中"
 
-    # 2. （法規名稱, 條號, 項號）＋ 原文包含比對（涵蓋事實庫舊格式標題與待簽章區）
+    # 2. （法規名稱, 條號, 項號）＋ 原文包含比對（涵蓋事實庫舊格式標題與待簽章區；帶 --replaces 時豁免被取代舊條目）
     new_ref = parse_law_ref(source) or parse_law_ref(t)
     overlap_notes: list[str] = []
     if new_ref:
         n_law, n_art, n_para = new_ref
         for loc, entries in [("事實庫", fb_entries), ("待簽章區", pb_entries)]:
             for e in entries:
+                if replaces_title is not None and loc == "事實庫" and e["title"] == replaces_title:
+                    continue
                 e_ref = _entry_law_ref(e)
                 if not e_ref:
                     continue
@@ -578,13 +623,15 @@ def cmd_add(title: str, url: str, quote: str, source: str) -> (bool, str):
         return False, msg
 
     # 寫入待簽章區
-    entry_text = f"\n### {t}\n出處：{source.strip()} {url.strip()}\n原文：「{quote.strip()}」\n\n---\n"
+    replaces_line = f"取代：{replaces_title}\n" if replaces_title else ""
+    entry_text = f"\n### {t}\n出處：{source.strip()} {url.strip()}\n原文：「{quote.strip()}」\n{replaces_line}\n---\n"
     with open(PENDING_BANK_PATH, "a", encoding="utf-8") as f:
         f.write(entry_text)
 
+    extra = f"（取代：{replaces_title}）" if replaces_title else ""
     if overlap_notes:
-        return True, f"成功寫入待簽章區：{t}（重疊警告：同條不同項，已存在 {'；'.join(overlap_notes)}）"
-    return True, f"成功寫入待簽章區：{t}"
+        return True, f"成功寫入待簽章區：{t}{extra}（重疊警告：同條不同項，已存在 {'；'.join(overlap_notes)}）"
+    return True, f"成功寫入待簽章區：{t}{extra}"
 
 
 def cmd_reject(
@@ -648,10 +695,32 @@ def cmd_reject(
 
 ---
 """
-    remaining_text = "".join([f"\n### {e['title']}\n出處：{e['source']} {e['url']}\n原文：「{e['quote']}」\n\n---\n" for e in remaining_entries])
+    remaining_text = "".join([
+        f"\n### {e['title']}\n出處：{e['source']} {e['url']}\n原文：「{e['quote']}」\n"
+        + (f"取代：{e['replaces']}\n" if e.get("replaces") else "")
+        + "\n---\n"
+        for e in remaining_entries
+    ])
     p_path.write_text(header_pending + remaining_text, encoding="utf-8")
 
     return True, f"成功將第 {index} 條「{target['title']}」退回至 {r_path.name}"
+
+
+def _extract_and_remove_fact_block(content: str, target_title: str) -> tuple[str, str | None]:
+    """從事實庫內容中精準切出指定完整標題之單筆條目區塊，回傳 (移除後內容, 被切出的條目文字)。"""
+    pat = re.compile(
+        r"(?m)(?:\r?\n)*^### " + re.escape(target_title) + r"[ \t]*\r?\n"
+        r"出處：[^\r\n]+\r?\n"
+        r"原文：「[^\r\n]+」[ \t]*\r?\n"
+        r"(?:[ \t]*\r?\n)*---[ \t]*(?:\r?\n)*"
+    )
+    matches = list(pat.finditer(content))
+    if len(matches) != 1:
+        return content, None
+    m = matches[0]
+    block = m.group(0).strip()
+    new_content = content[:m.start()] + "\n" + content[m.end():]
+    return new_content, block
 
 
 def cmd_sign(
@@ -659,13 +728,15 @@ def cmd_sign(
     _test_passphrase: str | None = None,
     pending_path: Path | None = None,
     fact_path: Path | None = None,
-    sigs_path: Path | None = None
+    sigs_path: Path | None = None,
+    archive_path: Path | None = None,
 ) -> (bool, str):
-    """創辦人親自審批待簽章區條目並產生密碼學簽章入庫"""
+    """創辦人親自審批待簽章區條目並產生密碼學簽章入庫（支援 --replaces 原子性移舊入新）"""
     init_buffers()
     p_path = pending_path or PENDING_BANK_PATH
     f_path = fact_path or FACT_BANK_PATH
     s_path = sigs_path or SIGS_PATH
+    a_path = archive_path or ARCHIVE_BANK_PATH
 
     if not p_path.exists():
         return False, "待簽章區不存在"
@@ -675,7 +746,11 @@ def cmd_sign(
     if not entries:
         return False, "待簽章區為空，無任何條目需簽章"
 
-    # 1. 簽章前先對每一條執行物理快照核驗（嚴禁手動假條目混入待簽章區）
+    # 1. 簽章前先對每一條執行物理快照核驗（嚴禁手動假條目混入待簽章區），並驗證 --replaces 舊條目均存在
+    orig_fact_text = f_path.read_text(encoding="utf-8") if f_path.exists() else ""
+    working_fact_text = orig_fact_text
+    archived_blocks: list[tuple[str, str, str]] = []  # (old_title, new_title, block_text)
+
     for idx, e in enumerate(entries, 1):
         snap = get_snapshot_path(e["url"])
         if not snap.exists():
@@ -688,6 +763,13 @@ def cmd_sign(
             msg = f"簽章前驗證失敗（第 {idx} 條「{e['title']}」不合規：{why}），整批拒絕簽章！"
             print(f"❌ [SIGN_PRE_CHECK_FAIL] {msg}", file=sys.stderr)
             return False, msg
+        if e.get("replaces"):
+            working_fact_text, removed_block = _extract_and_remove_fact_block(working_fact_text, e["replaces"])
+            if removed_block is None:
+                msg = f"簽章前驗證失敗（第 {idx} 條「{e['title']}」宣告取代之舊條目「{e['replaces']}」不存在於事實庫或結構不符），整批拒絕簽章！"
+                print(f"❌ [SIGN_PRE_CHECK_FAIL] {msg}", file=sys.stderr)
+                return False, msg
+            archived_blocks.append((e["replaces"], e["title"], removed_block))
 
     print("\n" + "=" * 65)
     print("📜 雪柔待簽章法規條目清單 (反盲簽核對明細)")
@@ -697,6 +779,8 @@ def cmd_sign(
         print(f"[{idx:02d}] 標題：{e['title']}")
         print(f"     出處：{e['source']} ({e['url']})")
         print(f"     原文：{e['quote'][:60]}...")
+        if e.get("replaces"):
+            print(f"     取代：{e['replaces']}")
         print(f"     雜湊：{e['sha256']}")
         print("-" * 65)
         sha_list.append(e["sha256"])
@@ -717,23 +801,39 @@ def cmd_sign(
     except Exception as e:
         return False, f"簽章失敗或取消：{e}"
 
-    # 簽章成功，將待簽章區條目追加進事實庫
-    fact_append_lines = []
-    for e in entries:
-        fact_append_lines.append(f"\n### {e['title']}\n出處：{e['source']} {e['url']}\n原文：「{e['quote']}」\n\n---\n")
+    # 2. 準備所有寫入內容，並於任何一步失敗時完整回滾（原子性：任一步失敗就全部不做）
+    fact_append_lines = [
+        f"\n### {e['title']}\n出處：{e['source']} {e['url']}\n原文：「{e['quote']}」\n\n---\n"
+        for e in entries
+    ]
+    new_fact_text = working_fact_text + "".join(fact_append_lines)
 
-    with open(f_path, "a", encoding="utf-8") as f:
-        f.write("".join(fact_append_lines))
-
-    # 將簽章紀錄存入 .sigs.jsonl
     sig_record = {
         "payload": payload,
         "sig_bundle": sig_bundle
     }
-    with open(s_path, "a", encoding="utf-8") as f:
-        f.write(json.dumps(sig_record, ensure_ascii=False) + "\n")
+    orig_sigs_text = s_path.read_text(encoding="utf-8") if s_path.exists() else None
+    new_sigs_text = (orig_sigs_text or "") + json.dumps(sig_record, ensure_ascii=False) + "\n"
 
-    # 清空待簽章區
+    orig_archive_text = a_path.read_text(encoding="utf-8") if a_path.exists() else None
+    new_archive_text = None
+    if archived_blocks:
+        tz = datetime.timezone(datetime.timedelta(hours=8))
+        now_str = datetime.datetime.now(tz).isoformat()
+        base_archive = orig_archive_text
+        if base_archive is None:
+            base_archive = (
+                "# 事實庫舊格式重複條目封存檔（封存後不可再引用）\n\n"
+                f"> 建立時間：{now_str}\n\n---\n"
+            )
+        append_parts = []
+        for old_t, new_t, blk in archived_blocks:
+            append_parts.append(
+                f"\n> 封存說明（{now_str}）：由創辦人簽章以新版條目「{new_t}」取代舊條目「{old_t}」，依留新移舊移出封存；封存後不可再引用。\n\n"
+                f"{blk}\n\n---\n"
+            )
+        new_archive_text = base_archive + "".join(append_parts)
+
     header_pending = """# ⏳ 雪柔·法務認知待簽章區 (Sheryl Pending Ingestion Buffer)
 
 > 本區條目已通過物理證據核驗，等待創辦人（品碩）親自審批並簽章入庫。
@@ -741,9 +841,34 @@ def cmd_sign(
 
 ---
 """
-    p_path.write_text(header_pending, encoding="utf-8")
 
-    return True, f"成功完成 {len(entries)} 筆條目之創辦人簽章入庫！"
+    try:
+        if new_archive_text is not None:
+            a_path.parent.mkdir(parents=True, exist_ok=True)
+            a_path.write_text(new_archive_text, encoding="utf-8")
+        f_path.write_text(new_fact_text, encoding="utf-8")
+        s_path.write_text(new_sigs_text, encoding="utf-8")
+        p_path.write_text(header_pending, encoding="utf-8")
+    except Exception as exc:
+        # 任一步寫入失敗，全部回滾
+        try:
+            if new_archive_text is not None:
+                if orig_archive_text is None and a_path.exists():
+                    a_path.unlink()
+                elif orig_archive_text is not None:
+                    a_path.write_text(orig_archive_text, encoding="utf-8")
+            f_path.write_text(orig_fact_text, encoding="utf-8")
+            if orig_sigs_text is None and s_path.exists():
+                s_path.unlink()
+            elif orig_sigs_text is not None:
+                s_path.write_text(orig_sigs_text, encoding="utf-8")
+            p_path.write_text(content, encoding="utf-8")
+        except Exception:
+            pass
+        return False, f"簽章寫入過程發生錯誤，已全部回滾：{exc}"
+
+    replaced_note = f"（同步封存被取代舊條目 {len(archived_blocks)} 筆至 {a_path.name}）" if archived_blocks else ""
+    return True, f"成功完成 {len(entries)} 筆條目之創辦人簽章入庫！{replaced_note}"
 
 
 def cmd_check(
@@ -763,6 +888,25 @@ def cmd_check(
     content = fb_path.read_text(encoding="utf-8")
     lines = content.splitlines()
     illegal_lines = []
+    replace_warnings: list[tuple[int, str]] = []
+    LAST_CHECK_WARNINGS.clear()
+
+    # 0. 先執行待簽章區物理核驗，收集已通過物理核驗之取代案對照（old_title -> new_title）
+    pending_replaces_map: dict[str, str] = {}
+    if pb_path and pb_path.exists():
+        pb_content = pb_path.read_text(encoding="utf-8")
+        pb_entries = parse_entries_from_markdown(pb_content)
+        for pe in pb_entries:
+            snap = get_snapshot_path(pe["url"])
+            if not snap.exists():
+                illegal_lines.append((pe["url_line"], f"待簽章區條目找不到出處對應的快照檔案（標題: {pe['title']}，URL: {pe['url']}）"))
+            else:
+                snap_text = snap.read_text(encoding="utf-8")
+                ok, why = validate_entry(pe["source"], pe["url"], pe["quote"], snap_text, title=pe["title"])
+                if not ok:
+                    illegal_lines.append((pe["quote_line"], f"待簽章區條目核驗失敗（標題: {pe['title']}）：{why}"))
+                elif pe.get("replaces"):
+                    pending_replaces_map[pe["replaces"]] = pe["title"]
     
     total_entries = 0
     state = "IDLE"
@@ -799,12 +943,18 @@ def cmd_check(
                 # 執行快照物理核驗（找不到快照就 FAIL）
                 snap = get_snapshot_path(current_url)
                 if not snap.exists():
-                    illegal_lines.append((url_line_no, f"找不到出處對應的快照檔案（URL: {current_url}，預期快照: {snap.name}）"))
+                    if current_title in pending_replaces_map:
+                        replace_warnings.append((url_line_no, f"待品碩簽章取代：舊條目「{current_title}」找不到快照，已有合法取代案「{pending_replaces_map[current_title]}」在待簽章區"))
+                    else:
+                        illegal_lines.append((url_line_no, f"找不到出處對應的快照檔案（URL: {current_url}，預期快照: {snap.name}）"))
                 else:
                     snap_text = snap.read_text(encoding="utf-8")
                     ok, why = validate_entry(current_source, current_url, current_quote, snap_text, title=current_title)
                     if not ok:
-                        illegal_lines.append((quote_line_no, f"條目核驗失敗（法規名稱/條號/摘句不符）：{why}"))
+                        if current_title in pending_replaces_map:
+                            replace_warnings.append((quote_line_no, f"待品碩簽章取代：舊條目「{current_title}」核驗失敗（{why}），已有合法取代案「{pending_replaces_map[current_title]}」在待簽章區"))
+                        else:
+                            illegal_lines.append((quote_line_no, f"條目核驗失敗（法規名稱/條號/摘句不符）：{why}"))
 
                 sha = compute_entry_sha256(current_title, current_source, current_url, current_quote)
                 parsed_entries.append({
@@ -861,12 +1011,18 @@ def cmd_check(
     if state == "EXPECT_SEPARATOR":
         snap = get_snapshot_path(current_url)
         if not snap.exists():
-            illegal_lines.append((url_line_no, f"找不到出處對應的快照檔案（URL: {current_url}）"))
+            if current_title in pending_replaces_map:
+                replace_warnings.append((url_line_no, f"待品碩簽章取代：舊條目「{current_title}」找不到快照，已有合法取代案「{pending_replaces_map[current_title]}」在待簽章區"))
+            else:
+                illegal_lines.append((url_line_no, f"找不到出處對應的快照檔案（URL: {current_url}）"))
         else:
             snap_text = snap.read_text(encoding="utf-8")
             ok, why = validate_entry(current_source, current_url, current_quote, snap_text, title=current_title)
             if not ok:
-                illegal_lines.append((quote_line_no, f"條目核驗失敗（法規名稱/條號/摘句不符）：{why}"))
+                if current_title in pending_replaces_map:
+                    replace_warnings.append((quote_line_no, f"待品碩簽章取代：舊條目「{current_title}」核驗失敗（{why}），已有合法取代案「{pending_replaces_map[current_title]}」在待簽章區"))
+                else:
+                    illegal_lines.append((quote_line_no, f"條目核驗失敗（法規名稱/條號/摘句不符）：{why}"))
         sha = compute_entry_sha256(current_title, current_source, current_url, current_quote)
         parsed_entries.append({
             "title": current_title,
@@ -876,19 +1032,7 @@ def cmd_check(
         total_entries += 1
         state = "IDLE"
 
-    # 2. 待簽章區物理核驗（門禁補強：每一條都要能在快照裡找到，並通過 validate_entry）
-    if pb_path and pb_path.exists():
-        pb_content = pb_path.read_text(encoding="utf-8")
-        pb_entries = parse_entries_from_markdown(pb_content)
-        for pe in pb_entries:
-            snap = get_snapshot_path(pe["url"])
-            if not snap.exists():
-                illegal_lines.append((pe["url_line"], f"待簽章區條目找不到出處對應的快照檔案（標題: {pe['title']}，URL: {pe['url']}）"))
-            else:
-                snap_text = snap.read_text(encoding="utf-8")
-                ok, why = validate_entry(pe["source"], pe["url"], pe["quote"], snap_text, title=pe["title"])
-                if not ok:
-                    illegal_lines.append((pe["quote_line"], f"待簽章區條目核驗失敗（標題: {pe['title']}）：{why}"))
+    LAST_CHECK_WARNINGS.extend(replace_warnings)
 
     # 3. 創辦人密碼學簽章驗證
     if total_entries > 0:
@@ -944,6 +1088,7 @@ def main():
     p_add.add_argument("--url", required=True, help="來源網址")
     p_add.add_argument("--quote", required=True, help="網頁逐字原文摘句")
     p_add.add_argument("--source", required=True, help="出處名稱")
+    p_add.add_argument("--replaces", default=None, help="欲取代之事實庫舊條目完整標題")
 
     # reject
     p_reject = subparsers.add_parser("reject", help="退回待簽章區指定索引條目至00_退回區.md")
@@ -959,7 +1104,7 @@ def main():
     args = parser.parse_args()
 
     if args.command == "add":
-        ok, msg = cmd_add(args.title, args.url, args.quote, args.source)
+        ok, msg = cmd_add(args.title, args.url, args.quote, args.source, replaces=args.replaces)
         if ok:
             print(f"✅ [ADD_SUCCESS] {msg}")
             sys.exit(0)
@@ -1003,6 +1148,11 @@ def main():
                 print(f"  {d}")
             for ov in overlaps:
                 print(f"  {ov}")
+        if LAST_CHECK_WARNINGS:
+            print("-" * 60)
+            print(f"⚠️ 待品碩簽章取代警告（{len(LAST_CHECK_WARNINGS)} 筆）：")
+            for line_no, wmsg in LAST_CHECK_WARNINGS:
+                print(f"  [第 {line_no:4d} 行] {wmsg}")
         if illegals:
             print("-" * 60)
             print("違規明細：")
