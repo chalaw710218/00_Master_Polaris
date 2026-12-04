@@ -2006,3 +2006,13 @@ aven (調查官 渡鴉)：.agents/skills/bionic-learning-raven/SKILL.md
      - 建立 `@lifebutler_boss_bot` 並綁定創辦人唯一私人 `chat_id`（憑證存於受 `.gitignore` 保護之 `.secrets.env`）。
      - 接線至 `dispatch.py`、`lesson_to_rule.py` 與 `daily-closing-sop/SKILL.md` Step 8。
      - 完成實機手機按鈕點擊測試（`APR-LIVE-TEST-001`），連點測試僅產出 1 張憑證 `CERT-APR-LIVE-TEST-001`，其餘自動失效。
+
+### [2026-12-05 01:40] [ROLE: Yuki (CEO)] [ACTION: DAILY_CLOSING_TG_HIGH_RISK_DUAL_AND_TWO_BEAT_LIVE]
+- **核心成果（高風險雙軌並存 ＋ 兩拍即時卡片實機驗收結案）**：
+  1. **權限分流升級與兩拍即時卡片變身（`scripts/tg_approval.py`）**：
+     - 除「十輪停機鎖解鎖（`cycle_audit_unlock`）」維持終端機專屬 Schnorr 簽章＋Telegram 純通知無按鈕外，其餘高風險（`b_rule_promote` 等）開放手機＋終端機雙軌並存、共用單一狀態檔、只出一張憑證。
+     - 實裝兩拍即時卡片更新：第 1 拍移除按鈕並顯示 `⏳ 簽核處理中…`，寫入唯一憑證後第 2 拍再更新定案（`✅ 簽核已完成`／`⚠️ 本次自動失效`／`❌ 未完成`），並補上 Telegram 簽收後自動歸檔 `inbox/yuki/` 至 `_done/`。
+     - 通過 `selftest` 全數 10 項驗收測試及第三方審計。
+  2. **實機驗收與停機鎖密碼學結案**：
+     - 完成 `APR-LIVE-TEST-001`、`APR-LIVE-BRULE-001`（生成 `CERT-APR-LIVE-BRULE-001`）及 `T-20261203-53b3f3`（渡鴉 `DOSSIER_20261202_賴彥廷.md`）手機一鍵簽收與自動歸檔，並實測 `APR-LIVE-LOCK-001` 停機鎖純通知阻斷。
+     - 完成停機鎖 `cycle_ledger.py` `founder_sig` 綁定稽核（鎖死 `office`、`cycle`、`last_tick_hash`、`scan_digest`、`report_sha256` 五欄位，無法跨輪搬移）。

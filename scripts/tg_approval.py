@@ -21,6 +21,7 @@ import contextlib
 import json
 import os
 import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -62,7 +63,8 @@ DEFAULT_OFFSET_PATH = DEFAULT_VAULT_DIR / "tg_offset.json"
 DEFAULT_SECRETS_PATH = ROOT / ".secrets.env"
 
 DAILY_TYPES = frozenset({"dispatch_signoff", "lesson_rule", "pending_decision"})
-HIGH_RISK_TYPES = frozenset({"b_rule_promote", "cycle_audit_unlock"})
+DUAL_HIGH_RISK_TYPES = frozenset({"b_rule_promote"})
+TTY_ONLY_SCHNORR_TYPES = frozenset({"cycle_audit_unlock"})
 VALID_CHANNELS = frozenset({"telegram", "tty"})
 VALID_DECISIONS = frozenset({"approved", "rejected"})
 
@@ -70,14 +72,24 @@ _PROCESS_LOCK = threading.Lock()
 
 
 # ==============================================================================
-# 【關鍵段 1】高風險「技術上拒收非 Schnorr 簽章」硬防線 (Fail-Closed)
+# 【關鍵段 1】高風險分流：十輪停機鎖解鎖專屬 Schnorr ＋ 其餘高風險雙軌並存
 # ==============================================================================
+def is_tty_only_schnorr(item: dict) -> bool:
+    """唯一例外（十輪停機鎖解鎖）及未知類型一律 Fail-Closed 鎖死終端機 Schnorr。"""
+    item_type = str(item.get("item_type", "")).strip()
+    if item_type in TTY_ONLY_SCHNORR_TYPES:
+        return True
+    if item_type not in (DAILY_TYPES | DUAL_HIGH_RISK_TYPES):
+        return True
+    return False
+
+
 def is_high_risk_item(item: dict) -> bool:
-    """未知類型一律 Fail-Closed 視為高風險，不靠人工約定。"""
+    """判斷是否屬高風險操作（含雙軌並存之高風險與十輪停機鎖專屬）。"""
     item_type = str(item.get("item_type", "")).strip()
     if item.get("risk") == "high":
         return True
-    if item_type in HIGH_RISK_TYPES:
+    if item_type in (DUAL_HIGH_RISK_TYPES | TTY_ONLY_SCHNORR_TYPES):
         return True
     if item_type not in DAILY_TYPES:
         return True
@@ -91,35 +103,54 @@ def assert_high_risk_schnorr(
     meta_path: Path | None = None,
 ) -> tuple[bool, str]:
     """
-    高風險憑證寫入前強制驗證：
-    1. 任何高風險操作只要走非 tty 通道（包含 telegram），直接技術拒收（PermissionError）。
-    2. 即使走 tty 通道，也必須附帶能通過 founder_auth.verify_founder_action 驗算的
-       2048-bit Schnorr 公鑰簽章；缺少、偽造或指紋不符一律拒收。
+    高風險憑證寫入前檢查：
+    1. 若屬十輪停機鎖解鎖 (cycle_audit_unlock) 或未知類型：
+       - 技術上拒絕非 tty 通道（包含 telegram）。
+       - 即使走 tty，仍強制驗證綁定同一 approval_id 的 Schnorr 簽章。
+    2. 若屬開放雙軌並存的高風險（如 b_rule_promote）：
+       - 允許 telegram 按鈕直接生效，也允許 tty 直接簽（若附 schnorr_sig 則照驗）。
     """
     if not is_high_risk_item(item):
         return True, "日常核准項目（免 Schnorr）"
 
+    if not is_tty_only_schnorr(item):
+        if channel == "telegram":
+            return True, "高風險雙軌並存（Telegram 一鍵核准）"
+        if isinstance(schnorr_sig, dict):
+            payload = item.get("payload") or {}
+            aid = str(item.get("approval_id", "")).strip()
+            bound_check_payload = {**payload, "approval_id": aid}
+            ok, msg = founder_auth.verify_founder_action(
+                payload=bound_check_payload,
+                sig_bundle=schnorr_sig,
+                meta_path=meta_path,
+            )
+            if not ok:
+                raise PermissionError(f"[高風險阻斷] 項目 {aid} Schnorr 公鑰驗簽失敗：{msg}")
+            return True, msg
+        return True, "高風險雙軌並存（終端機核准）"
+
     if channel != "tty":
         raise PermissionError(
-            f"[高風險阻斷] 項目 {item.get('approval_id')} ({item.get('item_type')}) "
-            f"屬高風險操作，技術上拒絕由 {channel} 通道核准，僅限終端機 Schnorr 簽章。"
+            f"[停機鎖阻斷] 項目 {item.get('approval_id')} ({item.get('item_type')}) "
+            f"為十輪停機鎖專屬高風險，技術上拒絕由 {channel} 通道解鎖，僅限終端機 Schnorr 簽章。"
         )
 
     if not isinstance(schnorr_sig, dict):
         raise PermissionError(
-            f"[高風險阻斷] 項目 {item.get('approval_id')} 缺少有效 Schnorr 簽章，拒絕寫入憑證。"
+            f"[停機鎖阻斷] 項目 {item.get('approval_id')} 缺少有效 Schnorr 簽章，拒絕寫入憑證。"
         )
 
     payload = item.get("payload")
     if not isinstance(payload, dict) or not payload:
         raise PermissionError(
-            f"[高風險阻斷] 項目 {item.get('approval_id')} 缺少待簽 payload，無法執行 Schnorr 驗簽。"
+            f"[停機鎖阻斷] 項目 {item.get('approval_id')} 缺少待簽 payload，無法執行 Schnorr 驗簽。"
         )
 
     aid = str(item.get("approval_id", "")).strip()
     if not aid or payload.get("approval_id") != aid:
         raise PermissionError(
-            f"[高風險阻斷] 項目 {aid} 的待簽 payload 未綁定同一 approval_id，拒絕驗簽以防簽章搬移重用。"
+            f"[停機鎖阻斷] 項目 {aid} 的待簽 payload 未綁定同一 approval_id，拒絕驗簽以防簽章搬移重用。"
         )
 
     bound_check_payload = {**payload, "approval_id": aid}
@@ -130,7 +161,7 @@ def assert_high_risk_schnorr(
     )
     if not ok:
         raise PermissionError(
-            f"[高風險阻斷] 項目 {aid} Schnorr 公鑰驗簽失敗：{msg}"
+            f"[停機鎖阻斷] 項目 {aid} Schnorr 公鑰驗簽失敗：{msg}"
         )
     return True, msg
 
@@ -229,7 +260,7 @@ def create_pending_item(
 ) -> dict:
     """建立一筆 pending 待批項目（不阻塞其他線，不設自動退件）。"""
     aid = approval_id or f"APR-{datetime.now().strftime('%Y%m%d-%H%M%S')}-{secrets.token_hex(3)}"
-    risk = "high" if (item_type in HIGH_RISK_TYPES or item_type not in DAILY_TYPES) else "daily"
+    risk = "high" if (item_type in (DUAL_HIGH_RISK_TYPES | TTY_ONLY_SCHNORR_TYPES) or item_type not in DAILY_TYPES) else "daily"
     bound_payload = dict(payload or {})
     if risk == "high":
         if "approval_id" in bound_payload and bound_payload["approval_id"] != aid:
@@ -311,9 +342,9 @@ def decide_atomic(
                 schnorr_sig=schnorr_sig,
                 meta_path=meta_path,
             )
-        elif is_high_risk_item(item) and channel != "tty":
+        elif is_tty_only_schnorr(item) and channel != "tty":
             raise PermissionError(
-                f"[高風險阻斷] 高風險項目 {approval_id} 不開放由 {channel} 通道操作。"
+                f"[停機鎖阻斷] 項目 {approval_id} 僅限終端機 Schnorr 操作，不開放由 {channel} 通道操作。"
             )
 
         now_iso = datetime.now().isoformat(timespec="seconds")
@@ -415,12 +446,19 @@ def send_telegram_card(
         item = state["items"].get(approval_id)
     if not item:
         raise KeyError(f"找不到項目：{approval_id}")
-    if is_high_risk_item(item):
-        raise PermissionError(
-            f"[高風險阻斷] 項目 {approval_id} ({item['item_type']}) 屬高風險，禁止推播 Telegram 同意按鈕。"
+    if is_tty_only_schnorr(item):
+        text = (
+            f"🔒 待終端機 Schnorr 解鎖通知｜{item['title']}\n"
+            f"單號：{approval_id}\n"
+            f"類型：{item['item_type']}\n"
+            f"摘要：{item['summary']}\n"
+            f"⚠️ 十輪停機鎖解鎖專屬終端機口令簽章，此處僅作通知，請回電腦終端機操作。"
         )
+        return _tg_api(token, "sendMessage", {"chat_id": chat_id, "text": text})
+
+    badge = "⚠️ 高風險雙軌批示" if is_high_risk_item(item) else "📌 待創辦人批示"
     text = (
-        f"📌 待創辦人批示｜{item['title']}\n"
+        f"{badge}｜{item['title']}\n"
         f"單號：{approval_id}\n"
         f"類型：{item['item_type']}\n"
         f"摘要：{item['summary']}"
@@ -466,14 +504,120 @@ def handle_telegram_callback(
     )
 
 
+def _format_two_beat_final_text(res: dict | None = None, err: Exception | None = None) -> str:
+    """嚴格依 decide_atomic 真實回傳值產生第 2 拍定案文字，絕不在寫入憑證前顯示完成。"""
+    if err is not None:
+        return f"❌ 未完成：{err}，請重試或回終端機"
+    if not res:
+        return "❌ 未完成：未取得結案回傳值，請重試或回終端機"
+    if res.get("ok") is True and res.get("cert_id"):
+        word = "收" if res.get("status") == "approved" else "退"
+        return f"✅ 簽核已完成｜單號 {res['approval_id']}｜裁決 {word}｜憑證 {res['cert_id']}"
+    if res.get("already_decided") is True:
+        return f"⚠️ 本次自動失效：已由 {res['decided_by']} 於 {res['decided_at']} 結案"
+    return f"❌ 未完成：{res.get('message', '未知狀態')}，請重試或回終端機"
+
+
+def process_telegram_callback_two_beat(
+    update: dict,
+    token: str,
+    allowed_chat_id: str,
+    api_fn=_tg_api,
+    state_path: Path = DEFAULT_STATE_PATH,
+    certs_path: Path = DEFAULT_CERTS_PATH,
+    lock_path: Path = DEFAULT_LOCK_PATH,
+) -> dict:
+    """
+    兩拍即時卡片更新流程：
+    - 第 1 拍：answerCallbackQuery + editMessageText（移除兩顆按鈕、改為「⏳ 簽核處理中…」防重複點），絕無「完成」字樣。
+    - 寫入憑證：呼叫 decide_atomic。
+    - 第 2 拍：取得結果後再 editMessageText 寫入真實定案訊息（✅ / ⚠️ / ❌）。
+    """
+    cb = update.get("callback_query") or {}
+    cb_id = cb.get("id")
+    msg_obj = cb.get("message") or {}
+    chat_id = str((msg_obj.get("chat") or {}).get("id", ""))
+    from_id = str((cb.get("from") or {}).get("id", ""))
+    message_id = msg_obj.get("message_id")
+
+    if from_id != str(allowed_chat_id) or chat_id != str(allowed_chat_id):
+        raise PermissionError(f"非授權 Telegram 使用者 (from={from_id}, chat={chat_id})，一律忽略")
+
+    raw_data = str(cb.get("data", ""))
+    approval_id = raw_data.split(":", 1)[1] if ":" in raw_data else raw_data
+
+    # 第 1 拍：先 answerCallbackQuery，再立刻移除按鈕並顯示處理中（絕不顯示完成）
+    if cb_id:
+        try:
+            api_fn(token, "answerCallbackQuery", {"callback_query_id": cb_id, "text": "⏳ 簽核處理中…"})
+        except Exception:
+            pass
+    if message_id is not None:
+        try:
+            api_fn(token, "editMessageText", {
+                "chat_id": chat_id,
+                "message_id": message_id,
+                "text": f"⏳ 簽核處理中…\n單號：{approval_id}",
+                "reply_markup": {"inline_keyboard": []},
+            })
+        except Exception:
+            pass
+
+    # 執行實際原子檢查與憑證寫入
+    res = None
+    err: Exception | None = None
+    try:
+        res = handle_telegram_callback(
+            update=update,
+            allowed_chat_id=allowed_chat_id,
+            state_path=state_path,
+            certs_path=certs_path,
+            lock_path=lock_path,
+        )
+    except Exception as ex:
+        err = ex
+
+    # 第 2 拍：拿到真實結果後才 editMessageText 定案
+    final_text = _format_two_beat_final_text(res=res, err=err)
+    if message_id is not None:
+        try:
+            api_fn(token, "editMessageText", {
+                "chat_id": chat_id,
+                "message_id": message_id,
+                "text": final_text,
+                "reply_markup": {"inline_keyboard": []},
+            })
+        except Exception:
+            pass
+
+    # 若為正式信箱簽收項目且已真實結案，自動將 inbox/yuki/ 對應信件移入 _done/
+    if res and res.get("ok") is True and state_path == DEFAULT_STATE_PATH:
+        cert = res.get("cert") or {}
+        if cert.get("item_type") == "dispatch_signoff":
+            yuki_inbox = ROOT / "inbox" / "yuki"
+            if yuki_inbox.exists():
+                done_dir = yuki_inbox / "_done"
+                done_dir.mkdir(parents=True, exist_ok=True)
+                for f in yuki_inbox.glob(f"{approval_id}_approved_*.md"):
+                    try:
+                        shutil.move(str(f), str(done_dir / f.name))
+                    except Exception:
+                        pass
+
+    if err is not None:
+        return {"ok": False, "error": str(err), "card_text": final_text}
+    return {**res, "card_text": final_text}
+
+
 def poll_telegram_updates(
     state_path: Path = DEFAULT_STATE_PATH,
     certs_path: Path = DEFAULT_CERTS_PATH,
     lock_path: Path = DEFAULT_LOCK_PATH,
     offset_path: Path = DEFAULT_OFFSET_PATH,
     secrets_path: Path = DEFAULT_SECRETS_PATH,
+    long_poll_timeout: int = 1,
 ) -> list[dict]:
-    """單次拉取 Telegram 最新按鈕點擊事件，結案並回報手機畫面。"""
+    """拉取 Telegram 最新按鈕點擊事件，以兩拍機制即時更新卡片並原子結案。"""
     token, allowed_chat_id = load_tg_config(secrets_path)
     offset = 0
     if offset_path.exists():
@@ -482,7 +626,12 @@ def poll_telegram_updates(
         except Exception:
             offset = 0
 
-    resp = _tg_api(token, "getUpdates", {"offset": offset, "timeout": 1, "allowed_updates": ["callback_query"]})
+    resp = _tg_api(
+        token,
+        "getUpdates",
+        {"offset": offset, "timeout": long_poll_timeout, "allowed_updates": ["callback_query"]},
+        timeout=long_poll_timeout + 10,
+    )
     if not resp.get("ok"):
         raise RuntimeError(f"Telegram getUpdates 失敗：{resp}")
 
@@ -492,40 +641,40 @@ def poll_telegram_updates(
         uid = int(upd.get("update_id", 0))
         if uid > max_update_id:
             max_update_id = uid
-        cb = upd.get("callback_query")
-        if not cb:
+        if not upd.get("callback_query"):
             continue
-        cb_id = cb.get("id")
         try:
-            res = handle_telegram_callback(
+            res = process_telegram_callback_two_beat(
                 update=upd,
+                token=token,
                 allowed_chat_id=allowed_chat_id,
                 state_path=state_path,
                 certs_path=certs_path,
                 lock_path=lock_path,
             )
             results.append(res)
-            if cb_id:
-                msg = (
-                    f"✅ 已完成結案 ({res['status']})"
-                    if res.get("ok")
-                    else f"ℹ️ {res.get('message', '此項目已結案')}"
-                )
-                try:
-                    _tg_api(token, "answerCallbackQuery", {"callback_query_id": cb_id, "text": msg[:180]})
-                except Exception:
-                    pass
         except Exception as ex:
             results.append({"ok": False, "error": str(ex)})
-            if cb_id:
-                try:
-                    _tg_api(token, "answerCallbackQuery", {"callback_query_id": cb_id, "text": f"❌ {ex}"[:180]})
-                except Exception:
-                    pass
 
     if max_update_id >= offset:
         _atomic_write_json(offset_path, {"offset": max_update_id + 1})
     return results
+
+
+def watch_telegram_loop() -> None:
+    """常駐長輪詢監聽：收到手機按鈕點擊立即觸發兩拍卡片變更與原子結案。"""
+    print("🤖 啟動 Telegram 簽核常駐長輪詢監聽 (Ctrl+C 停止)...", flush=True)
+    while True:
+        try:
+            res_list = poll_telegram_updates(long_poll_timeout=25)
+            for item in res_list:
+                print(json.dumps(item, ensure_ascii=False), flush=True)
+        except KeyboardInterrupt:
+            print("已停止監聽。", flush=True)
+            break
+        except Exception as ex:
+            print(f"[watch] 輪詢異常，3 秒後重試：{ex}", flush=True)
+            time.sleep(3)
 
 
 # ==============================================================================
@@ -549,13 +698,13 @@ def run_acceptance_tests() -> None:
             founder_auth.pin_meta(meta_path=meta_p)
 
             # ------------------------------------------------------------------
-            # 驗收 (a)：高風險故意走 Telegram 一鍵 -> 必須被擋、寫不進憑證
+            # 驗收 (a)：十輪停機鎖解鎖 (cycle_audit_unlock) 故意走 Telegram 一鍵 -> 必須被擋
             # ------------------------------------------------------------------
             hr_item = create_pending_item(
-                item_type="b_rule_promote",
-                title="高風險測試：B 規則無數據轉正",
-                summary="故意測試從 Telegram 一鍵核准高風險項目",
-                payload={"action": "promote", "office": "yuki", "rule_id": "R-TEST-001"},
+                item_type="cycle_audit_unlock",
+                title="十輪停機鎖測試：第 10 輪大審計解鎖",
+                summary="故意測試從 Telegram 一鍵解鎖十輪停機鎖",
+                payload={"action": "audit_done", "office": "yuki", "cycle": 10},
                 approval_id="APR-HR-001",
                 state_path=state_p,
                 lock_path=lock_p,
@@ -624,12 +773,12 @@ def run_acceptance_tests() -> None:
             assert res_hr_ok["ok"] is True
             print(f"[PASS] 驗收 (a 補充) 同筆高風險改用合法 Schnorr 終端機簽章 -> 成功結案 ({res_hr_ok['cert_id']})")
 
-            # 驗收 (a-2)：簽章搬移重放測試（將 APR-HR-001 的合法簽章搬給另一筆同內容高風險 APR-HR-002）
+            # 驗收 (a-2)：簽章搬移重放測試（將 APR-HR-001 的合法簽章搬給另一筆同內容停機鎖 APR-HR-002）
             hr_item2 = create_pending_item(
-                item_type="b_rule_promote",
-                title="高風險測試：B 規則無數據轉正",
+                item_type="cycle_audit_unlock",
+                title="十輪停機鎖測試：第 10 輪大審計解鎖",
                 summary="測試搬移舊簽章到新單號",
-                payload={"action": "promote", "office": "yuki", "rule_id": "R-TEST-001"},
+                payload={"action": "audit_done", "office": "yuki", "cycle": 10},
                 approval_id="APR-HR-002",
                 state_path=state_p,
                 lock_path=lock_p,
@@ -659,6 +808,46 @@ def run_acceptance_tests() -> None:
             assert _load_state_unlocked(state_p)["items"]["APR-HR-002"]["status"] == "pending"
             print("[PASS] 驗收 (a-2) 合法簽章搬移至另一筆 APR-HR-002 -> Schnorr 驗簽拒絕，憑證數=0，狀態維持=pending")
             print(f"       攔截訊息：{replay_err}")
+
+            # 驗收 (a-3)：其餘高風險（B規則無數據轉正）開放手機＋終端機雙軌並存，只出一張憑證
+            dual_hr = create_pending_item(
+                item_type="b_rule_promote",
+                title="高風險雙軌測試：B 規則無數據轉正",
+                summary="開放手機一鍵直接生效，終端機亦可補簽並自動失效",
+                payload={"action": "promote", "office": "yuki", "rule_id": "R-TEST-DUAL"},
+                approval_id="APR-DUAL-HR-001",
+                state_path=state_p,
+                lock_path=lock_p,
+            )
+            res_dual_tg = handle_telegram_callback(
+                update={
+                    "callback_query": {
+                        "from": {"id": "999999"},
+                        "message": {"chat": {"id": "999999"}},
+                        "data": f"approved:{dual_hr['approval_id']}",
+                    }
+                },
+                allowed_chat_id="999999",
+                state_path=state_p,
+                certs_path=certs_p,
+                lock_path=lock_p,
+            )
+            res_dual_tty = decide_atomic(
+                approval_id=dual_hr["approval_id"],
+                decision="approved",
+                channel="tty",
+                state_path=state_p,
+                certs_path=certs_p,
+                lock_path=lock_p,
+            )
+            dual_certs = [
+                json.loads(ln) for ln in certs_p.read_text(encoding="utf-8").splitlines()
+                if ln.strip() and json.loads(ln).get("approval_id") == dual_hr["approval_id"]
+            ]
+            assert res_dual_tg["ok"] is True and res_dual_tg["decided_by"] == "telegram"
+            assert res_dual_tty["ok"] is False and res_dual_tty["already_decided"] is True
+            assert len(dual_certs) == 1
+            print(f"[PASS] 驗收 (a-3) 高風險 b_rule_promote 開放手機直過＋終端機並存 -> 只出 1 張憑證 ({dual_certs[0]['cert_id']})")
 
             # ------------------------------------------------------------------
             # 驗收 (b)：手機按一次＋電腦簽一次 -> 只產生一張憑證，另一邊自動失效
@@ -790,6 +979,97 @@ def run_acceptance_tests() -> None:
                     f"僅 1 張憑證 (勝出={proc_winners[0]['decided_by']}｜另一邊={proc_losers[0]['message']})"
                 )
 
+            # ------------------------------------------------------------------
+            # 驗收 (c)：兩拍即時卡片變更順序驗證（先移除按鈕「⏳ 處理中」，寫入憑證後才定案）
+            # ------------------------------------------------------------------
+            create_pending_item(
+                item_type="dispatch_signoff",
+                title="兩拍卡片即時更新測試",
+                summary="驗證第1拍與第2拍順序",
+                approval_id="APR-BEAT-001",
+                state_path=state_p,
+                lock_path=lock_p,
+            )
+            api_calls = []
+
+            def _mock_api(_tok, method, payload, timeout=30):
+                cert_cnt = len([
+                    ln for ln in (certs_p.read_text(encoding="utf-8").splitlines() if certs_p.exists() else [])
+                    if ln.strip() and json.loads(ln).get("approval_id") == "APR-BEAT-001"
+                ])
+                api_calls.append((method, payload, cert_cnt))
+                return {"ok": True}
+
+            r_beat1 = process_telegram_callback_two_beat(
+                update={
+                    "callback_query": {
+                        "id": "cb-1",
+                        "from": {"id": "999999"},
+                        "message": {"message_id": 101, "chat": {"id": "999999"}},
+                        "data": "approved:APR-BEAT-001",
+                    }
+                },
+                token="DUMMY",
+                allowed_chat_id="999999",
+                api_fn=_mock_api,
+                state_path=state_p,
+                certs_path=certs_p,
+                lock_path=lock_p,
+            )
+            assert len(api_calls) == 3
+            assert api_calls[0][0] == "answerCallbackQuery"
+            assert api_calls[1][0] == "editMessageText"
+            assert api_calls[1][1]["reply_markup"] == {"inline_keyboard": []}
+            assert "簽核處理中" in api_calls[1][1]["text"] and "完成" not in api_calls[1][1]["text"]
+            assert api_calls[1][2] == 0, "第 1 拍時憑證尚未寫入，不得有憑證"
+            assert api_calls[2][0] == "editMessageText"
+            assert api_calls[2][2] == 1, "第 2 拍定案時必須已寫入唯一一張憑證"
+            assert api_calls[2][1]["text"] == "✅ 簽核已完成｜單號 APR-BEAT-001｜裁決 收｜憑證 CERT-APR-BEAT-001"
+            assert r_beat1["ok"] is True
+
+            # 再按一次同一筆 -> 應回報「⚠️ 本次自動失效」
+            api_calls.clear()
+            r_beat_dup = process_telegram_callback_two_beat(
+                update={
+                    "callback_query": {
+                        "id": "cb-2",
+                        "from": {"id": "999999"},
+                        "message": {"message_id": 101, "chat": {"id": "999999"}},
+                        "data": "approved:APR-BEAT-001",
+                    }
+                },
+                token="DUMMY",
+                allowed_chat_id="999999",
+                api_fn=_mock_api,
+                state_path=state_p,
+                certs_path=certs_p,
+                lock_path=lock_p,
+            )
+            assert r_beat_dup["already_decided"] is True
+            assert api_calls[2][1]["text"].startswith("⚠️ 本次自動失效：已由 telegram 於 ")
+
+            # 停機鎖誤按 -> 應回報「❌ 未完成：...，請重試或回終端機」
+            api_calls.clear()
+            r_beat_err = process_telegram_callback_two_beat(
+                update={
+                    "callback_query": {
+                        "id": "cb-3",
+                        "from": {"id": "999999"},
+                        "message": {"message_id": 102, "chat": {"id": "999999"}},
+                        "data": "approved:APR-HR-002",
+                    }
+                },
+                token="DUMMY",
+                allowed_chat_id="999999",
+                api_fn=_mock_api,
+                state_path=state_p,
+                certs_path=certs_p,
+                lock_path=lock_p,
+            )
+            assert r_beat_err["ok"] is False
+            assert api_calls[2][1]["text"].startswith("❌ 未完成：") and api_calls[2][1]["text"].endswith("，請重試或回終端機")
+            print("[PASS] 驗收 (c) 兩拍即時卡片更新順序、完成憑證綁定、重複失效與錯誤提示 100% 通過")
+
             idle_item = create_pending_item(
                 item_type="lesson_rule",
                 title="不回應測試：待批規則草案",
@@ -814,6 +1094,7 @@ def main() -> None:
     sub.add_parser("selftest", help="執行兩項驗收測試（獨立暫存目錄）")
     sub.add_parser("list-pending", help="列出所有待批項目")
     sub.add_parser("poll", help="單次拉取 Telegram 最新點擊並結案")
+    sub.add_parser("watch", help="常駐長輪詢監聽 Telegram 點擊並即時兩拍更新卡片")
 
     p_tty = sub.add_parser("tty-decide", help="終端機備援結案（日常項目）")
     p_tty.add_argument("--id", required=True, dest="approval_id")
@@ -842,6 +1123,8 @@ def main() -> None:
     elif args.cmd == "poll":
         res_list = poll_telegram_updates()
         print(json.dumps(res_list, ensure_ascii=False, indent=2))
+    elif args.cmd == "watch":
+        watch_telegram_loop()
     elif args.cmd == "tty-decide":
         res = decide_atomic(approval_id=args.approval_id, decision=args.decision, channel="tty")
         print(json.dumps(res, ensure_ascii=False, indent=2))

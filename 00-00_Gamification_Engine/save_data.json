@@ -1,24 +1,24 @@
 {
   "version": "3.1",
   "player_name": "Pinshuo",
-  "level": 17,
+  "level": 18,
   "exp": {
-    "current": 160,
-    "next_level_requirement": 190,
-    "total": 3690
+    "current": 35,
+    "next_level_requirement": 200,
+    "total": 3755
   },
-  "gold": 369,
+  "gold": 375,
   "attributes": {
     "STR": 58.11,
-    "INT": 89.35,
+    "INT": 89.59,
     "AGI": 72.09,
-    "WILL": 82.26,
+    "WILL": 82.5,
     "CHA": 77.45,
-    "IMP": 83.28
+    "IMP": 83.53
   },
   "hidden_attributes": {},
   "unspent_points": {
-    "level_points": 20,
+    "level_points": 21,
     "knowledge_points": 6,
     "will_points": 4
   },
@@ -35,5 +35,5 @@
     "【生活管家真實業務從容審批】以審批者身分調度內閣，享受閉環守門員帶來的零失誤出廠品質",
     "【午後 14:00 20分鐘 NSDR 深層修復】全力修復 STR 體能短板，維持神經系統高抗逆力"
   ],
-  "notes": "【2026-12-04 Telegram 雙軌簽核系統定稿、高風險防線硬化與實機上線驗收通過】"
+  "notes": "【2026-12-05 高風險雙軌並存、兩拍即時卡片變身與停機鎖防重放稽核實機驗收全線通過】"
 }
