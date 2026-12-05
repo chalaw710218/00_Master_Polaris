@@ -54,8 +54,8 @@
 | 6 | `bionic-learning-falcon` | **4** | 2 | 2026-12-01 | 雪柔 | 學習類 |
 | 7 | `bionic-learning-yuki` | **4** | 0 | 2026-11-21 | 雪 | 學習類 |
 | 8 | `bionic-learning-linus` | **4** | 0 | 2026-11-13 | 林納斯 | 學習類 |
-| 9 | `polaris-forensic-investigator` | **3** | 0 | 2026-12-03 | 渡鴉 | 業務類 |
-| 10 | `daily-closing-sop` | **3** | 1 | 2026-12-01 | 全域 | 業務類 |
+| 9 | `daily-closing-sop` | **3** | 1 | 2026-12-05 | 全域 | 業務類 |
+| 10 | `polaris-forensic-investigator` | **3** | 0 | 2026-12-03 | 渡鴉 | 業務類 |
 | 11 | `threads-autonomous-walker` | **3** | 0 | 2026-11-23 | 全域 | 業務類 |
 | 12 | `bionic-learning-deming` | **3** | 1 | 2026-11-19 | 戴明 | 學習類 |
 | 13 | `shadow-soul-memory` | **3** | 0 | 2026-11-14 | 全域 | 業務類 |
