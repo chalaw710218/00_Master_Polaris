@@ -112,6 +112,7 @@ def run_gate_add_case(
     source: str,
     use_real_fact_bank: bool = False,
     seed_fact_entry: str | None = None,
+    effective_note: str | None = None,
 ) -> (bool, str):
     """在沙盒臨時待簽章區中測試門禁 add 邏輯"""
     with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8", delete=False, suffix=".md") as tmp_pending:
@@ -128,7 +129,7 @@ def run_gate_add_case(
                 tmp_fb.write("# 測試事實庫\n\n" + (seed_fact_entry or "") + "\n---\n")
                 tmp_fb_path = Path(tmp_fb.name)
             bionic_knowledge_gate.FACT_BANK_PATH = tmp_fb_path
-        ok, msg = bionic_knowledge_gate.cmd_add(title, url, quote, source)
+        ok, msg = bionic_knowledge_gate.cmd_add(title, url, quote, source, effective_note=effective_note)
         return ok, msg
     finally:
         bionic_knowledge_gate.PENDING_BANK_PATH = orig_pending
@@ -414,6 +415,136 @@ def main():
             print(f"[SKIP] {name}")
             print(f"       標記: {label} | 模式: 人工審查案例")
             print(f"       說明: {desc}（程式略過判定，供人工法務審查參考）")
+            print("-" * 65)
+            continue
+
+        if verify_method in (
+            "門禁reject_保留施行註記",
+            "門禁sign_無施行註記廢清法",
+            "門禁sign_真實26條全帶註記",
+            "門禁check_無施行註記廢清法",
+        ):
+            init_test_auth()
+            if verify_method == "門禁reject_保留施行註記":
+                with tempfile.TemporaryDirectory() as td:
+                    td_p = Path(td)
+                    tmp_pb = td_p / "pending.md"
+                    tmp_rej = td_p / "rejected.md"
+                    tmp_pb.write_text(
+                        "# 測試待簽章區\n\n---\n\n"
+                        "### 廢棄物清理法 第15條第1項 測試條目一\n"
+                        f"出處：廢棄物清理法 第15條第1項 {url}\n"
+                        f"原文：「{quote}」\n"
+                        "施行註記：第 15 條第 1 項已施行，不在頁首尚未施行清單內\n\n---\n\n"
+                        "### 廢棄物清理法 第15條第3項 測試條目二\n"
+                        f"出處：廢棄物清理法 第15條第3項 {url}\n"
+                        "原文：「第一項第一款物品或其包裝、容器、第二款再生能源發電設備之指定及前項應負責回收、清除、處理之業者（以下簡稱責任業者）範圍，由中央主管機關公告之。」\n"
+                        "施行註記：第 15 條第 3 項已施行，不在頁首尚未施行清單內\n\n---\n",
+                        encoding="utf-8",
+                    )
+                    ok_rej, rej_msg = bionic_knowledge_gate.cmd_reject(
+                        1, "測試退回第1條", pending_path=tmp_pb, rejected_path=tmp_rej
+                    )
+                    after_txt = tmp_pb.read_text(encoding="utf-8")
+                    rem_entries = bionic_knowledge_gate.parse_entries_from_markdown(after_txt)
+                    eff_count = sum(1 for e in rem_entries if e.get("effective_note"))
+                    if ok_rej and len(rem_entries) == 1 and eff_count == 1:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = "符合預期：退回第 1 條後，剩餘 1 條之「施行註記：」行完整保留"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：ok_rej={ok_rej}, rem={len(rem_entries)}, eff_count={eff_count} ({rej_msg})"
+            elif verify_method == "門禁sign_無施行註記廢清法":
+                with tempfile.TemporaryDirectory() as td:
+                    td_p = Path(td)
+                    tmp_pb = td_p / "pending.md"
+                    tmp_fb = td_p / "fact.md"
+                    tmp_sig = td_p / "sigs.jsonl"
+                    tmp_arch = td_p / "archive.md"
+                    tmp_fb.write_text("# 測試事實庫\n\n---\n", encoding="utf-8")
+                    tmp_pb.write_text(
+                        "# 測試待簽章區\n\n---\n\n"
+                        "### 廢棄物清理法 第15條第1項 測試無註記條目\n"
+                        f"出處：廢棄物清理法 第15條第1項 {url}\n"
+                        f"原文：「{quote}」\n\n---\n",
+                        encoding="utf-8",
+                    )
+                    ok_sign, sign_msg = bionic_knowledge_gate.cmd_sign(
+                        meta_path=TEST_META_PATH,
+                        _test_passphrase=TEST_PASSPHRASE,
+                        pending_path=tmp_pb,
+                        fact_path=tmp_fb,
+                        sigs_path=tmp_sig,
+                        archive_path=tmp_arch,
+                    )
+                    if (not ok_sign) and ("施行註記" in sign_msg or "effective-note" in sign_msg):
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：sign 整批拒絕無施行註記之廢清法條目（{sign_msg}）"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：ok_sign={ok_sign}, msg={sign_msg}"
+            elif verify_method == "門禁sign_真實26條全帶註記":
+                with tempfile.TemporaryDirectory() as td:
+                    td_p = Path(td)
+                    tmp_pb = td_p / "pending.md"
+                    tmp_fb = td_p / "fact.md"
+                    tmp_sig = td_p / "sigs.jsonl"
+                    tmp_arch = td_p / "archive.md"
+                    tmp_pb.write_text(bionic_knowledge_gate.PENDING_BANK_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+                    tmp_fb.write_text(bionic_knowledge_gate.FACT_BANK_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+                    tmp_sig.write_text(bionic_knowledge_gate.SIGS_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+                    ok_sign, sign_msg = bionic_knowledge_gate.cmd_sign(
+                        meta_path=TEST_META_PATH,
+                        _test_passphrase=TEST_PASSPHRASE,
+                        pending_path=tmp_pb,
+                        fact_path=tmp_fb,
+                        sigs_path=tmp_sig,
+                        archive_path=tmp_arch,
+                    )
+                    if ok_sign:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：現有 26 條於沙盒中通過 sign 前全部檢查（{sign_msg}）"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：ok_sign={ok_sign}, msg={sign_msg}"
+            else:
+                with tempfile.TemporaryDirectory() as td:
+                    td_p = Path(td)
+                    tmp_pb = td_p / "pending.md"
+                    tmp_fb = td_p / "fact.md"
+                    tmp_sig = td_p / "sigs.jsonl"
+                    tmp_fb.write_text("# 測試事實庫\n\n---\n", encoding="utf-8")
+                    tmp_pb.write_text(
+                        "# 測試待簽章區\n\n---\n\n"
+                        "### 廢棄物清理法 第15條第1項 測試無註記條目\n"
+                        f"出處：廢棄物清理法 第15條第1項 {url}\n"
+                        f"原文：「{quote}」\n\n---\n",
+                        encoding="utf-8",
+                    )
+                    ok_chk, _, ill_chk = bionic_knowledge_gate.cmd_check(
+                        fact_bank_path=tmp_fb,
+                        sigs_path=tmp_sig,
+                        meta_path=TEST_META_PATH,
+                        pending_bank_path=tmp_pb,
+                    )
+                    if (not ok_chk) and any("施行註記" in msg for _, msg in ill_chk):
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：check 攔截無施行註記之廢清法待簽條目（Exit 1）（{ill_chk[0][1]}）"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：ok_chk={ok_chk}, ill_chk={ill_chk}"
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: {verify_method}")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
             print("-" * 65)
             continue
 
@@ -931,6 +1062,166 @@ def main():
             print("-" * 65)
             continue
 
+        # 施行狀態 add 與 check 白名單測試模式 (case_082～case_089)
+        if verify_method in ("門禁add_施行狀態", "門禁check_施行註記白名單"):
+            real_waste = (SNAP_DIR / "26e9de4fc957.txt").read_text(encoding="utf-8")
+            real_fair = (SNAP_DIR / "0f1974228d5e.txt").read_text(encoding="utf-8")
+            real_oia = (SNAP_DIR / "d9107f4c4b25.txt").read_text(encoding="utf-8")
+            real_lsa_single = (SNAP_DIR / "f1d92757a96c.txt").read_text(encoding="utf-8")
+            real_lsa_all = (SNAP_DIR / "0dc51f2b79eb.txt").read_text(encoding="utf-8")
+            real_waste_s41_nohdr = re.sub(r"法規名稱[：:][\s\S]*?(?=第\s*41\s*條)", "", (SNAP_DIR / "354c2da69982.txt").read_text(encoding="utf-8"))
+            real_waste_s46_nohdr = re.sub(r"法規名稱[：:][\s\S]*?(?=第\s*46\s*條)", "", (SNAP_DIR / "ef1e4283321c.txt").read_text(encoding="utf-8"))
+            real_taitung_pdf = (SNAP_DIR / "11815b352185.txt").read_text(encoding="utf-8")
+            fixtures = {
+                "真實職災保險法頁首": real_oia,
+                "真實職災保險法_加尚未生效": real_oia.replace("法規類別：", "生效狀態：\n※本法規部分或全部條文尚未生效\n法規類別："),
+                "真實廢清法頁首": real_waste,
+                "真實公平法頁首": real_fair,
+                "真實廢清法_空白尚未生效": real_waste.replace("尚未生效", "尚 未生效"),
+                "真實廢清法_沿革前置第二章": real_waste.replace("生效狀態：", "沿革：第二章章名修正。\n生效狀態："),
+                "真實勞基法單條無頁首": real_lsa_single,
+                "真實勞基法整部": real_lsa_all,
+                "真實廢清法41單條無頁首": real_waste_s41_nohdr,
+                "真實廢清法46單條無頁首": real_waste_s46_nohdr,
+                "真實台東PDF": real_taitung_pdf,
+                "空白備援頁": "",
+                "尚未生效頁首": (
+                    "廢棄物清理法-全國法規資料庫\n"
+                    "法規名稱：\n廢棄物清理法\nEN\n修正日期：\n民國 115 年 07 月 15 日\n"
+                    "生效狀態：\n※本法規部分或全部條文尚未生效，最後生效日期：民國 117 年 07 月 15 日\n"
+                    "法規類別：\n行政 ＞ 環境部 ＞ 資源循環目\n所有條文\n"
+                    "第 41 條\n從事廢棄物清除、處理業務者...\n前項公民營廢棄物清除處理機構許可文件核發，應副知中央主管機關。\n"
+                ),
+                "已生效頁首": (
+                    "公平交易法-全國法規資料庫\n"
+                    "法規名稱：\n公平交易法\nEN\n修正日期：\n民國 106 年 06 月 14 日\n"
+                    "法規類別：\n行政 ＞ 公平交易委員會 ＞ 公平交易目\n所有條文\n"
+                    "第 1 條\n為維護交易秩序與消費者利益，確保自由與公平競爭，促進經濟之安定與繁榮，特制定本法。\n"
+                ),
+                "無頁首PDF": "行政公告 第一點\n從事特定業務者應遵守中央主管機關所定相關管理規範及應備文件規定。\n",
+            }
+            if verify_method == "門禁add_施行狀態":
+                fx_type = data.get("夾具類型", "")
+                fx_text = fixtures.get(fx_type, "")
+                fb_fx_type = data.get("備援夾具類型", "")
+                eff_note = data.get("施行註記", "") or None
+                expected_sub = data.get("預期訊息包含", "")
+
+                orig_pb = bionic_knowledge_gate.PENDING_BANK_PATH
+                orig_fb = bionic_knowledge_gate.FACT_BANK_PATH
+                orig_gpt = bionic_knowledge_gate.get_page_text
+                orig_gsp = bionic_knowledge_gate.get_snapshot_path
+                with tempfile.TemporaryDirectory() as td:
+                    td_p = Path(td)
+                    tmp_pb = td_p / "pending.md"
+                    tmp_fb = td_p / "fact.md"
+                    tmp_pb.write_text("# 測試待簽章區\n\n---\n", encoding="utf-8")
+                    tmp_fb.write_text("# 測試事實庫\n\n---\n", encoding="utf-8")
+                    if fb_fx_type:
+                        tmp_fb_snap = td_p / "fallback_snap.txt"
+                        tmp_fb_snap.write_text(fixtures.get(fb_fx_type, ""), encoding="utf-8")
+                    try:
+                        bionic_knowledge_gate.PENDING_BANK_PATH = tmp_pb
+                        bionic_knowledge_gate.FACT_BANK_PATH = tmp_fb
+                        bionic_knowledge_gate.get_page_text = lambda u: fx_text
+                        if fb_fx_type:
+                            bionic_knowledge_gate.get_snapshot_path = lambda u: tmp_fb_snap
+                        ok_add, add_msg = bionic_knowledge_gate.cmd_add(
+                            title, url, quote, source, effective_note=eff_note
+                        )
+                        pb_txt = tmp_pb.read_text(encoding="utf-8")
+                    finally:
+                        bionic_knowledge_gate.PENDING_BANK_PATH = orig_pb
+                        bionic_knowledge_gate.FACT_BANK_PATH = orig_fb
+                        bionic_knowledge_gate.get_page_text = orig_gpt
+                        bionic_knowledge_gate.get_snapshot_path = orig_gsp
+
+                msg_ok = (expected_sub in add_msg) if expected_sub else True
+                note_written = (f"施行註記：{eff_note}" in pb_txt) if (ok_add and eff_note) else True
+                if label == "【應通過】":
+                    if ok_add and msg_ok and note_written:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：放行寫入待簽章區（{add_msg}）"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：ok_add={ok_add}, msg_ok={msg_ok}, note_written={note_written}, msg={add_msg}"
+                elif label == "【應退回】":
+                    if (not ok_add) and msg_ok:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：遭門禁攔截退回（{add_msg}）"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：應退回卻未正確攔截（ok_add={ok_add}, msg={add_msg}）"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"未知的標記格式：{label}"
+            else:
+                init_test_auth()
+                extra_line = data.get("額外行", "")
+                with tempfile.TemporaryDirectory() as td:
+                    td_p = Path(td)
+                    tmp_fb = td_p / "fact.md"
+                    tmp_pb = td_p / "pending.md"
+                    tmp_sig = td_p / "sigs.jsonl"
+                    tmp_snap = td_p / "snap.txt"
+                    tmp_snap.write_text(fixtures["已生效頁首"], encoding="utf-8")
+                    tmp_pb.write_text("# 測試待簽章區\n\n---\n", encoding="utf-8")
+                    tmp_fb.write_text(
+                        f"# 測試事實庫\n\n### {title}\n出處：{source} {url}\n原文：「{quote}」\n{extra_line}\n\n---\n",
+                        encoding="utf-8",
+                    )
+                    sha = bionic_knowledge_gate.compute_entry_sha256(title, source, url, quote)
+                    payload = {"action": "fact_ingest", "office": "falcon", "entries_sha256": [sha]}
+                    sig_bundle = founder_auth.sign_founder_action(payload, meta_path=TEST_META_PATH, _test_passphrase=TEST_PASSPHRASE)
+                    tmp_sig.write_text(json.dumps({"payload": payload, "sig_bundle": sig_bundle}, ensure_ascii=False) + "\n", encoding="utf-8")
+
+                    orig_snap_fn = bionic_knowledge_gate.get_snapshot_path
+                    try:
+                        bionic_knowledge_gate.get_snapshot_path = lambda u: tmp_snap
+                        ok_chk, _, ill_chk = bionic_knowledge_gate.cmd_check(
+                            fact_bank_path=tmp_fb,
+                            sigs_path=tmp_sig,
+                            meta_path=TEST_META_PATH,
+                            pending_bank_path=tmp_pb,
+                        )
+                    finally:
+                        bionic_knowledge_gate.get_snapshot_path = orig_snap_fn
+
+                if label == "【應通過】":
+                    if ok_chk and not ill_chk:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = "符合預期：白名單接受「施行註記：」行並通過 check"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = f"不符預期：合法施行註記竟遭攔截（{ill_chk}）"
+                elif label == "【應退回】":
+                    if (not ok_chk) and ill_chk:
+                        status = "PASS"
+                        passed_tests += 1
+                        detail = f"符合預期：非白名單新行遭攔截（{ill_chk[0][1]}）"
+                    else:
+                        status = "FAIL"
+                        failed_tests += 1
+                        detail = "不符預期：非白名單新行竟通過 check！"
+                else:
+                    status = "FAIL"
+                    failed_tests += 1
+                    detail = f"未知的標記格式：{label}"
+
+            print(f"[{status}] {name}")
+            print(f"       標記: {label} | 模式: {verify_method}")
+            print(f"       判定: {detail}")
+            print(f"       說明: {desc}")
+            print("-" * 65)
+            continue
+
         # 門禁 add 測試模式 (case_010～case_014, case_016, case_018～case_020, case_055～case_057, case_061～case_064)
         if verify_method in ("門禁add", "門禁add_實庫重複", "門禁add_同項但書", "門禁add_同條不同項"):
             seed_entry = None
@@ -950,6 +1241,7 @@ def main():
                 title, url, quote, source,
                 use_real_fact_bank=(verify_method == "門禁add_實庫重複"),
                 seed_fact_entry=seed_entry,
+                effective_note=data.get("施行註記") or None,
             )
             if label == "【應通過】":
                 if ok_add:

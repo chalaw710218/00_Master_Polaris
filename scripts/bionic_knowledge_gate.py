@@ -121,6 +121,35 @@ def has_regulation_content(page_text: str) -> tuple[bool, str]:
     return False, "未讀到內容"
 
 
+def _expand_article_tokens(raw_list: str) -> set[str]:
+    """展開條號列舉與範圍（如 39～39-5、22～26、27-2、27-3、96-1）"""
+    result: set[str] = set()
+    cleaned = re.sub(r"\s+", "", raw_list)
+    for token in re.split(r"[、，,]", cleaned):
+        if not token:
+            continue
+        m_range = re.match(r"^(\d+)(?:-(\d+))?[～~至](\d+)(?:-(\d+))?$", token)
+        if m_range:
+            s_main, s_sub, e_main, e_sub = m_range.groups()
+            if s_sub is None and e_sub is None:
+                for n in range(int(s_main), int(e_main) + 1):
+                    result.add(str(n))
+            elif s_main == e_main and e_sub is not None:
+                if s_sub is None:
+                    result.add(s_main)
+                    start_sub = 1
+                else:
+                    start_sub = int(s_sub)
+                for n in range(start_sub, int(e_sub) + 1):
+                    result.add(f"{s_main}-{n}")
+            else:
+                result.add(f"{s_main}-{s_sub}" if s_sub else s_main)
+                result.add(f"{e_main}-{e_sub}" if e_sub else e_main)
+        elif re.match(r"^\d+(?:-\d+)?$", token):
+            result.add(token)
+    return result
+
+
 def extract_not_yet_effective_articles(page_text: str) -> set[str]:
     """若快照包含「尚未生效」或「尚未施行」，自生效狀態段解析尚未生效之條號集合"""
     m_flag = re.search(r"尚未生效|尚未施行", page_text)
@@ -135,24 +164,7 @@ def extract_not_yet_effective_articles(page_text: str) -> set[str]:
     result: set[str] = set()
     # 僅收集「整條」尚未生效/施行之條號；若條號後緊接「第X項/第X款」（僅部分項款特定情形未生效）則不誤判整條未生效
     for m in re.finditer(r"第\s*([0-9\-、，,～~至\s]+?)\s*條(?!\s*第\s*[0-9一二三四五六七八九十]+\s*[項款])", block):
-        raw_list = re.sub(r"\s+", "", m.group(1))
-        for token in re.split(r"[、，,]", raw_list):
-            if not token:
-                continue
-            m_range = re.match(r"^(\d+)(?:-(\d+))?[～~至](\d+)(?:-(\d+))?$", token)
-            if m_range:
-                s_main, s_sub, e_main, e_sub = m_range.groups()
-                if s_sub is None and e_sub is None:
-                    for n in range(int(s_main), int(e_main) + 1):
-                        result.add(str(n))
-                elif s_main == e_main and s_sub is not None and e_sub is not None:
-                    for n in range(int(s_sub), int(e_sub) + 1):
-                        result.add(f"{s_main}-{n}")
-                else:
-                    result.add(f"{s_main}-{s_sub}" if s_sub else s_main)
-                    result.add(f"{e_main}-{e_sub}" if e_sub else e_main)
-            elif re.match(r"^\d+(?:-\d+)?$", token):
-                result.add(token)
+        result.update(_expand_article_tokens(m.group(1)))
     return result
 
 
@@ -169,6 +181,187 @@ def extract_qa_item(page_text: str, qa_code: str) -> str | None:
             end = matches[i + 1].start() if i + 1 < len(matches) else len(page_text)
             return page_text[start:end].strip()
     return None
+
+
+def extract_header_mentioned_pending_articles(header_snippet: str) -> set[str]:
+    """自頁首生效狀態文字中解析所有被提及（含整條與部分項款）尚未施行之條號集合。"""
+    text = html.unescape(header_snippet)
+    m_eff = re.search(r"生效狀態[：:]", text)
+    block = text[m_eff.start():] if m_eff else text
+    m_hist = re.search(r"沿革", block)
+    if m_hist:
+        block = block[:m_hist.start()]
+    result: set[str] = set()
+    for m in re.finditer(r"第\s*([0-9\-、，,～~至\s]+?)\s*條", block):
+        result.update(_expand_article_tokens(m.group(1)))
+    return result
+
+
+def extract_article_pending_segment(header_snippet: str, art_no: str) -> str:
+    """從頁首生效狀態文字中，切出與指定條號相關的那一段（至下一個 '、第M條'、'；' 或 '。' 前）。"""
+    text = html.unescape(header_snippet)
+    m_eff = re.search(r"生效狀態[：:]", text)
+    block = text[m_eff.start():] if m_eff else text
+    m_hist = re.search(r"沿革", block)
+    if m_hist:
+        block = block[:m_hist.start()]
+    for m in re.finditer(r"第\s*([0-9\-、，,～~至\s]+?)\s*條", block):
+        if art_no in _expand_article_tokens(m.group(1)):
+            tail = block[m.start():]
+            m_end = re.search(r"、\s*第\s*[0-9\-]|；|。", tail)
+            seg = tail[:m_end.start()] if m_end else tail
+            return seg.strip()
+    return ""
+
+
+def extract_header_effective_status(page_text: str) -> tuple[bool, bool, str]:
+    """檢查法規頁首區是否可讀及是否含「尚未生效／尚未施行／暫不施行／另定施行日期」字樣。
+    回傳 (has_header, has_pending, header_snippet)
+    """
+    if not page_text or not page_text.strip():
+        return False, False, ""
+    norm = re.sub(r"\s+", " ", html.unescape(page_text[:6000]))
+    m_start = re.search(r"法規名稱[：:]", norm)
+    if not m_start:
+        return False, False, ""
+    tail = norm[m_start.start():]
+    if not re.search(r"修正日期[：:]|發布日期[：:]|公布日期[：:]|生效狀態[：:]", tail[:1200]):
+        return False, False, ""
+    m_end = re.search(r"法規類別[：:]|所有條文|第\s*1\s*條", tail[10:])
+    header_snippet = tail[: (10 + m_end.start())] if m_end else tail[:1500]
+    header_snippet = header_snippet.strip()
+    compact = re.sub(r"\s+", "", header_snippet)
+    has_pending = bool(re.search(r"尚未生效|尚未施行|暫不施行|另定施行日期", compact))
+    return True, has_pending, header_snippet
+
+
+def get_header_status_with_fallback(
+    url: str,
+    page_text: str,
+    allow_network: bool = True,
+) -> tuple[bool, bool, str, str]:
+    """取得頁首施行狀態；若單條頁無頁首且為 law.moj pcode 網址，以同 pcode 之 LawAll 頁首為備援。
+    回傳 (has_header, has_pending, header_snippet, source_tag)
+    source_tag: 'direct' | 'fallback' | 'lawmoj_unreadable' | 'non_lawmoj'
+    """
+    has_header, has_pending, header_snippet = extract_header_effective_status(page_text)
+    if has_header:
+        return True, has_pending, header_snippet, "direct"
+
+    m_pcode = re.search(r"pcode=([^&\s]+)", url or "")
+    if "law.moj.gov.tw" in (url or "") and m_pcode:
+        lawall_url = f"https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode={m_pcode.group(1)}"
+        fb_text = None
+        fb_snap = get_snapshot_path(lawall_url)
+        if fb_snap.exists():
+            fb_text = fb_snap.read_text(encoding="utf-8")
+        elif allow_network:
+            try:
+                fb_text = get_page_text(lawall_url)
+            except Exception:
+                fb_text = None
+        if fb_text:
+            fb_has, fb_pending, fb_snippet = extract_header_effective_status(fb_text)
+            if fb_has:
+                return True, fb_pending, fb_snippet, "fallback"
+        return False, False, "", "lawmoj_unreadable"
+
+    return False, False, "", "non_lawmoj"
+
+
+def validate_effective_note(
+    page_text: str,
+    effective_note: str | None,
+    source: str = "",
+    title: str = "",
+    url: str = "",
+) -> tuple[bool, str, str | None]:
+    """依網頁頁首施行狀態（含 LawAll 備援）驗證 --effective-note 參數。"""
+    note = effective_note.strip() if effective_note and effective_note.strip() else None
+    has_header, has_pending, header_snippet, tag = get_header_status_with_fallback(
+        url, page_text, allow_network=True
+    )
+    if not has_header:
+        if tag == "non_lawmoj":
+            if not note or "人工核對" not in note:
+                return (
+                    False,
+                    "非全國法規資料庫來源無機器可讀頁首，必須填寫 --effective-note 並包含「人工核對」四字",
+                    None,
+                )
+            return True, "", note
+        return False, "無法檢查施行狀態，請改用整部法規頁或人工核對", None
+    if has_pending:
+        if not note:
+            return (
+                False,
+                f"證據網頁頁首含「尚未生效／尚未施行」（{header_snippet}），必須填寫 --effective-note 說明施行狀態",
+                None,
+            )
+        if "已施行" not in note and "尚未施行" not in note:
+            return (
+                False,
+                "--effective-note 內容必須包含「已施行」或「尚未施行」其中一詞（不可僅填無、N/A 或待補）",
+                None,
+            )
+        ref = parse_law_ref(source) or parse_law_ref(title)
+        if not ref:
+            return (
+                False,
+                f"讀不出條號，請改用『第N條』格式（出處：{source}；註記：{note}）",
+                None,
+            )
+        art_no = ref[1]
+        mentioned = extract_header_mentioned_pending_articles(header_snippet)
+        if art_no in mentioned:
+            if "尚未施行" not in note:
+                return (
+                    False,
+                    f"出處條號（第{art_no}條）被頁首生效狀態列為部分或全部尚未施行，--effective-note 必須包含「尚未施行」（註記：{note}；頁首原文：{header_snippet}）",
+                    None,
+                )
+            for m in re.finditer(r"尚未施行", note):
+                prefix = re.sub(r"\s+", "", note[max(0, m.start() - 6):m.start()])[-3:]
+                if re.search(r"(?:不屬|不是|並非|沒有|非|無|不)$|不屬|不是|並非|沒有|非|無|不", prefix):
+                    return (
+                        False,
+                        f"註記不可於「尚未施行」前使用否定詞（註記原文：{note}；規則：條號在頁首尚未施行清單內時，「尚未施行」前 3 字內不可含不屬/不是/非/並非/無/沒有/不）",
+                        None,
+                    )
+            if "第" not in note or not any(ch in note for ch in ("款", "項", "條")):
+                return (
+                    False,
+                    f"註記必須具體說明哪一條／項／款尚未施行（註記原文：{note}；規則：不可僅填「尚未施行」，必須含「第」與「條／項／款」）",
+                    None,
+                )
+            if "已施行" in note and ("第" not in note or ("款" not in note and "項" not in note)):
+                return (
+                    False,
+                    f"註記同時含「已施行」與「尚未施行」時，必須明確說明是哪一款或哪一項（註記原文：{note}；規則：必須含「第」與「款」或「項」）",
+                    None,
+                )
+            seg = extract_article_pending_segment(header_snippet, art_no)
+            compact_seg = re.sub(r"\s+", "", seg)
+            compact_note = re.sub(r"\s+", "", note)
+            if len(compact_seg) < 12:
+                if compact_seg and compact_seg not in compact_note:
+                    return (
+                        False,
+                        f"註記必須逐字包含頁首該條原文整段（不足12字）（頁首原文：{seg}）",
+                        None,
+                    )
+            else:
+                matched_12 = any(
+                    compact_seg[i:i + 12] in compact_note
+                    for i in range(len(compact_seg) - 11)
+                )
+                if not matched_12:
+                    return (
+                        False,
+                        f"註記去空白後必須逐字包含頁首該條原文至少連續 12 個字（頁首該條原文：{seg}）",
+                        None,
+                    )
+    return True, "", note
 
 
 def validate_entry(source: str, url: str, quote: str, page_text: str, title: str = "") -> (bool, str):
@@ -376,6 +569,9 @@ def parse_entries_from_markdown(content: str) -> list[dict]:
         if line.startswith("取代：") and just_appended and entries:
             entries[-1]["replaces"] = line[3:].strip()
             continue
+        if line.startswith("施行註記：") and just_appended and entries:
+            entries[-1]["effective_note"] = line[5:].strip()
+            continue
         if line.startswith("### "):
             just_appended = False
             current_title = line[4:].strip()
@@ -406,6 +602,7 @@ def parse_entries_from_markdown(content: str) -> list[dict]:
                     "quote_line": quote_line,
                     "sha256": sha256,
                     "replaces": None,
+                    "effective_note": None,
                 })
                 just_appended = True
                 current_title = None
@@ -558,7 +755,14 @@ def find_overlaps_and_duplicates(
     return duplicates, overlaps
 
 
-def cmd_add(title: str, url: str, quote: str, source: str, replaces: str | None = None) -> (bool, str):
+def cmd_add(
+    title: str,
+    url: str,
+    quote: str,
+    source: str,
+    replaces: str | None = None,
+    effective_note: str | None = None,
+) -> (bool, str):
     init_buffers()
 
     if not title or not title.strip():
@@ -622,13 +826,24 @@ def cmd_add(title: str, url: str, quote: str, source: str, replaces: str | None 
     if not ok:
         return False, msg
 
+    # 施行狀態檢查（頁首含尚未生效/尚未施行時必填 --effective-note；無頁首時以 LawAll 備援）
+    eff_ok, eff_msg, norm_eff = validate_effective_note(page_text, effective_note, source=source, title=t, url=url)
+    if not eff_ok:
+        return False, eff_msg
+
     # 寫入待簽章區
+    eff_line = f"施行註記：{norm_eff}\n" if norm_eff else ""
     replaces_line = f"取代：{replaces_title}\n" if replaces_title else ""
-    entry_text = f"\n### {t}\n出處：{source.strip()} {url.strip()}\n原文：「{quote.strip()}」\n{replaces_line}\n---\n"
+    entry_text = f"\n### {t}\n出處：{source.strip()} {url.strip()}\n原文：「{quote.strip()}」\n{eff_line}{replaces_line}\n---\n"
     with open(PENDING_BANK_PATH, "a", encoding="utf-8") as f:
         f.write(entry_text)
 
-    extra = f"（取代：{replaces_title}）" if replaces_title else ""
+    extra_parts = []
+    if replaces_title:
+        extra_parts.append(f"取代：{replaces_title}")
+    if eff_msg:
+        extra_parts.append(eff_msg)
+    extra = f"（{'；'.join(extra_parts)}）" if extra_parts else ""
     if overlap_notes:
         return True, f"成功寫入待簽章區：{t}{extra}（重疊警告：同條不同項，已存在 {'；'.join(overlap_notes)}）"
     return True, f"成功寫入待簽章區：{t}{extra}"
@@ -697,6 +912,7 @@ def cmd_reject(
 """
     remaining_text = "".join([
         f"\n### {e['title']}\n出處：{e['source']} {e['url']}\n原文：「{e['quote']}」\n"
+        + (f"施行註記：{e['effective_note']}\n" if e.get("effective_note") else "")
         + (f"取代：{e['replaces']}\n" if e.get("replaces") else "")
         + "\n---\n"
         for e in remaining_entries
@@ -763,6 +979,13 @@ def cmd_sign(
             msg = f"簽章前驗證失敗（第 {idx} 條「{e['title']}」不合規：{why}），整批拒絕簽章！"
             print(f"❌ [SIGN_PRE_CHECK_FAIL] {msg}", file=sys.stderr)
             return False, msg
+        eff_ok, eff_why, _ = validate_effective_note(
+            snap_text, e.get("effective_note"), source=e["source"], title=e["title"], url=e["url"]
+        )
+        if not eff_ok:
+            msg = f"簽章前驗證失敗（第 {idx} 條「{e['title']}」施行註記不合規：{eff_why}），整批拒絕簽章！"
+            print(f"❌ [SIGN_PRE_CHECK_FAIL] {msg}", file=sys.stderr)
+            return False, msg
         if e.get("replaces"):
             working_fact_text, removed_block = _extract_and_remove_fact_block(working_fact_text, e["replaces"])
             if removed_block is None:
@@ -803,7 +1026,11 @@ def cmd_sign(
 
     # 2. 準備所有寫入內容，並於任何一步失敗時完整回滾（原子性：任一步失敗就全部不做）
     fact_append_lines = [
-        f"\n### {e['title']}\n出處：{e['source']} {e['url']}\n原文：「{e['quote']}」\n\n---\n"
+        (
+            f"\n### {e['title']}\n出處：{e['source']} {e['url']}\n原文：「{e['quote']}」\n"
+            + (f"施行註記：{e['effective_note']}\n" if e.get("effective_note") else "")
+            + "\n---\n"
+        )
         for e in entries
     ]
     new_fact_text = working_fact_text + "".join(fact_append_lines)
@@ -905,8 +1132,14 @@ def cmd_check(
                 ok, why = validate_entry(pe["source"], pe["url"], pe["quote"], snap_text, title=pe["title"])
                 if not ok:
                     illegal_lines.append((pe["quote_line"], f"待簽章區條目核驗失敗（標題: {pe['title']}）：{why}"))
-                elif pe.get("replaces"):
-                    pending_replaces_map[pe["replaces"]] = pe["title"]
+                else:
+                    eff_ok, eff_why, _ = validate_effective_note(
+                        snap_text, pe.get("effective_note"), source=pe["source"], title=pe["title"], url=pe["url"]
+                    )
+                    if not eff_ok:
+                        illegal_lines.append((pe["quote_line"], f"待簽章區條目施行註記不合規（標題: {pe['title']}）：{eff_why}"))
+                    elif pe.get("replaces"):
+                        pending_replaces_map[pe["replaces"]] = pe["title"]
     
     total_entries = 0
     state = "IDLE"
@@ -1006,6 +1239,13 @@ def cmd_check(
                 state = "IDLE"
                 continue
 
+        if line.startswith("施行註記："):
+            if state == "EXPECT_SEPARATOR" and line[5:].strip():
+                continue
+            illegal_lines.append((idx, f"非預期位置出現施行註記或內容為空：{raw_line}"))
+            state = "IDLE"
+            continue
+
         illegal_lines.append((idx, f"非法行（非白名單格式）：{raw_line}"))
 
     if state == "EXPECT_SEPARATOR":
@@ -1089,6 +1329,7 @@ def main():
     p_add.add_argument("--quote", required=True, help="網頁逐字原文摘句")
     p_add.add_argument("--source", required=True, help="出處名稱")
     p_add.add_argument("--replaces", default=None, help="欲取代之事實庫舊條目完整標題")
+    p_add.add_argument("--effective-note", default=None, help="頁首含尚未生效/尚未施行時必填之施行狀態說明")
 
     # reject
     p_reject = subparsers.add_parser("reject", help="退回待簽章區指定索引條目至00_退回區.md")
@@ -1104,7 +1345,14 @@ def main():
     args = parser.parse_args()
 
     if args.command == "add":
-        ok, msg = cmd_add(args.title, args.url, args.quote, args.source, replaces=args.replaces)
+        ok, msg = cmd_add(
+            args.title,
+            args.url,
+            args.quote,
+            args.source,
+            replaces=args.replaces,
+            effective_note=args.effective_note,
+        )
         if ok:
             print(f"✅ [ADD_SUCCESS] {msg}")
             sys.exit(0)
