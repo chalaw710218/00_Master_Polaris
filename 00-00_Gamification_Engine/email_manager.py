@@ -148,9 +148,9 @@ def get_recent_emails(days=3, limit=15, unread_only=False):
                 category = "一般日常"
                 body_lower = (subject + " " + body[:500]).lower()
                 if any(k in body_lower for k in ['報價', '出貨', '對帳', '發票', '匯款', '金額', 'price', 'invoice', 'quote']):
-                    category = "🧮 算盤財務審計"
+                    category = "🧮 芒格財務審計"
                 elif any(k in body_lower for k in ['公文', '法規', '政府', '勞動', '稅捐', '契約', '合約', '外送專法', '平台政策']):
-                    category = "🦅 獵鷹政策合規"
+                    category = "🦅 雪柔政策合規"
                 elif any(k in body_lower for k in ['合作', '活動', '展覽', '行銷', '社群', '推廣', '媒體']):
                     category = "🎤 泰勒絲品牌行銷"
 

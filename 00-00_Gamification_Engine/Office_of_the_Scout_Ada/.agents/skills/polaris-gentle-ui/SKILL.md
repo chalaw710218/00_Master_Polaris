@@ -194,7 +194,7 @@ export const GentleButton: React.FC<GentleButtonProps> = ({
 ## 🏛️ 第五章｜跨內閣協同公約 (Cross-Cabinet Synergy)
 1. **與約瑟夫 (`polaris-poster-artisan`) 聯動**：海報二維碼掃描後的 Landing Page，必須無縫採用 Gentle UI 渲染，色彩比率與字級 100% 孿生同步。
 2. **與林納斯 (`polaris-client-architect`) 聯動**：Gentle UI 所有組件狀態與本地緩存，必須直接接入林納斯監製的離線 Service Worker 與 OPFS 本地優先存證。
-3. **與算盤 (`polaris-5d-pricing-engine`) 聯動**：點餐與管家結帳介面，明碼列印 D1~D5 工時與安心點數，拒絕浮濫加價。
+3. **與芒格 (`polaris-5d-pricing-engine`) 聯動**：點餐與管家結帳介面，明碼列印 D1~D5 工時與安心點數，拒絕浮濫加價。
 
 > 🌟 **尼奧銘言**：*「每一次點擊，都是長者對世界的信任；每一個按鈕，都是極星替人間遮風擋雨的臂彎。」*
 

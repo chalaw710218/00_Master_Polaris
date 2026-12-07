@@ -65,18 +65,18 @@ Polaris Master Skills Arsenal (23 Skills)
   > 「林納斯，用 `bionic-learning-linus` 檢查底層資料結構與防呆！」
 
 ### 1.7 `bionic-learning-abacus`
-* **功能定位**：財務長算盤單元經濟與現金流堡壘特化版 (v2.1)
-* **主管首長**：算盤 (Abacus, CFO)
-* **核心能力**：查理·蒙格十五項單元經濟軍規、摩擦成本剝離、二階矛盾辯證調和、114天極限無債生存水庫。
+* **功能定位**：財務長芒格單元經濟與現金流堡壘特化版 (v2.1)
+* **主管首長**：芒格 (Abacus, CFO)
+* **核心能力**：查理·芒格十五項單元經濟軍規、摩擦成本剝離、二階矛盾辯證調和、114天極限無債生存水庫。
 * **一秒起手式**：
-  > 「算盤，用 `bionic-learning-abacus` 審核這筆大額預算與單元經濟！」
+  > 「芒格，用 `bionic-learning-abacus` 審核這筆大額預算與單元經濟！」
 
 ### 1.8 `bionic-learning-falcon`
-* **功能定位**：情報長獵鷹戰略雷達特化版 (v2.0)
-* **主管首長**：獵鷹 (Falcon, CIO)
+* **功能定位**：情報長雪柔戰略雷達特化版 (v2.0)
+* **主管首長**：雪柔 (Falcon, CIO)
 * **核心能力**：雪柔商戰情報十二項終極鐵律、Option B 逆境復原力、TWQR 金流防禦、總體宏觀情報降維打擊。
 * **一秒起手式**：
-  > 「獵鷹，用 `bionic-learning-falcon` 掃描外部法規與競品破綻！」
+  > 「雪柔，用 `bionic-learning-falcon` 掃描外部法規與競品破綻！」
 
 ### 1.9 `bionic-learning-taylor`
 * **功能定位**：行銷長泰勒絲敘事大統攝特化版 (v3.0)
@@ -98,17 +98,17 @@ Polaris Master Skills Arsenal (23 Skills)
 
 ### 2.1 `polaris-5d-pricing-engine`
 * **功能定位**：5D 價值精算時間矩陣引擎
-* **主管首長**：算盤 (Abacus, CFO) ｜ 雪 (Yuki, CEO)
+* **主管首長**：芒格 (Abacus, CFO) ｜ 雪 (Yuki, CEO)
 * **核心能力**：將隱形工時 (D1)、風險勞力 (D2)、專業門檻 (D3)、急迫影響 (D4) 與信任情緒 (D5) 精算為時間點數 (TP)，自動輸出勞務代墊分離之高情商防禦話術與報價單。
 * **一秒起手式**：
   > 「有客人提出跑腿/接駁需求：[需求描述]，請用 `polaris-5d-pricing-engine` 算合理報價與話術！」
 
 ### 2.2 `ai-pricing-auditor`
 * **功能定位**：全球供應鏈價格逆推與商務談判協議
-* **主管首長**：算盤 (Abacus, CFO)
+* **主管首長**：芒格 (Abacus, CFO)
 * **核心能力**：抓取全球大宗原物料與物流大數據，強制剝離摩擦成本，逆推產地出貨價 (L1) 與大盤底價 (L2)，產出高情商議價策略。
 * **一秒起手式**：
-  > 「算盤，請用 `ai-pricing-auditor` 幫我審計廠商這份報價：[廠商名稱與報價]」
+  > 「芒格，請用 `ai-pricing-auditor` 幫我審計廠商這份報價：[廠商名稱與報價]」
 
 ---
 
@@ -151,7 +151,7 @@ Polaris Master Skills Arsenal (23 Skills)
 
 ### 3.6 `one-shot-photo-marketer`
 * **功能定位**：極星單圖全域行銷發射台
-* **主管首長**：泰勒絲 (Taylor, CMO) ｜ 喵編 (Meow)
+* **主管首長**：泰勒絲 (Taylor, CMO)（督導） ｜ 影 (Kage，身兼小編及喵編執行)
 * **核心能力**：僅需一張照片（活動海報、生鮮照、日常隨手拍），自動分類、深度肉搜成本、調用角色庫產出四面向文案並排程發布。
 * **一秒起手式**：
   > 「看這張照片，用 `one-shot-photo-marketer` 幫我產出一套行銷文案並準備發布！」
@@ -187,7 +187,7 @@ Polaris Master Skills Arsenal (23 Skills)
 
 ### 5.1 `sharp-groupbuy-analyzer`
 * **功能定位**：利刃商品七步分析（管家選品版）
-* **主管首長**：泰勒絲 (Taylor, CMO) ｜ 算盤 (Abacus, CFO)
+* **主管首長**：泰勒絲 (Taylor, CMO) ｜ 芒格 (Abacus, CFO)
 * **核心能力**：讀取照片後自動執行市調、逆推底價與毛利、制定定價策略、產出符合「就醬點」品牌規範的社群文案與宣傳圖。
 * **一秒起手式**：
   > 「請用 `sharp-groupbuy-analyzer` 幫我分析這張商品照片，準備上架！」

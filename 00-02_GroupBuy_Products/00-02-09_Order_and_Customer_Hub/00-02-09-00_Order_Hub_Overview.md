@@ -1,6 +1,6 @@
 # 🛒 00-02-09 團購訂單自動化核銷與客戶數據中心 (Order & Customer Hub)
 
-> **戰略主掌**：財務長兼現金流風控官 查理·蒙格 (Charlie Munger / 算盤 CFO) ✕ 執行長 雪 (Yuki CEO)  
+> **戰略主掌**：財務長兼現金流風控官 查理·芒格 (Charlie Munger / 芒格 CFO) ✕ 執行長 雪 (Yuki CEO)  
 > **最高使命**：徹底消滅人工 KEY 單的「摩擦成本與漏單風險」，實現從點點點 Email 推播 $\rightarrow$ 訂單解析 $\rightarrow$ 客戶庫對照 $\rightarrow$ 帳本登錄之「零秒自動化閉環」。  
 > **建立日期**：2026-10-21（創辦人品碩親自拍板）
 
@@ -38,6 +38,6 @@
 
 ## 📂 本模組核心腳本與檔案
 
-* `00-02-09-00_Order_Hub_Overview.md`：[本文件] 模組憲章與蒙格風控法則。
+* `00-02-09-00_Order_Hub_Overview.md`：[本文件] 模組憲章與芒格風控法則。
 * `sync_dotdot_orders.py`：點點訂單自動抓取、解析、對照與寫入引擎。
 * `order_history.json`：本地訂單已處理防重複快取。

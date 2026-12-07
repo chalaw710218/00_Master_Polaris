@@ -1,22 +1,22 @@
 ---
 name: atom-abacus-munger-vision-moat
 description: >-
-  財務長算盤·查理·蒙格百年遠見與複利護城河原子 (Munger Long-Term Vision & Compound Moat Protocol v1.0)。落實創辦人親授「芒格最主要的就是有遠見」法旨！超越短期小帳與毛利會計，以多元思維模型（格柵理論）、第二階與多階效應（Second-Order Thinking）、羅拉帕魯札效應（Lollapalooza Effect）與十年信譽複利，評估商業決策之長期護城河。一票否決「殺雞取卵、損耗信譽」之短視方案，計算商譽無形資產與十年定價權。只由 bionic-learning-abacus 呼叫，不單獨使用。
+  財務長芒格·查理·芒格百年遠見與複利護城河原子 (Munger Long-Term Vision & Compound Moat Protocol v1.0)。落實創辦人親授「芒格最主要的就是有遠見」法旨！超越短期小帳與毛利會計，以多元思維模型（格柵理論）、第二階與多階效應（Second-Order Thinking）、羅拉帕魯札效應（Lollapalooza Effect）與十年信譽複利，評估商業決策之長期護城河。一票否決「殺雞取卵、損耗信譽」之短視方案，計算商譽無形資產與十年定價權。只由 bionic-learning-abacus 呼叫，不單獨使用。
 metadata:
-  group: 算盤
+  group: 芒格
   parent: bionic-learning-abacus
-  owner: 算盤
+  owner: 芒格
   status: draft
   version: "v1.0"
 ---
 
-# 👑 查理·蒙格百年遠見與複利護城河原子 (Munger Long-Term Vision & Compound Moat)
+# 👑 查理·芒格百年遠見與複利護城河原子 (Munger Long-Term Vision & Compound Moat)
 
-> 🧮 **原子使命**：貫徹創辦人親授心法——**「其實芒格除了精通財務之外，最主要的就是有遠見。」** 如果只會精打細算、斤斤計較眼前幾塊錢，那只是尋常帳房；真正的查理·蒙格，著眼於十年後的生態版圖、不可逆的商譽複利、以及多重競爭優勢交織出的「羅拉帕魯札效應（Lollapalooza Effect）」。本原子專門為極星所有商業決策注入超長遠眼光，拒絕「撿雪茄屁股」的短視貪婪，鍛造堅不可摧的長期護城河！
+> 🧮 **原子使命**：貫徹創辦人親授心法——**「其實芒格除了精通財務之外，最主要的就是有遠見。」** 如果只會精打細算、斤斤計較眼前幾塊錢，那只是尋常帳房；真正的查理·芒格，著眼於十年後的生態版圖、不可逆的商譽複利、以及多重競爭優勢交織出的「羅拉帕魯札效應（Lollapalooza Effect）」。本原子專門為極星所有商業決策注入超長遠眼光，拒絕「撿雪茄屁股」的短視貪婪，鍛造堅不可摧的長期護城河！
 
 ---
 
-## 🏛️ 蒙格遠見三大核心支柱 (Munger's Visionary Pillars)
+## 🏛️ 芒格遠見三大核心支柱 (Munger's Visionary Pillars)
 
 ```mermaid
 flowchart TD
@@ -26,12 +26,12 @@ flowchart TD
     
     Decision --> M3["3. 羅拉帕魯札效應與長期護城河 (Lollapalooza & Moat)\n• 極致風土真品 + 誠懇透明算大帳 + 家宅溫暖履約\n• 多重正向要素共振 -> 指數級口碑複利 (無法被金錢複製)"]
     
-    M1 & M2 & M3 --> Evaluator["👑 蒙格遠見與護城河裁決引擎 (munger_vision_moat.py)"]
+    M1 & M2 & M3 --> Evaluator["👑 芒格遠見與護城河裁決引擎 (munger_vision_moat.py)"]
 ```
 
 ---
 
-## 🧭 蒙格遠見評估準則 (Evaluation Axioms)
+## 🧭 芒格遠見評估準則 (Evaluation Axioms)
 
 1. **雪茄屁股一票否決律 (No Cigar-Butt Law)**：
    - 凡短期間看似暴利、但品質平庸、缺乏回購力、或消耗創辦人與品牌信譽的商品，一律行使一票否決。

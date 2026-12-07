@@ -2,7 +2,7 @@
 send_post_via_webhook.py
 ========================
 極星 Google 商家敏捷發文引擎 (Make.com 官方白名單跳板)
-主理：情報長 雪柔 (Sheryl Sandberg / 獵鷹)
+主理：情報長 雪柔 (Sheryl Sandberg / 雪柔)
 """
 
 import sys

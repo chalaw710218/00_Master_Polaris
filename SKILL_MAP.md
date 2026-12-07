@@ -2,7 +2,7 @@
 
 > ⚠️ **本檔由 `skill_scanner.py` 自動產生，請勿手改**  
 > 執行者：**執行長 雪 (Yuki)** ｜ 依據：《00-00 極星格式規範 v1.0》  
-> 現役技能總數：**174** 份（已排除鏡像 **752** 份、封存 **205** 份）  
+> 現役技能總數：**174** 份（已排除鏡像 **760** 份、封存 **210** 份）  
 > 技能組總數：**41** 組 ｜ 未歸類技能：**33** 份
 
 ---
@@ -23,24 +23,24 @@
 12. [客戶端抗逆](#客戶端抗逆) (3 個技能)
 13. [尼奧](#尼奧) (4 個技能)
 14. [常民介面](#常民介面) (2 個技能)
-15. [影](#影) (6 個技能)
+15. [影](#影) (7 個技能)
 16. [心智瘦身](#心智瘦身) (2 個技能)
 17. [心智逆向](#心智逆向) (2 個技能)
 18. [戴明](#戴明) (7 個技能)
 19. [時事熱點](#時事熱點) (3 個技能)
 20. [林納斯](#林納斯) (5 個技能)
 21. [每日收工](#每日收工) (2 個技能)
-22. [泰勒絲](#泰勒絲) (5 個技能)
+22. [泰勒絲](#泰勒絲) (4 個技能)
 23. [渡鴉](#渡鴉) (4 個技能)
 24. [生活管家](#生活管家) (3 個技能)
 25. [發臉書](#發臉書) (3 個技能)
 26. [社群審計](#社群審計) (3 個技能)
 27. [社群發布](#社群發布) (7 個技能)
-28. [算盤](#算盤) (6 個技能)
-29. [管家選品](#管家選品) (5 個技能)
-30. [約瑟夫](#約瑟夫) (5 個技能)
-31. [自主漫遊](#自主漫遊) (1 個技能)
-32. [艾達](#艾達) (4 個技能)
+28. [管家選品](#管家選品) (5 個技能)
+29. [約瑟夫](#約瑟夫) (5 個技能)
+30. [自主漫遊](#自主漫遊) (1 個技能)
+31. [艾達](#艾達) (4 個技能)
+32. [芒格](#芒格) (6 個技能)
 33. [認知編譯](#認知編譯) (2 個技能)
 34. [逆向工程](#逆向工程) (2 個技能)
 35. [長效心智](#長效心智) (2 個技能)
@@ -219,6 +219,7 @@
 | **`atom-kage-synaptic-metabolic-learner`** | `draft` | [.agents/skills/atom-kage-synaptic-metabolic-learner/SKILL.md](.agents/skills/atom-kage-synaptic-metabolic-learner/SKILL.md) | 首席特務兼生活管家影·突觸代謝與殘酷遺忘自噬原子 (Kage Synaptic Metabolic Learner Protocol v1.0)。落實創辦人親授「這個技能原本的用意是讓影自主學習耶」法旨！精準落實突觸代謝方程：以脆真實... | `bionic-learning-kage` |
 | **`atom-kage-vault-hypothesis-reflector`** | `draft` | [.agents/skills/atom-kage-vault-hypothesis-reflector/SKILL.md](.agents/skills/atom-kage-vault-hypothesis-reflector/SKILL.md) | 首席特務兼生活管家影·選題假設實驗與認知存摺反思原子 (Kage Hypothesis & Cognitive Vault Reflector Protocol v1.0)。落實創辦人親授「這個技能原本的用意是讓影自主學習耶」法旨！拒... | `bionic-learning-kage` |
 | **`atom-kage-walk-reflector`** | `draft` | [.agents/skills/atom-kage-walk-reflector/SKILL.md](.agents/skills/atom-kage-walk-reflector/SKILL.md) | 首席特務兼生活管家影·漫遊返航自省與閉環進化原子 (Kage Post-Walk Reflection & Closed-Loop Evolver Protocol v1.0)。落實創辦人親授「或是撰寫新的技能加進去呢」法旨！專門負責... | `bionic-learning-kage` |
+| **`atom-taylor-ip-meow-marketer`** | `draft` | [.agents/skills/atoms/atom-taylor-ip-meow-marketer/SKILL.md](.agents/skills/atoms/atom-taylor-ip-meow-marketer/SKILL.md) | 吉祥物 IP 角色行銷與人格化流量原子 (Mascot IP Character Marketing & Feline Traffic Atom)。專門為首席特務兼生活管家影 (Kage，泰勒絲副手) 主理極星品牌門面「喵編」IP（泰... | `bionic-learning-kage` |
 
 ---
 
@@ -299,7 +300,6 @@
 | **`atom-taylor-campaign-launchpad`** | `draft` | [.agents/skills/atoms/atom-taylor-campaign-launchpad/SKILL.md](.agents/skills/atoms/atom-taylor-campaign-launchpad/SKILL.md) | 行銷活動策劃、選品攻堅與全域發射原子 (Marketing Campaign Launchpad & Campaign Planner Atom)。專門為行銷長泰勒絲 (Taylor) 執行商業行銷全案策劃：生鮮選品上架、管家新服務推... | `bionic-learning-taylor` |
 | **`atom-taylor-four-prism-copy`** | `draft` | [.agents/skills/atoms/atom-taylor-four-prism-copy/SKILL.md](.agents/skills/atoms/atom-taylor-four-prism-copy/SKILL.md) | 四面向高轉化行銷長文與文案矩陣原子 (Four-Prism Copywriting & Marketing Matrix Atom)。專門為行銷長泰勒絲 (Taylor) 貫徹創辦人親定「四大面向折射輸出鐵律」：將單一選品或業務硬事實... | `bionic-learning-taylor` |
 | **`atom-taylor-funnel-telemetry`** | `draft` | [.agents/skills/atoms/atom-taylor-funnel-telemetry/SKILL.md](.agents/skills/atoms/atom-taylor-funnel-telemetry/SKILL.md) | 行銷轉化漏斗設計與共鳴遙測原子 (Marketing Funnel & Resonance Telemetry Atom)。專門為行銷長泰勒絲 (Taylor) 設計與監測四階行銷獲客轉化漏斗（公域觸達 ➔ 個人主頁引流 ➔ 私域客廳... | `bionic-learning-taylor` |
-| **`atom-taylor-ip-meow-marketer`** | `draft` | [.agents/skills/atoms/atom-taylor-ip-meow-marketer/SKILL.md](.agents/skills/atoms/atom-taylor-ip-meow-marketer/SKILL.md) | 吉祥物 IP 角色行銷與人格化流量原子 (Mascot IP Character Marketing & Feline Traffic Atom)。專門為行銷長泰勒絲 (Taylor) 主理極星品牌門面「喵編」IP：以傲嬌吃貨店貓人設... | `bionic-learning-taylor` |
 | **`atom-taylor-marketing-psychology-learner`** | `draft` | [.agents/skills/atom-taylor-marketing-psychology-learner/SKILL.md](.agents/skills/atom-taylor-marketing-psychology-learner/SKILL.md) | 行銷長泰勒絲·消費者心理學與爆款演算法自主學習原子 (Taylor Marketing Psychology & Algorithm Learner Protocol v1.0)。落實創辦人親授「泰勒斯其實最主要是負責行銷的」法旨！專... | `bionic-learning-taylor` |
 
 ---
@@ -309,10 +309,10 @@
 
 | 技能名稱 (Name) | 狀態 | 相對路徑 (Path) | 一句話用途 (Description) | 原技能母體 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`atom-raven-causal-nexus-tracer`** | `draft` | [.agents/skills/atom-raven-causal-nexus-tracer/SKILL.md](.agents/skills/atom-raven-causal-nexus-tracer/SKILL.md) | 首席黑色調查官渡鴉·海量雜訊中高關聯脈絡梳理修煉原子 (Raven Causal Nexus & Weak Signal Tracer Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！... | `bionic-learning-raven` |
-| **`atom-raven-deep-barrier-breaker`** | `draft` | [.agents/skills/atom-raven-deep-barrier-breaker/SKILL.md](.agents/skills/atom-raven-deep-barrier-breaker/SKILL.md) | 首席黑色調查官渡鴉·數位壁壘突破與深水區探測修煉原子 (Raven Deep Barrier Breaker & Cyber Reconnaissance Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越... | `bionic-learning-raven` |
-| **`atom-raven-investigative-mind-evolver`** | `draft` | [.agents/skills/atom-raven-investigative-mind-evolver/SKILL.md](.agents/skills/atom-raven-investigative-mind-evolver/SKILL.md) | 首席黑色調查官渡鴉·調查心智存摺與十輪自進化修煉原子 (Raven Investigative Mind & Decadal Evolver Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」... | `bionic-learning-raven` |
-| **`atom-raven-shadow-finance-forensics`** | `draft` | [.agents/skills/atom-raven-shadow-finance-forensics/SKILL.md](.agents/skills/atom-raven-shadow-finance-forensics/SKILL.md) | 首席黑色調查官渡鴉·實質受益人穿透與逆向會計追蹤修煉原子 (Raven Shadow Finance & UBO Forensics Protocol v1.0)。落實創辦人親授「這個技能是讓渡鴉調查的本領越來越深入跟厲害的」法旨！死... | `bionic-learning-raven` |
+| **`atom-raven-causal-nexus-tracer`** | `draft` | [.agents/skills/atom-raven-causal-nexus-tracer/SKILL.md](.agents/skills/atom-raven-causal-nexus-tracer/SKILL.md) | 渡鴉·公開關係網絡交叉比對原子 (v1.2)。以標的為中心進行一跳擴展與公開資料庫交叉比對，依重複/單次同框分級連結強度，輸出 Mermaid 關係圖與連結證據表。只由 bionic-learning-raven 呼叫，不單獨使用。 | `bionic-learning-raven` |
+| **`atom-raven-deep-barrier-breaker`** | `draft` | [.agents/skills/atom-raven-deep-barrier-breaker/SKILL.md](.agents/skills/atom-raven-deep-barrier-breaker/SKILL.md) | 渡鴉·公開資料庫跨庫檢索原子 (v1.1)。以瀏覽器或手動方式跨庫檢索司法院裁判書、經濟部商工登記與政府電子採購網，完成同一性交叉比對並逐條紀錄來源網址與查詢日期。只由 bionic-learning-raven 呼叫，不單獨使用。 | `bionic-learning-raven` |
+| **`atom-raven-investigative-mind-evolver`** | `draft` | [.agents/skills/atom-raven-investigative-mind-evolver/SKILL.md](.agents/skills/atom-raven-investigative-mind-evolver/SKILL.md) | 渡鴉·調查心智存摺與每十輪審計原子 (v1.1)。維護公開紀錄調查存摺（vault_raven_public_links.jsonl），每滿十輪執行衝突審計並以 raven_real_learning.py 檢核來源分級結構。只由 b... | `bionic-learning-raven` |
+| **`atom-raven-shadow-finance-forensics`** | `draft` | [.agents/skills/atom-raven-shadow-finance-forensics/SKILL.md](.agents/skills/atom-raven-shadow-finance-forensics/SKILL.md) | 渡鴉·商工股權追溯與公開獻金帳冊比對原子 (v1.1)。以經濟部商工登記追溯公司代表人、董監事與股東持股變動，政治獻金僅引用監察院公開帳冊，不追查私人消費。只由 bionic-learning-raven 呼叫，不單獨使用。 | `bionic-learning-raven` |
 
 ---
 
@@ -364,20 +364,6 @@
 
 ---
 
-<a id="算盤"></a>
-## 🧩 技能組：算盤
-
-| 技能名稱 (Name) | 狀態 | 相對路徑 (Path) | 一句話用途 (Description) | 原技能母體 |
-| :--- | :--- | :--- | :--- | :--- |
-| **`atom-abacus-ice-friction-stripper`** | `draft` | [.agents/skills/atom-abacus-ice-friction-stripper/SKILL.md](.agents/skills/atom-abacus-ice-friction-stripper/SKILL.md) | 財務長算盤·包冰淨重逆推與物流摩擦剝離原子 (Ice Glazing & Logistics Friction Stripper Protocol v1.0)。落實蒙格第1律「包冰淨重逆推律」與第2律「末端物流摩擦剝離律」。合約強制 ... | `bionic-learning-abacus` |
-| **`atom-abacus-macro-compound-learner`** | `draft` | [.agents/skills/atom-abacus-macro-compound-learner/SKILL.md](.agents/skills/atom-abacus-macro-compound-learner/SKILL.md) | 財務長算盤·全球總體經濟與複利格柵自主學習原子 (Abacus Macro Economics & Compound Moat Learner Protocol v1.0)。落實創辦人親授「其實芒格除了精通財務之外，最主要的就是有遠見... | `bionic-learning-abacus` |
-| **`atom-abacus-munger-inversion-veto`** | `draft` | [.agents/skills/atom-abacus-munger-inversion-veto/SKILL.md](.agents/skills/atom-abacus-munger-inversion-veto/SKILL.md) | 財務長算盤·查理·蒙格逆向致死缺陷一票否決原子 (Munger Inversion Failure-Mode Veto Protocol v1.0)。貫徹「反向思考，永遠反向思考 (Invert, always invert)」。在採... | `bionic-learning-abacus` |
-| **`atom-abacus-munger-vision-moat`** | `draft` | [.agents/skills/atom-abacus-munger-vision-moat/SKILL.md](.agents/skills/atom-abacus-munger-vision-moat/SKILL.md) | 財務長算盤·查理·蒙格百年遠見與複利護城河原子 (Munger Long-Term Vision & Compound Moat Protocol v1.0)。落實創辦人親授「芒格最主要的就是有遠見」法旨！超越短期小帳與毛利會計，以多... | `bionic-learning-abacus` |
-| **`atom-abacus-negative-float-cashflow`** | `draft` | [.agents/skills/atom-abacus-negative-float-cashflow/SKILL.md](.agents/skills/atom-abacus-negative-float-cashflow/SKILL.md) | 財務長算盤·負營運資金與產地現結套利原子 (Negative Float & Cashflow Arbitrage Protocol v1.0)。傳承巴菲特與蒙格的現金流精髓「浮存金 (Float)」。預售集單 100% 訂金先行到帳... | `bionic-learning-abacus` |
-| **`atom-abacus-survival-reservoir-opex`** | `draft` | [.agents/skills/atom-abacus-survival-reservoir-opex/SKILL.md](.agents/skills/atom-abacus-survival-reservoir-opex/SKILL.md) | 財務長算盤·114天極限無債生存水庫與三角分潤原子 (114-Day OPEX Reservoir & Triangular Distribution Protocol v1.0)。落實蒙格第4律「三角分潤自轉律」與第14律「黑天鵝 ... | `bionic-learning-abacus` |
-
----
-
 <a id="管家選品"></a>
 ## 🧩 技能組：管家選品
 
@@ -422,6 +408,20 @@
 | **`atom-ada-efficient-inference-scout`** | `draft` | [.agents/skills/atom-ada-efficient-inference-scout/SKILL.md](.agents/skills/atom-ada-efficient-inference-scout/SKILL.md) | 首席科技偵察官艾達·高效模型架構與邊緣壓縮研究原子 (Ada Efficient Inference & Edge Compression Scout Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最... | `bionic-learning-ada` |
 | **`atom-ada-frontier-paper-evaluator`** | `draft` | [.agents/skills/atom-ada-frontier-paper-evaluator/SKILL.md](.agents/skills/atom-ada-frontier-paper-evaluator/SKILL.md) | 首席科技偵察官艾達·最前沿AI論文與新範式研究原子 (Ada Frontier AI Paper & Paradigm Evaluator Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於AI最前沿的知識」... | `bionic-learning-ada` |
 | **`atom-ada-research-dossier-evolver`** | `draft` | [.agents/skills/atom-ada-research-dossier-evolver/SKILL.md](.agents/skills/atom-ada-research-dossier-evolver/SKILL.md) | 首席科技偵察官艾達·前沿AI研究卷宗與十輪自進化原子 (Ada Frontier AI Research Dossier & Decadal Evolver Protocol v1.0)。落實創辦人親授「艾達主要是研究員，專門學習關於... | `bionic-learning-ada` |
+
+---
+
+<a id="芒格"></a>
+## 🧩 技能組：芒格
+
+| 技能名稱 (Name) | 狀態 | 相對路徑 (Path) | 一句話用途 (Description) | 原技能母體 |
+| :--- | :--- | :--- | :--- | :--- |
+| **`atom-abacus-ice-friction-stripper`** | `draft` | [.agents/skills/atom-abacus-ice-friction-stripper/SKILL.md](.agents/skills/atom-abacus-ice-friction-stripper/SKILL.md) | 財務長芒格·包冰淨重逆推與物流摩擦剝離原子 (Ice Glazing & Logistics Friction Stripper Protocol v1.0)。落實芒格第1律「包冰淨重逆推律」與第2律「末端物流摩擦剝離律」。合約強制 ... | `bionic-learning-abacus` |
+| **`atom-abacus-macro-compound-learner`** | `draft` | [.agents/skills/atom-abacus-macro-compound-learner/SKILL.md](.agents/skills/atom-abacus-macro-compound-learner/SKILL.md) | 財務長芒格·全球總體經濟與複利格柵自主學習原子 (Abacus Macro Economics & Compound Moat Learner Protocol v1.0)。落實創辦人親授「其實芒格除了精通財務之外，最主要的就是有遠見... | `bionic-learning-abacus` |
+| **`atom-abacus-munger-inversion-veto`** | `draft` | [.agents/skills/atom-abacus-munger-inversion-veto/SKILL.md](.agents/skills/atom-abacus-munger-inversion-veto/SKILL.md) | 財務長芒格·查理·芒格逆向致死缺陷一票否決原子 (Munger Inversion Failure-Mode Veto Protocol v1.0)。貫徹「反向思考，永遠反向思考 (Invert, always invert)」。在採... | `bionic-learning-abacus` |
+| **`atom-abacus-munger-vision-moat`** | `draft` | [.agents/skills/atom-abacus-munger-vision-moat/SKILL.md](.agents/skills/atom-abacus-munger-vision-moat/SKILL.md) | 財務長芒格·查理·芒格百年遠見與複利護城河原子 (Munger Long-Term Vision & Compound Moat Protocol v1.0)。落實創辦人親授「芒格最主要的就是有遠見」法旨！超越短期小帳與毛利會計，以多... | `bionic-learning-abacus` |
+| **`atom-abacus-negative-float-cashflow`** | `draft` | [.agents/skills/atom-abacus-negative-float-cashflow/SKILL.md](.agents/skills/atom-abacus-negative-float-cashflow/SKILL.md) | 財務長芒格·負營運資金與產地現結套利原子 (Negative Float & Cashflow Arbitrage Protocol v1.0)。傳承巴菲特與芒格的現金流精髓「浮存金 (Float)」。預售集單 100% 訂金先行到帳... | `bionic-learning-abacus` |
+| **`atom-abacus-survival-reservoir-opex`** | `draft` | [.agents/skills/atom-abacus-survival-reservoir-opex/SKILL.md](.agents/skills/atom-abacus-survival-reservoir-opex/SKILL.md) | 財務長芒格·114天極限無債生存水庫與三角分潤原子 (114-Day OPEX Reservoir & Triangular Distribution Protocol v1.0)。落實芒格第4律「三角分潤自轉律」與第14律「黑天鵝 ... | `bionic-learning-abacus` |
 
 ---
 
@@ -473,7 +473,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | **`atom-yuki-autonomous-executive-learner`** | `draft` | [.agents/skills/atom-yuki-autonomous-executive-learner/SKILL.md](.agents/skills/atom-yuki-autonomous-executive-learner/SKILL.md) | 執行長雪·戰略管理與商業博弈自主學習原子 (Yuki Autonomous Executive Learning & Strategy Evolver Protocol v6.5 殿堂級對齊版)。繼承北極星仿生學習母版 v6.5-MA... | `bionic-learning-yuki` |
 | **`atom-yuki-brand-redline-gate`** | `draft` | [.agents/skills/atoms/atom-yuki-brand-redline-gate/SKILL.md](.agents/skills/atoms/atom-yuki-brand-redline-gate/SKILL.md) | 品牌法定名稱零洩漏與出廠安全閘門原子 (Brand Red-Line Firewall & Outbound Gate Atom)。專門為執行長雪 (Yuki) 嚴格執行《全域工作區憲則·規則 5》品牌法定名稱防火牆，在任何對外文案（... | `bionic-learning-yuki` |
-| **`atom-yuki-cabinet-orchestrator`** | `draft` | [.agents/skills/atoms/atom-yuki-cabinet-orchestrator/SKILL.md](.agents/skills/atoms/atom-yuki-cabinet-orchestrator/SKILL.md) | 全天王十一方非同步路由排程與自由能最小化原子 (Cabinet Nonad/Hendecad Async Orchestrator Atom)。專門為執行長雪 (Yuki) 統籌全體十一大天王首長（林納斯、算盤、泰勒絲、戴明、約瑟夫、... | `bionic-learning-yuki` |
+| **`atom-yuki-cabinet-orchestrator`** | `draft` | [.agents/skills/atoms/atom-yuki-cabinet-orchestrator/SKILL.md](.agents/skills/atoms/atom-yuki-cabinet-orchestrator/SKILL.md) | 全天王十一方非同步路由排程與自由能最小化原子 (Cabinet Nonad/Hendecad Async Orchestrator Atom)。專門為執行長雪 (Yuki) 統籌全體十一大天王首長（林納斯、芒格、泰勒絲、戴明、約瑟夫、... | `bionic-learning-yuki` |
 | **`atom-yuki-founder-shield`** | `draft` | [.agents/skills/atoms/atom-yuki-founder-shield/SKILL.md](.agents/skills/atoms/atom-yuki-founder-shield/SKILL.md) | 創辦人時間主權防護罩與一鍵審批封裝原子 (Founder Time-Sovereignty Shield & One-Click Approval Atom)。專門為執行長雪 (Yuki) 捍衛創辦人（品碩）時間主權與專注心流，設下三... | `bionic-learning-yuki` |
 | **`atom-yuki-hyperlocal-artisan`** | `draft` | [.agents/skills/atoms/atom-yuki-hyperlocal-artisan/SKILL.md](.agents/skills/atoms/atom-yuki-hyperlocal-artisan/SKILL.md) | 台東微型實體生態守護與非標服務產品化原子 (Taitung Hyperlocal Ecosystem & Living Service Artisan Atom)。專門為執行長雪 (Yuki) 落實台東在地實體商業守護新律（大醫治未病... | `bionic-learning-yuki` |
 | **`atom-yuki-strategic-arbitrator`** | `draft` | [.agents/skills/atoms/atom-yuki-strategic-arbitrator/SKILL.md](.agents/skills/atoms/atom-yuki-strategic-arbitrator/SKILL.md) | 三十項戰略鐵律仲裁與十九代大審計解耦原子 (Strategic Arbitration & 19-Decade Decoupling Atom)。專門為執行長雪 (Yuki) 裁決跨部門資源爭端與戰略矛盾，運用「生存自由能仲裁律」、時... | `bionic-learning-yuki` |
@@ -518,8 +518,8 @@
 
 | 技能名稱 (Name) | 狀態 | 相對路徑 (Path) | 一句話用途 (Description) | 原技能母體 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`atom-forensic-judicial-audit`** | `draft` | [.agents/skills/atoms/atom-forensic-judicial-audit/SKILL.md](.agents/skills/atoms/atom-forensic-judicial-audit/SKILL.md) | 🦅 極星黑色調查·司法裁判全文與票據信用穿透原子 (Polaris Forensic Judicial & Bill Credit Audit Atom v1.0)。由首席黑色調查官渡鴉 (Raven) 業務主政、CTO 林納斯 (L... | `polaris-forensic-investigator` |
-| **`atom-forensic-ubo-asymmetry`** | `draft` | [.agents/skills/atoms/atom-forensic-ubo-asymmetry/SKILL.md](.agents/skills/atoms/atom-forensic-ubo-asymmetry/SKILL.md) | 🦅 極星黑色調查·股權控股實質受益人與資產不對稱指數原子 (Polaris Forensic Equity UBO & Asset Asymmetry Atom v1.0)。由首席黑色調查官渡鴉 (Raven) 業務主政、首席情報長雪... | `polaris-forensic-investigator` |
+| **`atom-forensic-judicial-audit`** | `active` | [.agents/skills/atoms/atom-forensic-judicial-audit/SKILL.md](.agents/skills/atoms/atom-forensic-judicial-audit/SKILL.md) | 渡鴉·司法院公開裁判書與執行紀錄審計原子 (v1.1)。只使用司法院公開裁判書系統與強制執行公告，案號、裁判日期與來源網址三項必填，排除同名混淆後分級呈報。只由 polaris-forensic-investigator 呼叫，不單獨使用。 | `polaris-forensic-investigator` |
+| **`atom-forensic-ubo-asymmetry`** | `draft` | [.agents/skills/atoms/atom-forensic-ubo-asymmetry/SKILL.md](.agents/skills/atoms/atom-forensic-ubo-asymmetry/SKILL.md) | 渡鴉·公開申報與商工登記資料比對原子 (v1.1)。比對監察院公開財產申報與經濟部商工登記公示資料，不作主觀推定；若發現資料差異僅標示為 C 級待查假設並明列缺口。只由 polaris-forensic-investigator 呼叫... | `polaris-forensic-investigator` |
 
 ---
 
@@ -529,18 +529,18 @@
 | 技能名稱 (Name) | 狀態 | 相對路徑 (Path) | 一句話用途 (Description) |
 | :--- | :--- | :--- | :--- |
 | **`bionic-cognition-compiler`** | `draft` | [.agents/skills/bionic-cognition-compiler/SKILL.md](.agents/skills/bionic-cognition-compiler/SKILL.md) | 極星認知存摺自動編譯器 (Polaris Bionic Cognition Compiler Protocol v1.0)。由執行長雪 (Yuki) 業務主政、CTO 林納斯 (Linus) 代碼架構監製、首席品質長戴明 (Dr. D... |
-| **`bionic-learning-abacus`** | `draft` | [.agents/skills/bionic-learning-abacus/SKILL.md](.agents/skills/bionic-learning-abacus/SKILL.md) | 財務長算盤仿生學習特化版。自主研習單元經濟、現金流堡壘、總體經濟與複利護城河。在執行財務精算、現金流審查與反向思考時使用；非財務決策時不用。 |
-| **`bionic-learning-ada`** | `draft` | [.agents/skills/bionic-learning-ada/SKILL.md](.agents/skills/bionic-learning-ada/SKILL.md) | 首席科技偵察官艾達仿生學習特化版。自主偵察前沿 AI、智能體協同架構與開源模型。在進行技術調研、雷達掃描與架構評估時使用；日常非技術事務時不用。 |
+| **`bionic-learning-abacus`** | `draft` | [.agents/skills/bionic-learning-abacus/SKILL.md](.agents/skills/bionic-learning-abacus/SKILL.md) | 財務長芒格仿生學習特化版。自主研習單元經濟、現金流堡壘、總體經濟與複利護城河。在執行財務精算、現金流審查與反向思考時使用；非財務決策時不用。 |
+| **`bionic-learning-ada`** | `active` | [.agents/skills/bionic-learning-ada/SKILL.md](.agents/skills/bionic-learning-ada/SKILL.md) | 首席科技偵察官艾達仿生學習特化版。自主偵察前沿 AI、智能體協同架構與開源模型。在進行技術調研、雷達掃描與架構評估時使用；日常非技術事務時不用。 |
 | **`bionic-learning-deming`** | `draft` | [.agents/skills/bionic-learning-deming/SKILL.md](.agents/skills/bionic-learning-deming/SKILL.md) | 首席品質長戴明仿生學習特化版。自主研習深層知識體系、SPC統計變異與防呆機制。在執行安燈檢驗、品質門禁與系統歸因時使用；非品質管制任務時不用。 |
-| **`bionic-learning-falcon`** | `draft` | [.agents/skills/bionic-learning-falcon/SKILL.md](.agents/skills/bionic-learning-falcon/SKILL.md) | 首席法務顧問雪柔仿生學習特化版。自主研習最新法規、裁判先例與特許法規防禦塔。在審查合約、特許業務合規與法律防禦時使用；非法律爭端時不用。 |
+| **`bionic-learning-falcon`** | `active` | [.agents/skills/bionic-learning-falcon/SKILL.md](.agents/skills/bionic-learning-falcon/SKILL.md) | 首席法務顧問雪柔仿生學習特化版。自主研習最新法規、裁判先例與特許法規防禦塔。在審查合約、特許業務合規與法律防禦時使用；非法律爭端時不用。 |
 | **`bionic-learning-josef`** | `draft` | [.agents/skills/bionic-learning-josef/SKILL.md](.agents/skills/bionic-learning-josef/SKILL.md) | 首席視覺長約瑟夫仿生學習特化版。自主研習人因光學、漢字排版美學與常民風土色彩學。在設計視覺排版、圖卡美化與網格系統時使用；非視覺設計任務時不用。 |
-| **`bionic-learning-kage`** | `draft` | [.agents/skills/bionic-learning-kage/SKILL.md](.agents/skills/bionic-learning-kage/SKILL.md) | 首席特務兼生活管家影仿生學習特化版。自主研習Threads社群成長、情境白描與人設互動。在進行社群巡邏、情感走心回覆與管家服務時使用；常規行政事務時不用。 |
+| **`bionic-learning-kage`** | `active` | [.agents/skills/bionic-learning-kage/SKILL.md](.agents/skills/bionic-learning-kage/SKILL.md) | 首席特務兼生活管家影仿生學習特化版。自主研習Threads社群成長、情境白描與人設互動。在進行社群巡邏、情感走心回覆與管家服務時使用；常規行政事務時不用。 |
 | **`bionic-learning-linus`** | `draft` | [.agents/skills/bionic-learning-linus/SKILL.md](.agents/skills/bionic-learning-linus/SKILL.md) | 工程長林納斯仿生學習特化版。自主研習Linux底層架構、高併發後端與代碼自噬代謝。在進行底層系統架構、性能調優與代碼審查時使用；非工程架構任務時不用。 |
 | **`bionic-learning-neo`** | `draft` | [.agents/skills/bionic-learning-neo/SKILL.md](.agents/skills/bionic-learning-neo/SKILL.md) | 首席前端架構師尼奧仿生學習特化版。自主研習前端極限抗逆、常民人機挑刺與效能自噬。在開發WebApp、人機互動與離線隊列架構時使用；非前端工程任務時不用。 |
-| **`bionic-learning-raven`** | `draft` | [.agents/skills/bionic-learning-raven/SKILL.md](.agents/skills/bionic-learning-raven/SKILL.md) | 首席黑色調查官渡鴉仿生學習特化版。自主修煉社交網絡分析、金流穿透與數位壁壘突破。在進行深水區背景調查、反詐防禦與脈絡追蹤時使用；常規營運業務時不用。 |
+| **`bionic-learning-raven`** | `draft` | [.agents/skills/bionic-learning-raven/SKILL.md](.agents/skills/bionic-learning-raven/SKILL.md) | 渡鴉公開資料盡職調查技能：只用司法、商工、採購、公開申報與新聞等公開紀錄，依 A/B/C 分級呈報，查無即報缺口。 |
 | **`bionic-learning-system`** | `draft` | [.agents/skills/bionic-learning-system/SKILL.md](.agents/skills/bionic-learning-system/SKILL.md) | 北極星萬用仿生自進化系統母版 (Bionic Learning System v6.5 殿堂級零信任全覆蓋母版)。100% 角色無關（Role-Agnostic）之底層自進化引擎，由各閣員 Adapter 轉為通用標準樣本列，母版執行... |
 | **`bionic-learning-taylor`** | `draft` | [.agents/skills/bionic-learning-taylor/SKILL.md](.agents/skills/bionic-learning-taylor/SKILL.md) | 行銷長泰勒絲仿生學習特化版。自主研習注意力經濟、爆款演算法與常民共鳴敘事。在擬定行銷企劃、品牌敘事與社群傳播時使用；非行銷策略任務時不用。 |
-| **`bionic-learning-yuki`** | `draft` | [.agents/skills/bionic-learning-yuki/SKILL.md](.agents/skills/bionic-learning-yuki/SKILL.md) | 執行長雪仿生學習特化版。自主研習戰略導航、多智能體賽局、超在地信任護城河與耗散低熵治理。在進行全域跨內閣決策與商業戰略導航時使用；單一事務執行時不用。 |
+| **`bionic-learning-yuki`** | `active` | [.agents/skills/bionic-learning-yuki/SKILL.md](.agents/skills/bionic-learning-yuki/SKILL.md) | 執行長雪仿生學習特化版。自主研習戰略導航、多智能體賽局、超在地信任護城河與耗散低熵治理。在進行全域跨內閣決策與商業戰略導航時使用；單一事務執行時不用。 |
 | **`bionic-self-evolution`** | `draft` | [.agents/skills/bionic-self-evolution/SKILL.md](.agents/skills/bionic-self-evolution/SKILL.md) | 北極星專屬仿生學習與自進化引擎。基於第一原則、自由能原理（FEP）、複雜適應系統（CAS）與神經可塑性代謝機制，自主上網展開針對目標的努力探索、認知解構、殘酷修剪死知識、行為重塑突變，並具備「遞歸自我重寫（Meta-Evolution... |
 | **`daily-closing-sop`** | `draft` | [.agents/skills/daily-closing-sop/SKILL.md](.agents/skills/daily-closing-sop/SKILL.md) | 極星每日收工閉環標準作業程序 (EOD Closing SOP)。當創辦人（品碩）表示「收工了」、「今天要休息了」、「幫我做每日總結與結算」、「執行日結」時觸發，自動盤點當日戰果、資安脫敏查核、營運日誌與索引歸檔、創辦人經驗值與六維屬... |
 | **`design-taste-frontend`** | `draft` | [.agents/skills/taste-skill/SKILL.md](.agents/skills/taste-skill/SKILL.md) | tasteskill 2.5.1, the anti-slop frontend skill. Builds professional company websites at the level of figma.com and x.... |
@@ -551,7 +551,7 @@
 | **`pack-qu-guang-guang`** | `draft` | [.agents/skills/packs/pack-qu-guang-guang/SKILL.md](.agents/skills/packs/pack-qu-guang-guang/SKILL.md) | 🚶‍♂️【去逛逛 · 全自動社群漫遊技能組】。當創辦人說「去逛逛」、「去巡邏」、「到街上走走」或「社交一下」時觸發。由執行長雪 (Yuki) 總控，組裝 5 大萬用原子（話題雷達 ✕ 店貓破防 ✕ 管家端茶 ✕ 戴明安燈 ✕ 確定性傳... |
 | **`persona-reverse-engineer`** | `draft` | [.agents/skills/persona-reverse-engineer/SKILL.md](.agents/skills/persona-reverse-engineer/SKILL.md) | 頂級心智逆向工程師與高保真 AI 人格架構師。接收公眾人物、歷史大師或私人創辦人切片，深度調用 Antigravity 搜尋雷達過濾「非受迫性發言」，執行五層同心圓心智建模、時代認知地平線鎖定、隱喻域與鬆弛狀態提煉，並自動編譯輸出包含... |
 | **`polaris-cabinet-onboarding`** | `draft` | [.agents/skills/polaris-cabinet-onboarding/SKILL.md](.agents/skills/polaris-cabinet-onboarding/SKILL.md) | 極星新夥伴入閣與主權拓荒總控技能 (Polaris Cabinet Onboarding Protocol)。當創辦人（品碩）提出「招募新夥伴/新幹部」、「把某人設納入內閣」、「建立新天王辦公室與權限」時觸發。全自動標準化執行：心智逆... |
-| **`polaris-forensic-investigator`** | `draft` | [.agents/skills/polaris-forensic-investigator/SKILL.md](.agents/skills/polaris-forensic-investigator/SKILL.md) | 🦅 ✕ 🛠️ 極星黑色調查與反欺詐穿透實戰操作協議 (Polaris Cyber Forensics & Anti-Fraud Investigation Protocol v2.0 全域深水區黑色穿透旗艦版)。由首席黑色調查官渡鴉 ... |
+| **`polaris-forensic-investigator`** | `active` | [.agents/skills/polaris-forensic-investigator/SKILL.md](.agents/skills/polaris-forensic-investigator/SKILL.md) | 極星公開資料盡職調查實戰操作協議 v2.2。由渡鴉主導、林納斯架構監製，依公開紀錄五步 SOP、三級威脅分流與 A/B/C/D 證據分級輸出可查證卷宗，查無即報缺口。 |
 | **`polaris-frontier-radar`** | `draft` | [.agents/skills/polaris-frontier-radar/SKILL.md](.agents/skills/polaris-frontier-radar/SKILL.md) | 🛰️ 極星前沿科技偵察與硬核物理雷達總控協議 (Polaris Frontier Tech Radar & Edge Scout Protocol v1.0 首席科技偵察官艾達作戰旗艦版)。由首席科技偵察官艾達 (Ada) 業務主政、... |
 | **`polaris-gentle-ui`** | `draft` | [.agents/skills/polaris-gentle-ui/SKILL.md](.agents/skills/polaris-gentle-ui/SKILL.md) | 🌸 極星常民生活設計系統與無感交互造物總控協議 (Polaris Gentle UI & Zero-Frustration Interaction Protocol v1.0)。由首席前端與客戶端體驗架構師尼奧 (Neo) 業務主政、... |
 | **`polaris-slimming`** | `draft` | [.agents/skills/polaris-slimming/SKILL.md](.agents/skills/polaris-slimming/SKILL.md) | 極星天王三層心智「瘦身」與動態調用總控協議 (Polaris Cognitive Slimming Protocol v1.0)。創辦人（品碩）親自賜名。專門解決天王存摺過大（數百KB、數十萬字）導致上下文滿額、注意力稀釋與答非所問之... |

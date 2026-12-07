@@ -1,0 +1,3517 @@
+{
+  "2025_11_summary": {
+    "total_impressions": 10402,
+    "maps_impressions": 8626,
+    "search_impressions": 1776,
+    "direction_requests": 198,
+    "call_clicks": 81,
+    "website_clicks": 11,
+    "total_actions": 290
+  },
+  "2026_11_summary": {
+    "total_impressions": 13404,
+    "maps_impressions": 10974,
+    "search_impressions": 2430,
+    "direction_requests": 532,
+    "call_clicks": 232,
+    "website_clicks": 46,
+    "total_actions": 810
+  },
+  "2025_1123_1206_summary": {
+    "total_impressions": 4753,
+    "maps_impressions": 4015,
+    "search_impressions": 738,
+    "direction_requests": 84,
+    "call_clicks": 38,
+    "website_clicks": 4,
+    "total_actions": 126
+  },
+  "2026_1123_1206_summary": {
+    "total_impressions": 5932,
+    "maps_impressions": 5109,
+    "search_impressions": 823,
+    "direction_requests": 460,
+    "call_clicks": 148,
+    "website_clicks": 45,
+    "total_actions": 653
+  },
+  "top_keywords_2026_11": [
+    {
+      "keyword": "restaurants",
+      "impressions": "4138"
+    },
+    {
+      "keyword": "臺東縣臺東市中山里安慶街職人食堂",
+      "impressions": "1296"
+    },
+    {
+      "keyword": "晚餐",
+      "impressions": "683"
+    },
+    {
+      "keyword": "台東晚餐",
+      "impressions": "385"
+    },
+    {
+      "keyword": "職人食堂",
+      "impressions": "356"
+    },
+    {
+      "keyword": "餐廳",
+      "impressions": "243"
+    },
+    {
+      "keyword": "湯包",
+      "impressions": "132"
+    },
+    {
+      "keyword": "takeout",
+      "impressions": "112"
+    },
+    {
+      "keyword": "台東臺東市中山里安慶街職人食堂",
+      "impressions": "110"
+    },
+    {
+      "keyword": "丼飯",
+      "impressions": "81"
+    },
+    {
+      "keyword": "小籠包",
+      "impressions": "80"
+    },
+    {
+      "keyword": "蒸餃",
+      "impressions": "77"
+    },
+    {
+      "keyword": "素食",
+      "impressions": "72"
+    },
+    {
+      "keyword": "午餐",
+      "impressions": "64"
+    },
+    {
+      "keyword": "台東職人食堂",
+      "impressions": "64"
+    }
+  ],
+  "raw_2025_11": {
+    "multiDailyMetricTimeSeries": [
+      {
+        "dailyMetricTimeSeries": [
+          {
+            "dailyMetric": "BUSINESS_DIRECTION_REQUESTS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "12"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "10"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "15"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "10"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "12"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "12"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 26
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "10"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "19"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "BUSINESS_IMPRESSIONS_DESKTOP_MAPS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 9
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 19
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "8"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "BUSINESS_IMPRESSIONS_MOBILE_MAPS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "312"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "352"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "260"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "276"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "201"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "278"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "328"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "372"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "393"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "230"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "184"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "144"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "194"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "236"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "343"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "390"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "283"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "275"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "211"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "240"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "280"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "382"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "384"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "316"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "260"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "182"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "235"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "249"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "354"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "369"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "BUSINESS_IMPRESSIONS_MOBILE_SEARCH",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "70"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "89"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "66"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "67"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "23"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "50"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "54"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "54"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "72"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "44"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "36"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "15"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "46"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "47"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "64"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "92"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "64"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "48"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "20"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "42"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "46"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "77"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "84"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "62"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "54"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "18"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "37"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "47"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "65"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "60"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "CALL_CLICKS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 3
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 5
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 19
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 26
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "3"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "12"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 8
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "12"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "12"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 26
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 29
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "WEBSITE_CLICKS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 1
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 2
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 4
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 5
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 8
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 9
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 11
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 12
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 13
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 14
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 15
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 16
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 17
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 18
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 19
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 20
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 24
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 25
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 26
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 27
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 28
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2025,
+                    "month": 11,
+                    "day": 30
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "raw_2026_11": {
+    "multiDailyMetricTimeSeries": [
+      {
+        "dailyMetricTimeSeries": [
+          {
+            "dailyMetric": "BUSINESS_DIRECTION_REQUESTS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "13"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "15"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 13
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "12"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 16
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 21
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "12"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "63"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "107"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "76"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "38"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "32"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "38"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "44"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "BUSINESS_IMPRESSIONS_DESKTOP_MAPS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "22"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "8"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "BUSINESS_IMPRESSIONS_MOBILE_MAPS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "450"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "337"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "298"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "201"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "277"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "230"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "360"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "402"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "329"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "275"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "220"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "291"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "291"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "406"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "430"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "332"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "302"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "209"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "258"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "261"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "341"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "389"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "346"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "638"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "843"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "460"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "340"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "436"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "471"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "384"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "BUSINESS_IMPRESSIONS_MOBILE_SEARCH",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "124"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "99"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "87"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "34"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "84"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "55"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "76"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "84"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "90"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "73"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "30"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "79"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "77"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "92"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "113"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "87"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "80"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "26"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "75"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "62"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "84"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "89"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "56"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "71"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "123"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "48"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "58"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "62"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "74"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "54"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "CALL_CLICKS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "16"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 4
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "15"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "11"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 14
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "11"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 18
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "12"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "35"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "24"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "18"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "BUSINESS_IMPRESSIONS_DESKTOP_SEARCH",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 2
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 3
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 4
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "10"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 6
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 7
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 8
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 9
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 10
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 11
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 12
+                  },
+                  "value": "8"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "10"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 14
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 15
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 16
+                  },
+                  "value": "9"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 18
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 19
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 20
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 21
+                  },
+                  "value": "6"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 22
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "7"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "18"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "16"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "4"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 30
+                  },
+                  "value": "7"
+                }
+              ]
+            }
+          },
+          {
+            "dailyMetric": "WEBSITE_CLICKS",
+            "timeSeries": {
+              "datedValues": [
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 1
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 2
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 3
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 4
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 5
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 6
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 7
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 8
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 9
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 10
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 11
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 12
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 13
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 14
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 15
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 16
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 17
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 18
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 19
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 20
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 21
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 22
+                  }
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 23
+                  },
+                  "value": "1"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 24
+                  },
+                  "value": "10"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 25
+                  },
+                  "value": "13"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 26
+                  },
+                  "value": "5"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 27
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 28
+                  },
+                  "value": "2"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 29
+                  },
+                  "value": "3"
+                },
+                {
+                  "date": {
+                    "year": 2026,
+                    "month": 11,
+                    "day": 30
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

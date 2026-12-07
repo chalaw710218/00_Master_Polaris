@@ -68,25 +68,25 @@
 *   [💻 林納斯技術戰術手冊 (00_Linus_Notebook.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CTO_Linus/00_Linus_Notebook.md)
     *   **說明**：工程長 (CTO) 專屬手冊，涵蓋 GCP e2-micro 1GB 記憶體調優、TastyIgniter V4 部署、ESC/POS 出單機硬體驅動、00-11 逆向工程沙盒與緊急 OOM 排查 SOP。
 
-### 🦅 情報長辦公室 · 獵鷹 (位於 00-00_Gamification_Engine 下)
-*   [🏛️ 獵鷹戰略情資辦公室總綱 (README.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/README.md)
+### 🦅 情報長辦公室 · 雪柔 (位於 00-00_Gamification_Engine 下)
+*   [🏛️ 雪柔戰略情資辦公室總綱 (README.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/README.md)
     *   **說明**：The Strategic Intelligence Sanctuary，批判性懷疑論、盲區雷達、黑天鵝預警與非對稱情資覆蓋。
-*   [🦅 獵鷹情資戰術手冊 (00_Falcon_Notebook.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/00_Falcon_Notebook.md)
+*   [🦅 雪柔情資戰術手冊 (00_Falcon_Notebook.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/00_Falcon_Notebook.md)
     *   **說明**：情報長 (CIO) 專屬手冊 (v2.2 自主校準無摩擦旗艦版)，涵蓋外送專法合規防線、商戰情報八大鐵律、自主深層校準協議與三重十輪審計備忘。
-*   [🧬 獵鷹特化仿生學習技能 (bionic-learning-falcon.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/bionic-learning-falcon.md)
+*   [🧬 雪柔特化仿生學習技能 (bionic-learning-falcon.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/bionic-learning-falcon.md)
     *   **說明**：CIO 專屬 v1.2.2 自主校準無摩擦旗艦版技能，內嵌商戰情報八大鐵律、三重十輪大審計、跨角色協同憲則與 Option B 逆境復原力。
-*   [🧠 獵鷹認知存摺 · 經驗與現實證據庫 (01_Cognitive_Log/)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/01_Cognitive_Log/01_Experiences_and_Evidence.md)
-    *   **說明**：結構化記錄獵鷹 30 輪實戰情資淬鍊之 30 筆客觀硬數據、15 條後驗信念與 7 項前瞻好奇心存摺三重奏。
+*   [🧠 雪柔認知存摺 · 經驗與現實證據庫 (01_Cognitive_Log/)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/01_Cognitive_Log/01_Experiences_and_Evidence.md)
+    *   **說明**：結構化記錄雪柔 30 輪實戰情資淬鍊之 30 筆客觀硬數據、15 條後驗信念與 7 項前瞻好奇心存摺三重奏。
 
-### 🧮 財務長辦公室 · 算盤 (位於 00-00_Gamification_Engine 下)
-*   [🏛️ 算盤財務風控辦公室總綱 (README.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/README.md)
-    *   **說明**：The Cashflow & Margin Sanctuary，查理·蒙格逆向思考、毛利審計、摩擦成本剝離與財務一票否決權總綱。
-*   [🧮 算盤財務風控手冊 (00_Abacus_Notebook.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/00_Abacus_Notebook.md)
+### 🧮 財務長辦公室 · 芒格 (位於 00-00_Gamification_Engine 下)
+*   [🏛️ 芒格財務風控辦公室總綱 (README.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/README.md)
+    *   **說明**：The Cashflow & Margin Sanctuary，查理·芒格逆向思考、毛利審計、摩擦成本剝離與財務一票否決權總綱。
+*   [🧮 芒格財務風控手冊 (00_Abacus_Notebook.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/00_Abacus_Notebook.md)
     *   **說明**：財務長 (CFO) 專屬手冊 (v3.1 二階矛盾辯證大統攝版)，涵蓋真實毛利公式、社企豁免、四重跨部門解耦、六代大審計與二階深層矛盾四重辯證調和法案。
-*   [🧬 算盤特化仿生學習技能 (bionic-learning-abacus.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/bionic-learning-abacus.md)
+*   [🧬 芒格特化仿生學習技能 (bionic-learning-abacus.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/bionic-learning-abacus.md)
     *   **說明**：CFO 專屬 v2.1 二階矛盾辯證調和旗艦版技能，內嵌十五項單元經濟與現金流堡壘軍規、六代大審計時空解耦、二階矛盾辯證與 114 天極限無債生存水庫。
-*   [🧠 算盤認知存摺 · 經驗與現實證據庫 (01_Cognitive_Log/)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/01_Cognitive_Log/01_Experiences_and_Evidence.md)
-    *   **說明**：結構化記錄算盤 60 輪實戰演化淬鍊之 60 筆客觀硬數據、20 條信念修正與 10 項前瞻好奇心存摺三重奏。
+*   [🧠 芒格認知存摺 · 經驗與現實證據庫 (01_Cognitive_Log/)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/01_Cognitive_Log/01_Experiences_and_Evidence.md)
+    *   **說明**：結構化記錄芒格 60 輪實戰演化淬鍊之 60 筆客觀硬數據、20 條信念修正與 10 項前瞻好奇心存摺三重奏。
 
 ### 👤 首席特務聯絡處 · 影 (位於 00-00_Gamification_Engine 下 ｜ 實體沙盒於 00-03-06)
 *   [🏛️ 影的總樞紐特務聯絡處 (README.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_Operative_Kage/README.md)
@@ -102,7 +102,7 @@
 *   [📅 Google 日曆雙向管理中樞 (calendar_manager.py)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/calendar_manager.py)
     *   **說明**：支援即時讀取 (iCal) 與全自動雙向寫入 (GAS Webhook)，具備日程衝突檢測、精神頻寬監控與戰術排程功能。
 *   [📬 Gmail 智慧郵件情報中樞 (email_manager.py)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/email_manager.py)
-    *   **說明**：透過 SSL IMAP 安全協定讀取郵件，具備高層郵件日報生成、附件追蹤，並自動將信件分派至算盤（財務審計）、獵鷹（法規公文）與泰勒絲（品牌行銷）。
+    *   **說明**：透過 SSL IMAP 安全協定讀取郵件，具備高層郵件日報生成、附件追蹤，並自動將信件分派至芒格（財務審計）、雪柔（法規公文）與泰勒絲（品牌行銷）。
 *   [⚡ Google Workspace 雙向讀寫中樞 (polaris_workspace_hub.py)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/polaris_workspace_hub.py)
     *   **GCP 核心專案宣告**：`polaris-lifebutler`（專案編號：`6237735105` ｜ 服務帳號：`polaris-bot@polaris-lifebutler.iam.gserviceaccount.com`）。
     *   **Google Business Profile (GBP) API 存取權限申請案**：
@@ -178,7 +178,7 @@ euromodulated_plasticity_engine.py**：三因子突觸可塑性與創辦人情�
 *   [⚡ 商戰反擊與 48 小時極速團購戰情室 (00_WAR_ROOM_HANDOVER_DOSSIER.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-02_GroupBuy_Products/00-02-11_商戰反擊與48小時極速團購戰情室/00_WAR_ROOM_HANDOVER_DOSSIER.md)
     *   **說明**：【12/31 大凍庫收回全面反擊基地】42 天清庫存、冷鏈結盟與友店站點名冊、產地底價逆推與 48 小時超高速集單取貨交接卷宗。
 *   [📦 點點訂單自動化核銷與客戶數據中心 (00-02-09-00_Order_Hub_Overview.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-02_GroupBuy_Products/00-02-09_Order_and_Customer_Hub/00-02-09-00_Order_Hub_Overview.md)
-    *   **說明**：【蒙格財務長親自核可】自動攔截點點點 (notify@dotdot.cc) Email，0.2 秒解析完整品項、金額與預約取餐，自動對比客戶資料庫並登錄帳本，徹底消滅手動打單摩擦成本。
+    *   **說明**：【芒格財務長親自核可】自動攔截點點點 (notify@dotdot.cc) Email，0.2 秒解析完整品項、金額與預約取餐，自動對比客戶資料庫並登錄帳本，徹底消滅手動打單摩擦成本。
 *   [🧠 萬用 AI 供應鏈價格逆推與審計協議 (系統文件)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-02_GroupBuy_Products/00-02-00_Universal_AI_Pricing_Audit_Protocol.md)
     *   **說明**：我們共同開發的談判殺手鐧，內含萬用對話模版與對手 AI 逆向推導邏輯。
 *   [🥩 AI 供應鏈定價逆推實戰紀錄 (Google Doc)](https://docs.google.com/document/d/1THho9-I3Jp7xd0ciB9HtyfDCHJRcMld0NZmyry_0zX0/edit?usp=sharing)
@@ -255,9 +255,9 @@ euromodulated_plasticity_engine.py**：三因子突觸可塑性與創辦人情�
 *   [🏛️ 社區循環經濟與綠色實踐總綱 (00-06-00_Circular_Economy_Overview.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-06_Circular_Economy/00-06-00_Circular_Economy_Overview.md)
     *   **說明**：【與自然共升理念陣地】遵照 00-03-03 白皮書 Stage 2 規劃，以家宅為核心之二手包材流轉、紙箱回收借還、社區惜食分享與減廢推廣總綱。
 
-## 💳 00-07_TWQR_Promotion (TWQR 推廣 · 情報長獵鷹統轄戰區)
+## 💳 00-07_TWQR_Promotion (TWQR 推廣 · 情報長雪柔統轄戰區)
 *   [🏛️ TWQR 金流推廣、B2B 商戰情資與支付整合總綱 (00-07-00_TWQR_and_Commercial_Intelligence_Overview.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-07_TWQR_Promotion/00-07-00_TWQR_and_Commercial_Intelligence_Overview.md)
-    *   **說明**：**【情報長主權陣地】**。由市場情報長（獵鷹 / Sheryl Sandberg 原型）全權統籌之台東 700 家特約店換碼突圍、空跑補償費條款與金流客服物理切割防線。
+    *   **說明**：**【情報長主權陣地】**。由市場情報長（雪柔 / Sheryl Sandberg 原型）全權統籌之台東 700 家特約店換碼突圍、空跑補償費條款與金流客服物理切割防線。
 *   [🔒 [機密/內部封存] TWQR 支付整合與商業轉型 (B2B 談判紀錄)](https://docs.google.com/document/d/1IjUi2_b15aGDnIEKGjfG4AR5M3uSEzii5p48p_AbsSY/edit?usp=sharing)
     *   **說明**：**【高度機密，絕對禁止對外公開】**。記錄點點全球、磊石科技與點石成金之間，關於台東 700 家 TTPUSH 特約店的「TWQR 換碼突襲戰」商業角力。內容涵蓋物流端的防禦性談判策略、空跑費保護條款、以及如何將金流爭議與物流客服完全切割的自動化防線。
 
@@ -307,7 +307,7 @@ euromodulated_plasticity_engine.py**：三因子突觸可塑性與創辦人情�
 *   [🎯 首波爆款登場草稿庫 (02_Threads_Draft_Pool.md)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/02_Threads_Draft_Pool.md)
     *   **說明**：現成可直接複製發布之首發三部曲（接管宣告篇、偷打小報告篇、今晚煮什麼篇）。
 *   [👤 影的戰術沙盒與仿生認知總樞紐 (04_Shadow_Kage_Operative/)](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/04_Shadow_Kage_Operative/README.md)
-    *   **說明**：雪的孿生對照組。權限嚴格死鎖於 00-03-06，但在認知上享有「無界自主學習」特權；作為泰勒絲的影子副官與喵編的神經大腦。
+    *   **說明**：雪的孿生對照組。權限嚴格死鎖於 00-03-06，但在認知上享有「無界自主學習」特權；作為泰勒絲的副手，身兼小編及喵編操作執行。
 
 
 
@@ -352,10 +352,10 @@ euromodulated_plasticity_engine.py**：三因子突觸可塑性與創辦人情�
 - **八大辦公室特化子版清單**：
   1. 👑 **品碩創辦人特化版**：[bionic-learning-boss.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_Founder_Boss/bionic-learning-boss.md)
   2. ❄️ **雪執行長特化版**：[bionic-learning-yuki.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CEO_Yuki/bionic-learning-yuki.md)
-  3. 🧮 **算盤財務長特化版**：[bionic-learning-abacus.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/bionic-learning-abacus.md)
+  3. 🧮 **芒格財務長特化版**：[bionic-learning-abacus.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/bionic-learning-abacus.md)
   4. 🛠️ **林納斯工程長特化版**：[bionic-learning-linus.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CTO_Linus/bionic-learning-linus.md)
   5. 🎤 **泰勒絲行銷長特化版**：[bionic-learning-taylor.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CMO_Taylor/bionic-learning-taylor.md)
-  6. 🦅 **獵鷹情報長特化版**：[bionic-learning-falcon.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/bionic-learning-falcon.md)
+  6. 🦅 **雪柔情報長特化版**：[bionic-learning-falcon.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CIO_Falcon/bionic-learning-falcon.md)
   7. 👤 **影特務影子版**：[bionic-learning-kage.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_Operative_Kage/bionic-learning-kage.md)
   8. 🐾 **喵編看板娘特化版**：[bionic-learning-meow.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Lounge_of_the_Mascot_Meow/bionic-learning-meow.md)
 
@@ -371,10 +371,10 @@ euromodulated_plasticity_engine.py**：三因子突觸可塑性與創辦人情�
 
 - **母版全息躍遷總簿與歷史版本金庫**：[MASTER_VERSION_LEDGER.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/.agents/skills/bionic-learning-system/_master_history/MASTER_VERSION_LEDGER.md)
 
-- **算盤 (查理·蒙格) 10 輪財務演化引擎與衝突審計驗收**：[abacus_10round_bionic_engine.py](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/abacus_10round_bionic_engine.py) (Exit Code 0)
+- **查理·芒格 10 輪財務演化引擎與衝突審計驗收**：[abacus_10round_bionic_engine.py](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/abacus_10round_bionic_engine.py) (Exit Code 0)
 
-- **算盤 (查理·蒙格) 特化子版升級 (v1.1 單元經濟學與安全邊際版)**：[bionic-learning-abacus.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/bionic-learning-abacus.md)
-- **算盤全域技能註冊**：[.agents/skills/bionic-learning-abacus/SKILL.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/.agents/skills/bionic-learning-abacus/SKILL.md)
+- **查理·芒格 特化子版升級 (v1.1 單元經濟學與安全邊際版)**：[bionic-learning-abacus.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_Gamification_Engine/Office_of_the_CFO_Abacus/bionic-learning-abacus.md)
+- **芒格全域技能註冊**：[.agents/skills/bionic-learning-abacus/SKILL.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/.agents/skills/bionic-learning-abacus/SKILL.md)
 
 
 - **秋季 AI 家教班第一課（簡報與講師手稿）**：[slides.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_01_NotebookLM_Prompt_Engineering/slides.md) ｜ [slides.html](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_01_NotebookLM_Prompt_Engineering/slides.html) ｜ [speaker_notes.md](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_01_NotebookLM_Prompt_Engineering/speaker_notes.md)

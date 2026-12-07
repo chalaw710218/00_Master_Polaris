@@ -13,8 +13,8 @@
 * ❄️ **`bionic-learning-yuki`** ➔ `「雪，調用特化學習版覆盤局勢。」`
 * 📐 **`bionic-learning-deming`** ➔ `「戴明博士，啟動全域品質審計。」`
 * 🛠️ **`bionic-learning-linus`** ➔ `「林納斯，檢查底層結構與防呆。」`
-* 🧮 **`bionic-learning-abacus`** ➔ `「算盤，調用蒙格軍規審核這筆開支。」`
-* 🦅 **`bionic-learning-falcon`** ➔ `「獵鷹，啟動情報雷達掃描競品。」`
+* 🧮 **`bionic-learning-abacus`** ➔ `「芒格，調用芒格軍規審核這筆開支。」`
+* 🦅 **`bionic-learning-falcon`** ➔ `「雪柔，啟動情報雷達掃描競品。」`
 * 🎤 **`bionic-learning-taylor`** ➔ `「泰勒絲，用敘事鐵律校準文案。」`
 * 🦅 **`bionic-learning-raven`** ➔ `「渡鴉，調用黑色調查特化版分析案情。」`
 * 📐 **`bionic-learning-josef`** ➔ `「約瑟夫，用六十項視覺法典審查海報。」`
@@ -24,7 +24,7 @@
 
 ## 💰 2. 價值定價、毛利審計與商業徵信 (Pricing & Forensics)
 * 🛵 **`polaris-5d-pricing-engine`** ➔ `「有客人要跑腿/代墊：[需求]，請算 5D 報價與話術！」`
-* 📊 **`ai-pricing-auditor`** ➔ `「算盤，幫我審計廠商報價：[報價內容]」`
+* 📊 **`ai-pricing-auditor`** ➔ `「芒格，幫我審計廠商報價：[報價內容]」`
 * 🦅 **`polaris-forensic-investigator`** ➔ `「渡鴉，啟動黑色調查穿透這家公司/個人背景！」`
 
 ---

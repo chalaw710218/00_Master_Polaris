@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 ice_friction_stripper.py - 包冰淨重逆推與物流摩擦剝離精算引擎
-版權所有 (c) 2026 極星內閣 - 財務長算盤 (Abacus / Charlie Munger)
+版權所有 (c) 2026 極星內閣 - 財務長芒格 (Abacus / Charlie Munger)
 """
 
 import sys

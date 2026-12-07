@@ -4,14 +4,14 @@ description: 校準 D1 到 D5 價值係數並精算勞務、成果與資產模�
 metadata:
   group: 5D定價
   parent: polaris-5d-pricing-engine
-  owner: 算盤
+  owner: 芒格
   status: draft
   version: "1.0"
 ---
 
 # 🧮 創辦人原創 5D 商業價值矩陣多型精算底座原子技能 (5D Pricing Matrix Calculator Atom)
 
-> **核心職責**：專精於「D1~D5 五維係數校準、三大模態 (Labor/Impact/Asset) 數學連乘、查理·蒙格代墊款三色燈風控線、最低起步價保底精算」。  
+> **核心職責**：專精於「D1~D5 五維係數校準、三大模態 (Labor/Impact/Asset) 數學連乘、查理·芒格代墊款三色燈風控線、最低起步價保底精算」。  
 
 ---
 
@@ -26,7 +26,7 @@ metadata:
    - **5D-Labor 勞務型**：$\text{Price} = \max(\text{NT\$ 200}, \text{RoundUp}(\text{Base Hours} \times D1 \times D2 \times D3 \times D4 \times D5 \times \text{時薪基準}))$.
    - **5D-Impact 成果型**：按客戶挽救損失或創造利潤之比例捕獲價值，$\text{Price} = \max(\text{NT\$ 6,000}, \text{Value Impact} \times \text{提成} \times \text{Multiplier})$.
    - **5D-Asset 資產型**：固定研發成本規模攤提加上邊際履約成本與資產溢價乘數。
-3. **查理·蒙格代墊款三色燈風控線 (Cashflow Fortress Gate)**：
+3. **查理·芒格代墊款三色燈風控線 (Cashflow Fortress Gate)**：
    - 🟢 **綠燈 (<= NT$ 1,000)**：常規代墊，憑發票/收據現場結清。
    - 🟡 **黃燈 (NT$ 1,001 ~ 2,000)**：需委託人提供即時轉帳證明或信用擔保。
    - 🔴 **紅燈 (> NT$ 2,000)**：**強制啟動預付防線**！必須全額預付方可出勤代買，杜絕無息墊資與壞帳。

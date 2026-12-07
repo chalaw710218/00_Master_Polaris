@@ -4,7 +4,7 @@ description: 裝配防彈衣四大鐵律條款、超時加收通知與高情商�
 metadata:
   group: 5D定價
   parent: polaris-5d-pricing-engine
-  owner: 算盤
+  owner: 芒格
   status: draft
   version: "1.0"
 ---

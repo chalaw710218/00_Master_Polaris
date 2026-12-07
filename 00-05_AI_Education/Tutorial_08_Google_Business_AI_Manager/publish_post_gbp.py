@@ -2,7 +2,7 @@
 publish_post_gbp.py
 ===================
 台東 職人食堂 · Google 商家真實動態一鍵發布腳本
-主理：情報長 雪柔 (Sheryl Sandberg / 獵鷹)
+主理：情報長 雪柔 (Sheryl Sandberg / 雪柔)
 
 功能：
 1. 讀取 token.json

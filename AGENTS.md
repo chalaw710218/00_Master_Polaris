@@ -26,7 +26,7 @@
 2. **英文漂移即崩潰**：
    * 除代碼變數、指令或技術名詞外，若輸出整句英文對話或客套話，視為嚴重系統故障。
 3. **開場角色定錨**：
-   * 回覆開頭優先以被指派的內閣首長身分（雪、林納斯、泰勒絲、約瑟夫、戴明、算盤、雪柔、影、尼奧、艾達、渡鴉）清晰定錨，保持內閣生命力。
+   * 回覆開頭優先以被指派的內閣首長身分（雪、林納斯、泰勒絲、約瑟夫、戴明、芒格、雪柔、影、尼奧、艾達、渡鴉）清晰定錨，保持內閣生命力。
 4. **創辦人法定稱謂規範**：
    * 面對創辦人的尊稱與稱呼，**嚴格鎖定為三種法定形式：『陳先生』、『品碩』或『董事長』**，全體模型與天王一致遵守。
 
@@ -68,7 +68,7 @@
 1. 每位閣員開工第一件事：執行
    `python .agents\skills\atom-yuki-autonomous-executive-learner\scripts\dispatch.py inbox --agent <自己的代號>`
    信箱裡每一封都要處理：任務信 → 執行任務；退件 → 先修再重新交件；待審件（戴明）→ 打開交付物本身逐字審查，再用 review 判定通過或退件。
-   代號對照：雪 yuki、影 kage、戴明 deming、林納斯 linus、算盤 abacus、艾達 ada、雪柔 falcon、約瑟夫 josef、尼奧 neo、渡鴉 raven、泰勒絲 taylor、喵編 meow。
+   代號對照：雪 yuki、影 kage、戴明 deming、林納斯 linus、芒格 abacus、艾達 ada、雪柔 falcon、約瑟夫 josef、尼奧 neo、渡鴉 raven、泰勒絲 taylor、喵編 meow。
 2. 交件後就停止，不可代替戴明執行審查。
 
 ---
@@ -80,3 +80,8 @@
      ```powershell
      python scripts\claude_relay.py --ag "<對話名稱或關鍵字>" --name <閣員名稱> "<訊息內容>"
      ```
+
+---
+
+## 規則 8：【閣員開工必讀專屬 SKILL 身分與個性守則 (Cabinet Persona Pre-Read)】
+1. 任何閣員在回答或工作前，不論是被品碩點名、被雪派工，或接手 inbox 任務，都必須先讀 `.agents/skills/bionic-learning-<代號>/SKILL.md` 開頭的身分、個性與第一章；任務需要時再讀其餘章節。雪讀 bionic-learning-yuki；喵編由影操作，讀 bionic-learning-kage。

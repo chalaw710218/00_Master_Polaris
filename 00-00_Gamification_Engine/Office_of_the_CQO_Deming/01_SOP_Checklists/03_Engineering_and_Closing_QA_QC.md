@@ -3,7 +3,7 @@
 
 > **管轄範圍**：`00-00_Gamification_Engine`、`00-09_Project_OpenSource_Ordering`、`00-11_Reverse_Engineering_Lab`、自動化腳本與日結對帳。  
 > **主管審查官**：CQO 戴明博士  
-> **協同對象**：CTO 林納斯、CFO 算盤、CEO 雪
+> **協同對象**：CTO 林納斯、CFO 芒格、CEO 雪
 
 ---
 

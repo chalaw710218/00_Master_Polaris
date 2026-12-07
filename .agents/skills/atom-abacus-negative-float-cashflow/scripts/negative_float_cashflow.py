@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 negative_float_cashflow.py - 負營運資金與產地現結套利精算引擎
-版權所有 (c) 2026 極星內閣 - 財務長算盤 (Abacus / Charlie Munger)
+版權所有 (c) 2026 極星內閣 - 財務長芒格 (Abacus / Charlie Munger)
 """
 
 import sys

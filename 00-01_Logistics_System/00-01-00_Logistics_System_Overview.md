@@ -3,7 +3,7 @@
 > **戰略定位**：生活管家「三端一體」之**物流交付端 (The Delivery Terminal)**  
 > **最高母法遵循**：[`00-03-03 營運白皮書 V3.0`](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-03_Brand_LifeButler/00-03-03_Core_Whitepaper/00-03-03_LifeButler_Operations_Whitepaper_V3.0.md) 第 3.3 節  
 > **法定組織實體**：寶桑物流生活商行（合規承攬車隊）  
-> **主管幕僚與技術支持**：工程長 林納斯 (Linus CTO) ✕ 市場情報長 獵鷹 (Falcon CIO) ✕ 創辦人陳品碩親率
+> **主管幕僚與技術支持**：工程長 林納斯 (Linus CTO) ✕ 市場情報長 雪柔 (Falcon CIO) ✕ 創辦人陳品碩親率
 
 ---
 
@@ -25,7 +25,7 @@
 2. **📦 家宅＋團購落地計劃書 (原始定稿版)**：
    * 🔗 [Google Doc 計畫書全文](https://docs.google.com/document/d/16gIJYl4QAKjxukbYu6LuuiEA87LZnNuy/edit?usp=sharing)
    * **功能範疇**：冷鏈集單交付、站點合單與保冷箱配給規範。
-3. **⚖️ 外送專法合規與解耦防線 (林納斯 ✕ 獵鷹推演定案)**：
+3. **⚖️ 外送專法合規與解耦防線 (林納斯 ✕ 雪柔推演定案)**：
    * 🔗 [外送專法合規母法與施行細則指針](file:///C:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/00-00_External_Resource_Index.md#L101-L108)
    * **戰略避險決策**：在法律架構上，生活管家脫離「外送平台業者」框架，將點餐 SaaS（`00-09`）部署於店家端，寶桑物流定位為「傳統第三方物流 (3PL) ＋ 免費 SaaS 供應商」，免除 45 元底薪與非自願失業金沉重法遵成本。
 4. **📊 寶桑物流生活商行 · 系統化管理 V2 帳務中樞 (創辦人品碩親定 SSOT)**：

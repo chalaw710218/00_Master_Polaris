@@ -1,6 +1,6 @@
 """
 bionic_knowledge_gate.py
-算盤之仿生學習系統知識入庫與出處檢驗程式 (Bionic Knowledge Ingestion & Signature Gatekeeper) v4.1
+芒格之仿生學習系統知識入庫與出處檢驗程式 (Bionic Knowledge Ingestion & Signature Gatekeeper) v4.1
 
 【創辦人簽章硬化 (Founder Signature Gatekeeper)】
 1. 雪的事實庫嚴禁直接 add（add 指令已廢止，一律退出 Exit Code 1）。

@@ -36,7 +36,7 @@ CABINET = {
     "林納斯(CTO)":  ("atom-linus-kernel-evolution-learner", "linus_real_learning.py", ["linus_autophagy_history.jsonl"]),
     "泰勒絲(CMO)":  ("atom-taylor-marketing-psychology-learner", "taylor_real_learning.py", ["taylor_marketing_state.json"]),
     "戴明(CQO)":    ("atom-deming-quality-sopk-learner", "deming_real_learning.py", ["deming_quality_history.jsonl"]),
-    "算盤(CFO)":    ("atom-abacus-macro-compound-learner", "abacus_real_learning.py", ["abacus_margin_history.jsonl"]),
+    "芒格(CFO)":    ("atom-abacus-macro-compound-learner", "abacus_real_learning.py", ["abacus_margin_history.jsonl"]),
     "約瑟夫(CVO)":  ("atom-josef-visual-aesthetics-learner", "josef_real_learning.py", ["josef_contrast_history.jsonl"]),
     "影":           ("atom-kage-synaptic-metabolic-learner", "kage_real_learning.py", ["kage_synaptic_state.json"]),
     "尼奧":         ("atom-neo-frontend-vault-evolver", "neo_real_learning.py", ["neo_weight_history.jsonl"]),

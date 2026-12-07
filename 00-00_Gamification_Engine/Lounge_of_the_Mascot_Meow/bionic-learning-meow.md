@@ -98,7 +98,7 @@ flowchart TD
 ```
 
 ### 十輪衝突大審計的三大調和法器：
-1. **時空解耦（Time-Space Decoupling）**：如防禦砍單（算盤）與進攻議價（主動推論），以「72小時出擊窗口」在時間維度解耦。
+1. **時空解耦（Time-Space Decoupling）**：如防禦砍單（芒格）與進攻議價（主動推論），以「72小時出擊窗口」在時間維度解耦。
 2. **生命週期解耦（Lifecycle Decoupling）**：如代碼累積（Voyager）與垃圾清理（溶酶體），以「活體 $\rightarrow$ 冷庫 $\rightarrow$ 化石」三態在生命維度解耦。
 3. **安全權限遮罩（Clearance Masking）**：如特務機密（影）與全域協同，以「內部公開 vs 特務密鑰」在空間維度解耦。
 

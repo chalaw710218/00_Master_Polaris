@@ -1,6 +1,6 @@
 # 🚀 Make.com 敏捷通道直連 Google 商家 5 分鐘配置指南
 
-> **專案主理**：情報長 雪柔 (Sheryl Sandberg / 獵鷹)  
+> **專案主理**：情報長 雪柔 (Sheryl Sandberg / 雪柔)  
 > **適用場景**：在 Google 官方配額審核期（7~10天）期間，透過 Make.com 官方認證白名單跳板，讓 Python 腳本今晚立刻能一鍵直發「職人食堂」動態至 Google 地圖！
 
 ---

@@ -1,18 +1,18 @@
 ---
 name: atom-abacus-munger-inversion-veto
 description: >-
-  財務長算盤·查理·蒙格逆向致死缺陷一票否決原子 (Munger Inversion Failure-Mode Veto Protocol v1.0)。貫徹「反向思考，永遠反向思考 (Invert, always invert)」。在採購或上架前，主動審查五大致死缺陷（解凍失水率、魚刺客訴、料理門檻、庫存死線、邊際貢獻不足）。若任一致死缺陷缺乏確定性物理防呆措施，堅決行使一票否決權！只由 bionic-learning-abacus 呼叫，不單獨使用。
+  財務長芒格·查理·芒格逆向致死缺陷一票否決原子 (Munger Inversion Failure-Mode Veto Protocol v1.0)。貫徹「反向思考，永遠反向思考 (Invert, always invert)」。在採購或上架前，主動審查五大致死缺陷（解凍失水率、魚刺客訴、料理門檻、庫存死線、邊際貢獻不足）。若任一致死缺陷缺乏確定性物理防呆措施，堅決行使一票否決權！只由 bionic-learning-abacus 呼叫，不單獨使用。
 metadata:
-  group: 算盤
+  group: 芒格
   parent: bionic-learning-abacus
-  owner: 算盤
+  owner: 芒格
   status: draft
   version: "v1.0"
 ---
 
-# ⚔️ 查理·蒙格逆向致死缺陷一票否決原子 (Munger Inversion Veto)
+# ⚔️ 查理·芒格逆向致死缺陷一票否決原子 (Munger Inversion Veto)
 
-> 🧮 **原子使命**：貫徹查理·蒙格最經典的哲學——**「如果我知道我會死在哪裡，我就永遠不去那裡。」** 大多數商業失敗不是因為缺少熱情，而是因為對顯而易見的致死缺陷視而不見。本原子在上架、採購與報價前夕，化身冷酷無情的反向審計官，排查五大致死威脅，凡無具體防呆方案者，一票否決阻斷出廠！
+> 🧮 **原子使命**：貫徹查理·芒格最經典的哲學——**「如果我知道我會死在哪裡，我就永遠不去那裡。」** 大多數商業失敗不是因為缺少熱情，而是因為對顯而易見的致死缺陷視而不見。本原子在上架、採購與報價前夕，化身冷酷無情的反向審計官，排查五大致死威脅，凡無具體防呆方案者，一票否決阻斷出廠！
 
 ---
 
@@ -26,7 +26,7 @@ flowchart TD
     Product --> F4{"4. 庫存停留 DSI > 15 天？\n(吃電費、壓資金、變死貨)"}
     Product --> F5{"5. 邊際貢獻 < 30%？\n(常態品<30% / 孤品<45%)"}
     
-    F1 & F2 & F3 & F4 & F5 -->|存在致命傷且無解| Veto["❌ 一票否決 (HARD_VETO)\n• 蒙格封印，禁止上架採購"]
+    F1 & F2 & F3 & F4 & F5 -->|存在致命傷且無解| Veto["❌ 一票否決 (HARD_VETO)\n• 芒格封印，禁止上架採購"]
     F1 & F2 & F3 & F4 & F5 -->|全數具備物理防呆| Pass["✅ 逆向審查通過 (INVERSION_PASSED)\n• 具備物理免疫力，准予發行"]
 ```
 

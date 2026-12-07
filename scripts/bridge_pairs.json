@@ -1,16 +1,16 @@
 [
   {
-    "ag_id": "d140ed14-8a56-4683-825b-0d7713c2f250",
-    "ag_name": "渡鴉.調查局",
-    "claude_href": "/chat/055e703b-6b96-43b3-9cfd-cb00f67a6708",
-    "claude_name": "[已開分頁] 渡鴉.技能修正",
-    "enabled": false
+    "ag_id": "395ffb57-c0e3-4ef5-a663-b7e8725c4ff4",
+    "ag_name": "泰勒絲.臉書",
+    "claude_href": "/chat/24b2ba6e-3ed2-4634-a386-b3ad19477166",
+    "claude_name": "[已開分頁] 泰勒絲.仿生學習",
+    "enabled": true
   },
   {
-    "ag_id": "c06c2e4f-8afc-4b48-8bd9-11ddbcdeb1e5",
-    "ag_name": "雪柔.法務顧問",
-    "claude_href": "/chat/30247767-4e52-4a42-b839-d2a3244a23d1",
-    "claude_name": "[已開分頁] 雪柔.法務顧問(完成)",
+    "ag_id": "6f3ed780-88bb-4a9c-a981-bbaa41696ec9",
+    "ag_name": "帳務",
+    "claude_href": "/chat/58f56666-60ae-4fde-961e-af10f2d42539",
+    "claude_name": "[已開分頁] 芒格.仿生學習",
     "enabled": true
   },
   {

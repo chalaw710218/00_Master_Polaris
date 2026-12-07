@@ -155,7 +155,7 @@ class ThreeGatesAuditor:
         """防自審機制"""
         all_text = " ".join(l for _, l in self.doc.lines).lower()
         if ("cqo 戴明" in all_text or "author: deming" in all_text or "作者：戴明" in all_text):
-            if "審計主官：財務長" not in all_text and "查理·蒙格" not in all_text:
+            if "審計主官：財務長" not in all_text and "查理·芒格" not in all_text and "查理·蒙格" not in all_text:
                 raise SelfReviewProhibitedError("【安燈硬攔截】依品質把關鐵律：戴明不能審查自己撰寫的文件！")
 
     def run_gate1_provenance(self) -> bool:

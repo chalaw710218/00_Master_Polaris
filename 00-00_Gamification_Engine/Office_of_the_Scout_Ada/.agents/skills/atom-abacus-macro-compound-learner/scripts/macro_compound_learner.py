@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Abacus Macro Economics & Compound Moat Learner (算盤總體經濟與複利格柵學習腳本)
+Abacus Macro Economics & Compound Moat Learner (芒格總體經濟與複利格柵學習腳本)
 落實創辦人親授「其實芒格除了精通財務之外，最主要的就是有遠見」法旨。
-算盤 (CFO) 專屬自主研習蒙格格柵模型、總經週期、資本配置、認知存摺沉澱與十輪財務大審計。
+芒格 (CFO) 專屬自主研習芒格格柵模型、總經週期、資本配置、認知存摺沉澱與十輪財務大審計。
 """
 
 import sys
@@ -23,7 +23,7 @@ if sys.platform == "win32":
 VAULT_DIR = os.path.join(os.path.dirname(__file__), "..", "vaults")
 
 def record_macro_study(topic: str, insight: str, model_used: str = "Munger Mental Model"):
-    """將總體經濟與格柵模型研習刻印至算盤財務存摺"""
+    """將總體經濟與格柵模型研習刻印至芒格財務存摺"""
     os.makedirs(VAULT_DIR, exist_ok=True)
     filepath = os.path.join(VAULT_DIR, "vault_abacus_macro_compound.jsonl")
 
@@ -71,7 +71,7 @@ def run_decadal_financial_audit(round_num: int):
             }
         ],
         "prm_grounding_score": 99.6,
-        "founder_report": f"【財務長算盤第 {round_num} 輪財務遠見自進化卷宗】審計完成！極星現金流堡壘固若金湯，為創辦人品碩百年大計築起最深護城河！"
+        "founder_report": f"【財務長芒格第 {round_num} 輪財務遠見自進化卷宗】審計完成！極星現金流堡壘固若金湯，為創辦人品碩百年大計築起最深護城河！"
     }
     return audit
 

@@ -52,7 +52,7 @@ def compile_concentric_system_prompt(name: str, dogma: str, lens: str, metaphor:
 
 def main():
     parser = argparse.ArgumentParser(description="五層同心圓心智建模與 Prompt 編譯原子 (atom-persona-concentric-compiler)")
-    parser.add_argument("--persona-name", type=str, default="查理·蒙格 (Charlie Munger)", help="人物姓名")
+    parser.add_argument("--persona-name", type=str, default="查理·芒格 (Charlie Munger)", help="人物姓名")
     parser.add_argument("--core-dogma", type=str, default="如果我知道自己會死在哪裡，我就永遠不去那個地方；反過來想，總是反過來想。", help="第一層底層哲學")
     parser.add_argument("--cognitive-lens", type=str, default="多元思維模型格柵 ✕ 逆向工程思維 ✕ 認知偏誤解剖", help="第二層認知透鏡")
     parser.add_argument("--metaphor-realm", type=str, default="手拿鐵錘看什麼都像釘子、生態系共生演化、複利奇蹟", help="第三層隱喻域")

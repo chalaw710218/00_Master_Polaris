@@ -109,5 +109,5 @@ version: v6.5-MASTER
 - atom-learning-cognitive-vault-keeper：專門為北極星全體內閣辦公室維護「01 客觀事實庫、02 信念修正庫、03 自發好奇心庫」三本存摺，落實標準格式防呆校驗與多進程無鎖追加 (Append-Only)
 - atom-learning-decadal-conflict-auditor：專職負責創辦人親定「每滿 10 輪強制停機大審計 (Cycle % 10 == 0)」、跨辦公室假說與法典衝突檢索、以及啟用時空解耦、生命週期解耦與安全等級遮罩三大調和法器
 - atom-learning-prm-step-verifier：專門在推論過程中對每一步邏輯中繼步驟進行獨立打分 (Positive/Negative)，徹底消滅中間邏輯跳躍與獎勵投機 (Reward Hacking)，並執行 Exit Code 0 終點物理驗證
-- atom-learning-spin-tone-discriminator：專門執行 UCLA SPIN 內部自對弈盲測，一票否決 AI 說教套話與農場宣傳虛詞，確保對外與對內產出 100% 對齊創辦人品碩（闆仔）的實幹商人底色
+- atom-learning-spin-tone-discriminator：專門執行 UCLA SPIN 內部自對弈盲測，不論對內對外一律一票否決 AI 說教腔與農場宣傳虛詞；僅影於對外發布時語氣對齊創辦人品碩神韻（喵編貼文維持喵編角色口吻），其餘所有對內對話、討論與工作回報均保持各閣員本尊語氣與神韻
 - atom-learning-synaptic-equation-engine：專職負責計算全域突觸權重調整方程，精算創辦人情感/指令浴（多巴胺強化 vs 皮質醇修剪）、PRM 物理驗證誤差、活動合格跡因果分配與溶酶體半衰期自噬衰減

@@ -61,7 +61,7 @@ def extract_unforced_utterances(persona_name: str, era: str, text: str) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(description="非受迫性發言採礦與公關話術過濾原子 (atom-persona-utterance-miner)")
-    parser.add_argument("--persona-name", type=str, default="查理·蒙格 (Charlie Munger)", help="目標人物")
+    parser.add_argument("--persona-name", type=str, default="查理·芒格 (Charlie Munger)", help="目標人物")
     parser.add_argument("--era-horizon", type=str, default="1980-2023 伯克夏成熟期", help="時代認知地平線")
     parser.add_argument("--raw-speech", type=str, default="非常榮幸能夠與各位同仁齊聚一堂。但老實說，如果大家不常犯蠢，我們根本賺不到錢。", help="待審核之言論語料")
     parser.add_argument("--dry-run", action="store_true", help="物理演練驗證模式")

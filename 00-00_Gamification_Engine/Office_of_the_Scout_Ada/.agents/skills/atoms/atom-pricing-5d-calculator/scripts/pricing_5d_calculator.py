@@ -3,7 +3,7 @@
 """
 scripts/pricing_5d_calculator.py
 創辦人原創 5D 商業價值矩陣多型精算底座
-支援 5D-Labor / 5D-Impact / 5D-Asset 三大模態純淨數學運算與蒙格現金流風控
+支援 5D-Labor / 5D-Impact / 5D-Asset 三大模態純淨數學運算與芒格現金流風控
 """
 
 import sys
@@ -20,7 +20,7 @@ MIN_IMPACT_PRICE = 6000        # 顧問成果最低留任金 (新台幣)
 MIN_ASSET_PRICE = 399          # 數位資產/課程最低保護價 (新台幣)
 
 def assess_advance_payment_risk(amount: float) -> Dict[str, Any]:
-    """查理·蒙格代墊款三色燈風控評估"""
+    """查理·芒格代墊款三色燈風控評估"""
     if amount <= 1000:
         return {
             "level": "GREEN",
@@ -175,7 +175,7 @@ def main():
             print(f"📦 代墊商品貨款: NT$ {res['item_advance_value']} 元")
             print(f"💰 總應收金額 (服務費+貨款): NT$ {res['total_collectible']} 元")
             print("--------------------------------------------------")
-            print(f"🛡️ 查理·蒙格代墊款風控審查: {res['advance_payment_risk']['tag']}")
+            print(f"🛡️ 查理·芒格代墊款風控審查: {res['advance_payment_risk']['tag']}")
             print(f"  [風控指引] {res['advance_payment_risk']['policy']}")
     elif args.mode == "impact":
         print(f"挽救/創造之價值: NT$ {res['value_impact']:,} 元")

@@ -1,18 +1,18 @@
 ---
 name: atom-abacus-ice-friction-stripper
 description: >-
-  財務長算盤·包冰淨重逆推與物流摩擦剝離原子 (Ice Glazing & Logistics Friction Stripper Protocol v1.0)。落實蒙格第1律「包冰淨重逆推律」與第2律「末端物流摩擦剝離律」。合約強制 0.0% 包冰實重，精準逆推名義價背後之真實純肉成本 (Cost_true = Price_nominal / (1 - Ice%))，拒絕以肉價買水；並將每單 NT$ 180 黑貓宅配摩擦剝離為家宅自取與順路帶（單趟 NT$ 50），單單挽回 NT$ 130 摩擦成本。只由 bionic-learning-abacus 呼叫，不單獨使用。
+  財務長芒格·包冰淨重逆推與物流摩擦剝離原子 (Ice Glazing & Logistics Friction Stripper Protocol v1.0)。落實芒格第1律「包冰淨重逆推律」與第2律「末端物流摩擦剝離律」。合約強制 0.0% 包冰實重，精準逆推名義價背後之真實純肉成本 (Cost_true = Price_nominal / (1 - Ice%))，拒絕以肉價買水；並將每單 NT$ 180 黑貓宅配摩擦剝離為家宅自取與順路帶（單趟 NT$ 50），單單挽回 NT$ 130 摩擦成本。只由 bionic-learning-abacus 呼叫，不單獨使用。
 metadata:
-  group: 算盤
+  group: 芒格
   parent: bionic-learning-abacus
-  owner: 算盤
+  owner: 芒格
   status: draft
   version: "v1.0"
 ---
 
 # 🧊 包冰淨重逆推與物流摩擦剝離原子 (Ice & Logistics Stripper)
 
-> 🧮 **原子使命**：貫徹查理·蒙格求真求實的底層物理真值——**「不要花肉的價格買自來水，也不要把利潤白白送給低效的物流巨頭！」** 許多海鮮批發商用 20%~30% 的厚冰衣製造廉價幻象，而高昂的冷鏈快遞又會吞噬 30% 以上的毛利。本原子專門剝離這兩大隱性摩擦成本，逆推真實進貨純肉底價，並引導常民自取與順路帶，挽救每分被浪費的利潤！
+> 🧮 **原子使命**：貫徹查理·芒格求真求實的底層物理真值——**「不要花肉的價格買自來水，也不要把利潤白白送給低效的物流巨頭！」** 許多海鮮批發商用 20%~30% 的厚冰衣製造廉價幻象，而高昂的冷鏈快遞又會吞噬 30% 以上的毛利。本原子專門剝離這兩大隱性摩擦成本，逆推真實進貨純肉底價，並引導常民自取與順路帶，挽救每分被浪費的利潤！
 
 ---
 

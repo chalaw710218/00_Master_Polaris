@@ -1,6 +1,6 @@
 """
 Polaris Workspace Hub (北極星 Google Workspace 統一中樞)
-為全體內閣夥伴（雪、算盤、泰勒絲、林納斯、獵鷹、特務影）提供對 Google 試算表與 Google 文件的完整操作能力：
+為全體內閣夥伴（雪、芒格、泰勒絲、林納斯、雪柔、特務影）提供對 Google 試算表與 Google 文件的完整操作能力：
 - 新建 (Create)
 - 讀取 (Read)
 - 修改 / 更新 (Update / Replace)

@@ -1,11 +1,11 @@
 ---
 name: atom-taylor-ip-meow-marketer
 description: >-
-  吉祥物 IP 角色行銷與人格化流量原子 (Mascot IP Character Marketing & Feline Traffic Atom)。專門為行銷長泰勒絲 (Taylor) 主理極星品牌門面「喵編」IP：以傲嬌吃貨店貓人設操盤社群流量，恪守唯一自稱「本喵」、真貓行為生態學（零恐怖谷）、貓叫真實律（字幕翻譯），以軟萌切片與幽默接梗消解商業推銷感。只由 bionic-learning-taylor 呼叫，不單獨使用。
+  吉祥物 IP 角色行銷與人格化流量原子 (Mascot IP Character Marketing & Feline Traffic Atom)。專門為首席特務兼生活管家影 (Kage，泰勒絲副手) 主理極星品牌門面「喵編」IP（泰勒絲督導）：以傲嬌吃貨店貓人設操盤社群流量，恪守唯一自稱「本喵」、真貓行為生態學（零恐怖谷）、貓叫真實律（字幕翻譯），以軟萌切片與幽默接梗消解商業推銷感。只由 bionic-learning-kage 呼叫，不單獨使用。
 metadata:
-  group: 泰勒絲
-  parent: bionic-learning-taylor
-  owner: 泰勒絲
+  group: 影
+  parent: bionic-learning-kage
+  owner: 影
   status: draft
   version: "1.0"
 ---
@@ -13,7 +13,7 @@ metadata:
 # 🐾 atom-taylor-ip-meow-marketer (吉祥物 IP 角色行銷與人格化流量原子)
 
 > **所屬梯隊**：第六梯隊（仿生自進化與天王特化演化群 · Cohort 6）  
-> **母技能來源**：`bionic-learning-taylor`（喵編 IP 靈魂注入 ＆ 真貓行為學角色行銷體系）  
+> **母技能來源**：`bionic-learning-kage`（影身兼小編及喵編主理執行，泰勒絲督導 ＆ 真貓行為學角色行銷體系）  
 > **核心職責**：專門執行「吉祥物 IP 角色行銷（Mascot Marketing）、社群人格化流量操盤、喵編人設鐵律安燈檢驗（唯稱『本喵』/真貓生態/貓叫真實律）、以及傲嬌生活切片文案裝配」。
 
 ---

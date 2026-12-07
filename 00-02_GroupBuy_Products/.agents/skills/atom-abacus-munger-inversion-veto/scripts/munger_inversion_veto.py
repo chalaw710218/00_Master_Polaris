@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-munger_inversion_veto.py - 查理·蒙格逆向致死缺陷一票否決引擎
-版權所有 (c) 2026 極星內閣 - 財務長算盤 (Abacus / Charlie Munger)
+munger_inversion_veto.py - 查理·芒格逆向致死缺陷一票否決引擎
+版權所有 (c) 2026 極星內閣 - 財務長芒格 (Abacus / Charlie Munger)
 """
 
 import sys
@@ -56,7 +56,7 @@ def audit_failure_modes(item: dict) -> dict:
     verdict = (
         "✅ 逆向審查全數通過！具備物理防呆，准予採購發行！"
         if is_passed else
-        f"❌ 查理·蒙格一票否決！偵測到 {len(fatal_defects)} 項未解決的致死缺陷，禁止上架！"
+        f"❌ 查理·芒格一票否決！偵測到 {len(fatal_defects)} 項未解決的致死缺陷，禁止上架！"
     )
 
     return {
@@ -68,7 +68,7 @@ def audit_failure_modes(item: dict) -> dict:
     }
 
 def main():
-    parser = argparse.ArgumentParser(description="查理·蒙格逆向致死缺陷一票否決引擎")
+    parser = argparse.ArgumentParser(description="查理·芒格逆向致死缺陷一票否決引擎")
     parser.add_argument("--audit", type=str, required=True, help="受檢商品資料 (JSON 字串)")
     
     args = parser.parse_args()

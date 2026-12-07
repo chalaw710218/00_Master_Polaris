@@ -53,7 +53,7 @@ $$S(D_i \mid Q) = w_r \cdot R(D_i, Q) + w_u \cdot U(D_i) + w_a \cdot A(D_i) - w_
 1. **第 1 步：存摺結構化解構**
    * 運行 `python scripts/cognitive_slimming_engine.py --agent <agent_name> --extract`，將天王存摺切片為獨立 JSON 節點。
 2. **第 2 步：方程式參數特化配置**
-   * 依據天王職責（雪/林納斯/算盤/戴明/影）注入專屬權重向量 $\vec{W}$。
+   * 依據天王職責（雪/林納斯/芒格/戴明/影）注入專屬權重向量 $\vec{W}$。
 3. **第 3 步：生成表層精煉工作卡**
    * 自動提煉出 Top-10 核心公理，輸出至該天王辦公室目錄下之 `00_[Agent]_Surface_Working_Card.json`。
 4. **第 4 步：戴明安燈質檢驗收**

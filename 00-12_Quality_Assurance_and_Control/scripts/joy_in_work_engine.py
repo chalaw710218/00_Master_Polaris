@@ -188,7 +188,7 @@ def generate_dashboard_html(data: dict) -> Path:
 
     <div class="voice-card">
       <div class="voice-role">男低音 · 現金流與代碼</div>
-      <div class="voice-name">算盤 ＆ 林納斯</div>
+      <div class="voice-name">芒格 ＆ 林納斯</div>
       <div class="voice-score">{four_part.get('bass_cashflow_code_defense', 95.0)}</div>
       <div class="voice-desc">5D 時間矩陣精準計算，實報實銷、零倒貼，代碼零崩潰防呆。</div>
       <div class="voice-bar"><div class="voice-fill" style="width: {four_part.get('bass_cashflow_code_defense', 95.0)}%; background: #3b82f6;"></div></div>
@@ -196,7 +196,7 @@ def generate_dashboard_html(data: dict) -> Path:
 
     <div class="voice-card">
       <div class="voice-role">中音 · 導航與合規</div>
-      <div class="voice-name">雪 ＆ 獵鷹</div>
+      <div class="voice-name">雪 ＆ 雪柔</div>
       <div class="voice-score">{four_part.get('alto_compliance_anti_tampering', 95.0)}</div>
       <div class="voice-desc">日曆三相作息防護罩有效運轉，隔絕雜訊，守護創辦人黃金窗口。</div>
       <div class="voice-bar"><div class="voice-fill" style="width: {four_part.get('alto_compliance_anti_tampering', 95.0)}%; background: #06b6d4;"></div></div>

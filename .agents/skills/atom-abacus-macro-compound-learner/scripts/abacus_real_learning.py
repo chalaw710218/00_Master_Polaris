@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-abacus_real_learning.py - 算盤之真實帳本毛利與包冰還原引擎
+abacus_real_learning.py - 芒格之真實帳本毛利與包冰還原引擎
 輸入：您提供的帳本 CSV（--ledger）。欄位（UTF-8，含表頭）：
   item,nominal_cost_per_kg,ice_glaze_pct,sell_price_per_kg,logistics_cost_per_order,orders_per_kg_basis
 輸出全部由輸入計算，不內建任何價格：
@@ -68,7 +68,7 @@ def previous_margins():
 
 
 def main():
-    ap = argparse.ArgumentParser(description="算盤之真實帳本毛利與包冰還原引擎")
+    ap = argparse.ArgumentParser(description="芒格之真實帳本毛利與包冰還原引擎")
     ap.add_argument("--ledger", help="帳本 CSV 路徑（UTF-8，含表頭）")
     ap.add_argument("--min-margin", type=float, default=15.0, help="警戒毛利率 %%（您指定的參數，預設 15）")
     args = ap.parse_args()

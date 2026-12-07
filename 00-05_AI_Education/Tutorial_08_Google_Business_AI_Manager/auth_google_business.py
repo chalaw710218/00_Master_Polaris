@@ -2,7 +2,7 @@
 auth_google_business.py
 ========================
 極星 Google 商家 (Google Business Profile) 官方 OAuth2 授權認證工具
-主理：情報長 雪柔 (Sheryl Sandberg / 獵鷹) ✕ CTO 林納斯 (Linus)
+主理：情報長 雪柔 (Sheryl Sandberg / 雪柔) ✕ CTO 林納斯 (Linus)
 
 功能：
 1. 讀取 client_secret.json

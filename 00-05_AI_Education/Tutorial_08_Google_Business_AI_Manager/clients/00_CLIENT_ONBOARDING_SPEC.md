@@ -1,7 +1,7 @@
 # 📜 極星商戶入冊與建置歸檔標準作業規範 (Client Onboarding Standard Spec)
 
 > **版本**：v1.0 (商業旗艦版)  
-> **制定**：執行長 雪 (Yuki) ✕ CTO 林納斯 (Linus) ✕ 財務長 算盤 (Abacus)  
+> **制定**：執行長 雪 (Yuki) ✕ CTO 林納斯 (Linus) ✕ 財務長 芒格 (Abacus)  
 > **依據**：極星宇宙創辦人 · 陳品碩「全商戶結構化歸檔於 Tutorial_08 商業標準」
 
 ---

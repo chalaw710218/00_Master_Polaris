@@ -184,4 +184,4 @@
 
 *文檔版本：v5.0-TUTORIAL*  
 *歸檔路徑：`00-05_AI_Education/Tutorial_07_Bionic_Learning_Evolution_v0_to_v5/00-05-07_Bionic_Learning_Evolution_Tutorial_v0_to_v5.md`*  
-*簽署：北極星全體內閣（雪 · 算盤 · 林納斯 · 泰勒絲 · 獵鷹 · 影 · 喵編）與創辦人陳品碩同舟共簽*
+*簽署：北極星全體內閣（雪 · 芒格 · 林納斯 · 泰勒絲 · 雪柔 · 影 · 喵編）與創辦人陳品碩同舟共簽*

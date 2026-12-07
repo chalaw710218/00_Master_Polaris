@@ -7,7 +7,7 @@ description: 極星認知存摺自動編譯器 (Polaris Bionic Cognition Compile
 
 > **版本**：v1.0 旗艦工業版  
 > **主管首長**：❄️ 執行長 雪 (CEO Yuki) ✕ 🛠️ 工程長 林納斯 (CTO Linus) ✕ 📐 首席品質長 戴明 (CQO Deming)  
-> **核心使命**：**杜絕智慧沉睡，讓代碼即是記憶 (Code-as-Memory)！** 徹底消滅「學了一大堆 Markdown 筆記卻無法轉化為第一線生產力」的認知便秘。以 Voyager 與 Reflexion 為靈感，將全體夥伴（雪、算盤、戴明、獵鷹、約瑟夫、影、林納斯、渡鴉、泰勒絲、喵編）認知存摺中的三大檔案（`01_Facts`、`02_Beliefs`、`03_Curiosities`），自動編譯為具備物理執行力的四大實體產物：
+> **核心使命**：**杜絕智慧沉睡，讓代碼即是記憶 (Code-as-Memory)！** 徹底消滅「學了一大堆 Markdown 筆記卻無法轉化為第一線生產力」的認知便秘。以 Voyager 與 Reflexion 為靈感，將全體夥伴（雪、芒格、戴明、雪柔、約瑟夫、影、林納斯、渡鴉、泰勒絲、喵編）認知存摺中的三大檔案（`01_Facts`、`02_Beliefs`、`03_Curiosities`），自動編譯為具備物理執行力的四大實體產物：
 > 1. **確定性代碼工具 (Executable Python Tools)**
 > 2. **戴明神級防呆檢核表 (Poka-Yoke SOP Checklists)**
 > 3. **在地社群走心選題庫 (Authentic Narrative Editorial Banks)**
@@ -47,7 +47,7 @@ flowchart TD
         O1["🛠️ Executable Python Tools\n(確定性 CLI 與自動化腳本)"]
         O2["📋 Deming Poka-Yoke SOP\n(現場不可做錯的檢核清單)"]
         O3["📱 Threads & FB Editorial Banks\n(大師靈魂 ✕ 在地走心貼文選題庫)"]
-        O4["💰 5D Matrix Parameters\n(算盤 D1~D5 報價與摩擦成本參數)"]
+        O4["💰 5D Matrix Parameters\n(芒格 D1~D5 報價與摩擦成本參數)"]
     end
 
     Input --> CompilerEngine
@@ -122,5 +122,5 @@ flowchart TD
 
 ## 呼叫的原子技能
 
-- atom-cognition-artifact-compiler：專門接收經過 PRM 與 SPIN 去 AI 腔清洗之客觀事實與實戰信念，一鍵編譯輸出為：1. 現場不可做錯的《戴明神級防呆 SOP 檢核表》(compile-sop)、2. 扣緊在地痛點的《Threads/FB 爆款選題庫》(compile-topics)、3. 算盤 D1~D5 商業《5D 定價矩陣參數檔》(compile-pricing)
+- atom-cognition-artifact-compiler：專門接收經過 PRM 與 SPIN 去 AI 腔清洗之客觀事實與實戰信念，一鍵編譯輸出為：1. 現場不可做錯的《戴明神級防呆 SOP 檢核表》(compile-sop)、2. 扣緊在地痛點的《Threads/FB 爆款選題庫》(compile-topics)、3. 芒格 D1~D5 商業《5D 定價矩陣參數檔》(compile-pricing)
 - atom-cognition-vault-auditor：專門遞歸巡邏全域內閣辦公室之認知存摺，盤點客觀事實 (Facts)、深層信念 (Beliefs) 與前瞻好奇心 (Curiosities) 累積量，並透過 PRM 置信度打分與 SPIN 自對弈機制，徹底濾除「在當今瞬息萬變的世界中」、「總之」等空洞 AI 腔浮誇廢話，確保知識純度

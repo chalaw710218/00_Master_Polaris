@@ -81,8 +81,8 @@ class CognitiveSlimmingEngine:
             "abacus": {
                 "dir": "Office_of_the_CFO_Abacus",
                 "weights": {"wr": 0.35, "wu": 0.50, "wa": 0.10, "wc": 0.55},
-                "anchor": "查理·蒙格十五項軍規、單元經濟極致透明、114天無債生存水庫、大盤底價逆推、消滅資本盲目擴張",
-                "title": "Abacus (算盤 · CFO 財務長)", "prefix": "00_Abacus"
+                "anchor": "查理·芒格十五項軍規、單元經濟極致透明、114天無債生存水庫、大盤底價逆推、消滅資本盲目擴張",
+                "title": "Abacus (芒格 · CFO 財務長)", "prefix": "00_Abacus"
             },
             "josef": {
                 "dir": "Office_of_the_CVO_Josef",
@@ -334,7 +334,7 @@ class CognitiveSlimmingEngine:
                 new_hypo = " ".join([l.strip() for l in m_new.group(1).strip().splitlines() if l.strip()])
             else:
                 new_hypo = b_body.strip()
-            utility = 1.0 if any(k in b_title for k in ["蒙格", "現金流", "水庫", "單元經濟", "底價", "定價", "生存", "邊際"]) else 0.95
+            utility = 1.0 if any(k in b_title for k in ["芒格", "蒙格", "現金流", "水庫", "單元經濟", "底價", "定價", "生存", "邊際"]) else 0.95
             items.append({
                 "id": b_id, "title": b_title, "core_axiom": new_hypo or b_title,
                 "old_hypothesis": old_hypo, "evidence": "60輪單元經濟與114天無債水庫實證",
@@ -535,7 +535,7 @@ TEST_QUERIES_MAP = {
         "如何向創辦人呈報全景穿透式因果詳報，協助最高統帥獨立裁決？"
     ],
     "abacus": [
-        "查理·蒙格十五項軍規中，114天極限無債生存水庫與現金流堡壘如何運作？",
+        "查理·芒格十五項軍規中，114天極限無債生存水庫與現金流堡壘如何運作？",
         "如何進行全鏈路大盤進貨底價逆推，消滅中間商剝削並守護毛利底線？",
         "如何以單元經濟模型嚴控資本盲目擴張，確保每一筆服務皆具正向現金流？"
     ],

@@ -39,7 +39,7 @@ REGISTRY_PATH = BIONIC_CORE / "verifier_registry.json"
 OFFICE_ROLE_MAP = {
     "Office_of_the_Architect_Neo": ("neo", "尼奧"),
     "Office_of_the_CEO_Yuki": ("yuki", "雪"),
-    "Office_of_the_CFO_Abacus": ("abacus", "算盤"),
+    "Office_of_the_CFO_Abacus": ("abacus", "芒格"),
     "Office_of_the_CIO_Falcon": ("falcon", "雪柔"),
     "Office_of_the_CMO_Taylor": ("taylor", "泰勒絲"),
     "Office_of_the_CQO_Deming": ("deming", "戴明"),

@@ -1,12 +1,12 @@
 ---
 name: lifebutler-care-artisan
-description: 生活管家·孝親安居與高齡溫暖服務封裝器 (LifeButler Senior Care & Hyperlocal Living Service Artisan Protocol)。由執行長雪 (Yuki) 業務主政、財務長算盤 (Abacus) 5D 定價、首席品質長戴明 (Dr. Deming) 安燈防呆、視覺長約瑟夫 (Josef) 圖卡排版。專門將非標準化的高齡孝親、居安守護、到府陪伴、風土滋補與尊嚴照護，全自動封裝為具備「5D 精算定價 ✕ 戴明三道防呆閘門 ✕ 孝親安心聽診圖卡 ✕ 寶桑 3PL 到府履約」的高保真商業化服務模組。
+description: 生活管家·孝親安居與高齡溫暖服務封裝器 (LifeButler Senior Care & Hyperlocal Living Service Artisan Protocol)。由執行長雪 (Yuki) 業務主政、財務長芒格 (Abacus) 5D 定價、首席品質長戴明 (Dr. Deming) 安燈防呆、視覺長約瑟夫 (Josef) 圖卡排版。專門將非標準化的高齡孝親、居安守護、到府陪伴、風土滋補與尊嚴照護，全自動封裝為具備「5D 精算定價 ✕ 戴明三道防呆閘門 ✕ 孝親安心聽診圖卡 ✕ 寶桑 3PL 到府履約」的高保真商業化服務模組。
 ---
 
 # 👵🏡 生活管家·孝親安居與高齡溫暖服務封裝器 (LifeButler Care Artisan)
 
 > **版本**：v1.0 旗艦旗艦版  
-> **主管首長**：❄️ 執行長 雪 (CEO Yuki) ✕ 🧮 財務長 算盤 (CFO Abacus) ✕ 📐 首席品質長 戴明 (CQO Deming) ✕ 🎨 視覺長 約瑟夫 (CVO Josef)  
+> **主管首長**：❄️ 執行長 雪 (CEO Yuki) ✕ 🧮 財務長 芒格 (CFO Abacus) ✕ 📐 首席品質長 戴明 (CQO Deming) ✕ 🎨 視覺長 約瑟夫 (CVO Josef)  
 > **核心使命**：消滅外地兒女的焦慮，守護台東在地長輩的尊嚴！專門解決**「外地兒女在雙北/高雄，父母在台東獨居老宅」**的深刻痛點。將原本模糊、非標、充滿情感雜訊的高齡居家照護需求，在 10 分鐘內一鍵標準化封裝為包含「5D 精算透明報價、戴明三道施工/陪診防呆、外地兒女 3 分鐘安心聽診圖卡、寶桑 3PL 現場履約核銷」之不可逆標準工單。
 
 ---

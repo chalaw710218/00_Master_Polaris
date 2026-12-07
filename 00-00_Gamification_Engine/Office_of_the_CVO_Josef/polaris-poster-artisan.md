@@ -182,7 +182,7 @@ Cultural & Geometric Identity:
 
 本協議與極星現有生態系統無縫銜接：
 1. **銜接行銷長泰勒絲 (Taylor)**：接收經過字數定額的黃金文案，空間定格開版，杜絕字圖互斥。
-2. **銜接財務長算盤 (Abacus)**：自動計算標準開本排廢率（$\le 2.8\%$），勞務服務強制推薦雙色調專色（節約 50% 製版印工）。
+2. **銜接財務長芒格 (Abacus)**：自動計算標準開本排廢率（$\le 2.8\%$），勞務服務強制推薦雙色調專色（節約 50% 製版印工）。
 3. **銜接生活管家影 (Kage)**：海報產出後秒級同步至社群發布管線：
    * 調用 [`threads-publisher`](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/.agents/skills/threads-publisher/SKILL.md) 與 [`facebook-publisher`](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/.agents/skills/facebook-publisher/SKILL.md) 一鍵排程。
    * 調用 [`polaris-motion-reels`](file:///c:/Users/lenovo/我的雲端硬碟/00_Master_Polaris/.agents/skills/polaris-motion-reels/SKILL.md) 注入 Ken Burns 緩動與微光呼吸，合成 9:16 短影音。

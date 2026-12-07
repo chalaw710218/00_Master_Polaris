@@ -4,7 +4,7 @@ description: 精算供應鏈四層毛利倒推模型、產地出貨價與虛報�
 metadata:
   group: 管家選品
   parent: sharp-groupbuy-analyzer
-  owner: 算盤
+  owner: 芒格
   status: draft
   version: "1.0"
 ---

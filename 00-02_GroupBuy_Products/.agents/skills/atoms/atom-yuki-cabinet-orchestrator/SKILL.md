@@ -1,7 +1,7 @@
 ---
 name: atom-yuki-cabinet-orchestrator
 description: >-
-  全天王十一方非同步路由排程與自由能最小化原子 (Cabinet Nonad/Hendecad Async Orchestrator Atom)。專門為執行長雪 (Yuki) 統籌全體十一大天王首長（林納斯、算盤、泰勒絲、戴明、約瑟夫、雪柔、影、尼奧、艾達、渡鴉、雪）與看板娘喵編之任務依賴圖 (DAG) 非同步排程，消除跨部門摩擦。只由 bionic-learning-yuki 呼叫，不單獨使用。
+  全天王十一方非同步路由排程與自由能最小化原子 (Cabinet Nonad/Hendecad Async Orchestrator Atom)。專門為執行長雪 (Yuki) 統籌全體十一大天王首長（林納斯、芒格、泰勒絲、戴明、約瑟夫、雪柔、影、尼奧、艾達、渡鴉、雪）與看板娘喵編之任務依賴圖 (DAG) 非同步排程，消除跨部門摩擦。只由 bionic-learning-yuki 呼叫，不單獨使用。
 metadata:
   group: 雪
   parent: bionic-learning-yuki
@@ -25,7 +25,7 @@ metadata:
    * 將創辦人宏觀需求秒級解構為有向無環圖（DAG），按專業主權精確分流至各首長。
 2. **全體十一大天王首長與吉祥物職責矩陣**：
    * 🛠️ **林納斯 (Linus · CTO)**：代碼確定性、API 自動化、底層架構。
-   * 🧮 **算盤 (Abacus · CFO)**：單元經濟、5D 定價、V2 帳務真實核驗。
+   * 🧮 **芒格 (Abacus · CFO)**：單元經濟、5D 定價、V2 帳務真實核驗。
    * 🎤 **泰勒絲 (Taylor · CMO)**：行銷敘事、情緒共鳴、社群文案。
    * 📐 **戴明 (Deming · CQO)**：全域安燈、十重質檢、神級防呆工坊。
    * 🎨 **約瑟夫 (Josef · CVO)**：瑞士網格光學排版、漢字灰度平衡、300 DPI 實體印刷。

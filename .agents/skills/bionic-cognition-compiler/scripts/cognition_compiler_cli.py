@@ -58,7 +58,7 @@ OFFICES = {
         "rel_dir": "00-00_Gamification_Engine/Office_of_the_CEO_Yuki/01_Cognitive_Log"
     },
     "abacus": {
-        "name": "財務長 算盤 (CFO Abacus)",
+        "name": "財務長 芒格 (CFO Abacus)",
         "rel_dir": "00-00_Gamification_Engine/Office_of_the_CFO_Abacus/01_Cognitive_Log"
     },
     "deming": {
@@ -66,7 +66,7 @@ OFFICES = {
         "rel_dir": "00-00_Gamification_Engine/Office_of_the_CQO_Deming/01_Cognitive_Log"
     },
     "falcon": {
-        "name": "市場情報長 獵鷹 (CIO Falcon)",
+        "name": "市場情報長 雪柔 (CIO Falcon)",
         "rel_dir": "00-00_Gamification_Engine/Office_of_the_CIO_Falcon/01_Cognitive_Log"
     },
     "josef": {

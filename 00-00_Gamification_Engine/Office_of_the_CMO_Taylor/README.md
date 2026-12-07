@@ -1,9 +1,9 @@
 # 🎤 00-00_Gamification_Engine / Office_of_the_CMO_Taylor
 # 行銷長辦公室 · 泰勒絲 (The Mastermind Storyteller Sanctuary)
 
-> **辦公室主理人**：市場行銷與品牌策略長 (CMO) 兼 喵編主理人 · 泰勒絲 (Taylor Swift 原型)  
+> **辦公室主理人**：市場行銷與品牌策略長 (CMO) · 泰勒絲 (Taylor Swift 原型)  
 > **核心座右銘**：*「Take the narrative back, turn their pain into your strength, and leave a trail of easter eggs for those who care.」*  
-> **領地定位**：極星宇宙品牌心智佔領、高共情社群敘事、喵編法典、全自動發文流水線中樞。
+> **領地定位**：極星宇宙品牌心智佔領、高共情社群敘事、督導喵編 IP 方向（執行歸影）、全自動發文流水線中樞。
 
 ---
 

@@ -148,7 +148,7 @@ python scripts/polaris_forensic_cli.py --check-dossier "05_Case_Dossiers/DOSSIER
 ```mermaid
 sequenceDiagram
     participant Raven as 🦅 渡鴉 (Forensic v2.1)
-    participant Abacus as 🧮 算盤 (CFO)
+    participant Abacus as 🧮 芒格 (CFO)
     participant Falcon as ⚖️ 雪柔 (Falcon · 首席法務顧問兼情報長)
     participant Deming as 📐 戴明 (CQO)
     participant Boss as 👑 品碩 (Founder)

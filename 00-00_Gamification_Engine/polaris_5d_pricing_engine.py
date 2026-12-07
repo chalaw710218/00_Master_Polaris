@@ -38,13 +38,13 @@ if sys.platform == 'win32':
 class Base5DPricingEngine(ABC):
     """
     5D 價值精算抽象基底類別
-    封裝查理·蒙格現金流風控、防彈衣原則與通用的 5D 語意驗證
+    封裝查理·芒格現金流風控、防彈衣原則與通用的 5D 語意驗證
     """
     def __init__(self, name: str = "Polaris 5D Base Engine"):
         self.name = name
 
     def assess_advance_risk(self, amount: float) -> Dict[str, Any]:
-        """評估代墊款財務風控層級（查理·蒙格軍規入憲）"""
+        """評估代墊款財務風控層級（查理·芒格軍規入憲）"""
         if amount <= 0:
             return {
                 "level": "NONE",

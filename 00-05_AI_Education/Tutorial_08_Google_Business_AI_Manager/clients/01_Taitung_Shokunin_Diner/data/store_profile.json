@@ -59,5 +59,31 @@
     "facebook": "https://www.facebook.com/p/職人食堂-61561543646858/",
     "facebook_page_id": "61561543646858",
     "status": "LINKED_TO_GOOGLE_BUSINESS_PROFILE"
+  },
+  "visual_reference_guide": {
+    "doc_path": "07_Visual_Reference_Guide.md",
+    "field_photos_archived_20261208": 16,
+    "categories": [
+      "reference_photos/storefront/",
+      "reference_photos/interior/",
+      "reference_photos/menu/",
+      "reference_photos/dishes/"
+    ],
+    "payment_methods_observed": [
+      "Cash",
+      "LINE Pay",
+      "全支付 PXPay Plus",
+      "TWQR"
+    ],
+    "mandatory_for_ai_image_gen": true
+  },
+  "latest_post_20261208": {
+    "post_id": "7669399731264223583",
+    "state": "LIVE",
+    "createTime": "2026-12-07T16:36:41.920585044Z",
+    "title_topic": "晚間暖胃營業至 20:30・支援 LINE Pay & 全支付！",
+    "searchUrl": "https://local.google.com/place?id=2490326888156108049&use=posts&lpsid=CAIQACoeChxtc3BfaDpXRjd4Q1h1d3poXzM0aUZuR1QxX0JB",
+    "media_google_url": "https://lh3.googleusercontent.com/p/AF1QipNRNkmyY510oTh2ge_oLKpbGKodqTeT0w-rXYj7",
+    "call_to_action": "CALL"
   }
 }

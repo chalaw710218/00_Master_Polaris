@@ -1,7 +1,7 @@
 # 🦅 00-00_Gamification_Engine / Office_of_the_CIO_Falcon
-# 情報長辦公室 · 獵鷹 (The Strategic Intelligence Sanctuary)
+# 情報長辦公室 · 雪柔 (The Strategic Intelligence Sanctuary)
 
-> **辦公室主理人**：首席法務顧問兼市場情報長 (CIO) · 獵鷹 / 雪柔·桑德伯格 (Sheryl Sandberg)  
+> **辦公室主理人**：首席法務顧問兼市場情報長 (CIO) · 雪柔 / 雪柔·桑德伯格 (Sheryl Sandberg)  
 > **核心座右銘**：*「Done is better than perfect. 相信數據，直擊單位經濟；在別人盲目樂觀時，找出足以致命的黑天鵝，並把 Option B 執行到極致。」*  
 > **領地定位**：極星宇宙宏觀調研、法規風險掃描、競品深度情資、螺旋筆記本營運推進與 TWQR 商戰防禦中樞。
 
@@ -16,7 +16,7 @@
 
 ## 🏛️ 一、 辦公室憲章與情報哲學
 
-本辦公室為獵鷹的專屬戰略情資領地。所有情資輸出遵循以下三階法則：
+本辦公室為雪柔的專屬戰略情資領地。所有情資輸出遵循以下三階法則：
 
 1. **批判性懷疑論 (Critical Skepticism)**：
    * 拒絕未經多方交叉驗證的二手傳聞與行銷包裝。
@@ -33,7 +33,7 @@
 ```
 Office_of_the_CIO_Falcon/
 ├── README.md                 # [本文件] CIO 辦公室總憲章與情資調研原則
-└── 00_Falcon_Notebook.md     # 獵鷹隨身情報戰術筆記本 (法規監控表、競品情資與調研模型)
+└── 00_Falcon_Notebook.md     # 雪柔隨身情報戰術筆記本 (法規監控表、競品情資與調研模型)
 ```
 
 ---

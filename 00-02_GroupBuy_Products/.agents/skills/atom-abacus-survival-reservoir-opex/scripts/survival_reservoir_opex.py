@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """
 survival_reservoir_opex.py - 114天極限無債生存水庫與三角分潤精算引擎
-版權所有 (c) 2026 極星內閣 - 財務長算盤 (Abacus / Charlie Munger)
+版權所有 (c) 2026 極星內閣 - 財務長芒格 (Abacus / Charlie Munger)
 """
 
 import sys
@@ -22,7 +22,7 @@ def audit_survival_reservoir(data: dict) -> dict:
     monthly_burn = data.get("monthly_opex_burn", 30000.0)
     current_cash = data.get("current_cash_reserve", 0.0)
     
-    # 蒙格 114 天標準 (3.8 個月)
+    # 芒格 114 天標準 (3.8 個月)
     target_months = 3.8
     target_days = int(target_months * 30)
     target_reserve = monthly_burn * target_months

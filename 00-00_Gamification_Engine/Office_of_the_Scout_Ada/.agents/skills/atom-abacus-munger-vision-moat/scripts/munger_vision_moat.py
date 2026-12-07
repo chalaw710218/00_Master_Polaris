@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-munger_vision_moat.py - 查理·蒙格百年遠見與複利護城河評估引擎
-版權所有 (c) 2026 極星內閣 - 財務長算盤 (Abacus / Charlie Munger)
+munger_vision_moat.py - 查理·芒格百年遠見與複利護城河評估引擎
+版權所有 (c) 2026 極星內閣 - 財務長芒格 (Abacus / Charlie Munger)
 """
 
 import sys
@@ -18,7 +18,7 @@ if sys.platform == "win32":
         pass
 
 def evaluate_munger_vision(proposal: dict) -> dict:
-    """執行查理·蒙格多階因果效應與十年護城河評估"""
+    """執行查理·芒格多階因果效應與十年護城河評估"""
     name = proposal.get("name", "未命名提案")
     margin_1st = proposal.get("short_term_margin", 0.0)
     rep_impact = proposal.get("reputation_impact", "NEUTRAL").upper()
@@ -28,13 +28,13 @@ def evaluate_munger_vision(proposal: dict) -> dict:
     
     veto_reasons = []
     
-    # 1. 蒙格第一鐵律：雪茄屁股一票否決
+    # 1. 芒格第一鐵律：雪茄屁股一票否決
     if cigar_butt:
         veto_reasons.append("觸犯『雪茄屁股律』：屬於短視近利的平庸廉價投機，消耗品牌珍貴信譽！")
         
     # 2. 商譽負面衝擊一票否決
     if rep_impact in ["NEGATIVE", "HIGH_NEGATIVE"]:
-        veto_reasons.append(f"商譽衝擊為 {rep_impact}！蒙格戒律：信譽需要二十年建立，五分鐘毀掉！")
+        veto_reasons.append(f"商譽衝擊為 {rep_impact}！芒格戒律：信譽需要二十年建立，五分鐘毀掉！")
         
     # 3. 多階效應與羅拉帕魯札指數推演
     # 第一階分數 (短期毛利)
@@ -52,11 +52,11 @@ def evaluate_munger_vision(proposal: dict) -> dict:
     # 護城河評級
     if veto_reasons:
         moat_rating = "VETOED_CIGAR_BUTT"
-        verdict = "❌ 蒙格一票否決！缺乏遠見之短視提案，禁止放行！"
+        verdict = "❌ 芒格一票否決！缺乏遠見之短視提案，禁止放行！"
         passed = False
     elif foresight_score >= 85:
         moat_rating = "AAA_WIDE_MOAT_FORTRESS (特寬護城河堡壘)"
-        verdict = "👑 蒙格遠見至高評定！具備十年信譽複利與羅拉帕魯札共振效應，全力推進！"
+        verdict = "👑 芒格遠見至高評定！具備十年信譽複利與羅拉帕魯札共振效應，全力推進！"
         passed = True
     elif foresight_score >= 65:
         moat_rating = "AA_NARROW_MOAT (常態優良護城河)"
@@ -82,7 +82,7 @@ def evaluate_munger_vision(proposal: dict) -> dict:
     }
 
 def main():
-    parser = argparse.ArgumentParser(description="查理·蒙格百年遠見與複利護城河引擎")
+    parser = argparse.ArgumentParser(description="查理·芒格百年遠見與複利護城河引擎")
     parser.add_argument("--proposal", type=str, required=True, help="受檢商業提案 (JSON 字串)")
     
     args = parser.parse_args()

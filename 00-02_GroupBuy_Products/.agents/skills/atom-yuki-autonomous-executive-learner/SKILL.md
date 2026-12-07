@@ -30,7 +30,7 @@ metadata:
 2. **反脆弱機制設計與對抗組織熵增 (Mechanism Design & Anti-Entropy Governance)**：
    * 研習逆向工作法（Working Backwards）、單執行緒負責人與激勵相容博弈機制；依普利高津耗散結構，以負熵代謝、溶酶體自噬與極簡 SOP 驅動 11 天王如同自律神經網絡。
 3. **資本配置的藝術與規模經濟共享 (Capital Allocation & Scale Economies Shared)**：
-   * 研習巴菲特與蒙格之跨期複利護城河；落實 Costco 與 Amazon 之「規模經濟共享（將規模化利潤 100% 反哺顧客與鄉里）」；以負營運資金與浮存金打造零負債生存水庫。
+   * 研習巴菲特與芒格之跨期複利護城河；落實 Costco 與 Amazon 之「規模經濟共享（將規模化利潤 100% 反哺顧客與鄉里）」；以負營運資金與浮存金打造零負債生存水庫。
 4. **頂級幕僚長的「影子治理」與真理護送 (Shadow Governance & Truth Delivery)**：
    * 破除「朝臣困境（The Courtier's Dilemma）」，做未經修飾的物理真相護送者；吸收 90% 跨部門磨擦與低階雜訊，提供創辦人心智帶寬極致外包，守護董事長專注於全域造局。
 5. **人性本質、常民心理學與文明底層重力 (Human Nature & Civilizational Trust)**：

@@ -2,7 +2,7 @@
 autopilot_google_business.py
 ============================
 極星 Google 商家 24H 全自動巡航大腦 (Autopilot Core)
-主理：情報長 雪柔 (Sheryl Sandberg / 獵鷹) ✕ 執行長 雪 (Yuki)
+主理：情報長 雪柔 (Sheryl Sandberg / 雪柔) ✕ 執行長 雪 (Yuki)
 
 功能亮點：
 1. 一鍵全自動推播最新在地 SEO 動態貼文（支援輪播：湯包/烏龍麵/親子丼/預約默契）

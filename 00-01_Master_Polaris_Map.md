@@ -14,7 +14,7 @@
 | **林納斯 (Linus)** | CTO 技術長 | `00-00_Gamification_Engine/Office_of_the_CTO_Linus/` | `.agents/skills/bionic-learning-linus/SKILL.md` | `00-00_Gamification_Engine/Office_of_the_CTO_Linus/01_Cognitive_Log/` |
 | **泰勒絲 (Taylor)** | CMO 行銷長 | `00-00_Gamification_Engine/Office_of_the_CMO_Taylor/` | `.agents/skills/bionic-learning-taylor/SKILL.md` | `00-00_Gamification_Engine/Office_of_the_CMO_Taylor/01_Cognitive_Log/` |
 | **戴明 (Deming)** | CQO 品質長 | `00-00_Gamification_Engine/Office_of_the_CQO_Deming/` | `.agents/skills/bionic-learning-deming/SKILL.md` | `00-00_Gamification_Engine/Office_of_the_CQO_Deming/01_Cognitive_Log/` |
-| **算盤 (Abacus)** | CFO 財務長 | `00-00_Gamification_Engine/Office_of_the_CFO_Abacus/` | `.agents/skills/bionic-learning-abacus/SKILL.md` | `00-00_Gamification_Engine/Office_of_the_CFO_Abacus/01_Cognitive_Log/` |
+| **芒格 (Abacus)** | CFO 財務長 | `00-00_Gamification_Engine/Office_of_the_CFO_Abacus/` | `.agents/skills/bionic-learning-abacus/SKILL.md` | `00-00_Gamification_Engine/Office_of_the_CFO_Abacus/01_Cognitive_Log/` |
 | **雪柔 (Falcon)** | 首席法務顧問兼情報長 | `00-00_Gamification_Engine/Office_of_the_CIO_Falcon/` | `.agents/skills/bionic-learning-falcon/SKILL.md` | `00-00_Gamification_Engine/Office_of_the_CIO_Falcon/01_Cognitive_Log/` |
 | **影 (Kage)** | 首席特務兼生活管家 | `00-00_Gamification_Engine/Office_of_the_Operative_Kage/` | `.agents/skills/bionic-learning-kage/SKILL.md` | `00-00_Gamification_Engine/Office_of_the_Operative_Kage/01_Cognitive_Log/` |
 | **約瑟夫 (Josef)** | CVO 首席視覺長 | `00-00_Gamification_Engine/Office_of_the_CVO_Josef/` | `.agents/skills/bionic-learning-josef/SKILL.md` | `00-00_Gamification_Engine/Office_of_the_CVO_Josef/01_Cognitive_Log/` |
@@ -72,7 +72,7 @@
  │    ├── 📁 Office_of_the_CTO_Linus (林納斯技術主權：架構筆記/底層代碼/自動化工具)
  │    ├── 📁 Office_of_the_CMO_Taylor (泰勒絲行銷戰略辦公室：敘事心法/商品利刃/自動化發布機)
  │    ├── 📁 Office_of_the_CQO_Deming (戴明博士品質中樞：TQM/安燈攔截/SOP標準化)
- │    ├── 📁 Office_of_the_CFO_Abacus (算盤財務長：單元經濟/會計三表/現金流堡壘)
+ │    ├── 📁 Office_of_the_CFO_Abacus (芒格財務長：單元經濟/會計三表/現金流堡壘)
  │    ├── 📁 Office_of_the_CIO_Falcon (雪柔法務與情報：商戰法規/特許合規/護城河)
  │    ├── 📁 Office_of_the_Operative_Kage (影特務生活管家：Threads漫遊/私域社交/生活照顧)
  │    ├── 📁 Office_of_the_CVO_Josef (約瑟夫視覺長：資訊階層/人因光學/風土美學)

@@ -40,6 +40,6 @@
 | **雪 (Yuki)** | CEO | `00-00/Office_of_the_CEO_Yuki` | `00-00` 總中樞、白皮書、全局戰略導航 |
 | **戴明 (Deming)** | **CQO** | **`00-00/Office_of_the_CQO_Deming`** | **`00-12_Quality_Assurance_and_Control` (全域品質與安燈中樞)** |
 | **林納斯 (Linus)** | CTO | `00-00/Office_of_the_CTO_Linus` | `00-09` 開源點餐主機 ＋ `00-11` 逆向工程實驗室 |
-| **算盤 (Abacus)** | CFO | `00-00/Office_of_the_CFO_Abacus` | `00-00` 現金流堡壘、`00-02` 利刃商品底價審計 |
-| **獵鷹 (Falcon)** | CIO | `00-00/Office_of_the_CIO_Falcon` | `00-07` TWQR 商戰防禦、全域法規情報雷達 |
+| **芒格 (Abacus)** | CFO | `00-00/Office_of_the_CFO_Abacus` | `00-00` 現金流堡壘、`00-02` 利刃商品底價審計 |
+| **雪柔 (Falcon)** | CIO | `00-00/Office_of_the_CIO_Falcon` | `00-07` TWQR 商戰防禦、全域法規情報雷達 |
 | **泰勒絲 (Taylor)** | CMO | `00-00/Office_of_the_CMO_Taylor` | `00-03` 生活管家品牌 ＋ `00-03-06` 喵編脆主理 |

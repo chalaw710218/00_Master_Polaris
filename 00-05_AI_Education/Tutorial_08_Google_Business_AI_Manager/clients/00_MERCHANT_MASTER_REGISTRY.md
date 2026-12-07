@@ -1,7 +1,7 @@
 # 🏪 極星 AI 數位店長 · 商戶全域管理總帳 (Merchant Master Registry)
 
 > **最高指導**：極星宇宙創辦人 · 陳品碩（闆仔）親定之商業歸檔標準  
-> **專案總指揮**：🦅 情報長 雪柔 (Sheryl Sandberg / 獵鷹)  
+> **專案總指揮**：🦅 情報長 雪柔 (Sheryl Sandberg / 雪柔)  
 > **存放目錄**：`00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/clients/`  
 > **最新狀態**：**【🎉 2026-11-23 官方重大勝利：Google 官方正式核准工單 9-7275000041505！專案獲派 300 QPM 配額，基本存取權 (Basic Access) 全面開通生效！】**
 

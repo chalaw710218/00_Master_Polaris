@@ -2,12 +2,12 @@
 # -*- coding: utf-8 -*-
 """
 Taylor Omnichannel Launcher (泰勒絲零拷貝全域行銷發射台)
-架構監製：🎤 首席行銷長 泰勒絲 (CMO Taylor) ✕ 🛠️ 首席工程長 林納斯 (CTO Linus) ✕ 🧮 財務長 算盤 (CFO Abacus) ✕ 📐 首席視覺長 約瑟夫 (CVO Josef)
+架構監製：🎤 首席行銷長 泰勒絲 (CMO Taylor) ✕ 🛠️ 首席工程長 林納斯 (CTO Linus) ✕ 🧮 財務長 芒格 (CFO Abacus) ✕ 📐 首席視覺長 約瑟夫 (CVO Josef)
 
 功能定位：
 極星行銷「一鍵直通」作戰中樞。將任何未經修飾的商品、生活管家服務或節氣選品，在 5 秒內確定性轉換為：
 1. 100% 免 AI 說教腔之雙主角（喵編/闆仔/泰勒絲）走心社群文案矩陣
-2. 算盤 5D 單元經濟定價與防彈衣四鐵律安全驗證
+2. 芒格 5D 單元經濟定價與防彈衣四鐵律安全驗證
 3. 約瑟夫六十項法典 4:5 / 9:16 視覺印刷與社群海報規格規格書
 4. 預約排程與一鍵直通 Threads / Facebook 發布資料包 (JSON Payload)
 """
@@ -50,7 +50,7 @@ def audit_text_security(text: str) -> tuple[bool, list[str]]:
     return (len(violations) == 0, violations)
 
 # ---------------------------------------------------------------------------
-# 2. 算盤 5D 定價安全核驗 (Abacus 5D Pricing Gate)
+# 2. 芒格 5D 定價安全核驗 (Abacus 5D Pricing Gate)
 # ---------------------------------------------------------------------------
 def audit_pricing(cost: float, price: float, labor_hours: float = 1.0) -> dict:
     """計算毛利率與單元經濟水庫安全線"""
@@ -117,7 +117,7 @@ def generate_copy_matrix(theme: str, price: float, key_features: list[str]) -> d
         f"一大早拉著大家去巡【{theme}】，一直念說「新鮮度差一小時都不行」。"
         f"拜託，本喵只想在窗邊曬太陽舔毛好嗎！🐾\n\n"
         f"但老實說，這批真的有甜、香氣整個在廚房飄開，連挑嘴的我偷聞一下都原諒他了。\n"
-        f"今天算盤那邊給的分享價是 NT$ {int(price)}。\n\n"
+        f"今天芒格那邊給的分享價是 NT$ {int(price)}。\n\n"
         f"順路的鄰居下班散步來自提點自己拿喔，先說好，不要吵醒本喵睡午覺～\n\n"
         f"#生活的一部分就醬點"
     )
@@ -127,7 +127,7 @@ def generate_copy_matrix(theme: str, price: float, key_features: list[str]) -> d
         f"不知道你今晚下班的路上，有沒有聞到空氣裡那股轉涼的風？\n\n"
         f"在台東，這個時節的土地總會給人特別安靜的踏實感。今天帶給大家的【{theme}】，"
         f"沒有工廠標準化的催熟，只有晨間露水和太陽曬過的泥土香。\n\n"
-        f"我們把繁瑣的中間抽成拿掉，算盤精算後給予產地夥伴最體面的報酬，"
+        f"我們把繁瑣的中間抽成拿掉，芒格精算後給予產地夥伴最體面的報酬，"
         f"分享價定在平實的 NT$ {int(price)}。\n\n"
         f"希望這份帶著溫度的滋味，能成為你家今晚餐桌上一抹放鬆的溫柔。\n"
         f"老規矩，如果有任何一口不合心意，隨時跟我們說，我們無條件為你處理。"
@@ -138,7 +138,7 @@ def generate_copy_matrix(theme: str, price: float, key_features: list[str]) -> d
         f"做生意幾十年，我始終相信一句話：欺瞞客人一次，招牌就砸了一輩子。\n\n"
         f"關於這次的【{theme}】，特點很簡單：{features_str}。\n"
         f"我們不包裝花俏辭藻，產地出貨、冷鏈自提到你手上，明碼標價 NT$ {int(price)}。\n"
-        f"每分錢花在哪裡，算盤的帳本清清楚楚。\n"
+        f"每分錢花在哪裡，芒格的帳本清清楚楚。\n"
         f"認同這份踏實的朋友，歡迎來門市坐坐、喝杯熱茶。"
     )
     
@@ -214,7 +214,7 @@ def run_self_test():
     
     # 驗證定價安全
     assert res["pricing_audit"]["is_margin_safe"] == True, "定價毛利率未過安全線"
-    print("✅ 算盤 5D 定價閘門通過 (毛利率: {}%)".format(res["pricing_audit"]["margin_percent"]))
+    print("✅ 芒格 5D 定價閘門通過 (毛利率: {}%)".format(res["pricing_audit"]["margin_percent"]))
     
     # 驗證文案資安 (零極星、零AI腔)
     for style, sec in res["security_audit"].items():

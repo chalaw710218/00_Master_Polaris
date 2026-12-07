@@ -62,7 +62,7 @@ class CrossVaultAttentionRouter:
 
 if __name__ == "__main__":
     router = CrossVaultAttentionRouter()
-    # 算盤發布毛利防線 (一般內部)
+    # 芒格發布毛利防線 (一般內部)
     router.publish_verified_lesson("Office_of_the_CFO_Abacus", "毛利防線", "庫存超過 30 天且毛利低於 25% 者行使一票否決權。", clearance="INTERNAL")
     # 影發布極密特務逆向分析 (特務機密)
     router.publish_verified_lesson("Office_of_the_Operative_Kage", "通訊逆向", "00-11 逆向封包已獲取特約店原生密鑰簽名演算法。", clearance="SHADOW_CONFIDENTIAL")

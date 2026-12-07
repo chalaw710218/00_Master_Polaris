@@ -4,7 +4,7 @@ description: 逆推商品產地出貨價、大宗冷鏈耗損摩擦並排查食�
 metadata:
   group: 管家選品
   parent: sharp-groupbuy-analyzer
-  owner: 算盤
+  owner: 芒格
   status: draft
   version: "1.0"
 ---
