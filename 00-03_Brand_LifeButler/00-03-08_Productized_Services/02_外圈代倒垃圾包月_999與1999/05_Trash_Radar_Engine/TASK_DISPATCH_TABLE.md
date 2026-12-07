@@ -17,7 +17,7 @@
 | 第二輪 GitHub Pages 部署與台灣即時班表連線實測 | 待實測 | 待完成第二輪部署後以手機實測 |
 | 第三輪核心邏輯升級（最多3台不同車號、即時狀態與唯一警語，林納斯） | 完成 | test_radar_logic_round3.js |
 | 第三輪三卡版面與唯一警語規範（約瑟夫） | 完成 | ROUND3_CARD_SPEC.md |
-| 第三輪前端三卡渲染與樣式實作（尼奧） | 完成 | index.html |
+| 第三輪前端三卡渲染與 8 重門禁（尼奧） | 完成 | test_frontend_build.py |
 | 第三輪七大情境預期結果 vs 實際結果實機比對（戴明） | 完成 | evidence/round3_verification_output.txt |
 | 第三輪實機截圖：情境(a)甘泉街20號週四14:20（list模式與唯一警語） | 完成 | evidence/round3_scenario_a_ganquan_1420.png |
 | 第三輪實機截圖：情境(b)新生路460號週二16:50（merged三卡互異車號） | 完成 | evidence/round3_scenario_b_xinsheng460_1650.png |
