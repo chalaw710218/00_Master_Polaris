@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生活管家・台東垃圾車雷達 第二輪規範 (Josef ✕ Neo ✕ Linus) 前端品質門禁與安燈質檢
+生活管家・台東垃圾車雷達 第三輪規範 (Josef ✕ Neo ✕ Linus) 前端品質門禁與安燈質檢
 由首席前端架構師 尼奧 (Neo) ✕ 首席品質長 戴明 (Dr. Deming) 審定
 
 驗證項目：
 1. 檔案存在與結構完整性 (index.html / radar_logic.js / UTF-8)
-2. 品牌法定名稱零洩漏防火牆與服務動詞合規（嚴禁 Polaris / 極星；只能用「代倒」）
-3. 減法自噬驗收 (第一輪廢棄控件與退場區塊連根拔起)
+2. 品牌法定名稱零洩漏防火牆與服務動詞合規（嚴禁 Polaris / 極星 / 收運 / 收送；只能用「代倒」）
+3. 減法自噬驗收 (舊版廢棄控件與退場區塊連根拔起)
 4. 首屏交互、物理手感與無障礙高對比/48px熱區驗收
-5. 第二輪官方 XML 班表串接、測試注入支援與約瑟夫 4 模式卡片規範驗收
+5. 第三輪官方 XML 班表串接、測試注入支援、唯一警語與「最快」3 張精簡卡規範驗收
 6. 8 大生活圈兜底按鈕矩陣完整性
 7. 商業閉環驗收 (999/1999 包月代倒卡與預約連結)
 8. JavaScript AST 語法編譯檢查 (radar_logic.js 與 index.html 內聯 script 皆 exit 0)
@@ -37,7 +37,7 @@ LOGIC_PATH = os.path.join(CURRENT_DIR, "radar_logic.js")
 
 def run_frontend_audit():
     print("==================================================")
-    print("🎨 生活管家・台東垃圾車雷達 第二輪前端品質安燈質檢")
+    print("🎨 生活管家・台東垃圾車雷達 第三輪前端品質安燈質檢")
     print("==================================================")
 
     # Gate 1: 檔案存在與大小
@@ -56,6 +56,7 @@ def run_frontend_audit():
     assert "生活管家，就醬點！" in content, "必須包含法定品牌全稱：生活管家，就醬點！"
     assert "代倒" in content, "必須使用法定服務動詞：代倒"
     assert "收送" not in content, "法規禁止出現「收送」字樣"
+    assert "收運" not in content, "法規禁止出現「收運」字樣"
     assert "早晨定點收運" not in content, "早晨定點救急站標題不得使用收運描述"
     print("✅ [Gate 2 Passed] 品牌法定名稱零洩漏與服務動詞合規 100% 通過")
 
@@ -84,14 +85,25 @@ def run_frontend_audit():
     assert "min-height: 48px;" in content, "Must enforce >= 48px touch targets"
     print("✅ [Gate 4 Passed] 乾淨首屏、物理手感、高對比色彩與 48px 觸控熱區 100% 齊備")
 
-    # Gate 5: 第二輪官方 XML 班表串接、測試注入與約瑟夫卡片規範
-    assert 'src="radar_logic.js?v=20261126_v1"' in content, "Must include radar_logic.js?v=20261126_v1"
+    # Gate 5: 第三輪官方 XML 班表串接、測試注入、唯一警語與「最快」三卡規範
+    assert 'src="radar_logic.js?v=20261207_v1"' in content, "Must include radar_logic.js?v=20261207_v1"
+    assert 'const DATA_VERSION = "20261207_v1";' in content, "Must set DATA_VERSION = 20261207_v1"
     assert "https://taitung-trash-proxy.chalaw710218.workers.dev/schedule?run_id=" in content, "Must fetch official schedule endpoint"
     assert "RADAR_TEST_SCHEDULES" in content and "RADAR_TEST_NOW" in content, "Must support test injection hooks"
     assert "RadarLogic.computeRadar" in content and "RadarLogic.fixedStationNotice" in content, "Must delegate logic to RadarLogic"
     for mode_name in ['"merged"', '"split"', '"list"', "noservice_day"]:
-        assert mode_name in content, f"Missing Round 2 render mode handling: {mode_name}"
+        assert mode_name in content, f"Missing render mode handling: {mode_name}"
     required_ui_tokens = [
+        "fastestList",
+        "fastest-cards-stack",
+        "early-warning-banner",
+        "⚠️ 車可能提早到，建議提早出門",
+        "live-status-pill",
+        "is-compact",
+        "is-rank",
+        "formatLiveStatus",
+        "renderEarlyWarningBanner",
+        "renderFastestCardsStack",
         "plate-chip",
         "plate-live-tag",
         "官方班表暫時連不上，以資料時間推算",
@@ -106,8 +118,9 @@ def run_frontend_audit():
         "https://www.google.com/maps/dir/?api=1&destination="
     ]
     for tok in required_ui_tokens:
-        assert tok in content, f"Missing Round 2 card spec token: {tok}"
-    print("✅ [Gate 5 Passed] 第二輪官方班表串接、測試注入與 4 模式約瑟夫卡片規範 100% 達標")
+        assert tok in content, f"Missing Round 3 card spec token: {tok}"
+    assert "fastest #" in content.lower() or "最快 #" in content, "Must render rank label (最快 # / fastest #)"
+    print("✅ [Gate 5 Passed] 第三輪官方班表串接、測試注入、唯一警語與 3 張精簡卡規範 100% 達標")
 
     # Gate 6: 8 大生活圈兜底按鈕矩陣驗收
     districts = [
@@ -144,7 +157,7 @@ def run_frontend_audit():
             os.remove(temp_js_path)
 
     print("==================================================")
-    print("🎉 生活管家・台東垃圾車雷達 第二輪 8 重門禁 100% 綠燈 PASS (Exit Code: 0)")
+    print("🎉 生活管家・台東垃圾車雷達 第三輪 8 重門禁 100% 綠燈 PASS (Exit Code: 0)")
     print("==================================================")
 
 

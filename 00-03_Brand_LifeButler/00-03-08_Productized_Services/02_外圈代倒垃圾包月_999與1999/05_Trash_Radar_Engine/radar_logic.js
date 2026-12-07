@@ -1,6 +1,6 @@
 // ==========================================================================
-// 生活管家・垃圾車雷達 第二輪純函式邏輯（林納斯）
-// 規則來源：ROUND2_CONTRACT.md 第 1、2、3、4 節。瀏覽器與 Node 共用，無副作用。
+// 生活管家・垃圾車雷達 第三輪純函式邏輯（林納斯）
+// 規則來源：ROUND2_CONTRACT.md 第 1、2、3、4 節 + 第三輪多車推薦/警語收斂。瀏覽器與 Node 共用，無副作用。
 // ==========================================================================
 (function (root) {
   'use strict';
@@ -134,6 +134,8 @@
     const travelMin = travelMinOf(dist);
     return Object.assign({}, s, {
       dist, travelMin, arrivalMin, state,
+      hasLiveStatus: live,
+      liveStatusText: live ? est : '',
       waitMin: arrivalMin == null ? null : arrivalMin - nowMin,
       margin: arrivalMin == null ? null : arrivalMin - (nowMin + travelMin)
     });
@@ -143,8 +145,15 @@
     return {
       name: s.name, lat: s.lat, lon: s.lon, dist: s.dist, time: minToHm(s.arrivalMin),
       waitMin: s.waitMin, travelMin: s.travelMin, margin: s.margin,
-      carNo: s.carNo, carNoSource: s.carNoSource, timeSource: s.timeSource, routeName: s.routeName
+      carNo: s.carNo, carNoSource: s.carNoSource, timeSource: s.timeSource, routeName: s.routeName,
+      hasLiveStatus: !!s.hasLiveStatus,
+      liveStatusText: s.liveStatusText || ''
     };
+  }
+
+  function carKeyOf(s) {
+    const k = String(s.carNo || '').trim().toUpperCase();
+    return k || ('RUN_' + s.runId);
   }
 
   const byArrivalThenDist = (a, b) => (a.arrivalMin - b.arrivalMin) || (a.dist - b.dist);
@@ -174,7 +183,9 @@
       carNo: nearSrc ? nearSrc.carNo : null,
       carNoSource: nearSrc ? nearSrc.carNoSource : null,
       timeSource: nearSrc ? nearSrc.timeSource : null,
-      routeName: nearSrc ? nearSrc.routeName : null
+      routeName: nearSrc ? nearSrc.routeName : null,
+      hasLiveStatus: nearSrc ? !!nearSrc.hasLiveStatus : false,
+      liveStatusText: nearSrc ? (nearSrc.liveStatusText || '') : ''
     }) : null;
 
     // ---- 今天附近的班次（每路線最近一站，2000m 內、upcoming，依時間，最多 5 筆）----
@@ -184,53 +195,87 @@
       if (!cur || s.dist < cur.dist || (s.dist === cur.dist && s.arrivalMin < cur.arrivalMin)) perRun[s.runId] = s;
     });
     const nearbyList = Object.values(perRun).sort(byArrivalThenDist).slice(0, LIST_MAX)
-      .map((s) => ({ time: minToHm(s.arrivalMin), name: s.name, carNo: s.carNo, dist: s.dist, lat: s.lat, lon: s.lon }));
+      .map((s) => ({
+        time: minToHm(s.arrivalMin), name: s.name, carNo: s.carNo, dist: s.dist, lat: s.lat, lon: s.lon,
+        hasLiveStatus: !!s.hasLiveStatus
+      }));
 
     if (!pool.some((s) => s.state === 'upcoming' || s.state === 'done')) {
-      return { mode: 'noservice_day', nearest, fastest: null, nearbyList: [], anyDataFallback };
+      return {
+        mode: 'noservice_day', nearest, fastest: null, fastestList: [],
+        nearbyList: [], anyDataFallback, showEarlyWarning: false
+      };
     }
 
-    // ---- 最快 ----
+    // ---- 最快（最多 3 台不同車號）----
     const candidates = upcoming.filter((s) => s.margin >= 0 && s.waitMin <= WINDOW_MIN && s.dist <= MAX_DIST_M)
       .sort(byArrivalThenDist);
     const nearReachable = nearUp && nearUp.margin >= 0 ? nearUp : null;
-    let pick = null, reason = null, fasterByMin = null;
+    let firstPick = null, reason = null, fasterByMin = null;
 
     if (nearReachable && nearReachable.waitMin <= WAIT_HERE_MIN) {
-      pick = nearReachable; reason = 'wait_here';
+      firstPick = nearReachable; reason = 'wait_here';
     } else if (candidates.length > 0) {
       const earliest = candidates[0].arrivalMin;
       const best = candidates.filter((s) => s.arrivalMin - earliest <= SAME_SPEED_MIN)
         .sort((a, b) => (a.dist - b.dist) || (a.arrivalMin - b.arrivalMin))[0];
       if (!nearReachable) {
-        pick = best; reason = 'move_faster';
+        firstPick = best; reason = 'move_faster';
       } else {
         const gain = nearReachable.arrivalMin - best.arrivalMin;
         if (best.name !== nearReachable.name && gain >= MOVE_GAIN_MIN) {
-          pick = best; reason = 'move_faster'; fasterByMin = gain;
+          firstPick = best; reason = 'move_faster'; fasterByMin = gain;
         } else {
-          pick = nearReachable; reason = 'nearest_ok';
+          firstPick = nearReachable; reason = 'nearest_ok';
         }
       }
     }
 
-    let fastest = null;
-    if (pick) {
-      const isTight = pick.margin < TIGHT_MARGIN;
-      const backupSrc = isTight
-        ? candidates.find((s) => s.name !== pick.name && s.margin >= TIGHT_MARGIN) || null
-        : null;
-      fastest = Object.assign(card(pick), {
-        reason, fasterByMin, isTight, backup: backupSrc ? card(backupSrc) : null
-      });
+    const fastestPicks = [];
+    const usedCars = new Set();
+    if (firstPick) {
+      fastestPicks.push(firstPick);
+      usedCars.add(carKeyOf(firstPick));
+      while (fastestPicks.length < 3) {
+        const rem = candidates.filter((s) => !usedCars.has(carKeyOf(s)));
+        if (rem.length === 0) break;
+        const earliest = rem[0].arrivalMin;
+        const nextPick = rem.filter((s) => s.arrivalMin - earliest <= SAME_SPEED_MIN)
+          .sort((a, b) => (a.dist - b.dist) || (a.arrivalMin - b.arrivalMin))[0];
+        fastestPicks.push(nextPick);
+        usedCars.add(carKeyOf(nextPick));
+      }
     }
 
     let mode;
-    if (!fastest) mode = 'list';
-    else if (nearest && nearest.state === 'upcoming' && fastest.name === nearest.name) mode = 'merged';
+    if (fastestPicks.length === 0) mode = 'list';
+    else if (nearest && nearest.state === 'upcoming' && fastestPicks[0].name === nearest.name) mode = 'merged';
     else mode = 'split';
 
-    return { mode, nearest, fastest, nearbyList, anyDataFallback };
+    const fastestList = fastestPicks.map((p, idx) => {
+      const isTight = p.margin < TIGHT_MARGIN;
+      const backupSrc = (idx === 0 && isTight)
+        ? candidates.find((s) => s.name !== p.name && s.margin >= TIGHT_MARGIN) || null
+        : null;
+      return Object.assign(card(p), {
+        rank: idx + 1,
+        reason: idx === 0 ? reason : 'alt_car',
+        fasterByMin: idx === 0 ? fasterByMin : null,
+        isTight,
+        isMerged: idx === 0 && mode === 'merged',
+        backup: backupSrc ? card(backupSrc) : null
+      });
+    });
+    const fastest = fastestList[0] || null;
+
+    const displayedUpcoming = [].concat(
+      fastestList,
+      mode === 'list' ? nearbyList : [],
+      (mode !== 'merged' && nearest && nearest.state === 'upcoming') ? [nearest] : []
+    );
+    const showEarlyWarning = displayedUpcoming.some((item) => !item.hasLiveStatus);
+
+    return { mode, nearest, fastest, fastestList, nearbyList, anyDataFallback, showEarlyWarning };
   }
 
   // 早晨定點收運救急站（週一、二、四、五 07:30–08:30）

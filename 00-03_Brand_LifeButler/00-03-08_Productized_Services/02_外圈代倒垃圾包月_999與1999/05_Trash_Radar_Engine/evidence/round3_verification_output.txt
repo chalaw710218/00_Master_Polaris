@@ -1,0 +1,191 @@
+======================================================================
+📐 首席品質長戴明 (CQO Deming) 第三輪 Playwright 實機驗收報告
+原則：全部預期結果由 Node (RadarLogic.computeRadar) 動態算出，再比對實際 DOM，不一致即判 FAIL。
+測試對象：index.html + radar_logic.js (本地 HTTP 127.0.0.1:3045)
+週四官方快照數：22 條；週二模擬班表數：22 條
+======================================================================
+
+▶ 情境 (a) 甘泉街20號附近・週四 14:20（週四22條官方快照・list模式與唯一警語）
+  輸入條件：座標 (22.75831, 121.1386)，注入時間 2026-11-26 14:20，requireRecycle=False
+  實機截圖：evidence/round3_scenario_a_ganquan_1420.png (bytes=442597)
+  [Node RadarLogic.computeRadar 動態算出預期結果]：
+    mode = list | showEarlyWarning = True (預期警語次數=1)
+    fastestList 數量 = 0
+    [獨立 B 卡「最近」] 站名=甘泉街20號 | 距您 0 公尺 | 今天官方時間 20:48 · 還要等 388 分 | 車號=KEM-8325
+    [附近班次清單] 筆數=5
+      - 16:54 | 新生路460號 | KEH-5218 | 188 公尺 (188m)
+      - 17:28 | 漢中街(甘泉街口) | KEH-5193 | 113 公尺 (113m)
+      - 18:10 | 大業路81號 | KEM-8817 | 918 公尺 (918m)
+      - 18:25 | 武昌街 | KEL-3995 | 214 公尺 (214m)
+      - 18:30 | 開封街680巷7號(週六(15:00)回收車) | KEM-8815 | 162 公尺 (162m)
+    [早晨定點救急站狀態] 明早可用
+  | 檢驗項目 | 預期結果 | 實際結果 | 判定 |
+  | :--- | :--- | :--- | :--- |
+  | Console/PageError 與離線隔離 | console=0, page=0, worker=0 | console=0, page=0, worker=0 | PASS |
+  | 品牌與用詞紅線（含生活管家，就醬點！且無極星/Polaris/收運/收送） | 含「生活管家，就醬點！」且違規詞=[] | 含品牌=True, 違規詞=[] | PASS |
+  | 全畫面唯一警語 .early-warning-banner 數量 | 1 | banner=1, textMatches=1, firstChild=early-warning-banner | PASS |
+  | 最快卡張數（.fastest-cards-stack .master-answer-card） | 0 | 0 | PASS |
+  | 最快卡車號清單與互不相同檢查 | [] (unique=True) | [] (unique=True) | PASS |
+  | 獨立「最近」B 卡全欄位比對 | name=甘泉街20號, 距您 0 公尺, status=「今天官方時間 20:48 · 還要等 388 分」, plate=「KEM-8325」 | name=甘泉街20號, 距您 0 公尺, status=「今天官方時間 20:48 · 還要等 388 分」, plate=「KEM-8325」 | PASS |
+  | list 模式附近班次清單比對 | title=「附近 30 分鐘內沒有車」, rows=[('16:54', '新生路460號', 'KEH-5218', '188 公尺'), ('17:28', '漢中街(甘泉街口)', 'KEH-5193', '113 公尺'), ('18:10', '大業路81號', 'KEM-8817', '918 公尺'), ('18:25', '武昌街', 'KEL-3995', '214 公尺'), ('18:30', '開封街680巷7號(週六(15:00)回收車)', 'KEM-8815', '162 公尺')] | title=「附近 30 分鐘內沒有車」, rows=[('16:54', '新生路460號', 'KEH-5218', '188 公尺'), ('17:28', '漢中街(甘泉街口)', 'KEH-5193', '113 公尺'), ('18:10', '大業路81號', 'KEM-8817', '918 公尺'), ('18:25', '武昌街', 'KEL-3995', '214 公尺'), ('18:30', '開封街680巷7號(週六(15:00)回收車)', 'KEM-8815', '162 公尺')] | PASS |
+  | 早晨定點救急站狀態（.fixed-status-pill） | 明早可用 | 明早可用 | PASS |
+  | 情境(a)必驗條件：mode=list、含漢中街(甘泉街口)、全部<=2000m、最近=甘泉街20號 | mode=list, has_hanzhong=True, all<=2000m, nearest=甘泉街20號 | mode=list, has_hanzhong=True, dists=[188, 113, 918, 214, 162], nearest=甘泉街20號 | PASS |
+  情境總結：PASS（全部一致）
+
+▶ 情境 (b) 新生路460號門口・週二 16:50（週二模擬XML・merged三卡互異車號）
+  輸入條件：座標 (22.7594, 121.14)，注入時間 2026-11-24 16:50，requireRecycle=False
+  實機截圖：evidence/round3_scenario_b_xinsheng460_1650.png (bytes=509735)
+  [Node RadarLogic.computeRadar 動態算出預期結果]：
+    mode = merged | showEarlyWarning = True (預期警語次數=1)
+    fastestList 數量 = 3
+    [卡 #1] 標籤=最快也最近 | 標題=「就在 新生路460號」 | 車號=KEH-5218 (plate=「KEH-5218」) | 距您 0 公尺 · 走路約 1 分 | 車約 4 分到，建議現在就到路口等 | 官方時間 16:54
+    [卡 #2] 標籤=最快 #2 | 標題=「去 台東市公所、台東市代表會、戶政事務所」 | 車號=KEM-8815 (plate=「KEM-8815」) | 距您 829 公尺 · 騎車約 2 分 | 車約 5 分到（16:55） | 官方時間 16:55 · 最晚 16:53 出門
+    [卡 #3] 標籤=最快 #3 | 標題=「去 中興路1段618巷(和平社區)」 | 車號=BXT-2067 (plate=「BXT-2067」) | 距您 994 公尺 · 騎車約 2 分 | 車約 7 分到（16:57） | 官方時間 16:57 · 最晚 16:55 出門
+    [獨立 B 卡「最近」] 無（已合併或不顯示）
+    [早晨定點救急站狀態] 明早不開放，下一個開放日：週四
+  | 檢驗項目 | 預期結果 | 實際結果 | 判定 |
+  | :--- | :--- | :--- | :--- |
+  | Console/PageError 與離線隔離 | console=0, page=0, worker=0 | console=0, page=0, worker=0 | PASS |
+  | 品牌與用詞紅線（含生活管家，就醬點！且無極星/Polaris/收運/收送） | 含「生活管家，就醬點！」且違規詞=[] | 含品牌=True, 違規詞=[] | PASS |
+  | 全畫面唯一警語 .early-warning-banner 數量 | 1 | banner=1, textMatches=1, firstChild=early-warning-banner | PASS |
+  | 最快卡張數（.fastest-cards-stack .master-answer-card） | 3 | 3 | PASS |
+  | 最快卡車號清單與互不相同檢查 | ['KEH-5218', 'KEM-8815', 'BXT-2067'] (unique=True) | ['KEH-5218', 'KEM-8815', 'BXT-2067'] (unique=True) | PASS |
+  | 最快卡 #1（新生路460號）全欄位比對 | rank=1, label=最快也最近, recycle=False, live=「」, tight=False, title=「就在 新生路460號」, meta=「距您 0 公尺 · 走路約 1 分」, plate=「KEH-5218」, primary=「車約 4 分到，建議現在就到路口等」, transit=「官方時間 16:54」, gain=「」, share=True | rank=1, label=最快也最近, recycle=False, live=「」, tight=False, title=「就在 新生路460號」, meta=「距您 0 公尺 · 走路約 1 分」, plate=「KEH-5218」, primary=「車約 4 分到，建議現在就到路口等」, transit=「官方時間 16:54」, gain=「」, share=True | PASS |
+  | 最快卡 #2（台東市公所、台東市代表會、戶政事務所）全欄位比對 | rank=2, label=最快 #2, recycle=False, live=「」, tight=False, title=「去 台東市公所、台東市代表會、戶政事務所」, meta=「距您 829 公尺 · 騎車約 2 分」, plate=「KEM-8815」, primary=「車約 5 分到（16:55）」, transit=「官方時間 16:55 · 最晚 16:53 出門」, gain=「」, share=False | rank=2, label=最快 #2, recycle=False, live=「」, tight=False, title=「去 台東市公所、台東市代表會、戶政事務所」, meta=「距您 829 公尺 · 騎車約 2 分」, plate=「KEM-8815」, primary=「車約 5 分到（16:55）」, transit=「官方時間 16:55 · 最晚 16:53 出門」, gain=「」, share=False | PASS |
+  | 最快卡 #3（中興路1段618巷(和平社區)）全欄位比對 | rank=3, label=最快 #3, recycle=False, live=「」, tight=False, title=「去 中興路1段618巷(和平社區)」, meta=「距您 994 公尺 · 騎車約 2 分」, plate=「BXT-2067」, primary=「車約 7 分到（16:57）」, transit=「官方時間 16:57 · 最晚 16:55 出門」, gain=「」, share=False | rank=3, label=最快 #3, recycle=False, live=「」, tight=False, title=「去 中興路1段618巷(和平社區)」, meta=「距您 994 公尺 · 騎車約 2 分」, plate=「BXT-2067」, primary=「車約 7 分到（16:57）」, transit=「官方時間 16:57 · 最晚 16:55 出門」, gain=「」, share=False | PASS |
+  | 獨立「最近」B 卡應隱藏（已合併或無） | nearest=None | nearest=None | PASS |
+  | 早晨定點救急站狀態（.fixed-status-pill） | 明早不開放，下一個開放日：週四 | 明早不開放，下一個開放日：週四 | PASS |
+  | 情境(b)必驗條件：3張卡且3車號互異、無B卡、警語=1 | cards=3, uniqueCars=3, nearest=None, banner=1 | cards=3, cars=['KEH-5218', 'KEM-8815', 'BXT-2067'], nearest=None, banner=1 | PASS |
+  情境總結：PASS（全部一致）
+
+▶ 情境 (c) 四川路二段156號・週四 15:55（週四官方快照・5分內wait_here三卡）
+  輸入條件：座標 (22.73621, 121.1148)，注入時間 2026-11-26 15:55，requireRecycle=False
+  實機截圖：evidence/round3_scenario_c_wait_here_1555.png (bytes=536035)
+  [Node RadarLogic.computeRadar 動態算出預期結果]：
+    mode = merged | showEarlyWarning = True (預期警語次數=1)
+    fastestList 數量 = 3
+    [卡 #1] 標籤=最快也最近 | 標題=「就在 四川路二段156號」 | 車號=KEH-5109 (plate=「KEH-5109」) | 距您 0 公尺 · 走路約 1 分 | 車約 5 分到，建議現在就到路口等 | 官方時間 16:00
+    [卡 #2] 標籤=最快 #2 | 標題=「去 四川路」 | 車號=KEH-5125 (plate=「KEH-5125」) | 距您 341 公尺 · 走路約 5 分 | 車約 5 分到（16:00） | 官方時間 16:00 · 最晚 15:55 出門
+    [卡 #3] 標籤=最快 #3 | 標題=「去 臨海路3段469號(週六回收車)」 | 車號=KEF-5180 (plate=「KEF-5180」) | 距您 1.1 公里 · 騎車約 3 分 | 車約 5 分到（16:00） | 官方時間 16:00 · 最晚 15:57 出門
+    [獨立 B 卡「最近」] 無（已合併或不顯示）
+    [早晨定點救急站狀態] 明早可用
+  | 檢驗項目 | 預期結果 | 實際結果 | 判定 |
+  | :--- | :--- | :--- | :--- |
+  | Console/PageError 與離線隔離 | console=0, page=0, worker=0 | console=0, page=0, worker=0 | PASS |
+  | 品牌與用詞紅線（含生活管家，就醬點！且無極星/Polaris/收運/收送） | 含「生活管家，就醬點！」且違規詞=[] | 含品牌=True, 違規詞=[] | PASS |
+  | 全畫面唯一警語 .early-warning-banner 數量 | 1 | banner=1, textMatches=1, firstChild=early-warning-banner | PASS |
+  | 最快卡張數（.fastest-cards-stack .master-answer-card） | 3 | 3 | PASS |
+  | 最快卡車號清單與互不相同檢查 | ['KEH-5109', 'KEH-5125', 'KEF-5180'] (unique=True) | ['KEH-5109', 'KEH-5125', 'KEF-5180'] (unique=True) | PASS |
+  | 最快卡 #1（四川路二段156號）全欄位比對 | rank=1, label=最快也最近, recycle=False, live=「」, tight=False, title=「就在 四川路二段156號」, meta=「距您 0 公尺 · 走路約 1 分」, plate=「KEH-5109」, primary=「車約 5 分到，建議現在就到路口等」, transit=「官方時間 16:00」, gain=「」, share=True | rank=1, label=最快也最近, recycle=False, live=「」, tight=False, title=「就在 四川路二段156號」, meta=「距您 0 公尺 · 走路約 1 分」, plate=「KEH-5109」, primary=「車約 5 分到，建議現在就到路口等」, transit=「官方時間 16:00」, gain=「」, share=True | PASS |
+  | 最快卡 #2（四川路）全欄位比對 | rank=2, label=最快 #2, recycle=False, live=「」, tight=True, title=「去 四川路」, meta=「距您 341 公尺 · 走路約 5 分」, plate=「KEH-5125」, primary=「車約 5 分到（16:00）」, transit=「官方時間 16:00 · 最晚 15:55 出門」, gain=「」, share=False | rank=2, label=最快 #2, recycle=False, live=「」, tight=True, title=「去 四川路」, meta=「距您 341 公尺 · 走路約 5 分」, plate=「KEH-5125」, primary=「車約 5 分到（16:00）」, transit=「官方時間 16:00 · 最晚 15:55 出門」, gain=「」, share=False | PASS |
+  | 最快卡 #3（臨海路3段469號(週六回收車)）全欄位比對 | rank=3, label=最快 #3, recycle=False, live=「」, tight=True, title=「去 臨海路3段469號(週六回收車)」, meta=「距您 1.1 公里 · 騎車約 3 分」, plate=「KEF-5180」, primary=「車約 5 分到（16:00）」, transit=「官方時間 16:00 · 最晚 15:57 出門」, gain=「」, share=False | rank=3, label=最快 #3, recycle=False, live=「」, tight=True, title=「去 臨海路3段469號(週六回收車)」, meta=「距您 1.1 公里 · 騎車約 3 分」, plate=「KEF-5180」, primary=「車約 5 分到（16:00）」, transit=「官方時間 16:00 · 最晚 15:57 出門」, gain=「」, share=False | PASS |
+  | 獨立「最近」B 卡應隱藏（已合併或無） | nearest=None | nearest=None | PASS |
+  | 早晨定點救急站狀態（.fixed-status-pill） | 明早可用 | 明早可用 | PASS |
+  | 情境(c)必驗條件：reason=wait_here(建議現在就到路口等)、3張卡車號互異、無B卡、警語=1 | reason=wait_here, cards=3, uniqueCars=3, nearest=None, banner=1 | reason=wait_here, primary=「車約 5 分到，建議現在就到路口等」, cards=3, banner=1 | PASS |
+  情境總結：PASS（全部一致）
+
+▶ 情境 (d) 民航路653巷・週四 15:54（週四官方快照・move_faster三卡+獨立最近卡）
+  輸入條件：座標 (22.75671, 121.1187)，注入時間 2026-11-26 15:54，requireRecycle=False
+  實機截圖：evidence/round3_scenario_d_move_faster_1554.png (bytes=552902)
+  [Node RadarLogic.computeRadar 動態算出預期結果]：
+    mode = split | showEarlyWarning = True (預期警語次數=1)
+    fastestList 數量 = 3
+    [卡 #1] 標籤=最快 #1 | 標題=「去 綏遠路1段152巷24弄」 | 車號=BXT-2067 (plate=「BXT-2067」) | 距您 1.2 公里 · 騎車約 3 分 | 車約 6 分到（16:00） | 官方時間 16:00 · 最晚 15:57 出門 | gain=「比在最近的站等快 9 分鐘」
+    [卡 #2] 標籤=最快 #2 | 標題=「去 大業路132巷(豐樂工業區)(週二.五回收車)」 | 車號=KEM-8815 (plate=「KEM-8815」) | 距您 1.4 公里 · 騎車約 3 分 | 車約 6 分到（16:00） | 官方時間 16:00 · 最晚 15:57 出門
+    [卡 #3] 標籤=最快 #3 | 標題=「去 豐年路與成都北路465號(1戶)路口」 | 車號=KEH-5109 (plate=「KEH-5109」) | 距您 1.3 公里 · 騎車約 3 分 | 車約 10 分到（16:04） | 官方時間 16:04 · 最晚 16:01 出門
+    [獨立 B 卡「最近」] 站名=民航路653巷 | 距您 0 公尺 | 今天官方時間 16:09 · 還要等 15 分 | 車號=KEH-5109
+    [早晨定點救急站狀態] 明早可用
+  | 檢驗項目 | 預期結果 | 實際結果 | 判定 |
+  | :--- | :--- | :--- | :--- |
+  | Console/PageError 與離線隔離 | console=0, page=0, worker=0 | console=0, page=0, worker=0 | PASS |
+  | 品牌與用詞紅線（含生活管家，就醬點！且無極星/Polaris/收運/收送） | 含「生活管家，就醬點！」且違規詞=[] | 含品牌=True, 違規詞=[] | PASS |
+  | 全畫面唯一警語 .early-warning-banner 數量 | 1 | banner=1, textMatches=1, firstChild=early-warning-banner | PASS |
+  | 最快卡張數（.fastest-cards-stack .master-answer-card） | 3 | 3 | PASS |
+  | 最快卡車號清單與互不相同檢查 | ['BXT-2067', 'KEM-8815', 'KEH-5109'] (unique=True) | ['BXT-2067', 'KEM-8815', 'KEH-5109'] (unique=True) | PASS |
+  | 最快卡 #1（綏遠路1段152巷24弄）全欄位比對 | rank=1, label=最快 #1, recycle=False, live=「」, tight=False, title=「去 綏遠路1段152巷24弄」, meta=「距您 1.2 公里 · 騎車約 3 分」, plate=「BXT-2067」, primary=「車約 6 分到（16:00）」, transit=「官方時間 16:00 · 最晚 15:57 出門」, gain=「比在最近的站等快 9 分鐘」, share=True | rank=1, label=最快 #1, recycle=False, live=「」, tight=False, title=「去 綏遠路1段152巷24弄」, meta=「距您 1.2 公里 · 騎車約 3 分」, plate=「BXT-2067」, primary=「車約 6 分到（16:00）」, transit=「官方時間 16:00 · 最晚 15:57 出門」, gain=「比在最近的站等快 9 分鐘」, share=True | PASS |
+  | 最快卡 #2（大業路132巷(豐樂工業區)(週二.五回收車)）全欄位比對 | rank=2, label=最快 #2, recycle=False, live=「」, tight=False, title=「去 大業路132巷(豐樂工業區)(週二.五回收車)」, meta=「距您 1.4 公里 · 騎車約 3 分」, plate=「KEM-8815」, primary=「車約 6 分到（16:00）」, transit=「官方時間 16:00 · 最晚 15:57 出門」, gain=「」, share=False | rank=2, label=最快 #2, recycle=False, live=「」, tight=False, title=「去 大業路132巷(豐樂工業區)(週二.五回收車)」, meta=「距您 1.4 公里 · 騎車約 3 分」, plate=「KEM-8815」, primary=「車約 6 分到（16:00）」, transit=「官方時間 16:00 · 最晚 15:57 出門」, gain=「」, share=False | PASS |
+  | 最快卡 #3（豐年路與成都北路465號(1戶)路口）全欄位比對 | rank=3, label=最快 #3, recycle=False, live=「」, tight=False, title=「去 豐年路與成都北路465號(1戶)路口」, meta=「距您 1.3 公里 · 騎車約 3 分」, plate=「KEH-5109」, primary=「車約 10 分到（16:04）」, transit=「官方時間 16:04 · 最晚 16:01 出門」, gain=「」, share=False | rank=3, label=最快 #3, recycle=False, live=「」, tight=False, title=「去 豐年路與成都北路465號(1戶)路口」, meta=「距您 1.3 公里 · 騎車約 3 分」, plate=「KEH-5109」, primary=「車約 10 分到（16:04）」, transit=「官方時間 16:04 · 最晚 16:01 出門」, gain=「」, share=False | PASS |
+  | 獨立「最近」B 卡全欄位比對 | name=民航路653巷, 距您 0 公尺, status=「今天官方時間 16:09 · 還要等 15 分」, plate=「KEH-5109」 | name=民航路653巷, 距您 0 公尺, status=「今天官方時間 16:09 · 還要等 15 分」, plate=「KEH-5109」 | PASS |
+  | 早晨定點救急站狀態（.fixed-status-pill） | 明早可用 | 明早可用 | PASS |
+  | 情境(d)必驗條件：mode=split、reason=move_faster、3張卡車號互異、B卡存在、警語=1 | mode=split, reason=move_faster, cards=3, uniqueCars=3, hasNearest=True, banner=1 | mode=split, reason=move_faster, cards=3, nearest=民航路653巷, banner=1 | PASS |
+  情境總結：PASS（全部一致）
+
+▶ 情境 (e) 甘泉街20號附近・週四 18:10（實際勾選資源回收・3張回收車互異車號）
+  輸入條件：座標 (22.75831, 121.1386)，注入時間 2026-11-26 18:10，requireRecycle=True
+  實機截圖：evidence/round3_scenario_e_recycle_3cars.png (bytes=616049)
+  [Node RadarLogic.computeRadar 動態算出預期結果]：
+    mode = split | showEarlyWarning = True (預期警語次數=1)
+    fastestList 數量 = 3
+    [卡 #1] 標籤=最快 #1 | 標題=「去 傳廣路97巷」 | 車號=KEL-3995 (plate=「KEL-3995」) | 距您 432 公尺 · 走路約 6 分 | 車約 6 分到（18:16） | 官方時間 18:16 · 最晚 18:10 出門 | gain=「最近的站今天沒有班次，這站最快」
+    [卡 #2] 標籤=最快 #2 | 標題=「去 文山路43巷」 | 車號=KEL-3991 (plate=「KEL-3991」) | 距您 1.8 公里 · 騎車約 4 分 | 車約 5 分到（18:15） | 官方時間 18:15 · 最晚 18:11 出門
+    [卡 #3] 標籤=最快 #3 | 標題=「去 中興路2段398號(迴轉)」 | 車號=KEH-5109 (plate=「KEH-5109」) | 距您 1.8 公里 · 騎車約 4 分 | 車約 9 分到（18:19） | 官方時間 18:19 · 最晚 18:15 出門
+    [獨立 B 卡「最近」] 站名=甘泉街20號 | 距您 0 公尺 | 今天沒有班次 | 車號=(無)
+    [早晨定點救急站狀態] 明早可用
+  | 檢驗項目 | 預期結果 | 實際結果 | 判定 |
+  | :--- | :--- | :--- | :--- |
+  | Console/PageError 與離線隔離 | console=0, page=0, worker=0 | console=0, page=0, worker=0 | PASS |
+  | 品牌與用詞紅線（含生活管家，就醬點！且無極星/Polaris/收運/收送） | 含「生活管家，就醬點！」且違規詞=[] | 含品牌=True, 違規詞=[] | PASS |
+  | 全畫面唯一警語 .early-warning-banner 數量 | 1 | banner=1, textMatches=1, firstChild=early-warning-banner | PASS |
+  | 最快卡張數（.fastest-cards-stack .master-answer-card） | 3 | 3 | PASS |
+  | 最快卡車號清單與互不相同檢查 | ['KEL-3995', 'KEL-3991', 'KEH-5109'] (unique=True) | ['KEL-3995', 'KEL-3991', 'KEH-5109'] (unique=True) | PASS |
+  | 最快卡 #1（傳廣路97巷）全欄位比對 | rank=1, label=最快 #1, recycle=True, live=「」, tight=True, title=「去 傳廣路97巷」, meta=「距您 432 公尺 · 走路約 6 分」, plate=「KEL-3995」, primary=「車約 6 分到（18:16）」, transit=「官方時間 18:16 · 最晚 18:10 出門」, gain=「最近的站今天沒有班次，這站最快」, share=True | rank=1, label=最快 #1, recycle=True, live=「」, tight=True, title=「去 傳廣路97巷」, meta=「距您 432 公尺 · 走路約 6 分」, plate=「KEL-3995」, primary=「車約 6 分到（18:16）」, transit=「官方時間 18:16 · 最晚 18:10 出門」, gain=「最近的站今天沒有班次，這站最快」, share=True | PASS |
+  | 最快卡 #2（文山路43巷）全欄位比對 | rank=2, label=最快 #2, recycle=True, live=「」, tight=True, title=「去 文山路43巷」, meta=「距您 1.8 公里 · 騎車約 4 分」, plate=「KEL-3991」, primary=「車約 5 分到（18:15）」, transit=「官方時間 18:15 · 最晚 18:11 出門」, gain=「」, share=False | rank=2, label=最快 #2, recycle=True, live=「」, tight=True, title=「去 文山路43巷」, meta=「距您 1.8 公里 · 騎車約 4 分」, plate=「KEL-3991」, primary=「車約 5 分到（18:15）」, transit=「官方時間 18:15 · 最晚 18:11 出門」, gain=「」, share=False | PASS |
+  | 最快卡 #3（中興路2段398號(迴轉)）全欄位比對 | rank=3, label=最快 #3, recycle=True, live=「」, tight=False, title=「去 中興路2段398號(迴轉)」, meta=「距您 1.8 公里 · 騎車約 4 分」, plate=「KEH-5109」, primary=「車約 9 分到（18:19）」, transit=「官方時間 18:19 · 最晚 18:15 出門」, gain=「」, share=False | rank=3, label=最快 #3, recycle=True, live=「」, tight=False, title=「去 中興路2段398號(迴轉)」, meta=「距您 1.8 公里 · 騎車約 4 分」, plate=「KEH-5109」, primary=「車約 9 分到（18:19）」, transit=「官方時間 18:19 · 最晚 18:15 出門」, gain=「」, share=False | PASS |
+  | 獨立「最近」B 卡全欄位比對 | name=甘泉街20號, 距您 0 公尺, status=「今天沒有班次」, plate=「」 | name=甘泉街20號, 距您 0 公尺, status=「今天沒有班次」, plate=「」 | PASS |
+  | 早晨定點救急站狀態（.fixed-status-pill） | 明早可用 | 明早可用 | PASS |
+  | 情境(e)必驗條件：3張皆為回收車(♻️ 回收車)、車號互異、警語=1 | cards=3, allRecycleChip=True, uniqueCars=3, banner=1 | cards=3, allRecycleChip=True, cars=['KEL-3995', 'KEL-3991', 'KEH-5109'], banner=1 | PASS |
+  情境總結：PASS（全部一致）
+
+▶ 情境 (f) 甘泉街20號附近・週四 17:20（僅1551與1447兩車・不足3台絕不補湊）
+  輸入條件：座標 (22.75831, 121.1386)，注入時間 2026-11-26 17:20，requireRecycle=False
+  實機截圖：evidence/round3_scenario_f_less_than_3.png (bytes=513133)
+  [Node RadarLogic.computeRadar 動態算出預期結果]：
+    mode = split | showEarlyWarning = True (預期警語次數=1)
+    fastestList 數量 = 2
+    [卡 #1] 標籤=最快 #1 | 標題=「去 更生路107號」 | 車號=KEH-5218 (plate=「KEH-5218」) | 距您 985 公尺 · 騎車約 2 分 | 車約 3 分到（17:23） | 官方時間 17:23 · 最晚 17:21 出門 | gain=「最近的站今天沒有班次，這站最快」
+    [卡 #2] 標籤=最快 #2 | 標題=「去 漢中街(甘泉街口)」 | 車號=KEH-5193 (plate=「KEH-5193」) | 距您 113 公尺 · 走路約 2 分 | 車約 8 分到（17:28） | 官方時間 17:28 · 最晚 17:26 出門
+    [獨立 B 卡「最近」] 站名=甘泉街20號 | 距您 0 公尺 | 今天沒有班次 | 車號=(無)
+    [早晨定點救急站狀態] 明早可用
+  | 檢驗項目 | 預期結果 | 實際結果 | 判定 |
+  | :--- | :--- | :--- | :--- |
+  | Console/PageError 與離線隔離 | console=0, page=0, worker=0 | console=0, page=0, worker=0 | PASS |
+  | 品牌與用詞紅線（含生活管家，就醬點！且無極星/Polaris/收運/收送） | 含「生活管家，就醬點！」且違規詞=[] | 含品牌=True, 違規詞=[] | PASS |
+  | 全畫面唯一警語 .early-warning-banner 數量 | 1 | banner=1, textMatches=1, firstChild=early-warning-banner | PASS |
+  | 最快卡張數（.fastest-cards-stack .master-answer-card） | 2 | 2 | PASS |
+  | 最快卡車號清單與互不相同檢查 | ['KEH-5218', 'KEH-5193'] (unique=True) | ['KEH-5218', 'KEH-5193'] (unique=True) | PASS |
+  | 最快卡 #1（更生路107號）全欄位比對 | rank=1, label=最快 #1, recycle=False, live=「」, tight=True, title=「去 更生路107號」, meta=「距您 985 公尺 · 騎車約 2 分」, plate=「KEH-5218」, primary=「車約 3 分到（17:23）」, transit=「官方時間 17:23 · 最晚 17:21 出門」, gain=「最近的站今天沒有班次，這站最快」, share=True | rank=1, label=最快 #1, recycle=False, live=「」, tight=True, title=「去 更生路107號」, meta=「距您 985 公尺 · 騎車約 2 分」, plate=「KEH-5218」, primary=「車約 3 分到（17:23）」, transit=「官方時間 17:23 · 最晚 17:21 出門」, gain=「最近的站今天沒有班次，這站最快」, share=True | PASS |
+  | 最快卡 #2（漢中街(甘泉街口)）全欄位比對 | rank=2, label=最快 #2, recycle=False, live=「」, tight=False, title=「去 漢中街(甘泉街口)」, meta=「距您 113 公尺 · 走路約 2 分」, plate=「KEH-5193」, primary=「車約 8 分到（17:28）」, transit=「官方時間 17:28 · 最晚 17:26 出門」, gain=「」, share=False | rank=2, label=最快 #2, recycle=False, live=「」, tight=False, title=「去 漢中街(甘泉街口)」, meta=「距您 113 公尺 · 走路約 2 分」, plate=「KEH-5193」, primary=「車約 8 分到（17:28）」, transit=「官方時間 17:28 · 最晚 17:26 出門」, gain=「」, share=False | PASS |
+  | 獨立「最近」B 卡全欄位比對 | name=甘泉街20號, 距您 0 公尺, status=「今天沒有班次」, plate=「」 | name=甘泉街20號, 距您 0 公尺, status=「今天沒有班次」, plate=「」 | PASS |
+  | 早晨定點救急站狀態（.fixed-status-pill） | 明早可用 | 明早可用 | PASS |
+  | 情境(f)必驗條件：不足3台車絕不補湊(卡片數===2且車號互異) | cards===2, uniqueCars=2 | cards=2, cars=['KEH-5218', 'KEH-5193'] | PASS |
+  情境總結：PASS（全部一致）
+
+▶ 情境 (g) 四川路二段156號・週四 15:55（全即時estimate='約 4 分'・警語次數=0）
+  輸入條件：座標 (22.73621, 121.1148)，注入時間 2026-11-26 15:55，requireRecycle=False
+  實機截圖：evidence/round3_scenario_g_all_live_no_warning.png (bytes=557356)
+  [Node RadarLogic.computeRadar 動態算出預期結果]：
+    mode = merged | showEarlyWarning = False (預期警語次數=0)
+    fastestList 數量 = 3
+    [卡 #1] 標籤=最快也最近 | 標題=「就在 四川路二段156號」 | 車號=KEH-5109 (plate=「KEH-5109」) | 距您 0 公尺 · 走路約 1 分 | 車約 4 分到，建議現在就到路口等 | 官方時間 15:59 | live=「即時：約 4 分」
+    [卡 #2] 標籤=最快 #2 | 標題=「去 臨海路3段469號(週六回收車)」 | 車號=KEF-5180 (plate=「KEF-5180」) | 距您 1.1 公里 · 騎車約 3 分 | 車約 4 分到（15:59） | 官方時間 15:59 · 最晚 15:56 出門 | live=「即時：約 4 分」
+    [卡 #3] 標籤=最快 #3 | 標題=「去 中華路4段611巷至(682號迴轉)」 | 車號=KEL-3991 (plate=「KEL-3991」) | 距您 1.3 公里 · 騎車約 3 分 | 車約 4 分到（15:59） | 官方時間 15:59 · 最晚 15:56 出門 | live=「即時：約 4 分」
+    [獨立 B 卡「最近」] 無（已合併或不顯示）
+    [早晨定點救急站狀態] 明早可用
+  | 檢驗項目 | 預期結果 | 實際結果 | 判定 |
+  | :--- | :--- | :--- | :--- |
+  | Console/PageError 與離線隔離 | console=0, page=0, worker=0 | console=0, page=0, worker=0 | PASS |
+  | 品牌與用詞紅線（含生活管家，就醬點！且無極星/Polaris/收運/收送） | 含「生活管家，就醬點！」且違規詞=[] | 含品牌=True, 違規詞=[] | PASS |
+  | 全畫面唯一警語 .early-warning-banner 數量 | 0 | banner=0, textMatches=0, firstChild=fastest-cards-stack | PASS |
+  | 最快卡張數（.fastest-cards-stack .master-answer-card） | 3 | 3 | PASS |
+  | 最快卡車號清單與互不相同檢查 | ['KEH-5109', 'KEF-5180', 'KEL-3991'] (unique=True) | ['KEH-5109', 'KEF-5180', 'KEL-3991'] (unique=True) | PASS |
+  | 最快卡 #1（四川路二段156號）全欄位比對 | rank=1, label=最快也最近, recycle=False, live=「即時：約 4 分」, tight=False, title=「就在 四川路二段156號」, meta=「距您 0 公尺 · 走路約 1 分」, plate=「KEH-5109」, primary=「車約 4 分到，建議現在就到路口等」, transit=「官方時間 15:59」, gain=「」, share=True | rank=1, label=最快也最近, recycle=False, live=「即時：約 4 分」, tight=False, title=「就在 四川路二段156號」, meta=「距您 0 公尺 · 走路約 1 分」, plate=「KEH-5109」, primary=「車約 4 分到，建議現在就到路口等」, transit=「官方時間 15:59」, gain=「」, share=True | PASS |
+  | 最快卡 #2（臨海路3段469號(週六回收車)）全欄位比對 | rank=2, label=最快 #2, recycle=False, live=「即時：約 4 分」, tight=True, title=「去 臨海路3段469號(週六回收車)」, meta=「距您 1.1 公里 · 騎車約 3 分」, plate=「KEF-5180」, primary=「車約 4 分到（15:59）」, transit=「官方時間 15:59 · 最晚 15:56 出門」, gain=「」, share=False | rank=2, label=最快 #2, recycle=False, live=「即時：約 4 分」, tight=True, title=「去 臨海路3段469號(週六回收車)」, meta=「距您 1.1 公里 · 騎車約 3 分」, plate=「KEF-5180」, primary=「車約 4 分到（15:59）」, transit=「官方時間 15:59 · 最晚 15:56 出門」, gain=「」, share=False | PASS |
+  | 最快卡 #3（中華路4段611巷至(682號迴轉)）全欄位比對 | rank=3, label=最快 #3, recycle=False, live=「即時：約 4 分」, tight=True, title=「去 中華路4段611巷至(682號迴轉)」, meta=「距您 1.3 公里 · 騎車約 3 分」, plate=「KEL-3991」, primary=「車約 4 分到（15:59）」, transit=「官方時間 15:59 · 最晚 15:56 出門」, gain=「」, share=False | rank=3, label=最快 #3, recycle=False, live=「即時：約 4 分」, tight=True, title=「去 中華路4段611巷至(682號迴轉)」, meta=「距您 1.3 公里 · 騎車約 3 分」, plate=「KEL-3991」, primary=「車約 4 分到（15:59）」, transit=「官方時間 15:59 · 最晚 15:56 出門」, gain=「」, share=False | PASS |
+  | 獨立「最近」B 卡應隱藏（已合併或無） | nearest=None | nearest=None | PASS |
+  | 早晨定點救急站狀態（.fixed-status-pill） | 明早可用 | 明早可用 | PASS |
+  | 情境(g)必驗條件：全即時狀態下警語=0、各卡 .live-status-pill 正確顯示 | showEarlyWarning=False, banner=0, textMatches=0, allLivePills=True | showEarlyWarning=False, banner=0, textMatches=0, pills=['即時：約 4 分', '即時：約 4 分', '即時：約 4 分'] | PASS |
+  情境總結：PASS（全部一致）
+
+======================================================================
+📊 第三輪 7 大情境總判定：ALL PASS (Exit Code 0)
+======================================================================

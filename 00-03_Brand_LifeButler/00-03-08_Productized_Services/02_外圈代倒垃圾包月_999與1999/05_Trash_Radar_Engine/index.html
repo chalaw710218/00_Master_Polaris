@@ -1045,6 +1045,93 @@
       font-size: var(--font-size-xs);
       color: var(--color-text-muted);
     }
+
+    /* ==========================================================================
+       Round 3 三卡版面與唯一警語樣式（約瑟夫視覺規範，接續 Round 2 末端）
+       ========================================================================== */
+
+    /* 1. 全畫面唯一提早到警語（#FDF6E9 底配 #78350F 字：對比 8.5:1） */
+    .early-warning-banner {
+      background-color: var(--color-accent-light);
+      color: #78350F;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      line-height: 1.4;
+    }
+
+    /* 2. 「最快」1～3 張卡縱向容器 */
+    .fastest-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* 3. 多枚狀態小標換行間距微調 */
+    .card-status-bar {
+      gap: 6px var(--space-xs);
+    }
+
+    /* 4. 第 2、3 名排名標籤（#0F2537 字 / #F1F5F9 底：對比 14.2:1） */
+    .answer-label.is-rank {
+      background-color: #F1F5F9;
+      color: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
+    }
+
+    /* 5. 各卡即時狀態小標（#065F46 字 / #ECFDF5 底：對比 7.2:1） */
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      background-color: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #10B981;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-heavy);
+      white-space: nowrap;
+    }
+
+    /* 6. 精簡三卡共用節奏（.master-answer-card.is-compact） */
+    .master-answer-card.is-compact {
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+    .master-answer-card.is-compact[data-rank="2"],
+    .master-answer-card.is-compact[data-rank="3"] {
+      box-shadow: var(--shadow-card);
+    }
+    .master-answer-card.is-compact .target-station-title {
+      font-size: var(--font-size-md);
+      line-height: 1.3;
+    }
+    .master-answer-card.is-compact[data-rank="1"] .target-station-title {
+      font-size: clamp(1.25rem, 5.2vw, 1.45rem);
+    }
+    .master-answer-card.is-compact .station-meta-row {
+      margin-top: -4px;
+    }
+    .master-answer-card.is-compact .arrival-time-block {
+      padding: var(--space-sm) var(--space-md);
+      gap: 4px;
+    }
+    .master-answer-card.is-compact .primary-countdown {
+      font-size: var(--font-size-base);
+    }
+    .master-answer-card.is-compact .primary-countdown .countdown-num {
+      font-size: var(--font-size-lg);
+    }
+    .master-answer-card.is-compact .urgency-warning-card {
+      padding: var(--space-sm);
+    }
+    .master-answer-card.is-compact .btn-nav-primary {
+      min-height: 48px;
+    }
   </style>
 </head>
 <body>
@@ -1152,13 +1239,13 @@
     </footer>
   </main>
 
-  <script src="radar_logic.js?v=20261126_v1"></script>
+  <script src="radar_logic.js?v=20261207_v1"></script>
   <script>
     // ==========================================================================
-    // 生活管家・台東垃圾車雷達核心互動與第二輪渲染引擎 (Neo ✕ Linus ✕ Josef)
+    // 生活管家・台東垃圾車雷達核心互動與第三輪渲染引擎 (Neo ✕ Linus ✕ Josef)
     // ==========================================================================
 
-    const DATA_VERSION = "20261126_v1";
+    const DATA_VERSION = "20261207_v1";
     const SCHEDULE_ENDPOINT = "https://taitung-trash-proxy.chalaw710218.workers.dev/schedule?run_id=";
     const SCHEDULE_CACHE_TTL_MS = 30000;
 
@@ -1437,8 +1524,19 @@
     }
 
     // ==========================================================================
-    // 第二輪渲染引擎（對齊 ROUND2_CARD_SPEC.md）
+    // 第三輪渲染引擎（對齊 ROUND3_CARD_SPEC.md）
     // ==========================================================================
+    function formatLiveStatus(text) {
+      const s = String(text == null ? "" : text).trim();
+      if (!s) return "";
+      return s.startsWith("即時") ? s : `即時：${s}`;
+    }
+
+    function renderEarlyWarningBanner(res) {
+      if (!res || res.showEarlyWarning !== true) return "";
+      return '<div class="early-warning-banner" role="status">⚠️ 車可能提早到，建議提早出門</div>';
+    }
+
     function renderPlateChip(carNo, carNoSource, isSm) {
       if (!carNo) return "";
       const cls = isSm ? "plate-chip is-sm" : "plate-chip";
@@ -1490,66 +1588,85 @@
       return "最近的站這班趕不上，改去這站最快";
     }
 
-    function renderMasterActionCard(res, requireRecycle) {
-      const f = res.fastest;
-      const isMerged = res.mode === "merged";
-      const x = Math.max(1, f.waitMin);
-      const tLbl = timeLabel(f.timeSource);
-      const leaveHm = leaveBy(f.time, f.travelMin);
+    function renderFastestCardsStack(res, requireRecycle) {
+      const list = Array.isArray(res.fastestList) ? res.fastestList.slice(0, 3) : [];
+      if (list.length === 0) return "";
 
-      let primaryHtml = "";
-      let transitHtml = "";
-      if (isMerged && f.reason === "wait_here") {
-        primaryHtml = `車約 <span class="countdown-num">${x}</span> 分到，建議現在就到路口等`;
-        transitHtml = `${tLbl} ${escapeHtml(f.time)}`;
-      } else {
-        primaryHtml = `車約 <span class="countdown-num">${x}</span> 分到（${escapeHtml(f.time)}）`;
-        transitHtml = `${tLbl} ${escapeHtml(f.time)} · 最晚 ${escapeHtml(leaveHm)} 出門就來得及`;
-      }
+      const cardsHtml = list.map((item) => {
+        const isFirst = item.rank === 1;
+        const isMerged = Boolean(isFirst && item.isMerged);
+        const rankLabel = isMerged
+          ? '<span class="answer-label is-both">最快也最近</span>'
+          : isFirst
+            ? '<span class="answer-label is-fast">最快 #1</span>'
+            : `<span class="answer-label is-rank">最快 #${item.rank}</span>`;
 
-      lastSharePayload = {
-        name: f.name,
-        time: f.time,
-        countdown: x,
-        dist: f.dist,
-        carNo: f.carNo || "",
-        kind: requireRecycle ? "回收車" : "垃圾車"
-      };
+        const livePill = (item.hasLiveStatus === true && item.liveStatusText)
+          ? `<span class="live-status-pill">${escapeHtml(formatLiveStatus(item.liveStatusText))}</span>`
+          : "";
 
-      return `
-        <article class="master-answer-card">
-          <div class="card-status-bar">
-            <span class="answer-label ${isMerged ? "is-both" : "is-fast"}">${isMerged ? "最快也最近" : "最快"}</span>
-            ${requireRecycle ? '<span class="chip-recycle">♻️ 回收車</span>' : ""}
-            ${f.isTight ? '<span class="answer-label is-tight">勉強</span>' : ""}
-          </div>
+        const x = Math.max(1, item.waitMin);
+        const tLbl = timeLabel(item.timeSource);
+        const leaveHm = leaveBy(item.time, item.travelMin);
 
-          ${f.timeSource === "data" ? renderDataSourceNote() : ""}
+        let primaryHtml = "";
+        let transitHtml = "";
+        if (isFirst && item.reason === "wait_here") {
+          primaryHtml = `車約 <span class="countdown-num">${x}</span> 分到，建議現在就到路口等`;
+          transitHtml = `${tLbl} ${escapeHtml(item.time)}`;
+        } else {
+          primaryHtml = `車約 <span class="countdown-num">${x}</span> 分到（${escapeHtml(item.time)}）`;
+          transitHtml = `${tLbl} ${escapeHtml(item.time)} · 最晚 ${escapeHtml(leaveHm)} 出門`;
+        }
 
-          <h2 class="target-station-title">${isMerged ? "就在" : "去"} <span class="station-name">${escapeHtml(f.name)}</span></h2>
-          <div class="station-meta-row">
-            <span class="badge-distance">距您 ${fmtDist(f.dist)} · ${fmtTravel(f.dist, f.travelMin)}</span>
-            ${renderPlateChip(f.carNo, f.carNoSource, false)}
-          </div>
+        if (isFirst) {
+          lastSharePayload = {
+            name: item.name,
+            time: item.time,
+            countdown: x,
+            dist: item.dist,
+            carNo: item.carNo || "",
+            kind: requireRecycle ? "回收車" : "垃圾車"
+          };
+        }
 
-          <div class="arrival-time-block">
-            <div class="primary-countdown">${primaryHtml}</div>
-            <div class="transit-metric-row">${transitHtml}</div>
-          </div>
+        return `
+          <article class="master-answer-card is-compact" data-rank="${item.rank}">
+            <div class="card-status-bar">
+              ${rankLabel}
+              ${requireRecycle ? '<span class="chip-recycle">♻️ 回收車</span>' : ""}
+              ${livePill}
+              ${item.isTight ? '<span class="answer-label is-tight">勉強</span>' : ""}
+            </div>
 
-          ${!isMerged ? `<p class="gain-line">${escapeHtml(getSplitGainLine(f, res.nearest))}</p>` : ""}
+            ${item.timeSource === "data" ? renderDataSourceNote() : ""}
 
-          ${f.isTight ? renderUrgencyWarning(f) : ""}
+            <h2 class="target-station-title">${isMerged ? "就在" : "去"} <span class="station-name">${escapeHtml(item.name)}</span></h2>
+            <div class="station-meta-row">
+              <span class="badge-distance">距您 ${fmtDist(item.dist)} · ${fmtTravel(item.dist, item.travelMin)}</span>
+              ${renderPlateChip(item.carNo, item.carNoSource, false)}
+            </div>
 
-          <div class="card-action-block">
-            <a class="btn-nav-primary btn-tactile"
-               href="https://www.google.com/maps/dir/?api=1&destination=${f.lat},${f.lon}"
-               target="_blank" rel="noopener noreferrer">🗺️ 導航到 ${escapeHtml(f.name)}</a>
-            <button type="button" class="btn-share-line btn-tactile"
-                    onclick="shareCurrentCard()">📲 分享這班車給家人（LINE）</button>
-          </div>
-        </article>
-      `;
+            <div class="arrival-time-block">
+              <div class="primary-countdown">${primaryHtml}</div>
+              <div class="transit-metric-row">${transitHtml}</div>
+            </div>
+
+            ${(isFirst && !isMerged) ? `<p class="gain-line">${escapeHtml(getSplitGainLine(item, res.nearest))}</p>` : ""}
+
+            ${item.isTight ? renderUrgencyWarning(item) : ""}
+
+            <div class="card-action-block">
+              <a class="btn-nav-primary btn-tactile"
+                 href="https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}"
+                 target="_blank" rel="noopener noreferrer">🗺️ 導航到 ${escapeHtml(item.name)}</a>
+              ${isFirst ? '<button type="button" class="btn-share-line btn-tactile" onclick="shareCurrentCard()">📲 分享這班車給家人（LINE）</button>' : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      return `<div class="fastest-cards-stack">${cardsHtml}</div>`;
     }
 
     function renderNearestCard(nearest) {
@@ -1687,27 +1804,24 @@
       const resultContainer = document.getElementById("radarResultContainer");
       if (!resultContainer) return;
 
-      let cardA = "";
-      let cardB = "";
+      const list = Array.isArray(res.fastestList) ? res.fastestList.slice(0, 3) : [];
+      const earlyBanner = renderEarlyWarningBanner(res);
+      const firstMerged = Boolean((list[0] && list[0].isMerged) || res.mode === "merged");
 
-      if (res.mode === "merged" && res.fastest) {
-        cardA = renderMasterActionCard(res, ctx.requireRecycle);
-      } else if (res.mode === "split" && res.fastest) {
-        cardA = renderMasterActionCard(res, ctx.requireRecycle);
-        cardB = renderNearestCard(res.nearest);
-      } else if (res.mode === "list") {
-        cardA = renderListCard(res, ctx.requireRecycle);
-        cardB = renderNearestCard(res.nearest);
+      let mainHtml = "";
+      if ((res.mode === "merged" || res.mode === "split") && list.length > 0) {
+        mainHtml = renderFastestCardsStack(res, ctx.requireRecycle);
       } else if (res.mode === "noservice_day") {
-        cardA = renderNoServiceCard(ctx.requireRecycle, ctx.currentDay);
-        cardB = renderNearestCard(res.nearest);
+        mainHtml = renderNoServiceCard(ctx.requireRecycle, ctx.currentDay);
+      } else if (res.mode === "list") {
+        mainHtml = renderListCard(res, ctx.requireRecycle);
       } else {
-        cardA = renderListCard(res, ctx.requireRecycle);
-        cardB = renderNearestCard(res.nearest);
+        mainHtml = renderListCard(res, ctx.requireRecycle);
       }
 
+      const cardB = firstMerged ? "" : renderNearestCard(res.nearest);
       const fixedCard = renderFixedStationCard(ctx.userLat, ctx.userLon, ctx.currentDay);
-      resultContainer.innerHTML = `${cardA}${cardB}${fixedCard}`;
+      resultContainer.innerHTML = `${earlyBanner}${mainHtml}${cardB}${fixedCard}`;
 
       const promo = document.getElementById("radarPromoContainer");
       if (promo) promo.style.display = "block";
