@@ -325,7 +325,18 @@ def _find_task_letters(agent: str, task_id: str) -> list[Path]:
     return sorted(matches, key=lambda p: p.name)
 
 
-def dispatch(category: str, assigned: list[str], mode: str, note: str = "", parent: str = "") -> str:
+def _load_field_notes(path_str: str) -> tuple[str, str]:
+    if not path_str.strip():
+        return "", ""
+    p = Path(path_str.strip())
+    if not p.is_absolute():
+        p = _find_workspace_root() / p
+    if not p.is_file():
+        raise ValueError(f"找不到 FIELD_NOTES 檔案：{path_str}")
+    return _rel_path(p), f"\n## 專案現場紅線清單（FIELD_NOTES）\n\n{p.read_text(encoding='utf-8').strip()}\n"
+
+
+def dispatch(category: str, assigned: list[str], mode: str, note: str = "", parent: str = "", field_notes: str = "") -> str:
     _ensure_ledger_genesis()
     if not category.strip():
         raise ValueError("category 不可為空")
@@ -334,12 +345,16 @@ def dispatch(category: str, assigned: list[str], mode: str, note: str = "", pare
         raise ValueError(f"派工對象不在名冊：{bad or '未指定'}")
     if mode not in ("serial", "parallel"):
         raise ValueError("mode 須為 serial 或 parallel")
+    rel_fn, fn_block = _load_field_notes(field_notes)
     tid = "T-" + datetime.now().strftime("%Y%m%d") + "-" + secrets.token_hex(3)
     cat = category.strip()
     sorted_assigned = sorted(assigned)
-    append_event({"type": "dispatch", "task_id": tid, "category": cat,
-                  "assigned": sorted_assigned, "mode": mode, "note": note,
-                  "parent": parent, "by": "yuki"})
+    ev = {"type": "dispatch", "task_id": tid, "category": cat,
+          "assigned": sorted_assigned, "mode": mode, "note": note,
+          "parent": parent, "by": "yuki"}
+    if rel_fn:
+        ev["field_notes"] = rel_fn
+    append_event(ev)
 
     init_inboxes()
     for assignee in sorted_assigned:
@@ -352,7 +367,7 @@ def dispatch(category: str, assigned: list[str], mode: str, note: str = "", pare
             f"1. 完成交付物後，交件至 `inbox/deming/`（執行 `dispatch.py submit --task {tid} --from {assignee} --deliverable <檔案路徑>`）。\n"
             "2. 交件後就停止，不可代替戴明執行審查。\n"
             "3. 本任務信會在交件時自動移至 `inbox/" + assignee + "/_done/`。\n"
-        )
+        ) + fn_block
         lp, lsha = _write_letter(
             to_agent=assignee,
             filename=f"{tid}.md",
@@ -466,6 +481,7 @@ def submit_work(task_id: str, from_agent: str, deliverable: Path, note: str = ""
 
     archived_to = _move_to_done(src_letter)
     rel_deliv = _rel_path(deliv_path)
+    _, fn_block = _load_field_notes(d.get("field_notes", ""))
     fix_line = f"- 修正說明（fix-note）：{clean_fix_note}\n" if clean_fix_note else ""
     body = (
         "## 交件送審資訊\n\n"
@@ -476,7 +492,7 @@ def submit_work(task_id: str, from_agent: str, deliverable: Path, note: str = ""
         f"- 交件說明：{note or '（無）'}\n\n"
         "## 戴明審查指令\n\n"
         f"執行 `dispatch.py review --task {task_id}` 進行四道審查把關。\n"
-    )
+    ) + fn_block
     lp, lsha = _write_letter(
         to_agent="deming",
         filename=f"{task_id}_submit_r{round_no}.md",
@@ -1089,6 +1105,7 @@ def main() -> None:
     d.add_argument("--mode", default="serial", choices=["serial", "parallel"])
     d.add_argument("--note", default="")
     d.add_argument("--parent", default="")
+    d.add_argument("--field-notes", default="")
 
     ib = sub.add_parser("inbox")
     ib.add_argument("--agent", required=True)
@@ -1140,7 +1157,7 @@ def main() -> None:
             print(f"已建立 {len(boxes)} 個閣員信箱與 _done/ 目錄（根目錄：{_inbox_root()}）")
         elif a.cmd == "dispatch":
             print(dispatch(a.category, [x.strip() for x in a.assign.split(",") if x.strip()],
-                           a.mode, a.note, a.parent))
+                           a.mode, a.note, a.parent, a.field_notes))
         elif a.cmd == "inbox":
             items = list_inbox(a.agent)
             if not items:

@@ -24,8 +24,15 @@ from decimal import Decimal
 from pathlib import Path
 from datetime import datetime
 
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 AUDIT_LOG_DIR = Path(r"c:\Users\lenovo\我的雲端硬碟\00_Master_Polaris\00-00_Gamification_Engine\Office_of_the_CQO_Deming\04_Audit_Certificates")
 FORENSIC_CLI_PATH = Path(__file__).resolve().parents[3] / "00-13_Cyber_Forensics_and_Investigation" / "scripts" / "polaris_forensic_cli.py"
+CANONICAL_CAMPAIGN_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScpj314MimCn9N56KU85nVDnDs4MsGU-FF9Za15eYeBjjpF4Q/viewform"
 
 class SelfReviewProhibitedError(Exception):
     """當試圖審查自己寫的文件時拋出"""
@@ -147,6 +154,7 @@ class ThreeGatesAuditor:
             "gate3": {"name": "禁語關 (Forbidden Words Gate)", "passed": True, "details": []},
             "gate4": {"name": "防區 A 5D 報價風控關 (Zone A Pricing Gate)", "passed": True, "details": []},
             "gate5": {"name": "卷宗關 (Dossier Forensic Gate)", "passed": True, "details": []},
+            "gate6": {"name": "宣傳貼文關 (Campaign Post Gate)", "passed": True, "details": []},
             "final_verdict": "UNKNOWN",
             "reasons": []
         }
@@ -620,6 +628,131 @@ class ThreeGatesAuditor:
         self.records["gate5"]["details"] = details
         return passed
 
+    def is_campaign_post(self) -> bool:
+        """判斷受審文件是否為活動宣傳貼文（排除工程驗收報告、品質審查室與 README）"""
+        if self.is_dossier():
+            return False
+        resolved_parts = set(self.filepath.resolve().parts)
+        if "Office_of_the_CTO_Linus" in resolved_parts or "Office_of_the_CQO_Deming" in resolved_parts:
+            return False
+        if self.filename.upper().startswith("README_") or self.filename.upper() == "README.MD":
+            return False
+        if "00-10-05_No_Cloth_Island_Campaign" in resolved_parts:
+            return True
+        if self.doc.lines:
+            first_line = self.doc.lines[0][1].lstrip("\ufeff").strip()
+            if "宣傳貼文" in first_line:
+                return True
+        for _, line_text in self.doc.lines:
+            s = line_text.strip()
+            if (
+                s.startswith("- **發布管道**：Facebook")
+                or s.startswith("- **發布管道**：Threads")
+                or s.startswith("- **雙管道分工**：")
+            ):
+                return True
+        return False
+
+    def run_gate6_campaign_post(self) -> bool:
+        """
+        第六道關：宣傳貼文關 (Campaign Post Gate)
+        只查以下三項：
+        1. 日期 12/13、時間 14:00–15:00、地址 台東市正氣北路166巷90號
+        2. 報名連結與原表單完全相同（純提醒、不催新單且無任何表單連結者免驗存在性）
+        3. 禁用字：剩幾席、額滿、認證、13:45、聯繫已報名、確認流程（含斷句語意間隔匹配）
+        """
+        details = []
+        passed = True
+        all_text = "\n".join(l for _, l in self.doc.lines)
+
+        # 1. 活動基本資訊核驗：日期、時間、地址
+        has_date = bool(re.search(r"(?<!\d)12/13(?!\d)", all_text))
+        has_time = bool(re.search(r"14:00\s*[-–—~～]\s*15:00", all_text))
+        has_addr = bool(re.search(r"[台臺]東市正氣北路\s*166\s*巷\s*90\s*號", all_text))
+
+        missing_info = []
+        if not has_date:
+            missing_info.append("日期『12/13』")
+        if not has_time:
+            missing_info.append("時間『14:00–15:00』")
+        if not has_addr:
+            missing_info.append("地址『台東市正氣北路166巷90號』")
+
+        if missing_info:
+            passed = False
+            missing_str = "、".join(missing_info)
+            details.append(f"❌【活動資訊缺漏】缺少：{missing_str}")
+            self.records["reasons"].append(f"宣傳貼文關退回：缺少活動基本資訊（{missing_str}）。")
+        else:
+            details.append("【活動資訊齊備】日期（12/13）、時間（14:00–15:00）、地址（台東市正氣北路166巷90號）核驗通過。")
+
+        # 2. 報名連結核驗：必須與原表單網址逐字一致
+        url_pattern = re.compile(r"https?://[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+")
+        form_urls = []
+        for line_no, line_text in self.doc.lines:
+            for raw_url in url_pattern.findall(line_text):
+                cleaned_url = raw_url.rstrip("`)>.,;:'\"]")
+                lower_url = cleaned_url.lower()
+                if any(domain in lower_url for domain in ("docs.google.com/forms", "forms.gle", "surveycake.com", "typeform.com")):
+                    form_urls.append((line_no, cleaned_url))
+
+        is_pure_reminder = bool(re.search(r"純提醒[、，,\s]*不催新單", all_text))
+        mismatched_forms = [(l_no, u) for l_no, u in form_urls if u != CANONICAL_CAMPAIGN_FORM_URL]
+
+        if mismatched_forms:
+            passed = False
+            for l_no, bad_u in mismatched_forms:
+                details.append(
+                    f"❌【報名連結不一致】第 {l_no} 行表單連結『{bad_u}』與原表單網址不一致（標準網址：{CANONICAL_CAMPAIGN_FORM_URL}）"
+                )
+            self.records["reasons"].append(
+                f"宣傳貼文關退回：發現 {len(mismatched_forms)} 處報名表單連結與原表單網址不符。"
+            )
+        elif not form_urls:
+            if is_pure_reminder:
+                details.append("【報名連結免檢】文件明確標示『純提醒、不催新單』且無任何表單連結，合規放行。")
+            else:
+                passed = False
+                details.append(f"❌【缺少報名連結】全文未出現原表單報名網址（{CANONICAL_CAMPAIGN_FORM_URL}）！")
+                self.records["reasons"].append("宣傳貼文關退回：缺少原表單報名連結。")
+        else:
+            details.append(f"【報名連結吻合】共檢出 {len(form_urls)} 處報名表單連結，皆與原表單網址逐字完全相同。")
+
+        # 3. 禁用字掃描（字面直查 + 語意間隔正則直查）
+        campaign_forbidden_rules = [
+            ("剩幾席", re.compile(r"(剩幾席|剩\s*(?:\d+|[一二三四五六七八九十兩]+)\s*席)")),
+            ("額滿", re.compile(r"額滿")),
+            ("認證", re.compile(r"認證")),
+            ("13:45", re.compile(r"13:45")),
+            ("聯繫已報名", re.compile(r"(聯繫已報名|已[^。\n]{0,15}報名[^。\n]{0,25}聯繫|聯繫[^。\n]{0,25}已[^。\n]{0,15}報名|聯繫確認出席)")),
+            ("確認流程", re.compile(r"(確認流程|確認[^，。！？\n]{0,15}流程)")),
+        ]
+
+        found_violations = []
+        for line_no, line_text in self.doc.lines:
+            stripped = line_text.strip()
+            if not stripped:
+                continue
+            for label, pattern in campaign_forbidden_rules:
+                if pattern.search(stripped):
+                    found_violations.append((line_no, label, stripped))
+
+        if found_violations:
+            passed = False
+            for l_no, word, text in found_violations:
+                details.append(f"❌ 第 {l_no} 行、禁用字『{word}』：{text}")
+            hit_summary = "；".join(f"第 {l_no} 行觸犯『{word}』" for l_no, word, _ in found_violations)
+            self.records["reasons"].append(
+                f"宣傳貼文關退回：發現 {len(found_violations)} 處禁用字違規（{hit_summary}）。"
+            )
+        else:
+            details.append("【禁用字掃描通過】未發現宣傳貼文禁用字（剩幾席、額滿、認證、13:45、聯繫已報名、確認流程）。")
+
+        if not passed:
+            self.records["gate6"]["passed"] = False
+        self.records["gate6"]["details"] = details
+        return passed
+
     def audit_all(self) -> str:
         self.check_self_review()
 
@@ -628,11 +761,27 @@ class ThreeGatesAuditor:
                 self.records[gk]["passed"] = None
                 self.records[gk]["status_label"] = "不適用（卷宗）"
                 self.records[gk]["details"] = ["不適用（卷宗）"]
+            self.records["gate6"]["passed"] = None
+            self.records["gate6"]["status_label"] = "不適用（非宣傳貼文）"
+            self.records["gate6"]["details"] = ["【免檢】非活動宣傳貼文，略過宣傳貼文關審查。"]
 
             g5_ok = self.run_gate5_dossier()
             g3_ok = self.run_gate3_forbidden_words()
 
             if g5_ok and g3_ok:
+                self.records["final_verdict"] = "PASSED (審查通過)"
+            else:
+                self.records["final_verdict"] = "REJECTED (審查退回)"
+        elif self.is_campaign_post():
+            for gk in ("gate1", "gate2", "gate4", "gate5"):
+                self.records[gk]["passed"] = None
+                self.records[gk]["status_label"] = "不適用（宣傳貼文）"
+                self.records[gk]["details"] = ["不適用（宣傳貼文）"]
+
+            g3_ok = self.run_gate3_forbidden_words()
+            g6_ok = self.run_gate6_campaign_post()
+
+            if g3_ok and g6_ok:
                 self.records["final_verdict"] = "PASSED (審查通過)"
             else:
                 self.records["final_verdict"] = "REJECTED (審查退回)"
@@ -644,6 +793,9 @@ class ThreeGatesAuditor:
             self.records["gate5"]["passed"] = None
             self.records["gate5"]["status_label"] = "不適用（非卷宗）"
             self.records["gate5"]["details"] = ["【免檢】非公開資料盡職調查卷宗，略過卷宗關審查。"]
+            self.records["gate6"]["passed"] = None
+            self.records["gate6"]["status_label"] = "不適用（非宣傳貼文）"
+            self.records["gate6"]["details"] = ["【免檢】非活動宣傳貼文，略過宣傳貼文關審查。"]
 
             if g1_ok and g2_ok and g3_ok and g4_ok:
                 self.records["final_verdict"] = "PASSED (審查通過)"
@@ -717,6 +869,12 @@ class ThreeGatesAuditor:
             md_content += f"- {d}\n"
 
         md_content += f"""
+### 6. {self.records['gate6']['name']} —— 【{_status_text(self.records['gate6'])}】
+"""
+        for d in self.records['gate6']['details']:
+            md_content += f"- {d}\n"
+
+        md_content += f"""
 ---
 *本紀錄由戴明品質審查把關程式 (three_gates_auditor.py) 自動產生，具備確定性客觀效力。*
 """
@@ -737,7 +895,7 @@ def main():
     print(f"   紀錄存檔：{record_path}")
     print(f"=======================================================\n")
 
-    for gate_key in ["gate1", "gate2", "gate3", "gate4", "gate5"]:
+    for gate_key in ["gate1", "gate2", "gate3", "gate4", "gate5", "gate6"]:
         g = auditor.records[gate_key]
         if g.get("status_label"):
             status = f"N/A - {g['status_label']}"

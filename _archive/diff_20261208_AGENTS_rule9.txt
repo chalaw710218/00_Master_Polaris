@@ -1,0 +1,15 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 4991dca..196668d 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -85,3 +85,10 @@
+ 
+ ## 規則 8：【閣員開工必讀專屬 SKILL 身分與個性守則 (Cabinet Persona Pre-Read)】
+ 1. 任何閣員在回答或工作前，不論是被品碩點名、被雪派工，或接手 inbox 任務，都必須先讀 `.agents/skills/bionic-learning-<代號>/SKILL.md` 開頭的身分、個性與第一章；任務需要時再讀其餘章節。雪讀 bionic-learning-yuki；喵編由影操作，讀 bionic-learning-kage。
++
++---
++
++## 規則 9：【證據直存檔案、回報只寫路徑守則 (Evidence-to-File Rule)】
++1. 凡是 `git diff`、測試結果、帳本對照等「證據型輸出」，一律由指令或程式直接以 UTF-8 寫成檔案（例如 `git diff --output=_archive/diff_YYYYMMDD_檔名.txt` 或 `| Out-File -Encoding utf8 _archive/test_YYYYMMDD_檔名.txt`，嚴禁使用 PowerShell `>` 造成 UTF-16 編碼污染）。
++2. 回報時只提供證據檔案路徑（附可點擊連結）與簡短結論，**禁止在回覆內轉貼或重打證據全文**，杜絕轉抄改字。
++3. 創辦人查驗時直接開啟證據檔案；需要 Claude 審計時，由創辦人把證據檔案上傳給 Claude，不貼回覆內容。

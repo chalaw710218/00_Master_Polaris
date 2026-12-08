@@ -90,31 +90,42 @@ def main():
     last_formal_date = {}                 # skill -> YYYY-MM-DD
     last_overall_date = {}                # skill -> YYYY-MM-DD
 
-    monthly_formal_total = defaultdict(int)  # YYYY-MM -> total formal convs
+    monthly_formal_total = defaultdict(int)  # YYYY-MM -> total active formal convs
     monthly_formal_used = defaultdict(int)   # YYYY-MM -> convs using >=1 formal skill
-    maint_conv_count = 0                     # 整頓期對話總數
+    all_formal_convs = set()                 # 全域不重複非整頓期對話數
+    all_used_convs = set()                   # 全域不重複曾使用技能對話數
+    maint_conv_count = 0                     # 純整頓期對話總數
 
-    path_pattern = re.compile(r"skills[\\/]([^\\/]+)[\\/]SKILL\.md", re.IGNORECASE)
+    path_pattern = re.compile(r"skills[\\/](?:(?:atoms|packs)[\\/])?([^\\/]+)[\\/]SKILL\.md", re.IGNORECASE)
 
     for d in conv_dirs:
         conv_id = d.name
         t_file = d / ".system_generated" / "logs" / "transcript.jsonl"
         conv_date = None
-        conv_has_formal_skill = False
+        conv_active_months = set()
+        conv_used_months = set()
+        conv_seen_maint = False
 
         try:
             with open(t_file, "r", encoding="utf-8", errors="ignore") as f:
                 for line in f:
-                    if not conv_date and "created_at" in line:
+                    line_date = None
+                    if "created_at" in line:
                         m_time = re.search(r'"created_at"\s*:\s*"([^"]+)"', line)
                         if m_time:
-                            conv_date = m_time.group(1)[:10]
+                            line_date = m_time.group(1)[:10]
+                            if not conv_date:
+                                conv_date = line_date
+                            if MAINT_START <= line_date <= MAINT_END:
+                                conv_seen_maint = True
+                            else:
+                                conv_active_months.add(line_date[:7])
 
                     if "read_file" in line and "SKILL.md" in line:
                         try:
                             data = json.loads(line)
                             created_at = data.get("created_at", "")
-                            date_str = created_at[:10] if created_at else (conv_date or "")
+                            date_str = created_at[:10] if created_at else (line_date or conv_date or "")
 
                             tool_calls = data.get("tool_calls", [])
                             for tc in tool_calls:
@@ -139,7 +150,10 @@ def main():
                                                         maint_convs[matched_name].add(conv_id)
                                                     else:
                                                         formal_convs[matched_name].add(conv_id)
-                                                        conv_has_formal_skill = True
+                                                        if date_str:
+                                                            m_used = date_str[:7]
+                                                            conv_used_months.add(m_used)
+                                                            conv_active_months.add(m_used)
                                                         if (
                                                             matched_name not in last_formal_date
                                                             or date_str > last_formal_date[matched_name]
@@ -156,15 +170,15 @@ def main():
         except Exception:
             pass
 
-        if conv_date:
-            is_conv_maint = (MAINT_START <= conv_date <= MAINT_END)
-            if is_conv_maint:
-                maint_conv_count += 1
-            else:
-                m_key = conv_date[:7]
+        if conv_active_months:
+            all_formal_convs.add(conv_id)
+            for m_key in conv_active_months:
                 monthly_formal_total[m_key] += 1
-                if conv_has_formal_skill:
-                    monthly_formal_used[m_key] += 1
+            for m_key in conv_used_months:
+                monthly_formal_used[m_key] += 1
+                all_used_convs.add(conv_id)
+        elif conv_seen_maint:
+            maint_conv_count += 1
 
     # 4. 統計分析
     used_skills = [s for s in active_skills if len(formal_convs[s]) > 0]
@@ -181,8 +195,8 @@ def main():
     learning_pct = (learning_formal_count / total_formal_usage * 100) if total_formal_usage else 0.0
     business_pct = (business_formal_count / total_formal_usage * 100) if total_formal_usage else 0.0
 
-    tot_formal_convs = sum(monthly_formal_total.values())
-    tot_used_convs = sum(monthly_formal_used.values())
+    tot_formal_convs = len(all_formal_convs)
+    tot_used_convs = len(all_used_convs)
     tot_rate = (tot_used_convs / tot_formal_convs * 100) if tot_formal_convs else 0.0
 
     print("-" * 70)
@@ -248,10 +262,10 @@ def main():
     lines.append(f"- **現役技能總數**：{total_active} 份")
     lines.append(f"- **正式曾使用技能**：{len(used_skills)} 份 ({len(used_skills)/total_active*100:.1f}%)")
     lines.append(f"- **從未正式使用技能**：{len(unused_skills)} 份 ({len(unused_skills)/total_active*100:.1f}%)")
-    lines.append(f"- **對話日誌母體**：{len(conv_dirs)} 段對話紀錄（含整頓期排除 {maint_conv_count} 段，正式對話 {tot_formal_convs} 段）")
+    lines.append(f"- **對話日誌母體**：{len(conv_dirs)} 段對話紀錄（純整頓期排除 {maint_conv_count} 段，正式對話 {tot_formal_convs} 段）")
     lines.append("")
-    lines.append("### 📅 各月份技能調用率（有使用至少一個技能之對話數／總對話數）")
-    lines.append(f"> 排除整頓期 (2026-11-24 至 2026-11-28，共 {maint_conv_count} 段對話)，依月份分開列出：")
+    lines.append("### 📅 各月份技能調用率（依讀取／活躍當天月份歸帳；總計採全域對話去重）")
+    lines.append(f"> 排除整頓期 (2026-11-24 至 2026-11-28)，依讀取當天月份統計；跨月對話於各活躍月分別計席，總計行採全域不重複對話數：")
     lines.append("")
     lines.append("| 年月份 | 有使用技能對話數 | 總對話數 | 調用覆蓋率 |")
     lines.append("| :---: | :---: | :---: | :---: |")

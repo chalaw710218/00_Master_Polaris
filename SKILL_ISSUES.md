@@ -2,7 +2,7 @@
 
 > ⚠️ **本檔由 `skill_scanner.py` 自動產生，請勿手改**  
 > 執行者：**執行長 雪 (Yuki)** ｜ 依據：《00-00 極星格式規範 v1.0》  
-> 掃描檔案總數：現役 **174** 份（已排除鏡像 **760** 份、封存 **210** 份）
+> 掃描檔案總數：現役 **174** 份（已排除鏡像 **764** 份、封存 **212** 份）
 
 ---
 
@@ -22,13 +22,13 @@
 | **E5** | metadata.status 非 active/draft/archived | ❌ 錯誤 | `21` 份 | 正確設定狀態標籤 |
 | **E6** | active 技能缺少 evidence 憑證或檔案不存在 | ❌ 錯誤 | `6` 份 | 補齊測試程式或降回 draft |
 | **E7** | atom-* 技能缺少 metadata.group 或 parent | ❌ 錯誤 | `0` 份 | 於 metadata 補齊組別與母體標籤 |
-| **E8** | 舊版 SKILL_*.md 滯留於非封存目錄 | ❌ 錯誤 | `0` 份 | 移入同層之 `_archive/` 目錄 |
+| **E8** | 舊版 SKILL_*.md 滯留於非封存目錄 | ❌ 錯誤 | `1` 份 | 移入同層之 `_archive/` 目錄 |
 | **E9** | 資料檔非 UTF-8 編碼 (.md/.txt/.json/.py) | ❌ 錯誤 | `30` 份 | 轉換為標準 UTF-8 編碼 |
 | **W1** | description 超過 200 字（建議精簡） | ⚠️ 提醒 | `86` 份 | 精簡為做什麼/何時用/何時不用 |
 | **W2** | 缺少 metadata.owner 或 metadata.version | ⚠️ 提醒 | `21` 份 | 補齊負責閣員與版本標籤 |
 | **W3** | frontmatter 存在自訂欄位未收入 metadata | ⚠️ 提醒 | `6` 份 | 將自訂鍵搬入 metadata 底下 |
 | **W4** | SKILL.md 內文超過 500 行 | ⚠️ 提醒 | `2` 份 | 將理論背景拆分至 references/ |
-| **W5** | 工作資料夾存在殘留檔案 (.bak/.pyc/__pycache__) | ⚠️ 提醒 | `100` 處 | 執行清理或封存 |
+| **W5** | 工作資料夾存在殘留檔案 (.bak/.pyc/__pycache__) | ⚠️ 提醒 | `102` 處 | 執行清理或封存 |
 
 ---
 
@@ -120,7 +120,9 @@
 
 ## ❌ 二、未歸檔之舊版技能檔 (Backups outside _archive/)
 
-✅ **零滯留**：所有舊版與歷史檔皆已妥善存放於 `_archive/` 或 `_master_history/`。
+| 滯留舊版路徑 | 處置建議 |
+| :--- | :--- |
+| [00-00_Gamification_Engine/Office_of_the_CMO_Taylor/01_Cognitive_Log/_未驗證封存/SKILL_Ch6_120條舊鐵律_20261208.md](00-00_Gamification_Engine/Office_of_the_CMO_Taylor/01_Cognitive_Log/_未驗證封存/SKILL_Ch6_120條舊鐵律_20261208.md) | 移至同層 `_archive/` |
 
 ---
 
@@ -404,7 +406,7 @@
 - ⚠️ frontmatter 最外層含有過渡自訂欄位，應搬入 metadata：`['authorized_by', 'is_master', 'lock_status', 'version']`
 
 ### 📄 [.agents/skills/bionic-learning-taylor/SKILL.md](.agents/skills/bionic-learning-taylor/SKILL.md)
-- ⚠️ 技能內文超過 500 行（目前 724 行），建議將理論移至 references/
+- ⚠️ 技能內文超過 500 行（目前 726 行），建議將理論移至 references/
 
 ### 📄 [.agents/skills/bionic-self-evolution/SKILL.md](.agents/skills/bionic-self-evolution/SKILL.md)
 - ⚠️ 缺少建議欄位：metadata.owner, metadata.version
@@ -525,6 +527,8 @@
 | __pycache__ 快取資料夾 | [00-00_Gamification_Engine/__pycache__](00-00_Gamification_Engine/__pycache__) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [00-00_Gamification_Engine/Office_of_the_CFO_Abacus/scripts/__pycache__](00-00_Gamification_Engine/Office_of_the_CFO_Abacus/scripts/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/Office_of_the_CFO_Abacus/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc](00-00_Gamification_Engine/Office_of_the_CFO_Abacus/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc) | 刪除或移至 _archive/ |
+| __pycache__ 快取資料夾 | [00-00_Gamification_Engine/Office_of_the_CMO_Taylor/scripts/__pycache__](00-00_Gamification_Engine/Office_of_the_CMO_Taylor/scripts/__pycache__) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/Office_of_the_CMO_Taylor/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc](00-00_Gamification_Engine/Office_of_the_CMO_Taylor/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [00-00_Gamification_Engine/Office_of_the_CMO_Taylor/tools/__pycache__](00-00_Gamification_Engine/Office_of_the_CMO_Taylor/tools/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/Office_of_the_CMO_Taylor/tools/__pycache__/taylor_omnichannel_launcher.cpython-312.pyc](00-00_Gamification_Engine/Office_of_the_CMO_Taylor/tools/__pycache__/taylor_omnichannel_launcher.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__](00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__) | 刪除或移至 _archive/ |
