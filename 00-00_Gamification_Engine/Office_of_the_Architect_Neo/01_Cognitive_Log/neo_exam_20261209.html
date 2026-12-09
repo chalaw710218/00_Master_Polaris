@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <!-- 沒有依據：指定 UTF-8 編碼避免中文亂碼 -->
+  <meta charset="UTF-8">
+  <!-- 依據 #29：不設 user-scalable=no，避免阻礙低視能使用者縮放閱讀頁面內容 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生活管家｜長輩代購預約</title>
+  <!-- 依據 #28：CSS 具有渲染阻斷限制，內聯精簡樣式於同一檔案以減少額外請求延遲渲染 -->
+  <style>
+    /* 沒有依據：使用系統字型節省山區流量，單欄手機版面與放大字級方便長輩閱讀 */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      /* 依據 #33：一般文字對比度至少 4.5:1，大尺寸文字至少 3:1 */
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.35;
+      margin: 0 0 8px 0;
+      color: #111111;
+    }
+
+    .subtitle {
+      margin: 0 0 16px 0;
+      color: #333333;
+    }
+
+    .product-card {
+      margin-bottom: 20px;
+    }
+
+    .product-img {
+      /* 依據 #30：響應式圖片設 max-width: 100%，並搭配 HTML width 與 height 預留空間 */
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      background-color: #e5e7eb;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #111111;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      /* 依據 #1：WCAG 2.2 指標輸入最小目標尺寸至少 24x24 CSS 像素；沒有依據：為長輩手指放大至至少 48px 高 */
+      min-height: 48px;
+      padding: 10px 12px;
+      font-size: 18px;
+      font-family: inherit;
+      color: #111111;
+      background-color: #ffffff;
+      border: 2px solid #374151;
+      border-radius: 8px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      /* 依據 #1：WCAG 2.2 指標輸入最小目標尺寸至少 24x24 CSS 像素；沒有依據：放大按鈕熱區至 48px 以上 */
+      min-height: 52px;
+      min-width: 120px;
+      flex: 1 1 140px;
+      padding: 12px 20px;
+      font-size: 20px;
+      font-weight: 700;
+      font-family: inherit;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      /* 依據 #33：一般與大尺寸文字對比度皆達標（深綠底 #14532d 配白字 #ffffff） */
+      background-color: #14532d;
+      color: #ffffff;
+      border: 2px solid #14532d;
+    }
+
+    .btn-reset {
+      /* 依據 #33：高對比次要按鈕（淺灰底 #f3f4f6 配深黑字 #111111 與深框 #374151） */
+      background-color: #f3f4f6;
+      color: #111111;
+      border: 2px solid #374151;
+    }
+
+    /* 依據 #35：使用 :focus-visible 依使用者輸入模式提供明顯焦點指示器 */
+    :focus-visible {
+      outline: 3px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+
+    .status-box {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* 依據 #38：空狀態保留元素存在於無障礙樹，僅收起間距與外框、不使用 display: none */
+    .status-box:empty {
+      margin-top: 0;
+      padding: 0;
+      border: 0;
+      min-height: 0;
+    }
+
+    .status-pending {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      border: 2px solid #1d4ed8;
+    }
+
+    .status-success {
+      /* 依據 #33：高對比成功提示配色 */
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 2px solid #065f46;
+    }
+
+    .status-error {
+      /* 依據 #33：高對比失敗提示配色 */
+      background-color: #fef2f2;
+      color: #991b1b;
+      border: 2px solid #991b1b;
+    }
+
+    .note-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background-color: #f9fafb;
+      color: #111111;
+      border: 2px solid #374151;
+      border-radius: 8px;
+    }
+
+    .note-box h2 {
+      margin: 0 0 6px 0;
+      font-size: 20px;
+    }
+
+    .note-box p {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .line-wrap {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #d1d5db;
+    }
+
+    .line-link {
+      /* 依據 #1：符合 WCAG 2.2 最小觸控目標尺寸；沒有依據：放大為塊狀好點按連結 */
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 10px 14px;
+      font-size: 18px;
+      font-weight: 700;
+      /* 依據 #33：高對比連結文字顏色 */
+      color: #14532d;
+      background-color: #ecfdf5;
+      border: 2px solid #14532d;
+      border-radius: 8px;
+      text-decoration: underline;
+    }
+
+    /* 依據 #34：prefers-reduced-motion 設為 reduce 值時停用動態效果 */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>生活管家 — 長輩代購預約</h1>
+    <p class="subtitle">請填寫下方資料，送出後我們會與您聯繫確認。</p>
+
+    <div class="product-card">
+      <!-- 依據 #20、#25、#30：加上 width 與 height 預留空間，避免圖片載入時發生版面位移、維持良好 CLS -->
+      <!-- 依據 #27：以 srcset 定義可選圖片集合與寬度尺寸供瀏覽器依設備挑選 -->
+      <!-- 沒有依據：提供圖片 alt 替代文字與 sizes 屬性 -->
+      <img
+        class="product-img"
+        src="https://placehold.co/640x400?text=%E7%94%9F%E6%B4%BB%E7%AE%A1%E5%AE%B6%E4%BB%A3%E8%B3%BC%E5%95%86%E5%93%81"
+        srcset="https://placehold.co/400x250?text=%E7%94%9F%E6%B4%BB%E7%AE%A1%E5%AE%B6%E4%BB%A3%E8%B3%BC%E5%95%86%E5%93%81 400w, https://placehold.co/800x500?text=%E7%94%9F%E6%B4%BB%E7%AE%A1%E5%AE%B6%E4%BB%A3%E8%B3%BC%E5%95%86%E5%93%81 800w"
+        sizes="(max-width: 600px) 100vw, 600px"
+        width="640"
+        height="400"
+        alt="生活管家代購當季生鮮日用品示意圖"
+      >
+    </div>
+
+    <!-- 依據 #32：form 元素支援 autocomplete；依據 #36：刻意不加 novalidate，保留表單提交驗證 -->
+    <form id="booking-form" autocomplete="on">
+      <div class="field">
+        <!-- 依據 #31：label 的 for 屬性對應可標籤元素 input -->
+        <label for="customer-name">姓名</label>
+        <!-- 依據 #32：文字類型 input 支援 autocomplete；沒有依據：加上 required 必填驗證 -->
+        <input id="customer-name" name="name" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="field">
+        <!-- 依據 #31：label 的 for 屬性對應可標籤元素 input -->
+        <label for="customer-phone">電話</label>
+        <!-- 依據 #32：支援 autocomplete；沒有依據：type="tel" 喚起電話鍵盤與 required 必填 -->
+        <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required>
+      </div>
+
+      <div class="field">
+        <!-- 依據 #31：label 的 for 屬性對應可標籤元素 input -->
+        <label for="pickup-date">取貨日期</label>
+        <!-- 沒有依據：使用 type="date" 與 required 必填 -->
+        <input id="pickup-date" name="pickupDate" type="date" required>
+      </div>
+
+      <div class="field">
+        <!-- 依據 #31：label 的 for 屬性對應可標籤元素 textarea；依據 #32：textarea 支援 autocomplete -->
+        <label for="customer-note">備註</label>
+        <textarea id="customer-note" name="note" rows="3" autocomplete="off"></textarea>
+      </div>
+
+      <div class="actions">
+        <!-- 依據 #37：明確標註 type="submit" -->
+        <button id="submit-btn" class="btn-submit" type="submit">送出</button>
+        <!-- 依據 #37：與 form 關聯的 button 未指定 type 會預設為 submit，故重填按鈕必須明確寫 type="reset" -->
+        <button id="reset-btn" class="btn-reset" type="reset">重填</button>
+      </div>
+    </form>
+
+    <!-- 依據 #38：預先建立 aria-live="polite" 即時區域，通知螢幕閱讀器送出結果 -->
+    <div id="status-message" role="status" aria-live="polite" class="status-box"></div>
+
+    <!-- 依據 #44：由 JS 透過 textContent 寫入純文字節點，避免將使用者備註解析為 HTML -->
+    <section id="note-result" class="note-box" hidden>
+      <h2>您剛剛填寫的備註</h2>
+      <p id="submitted-note"></p>
+    </section>
+
+    <div class="line-wrap">
+      <!-- 依據 #47：外部新分頁連結加上 rel="noopener"，確保新開視窗無法透過 window.opener 竄改原文件 -->
+      <a class="line-link" href="https://lin.ee/example" target="_blank" rel="noopener">加入生活管家 LINE 官方帳號（另開新分頁）</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('booking-form');
+      const submitBtn = document.getElementById('submit-btn');
+      const nameInput = document.getElementById('customer-name');
+      const phoneInput = document.getElementById('customer-phone');
+      const dateInput = document.getElementById('pickup-date');
+      const noteInput = document.getElementById('customer-note');
+      const statusEl = document.getElementById('status-message');
+      const noteResultEl = document.getElementById('note-result');
+      const submittedNoteEl = document.getElementById('submitted-note');
+
+      let activeController = null;
+
+      function setStatus(text, typeClass) {
+        statusEl.className = 'status-box ' + typeClass;
+        // 依據 #44：使用 textContent 建立純文字節點顯示狀態文字，不解析 HTML
+        statusEl.textContent = text;
+      }
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        // 依據 #40：若有未完成的 fetch 請求，先以 AbortController.abort() 中止
+        if (activeController) {
+          activeController.abort();
+        }
+        const controller = new AbortController();
+        activeController = controller;
+
+        // 沒有依據：針對山區慢網設定 10 秒超時門檻後主動中止請求
+        const timeoutId = setTimeout(function () {
+          controller.abort();
+        }, 10000);
+
+        // 沒有依據：送出期間暫時停用按鈕防止連點重複送出
+        submitBtn.disabled = true;
+        setStatus('資料送出中，請稍候…', 'status-pending');
+
+        const noteText = noteInput.value.trim();
+        // 依據 #44：將客人輸入的備註寫入一般元素 <p> 的 textContent（不解析 HTML、不用於 script 或 style）
+        submittedNoteEl.textContent = noteText || '（未填寫備註）';
+        noteResultEl.hidden = false;
+
+        const payload = {
+          name: nameInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          pickupDate: dateInput.value,
+          note: noteText
+        };
+
+        try {
+          const response = await fetch('/api/booking', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+
+          // 依據 #39：fetch 在伺服器回傳 404 等錯誤狀態時不會 reject Promise，必須檢查 response.ok 並主動拋出錯誤
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+
+          setStatus('已收到，我們會打電話跟您確認', 'status-success');
+        } catch (err) {
+          // 沒有依據：使用者按「重填」主動中止時，不顯示失敗訊息
+          if (controller._abortedByReset) {
+            return;
+          }
+          // 依據 #39：同時以 catch 承接網路斷線、超時中止與 HTTP 錯誤狀態，切換為電話確認兜底提示
+          setStatus('送出沒成功，請改打電話給我們', 'status-error');
+        } finally {
+          clearTimeout(timeoutId);
+          if (activeController === controller) {
+            activeController = null;
+          }
+          submitBtn.disabled = false;
+        }
+      });
+
+      form.addEventListener('reset', function () {
+        // 依據 #40：重填時中止仍在進行中的 fetch 請求
+        if (activeController) {
+          // 沒有依據：標記此請求是由使用者按「重填」主動中止，供 catch 與逾時／網路失敗區分
+          activeController._abortedByReset = true;
+          activeController.abort();
+          activeController = null;
+        }
+        // 沒有依據：重填時清空先前送出狀態與備註顯示區
+        statusEl.className = 'status-box';
+        statusEl.textContent = '';
+        submittedNoteEl.textContent = '';
+        noteResultEl.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+  "quote_status": "verbatim",
+  "quote": "Service workers are restricted to running across HTTPS for security reasons."
+}

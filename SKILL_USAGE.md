@@ -15,9 +15,9 @@
 ## 📈 全局數據總覽
 
 - **現役技能總數**：174 份
-- **正式曾使用技能**：57 份 (32.8%)
-- **從未正式使用技能**：117 份 (67.2%)
-- **對話日誌母體**：274 段對話紀錄（純整頓期排除 21 段，正式對話 253 段）
+- **正式曾使用技能**：62 份 (35.6%)
+- **從未正式使用技能**：112 份 (64.4%)
+- **對話日誌母體**：278 段對話紀錄（純整頓期排除 21 段，正式對話 257 段）
 
 ### 📅 各月份技能調用率（依讀取／活躍當天月份歸帳；總計採全域對話去重）
 > 排除整頓期 (2026-11-24 至 2026-11-28)，依讀取當天月份統計；跨月對話於各活躍月分別計席，總計行採全域不重複對話數：
@@ -29,16 +29,16 @@
 | **2026-09** | 0 | 6 | 0.0% |
 | **2026-10** | 12 | 80 | 15.0% |
 | **2026-11** | 14 | 156 | 9.0% |
-| **2026-12** | 28 | 60 | 46.7% |
-| **總計 (正式)** | **41** | **253** | **16.2%** |
+| **2026-12** | 33 | 64 | 51.6% |
+| **總計 (正式)** | **46** | **257** | **17.9%** |
 
 ### 🏷️ 技能類別調用比例（正式使用對話數）
 
 | 類別 | 正式使用對話數 | 調用次數佔比 | 現役技能數 | 技能數佔比 |
 | :--- | :---: | :---: | :---: | :---: |
-| **學習類技能** (bionic-* / atom-*-learner) | **81 次** | **50.3%** | 37 份 | 21.3% |
-| **業務類技能** (行銷 / 發布 / 定價 / 營運 / 逆向) | **80 次** | **49.7%** | 137 份 | 78.7% |
-| **合計** | **161 次** | **100.0%** | 174 份 | 100.0% |
+| **學習類技能** (bionic-* / atom-*-learner) | **88 次** | **51.2%** | 37 份 | 21.3% |
+| **業務類技能** (行銷 / 發布 / 定價 / 營運 / 逆向) | **84 次** | **48.8%** | 137 份 | 78.7% |
+| **合計** | **172 次** | **100.0%** | 174 份 | 100.0% |
 
 ---
 
@@ -46,23 +46,23 @@
 
 | 排名 | 技能名稱 | 正式使用次數（對話數） | 整頓期次數 (11/24-11/28) | 最後正式使用日期 | 負責閣員 | 類別 |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
-| 1 | `facebook-publisher` | **9** | 1 | 2026-12-08 | 林納斯 | 業務類 |
-| 2 | `bionic-learning-system` | **9** | 1 | 2026-12-08 | 全域 | 學習類 |
-| 3 | `bionic-learning-taylor` | **8** | 0 | 2026-12-08 | 泰勒絲 | 學習類 |
-| 4 | `threads-publisher` | **7** | 0 | 2026-12-08 | 全域 | 業務類 |
-| 5 | `bionic-learning-deming` | **7** | 1 | 2026-12-08 | 戴明 | 學習類 |
-| 6 | `threads-growth-auditor` | **6** | 0 | 2026-12-08 | 全域 | 業務類 |
-| 7 | `bionic-learning-yuki` | **6** | 0 | 2026-12-08 | 雪 | 學習類 |
-| 8 | `bionic-learning-kage` | **6** | 1 | 2026-12-08 | 影 | 學習類 |
-| 9 | `bionic-learning-josef` | **6** | 0 | 2026-12-08 | 約瑟夫 | 學習類 |
-| 10 | `bionic-learning-linus` | **5** | 0 | 2026-12-08 | 林納斯 | 學習類 |
-| 11 | `bionic-learning-abacus` | **5** | 0 | 2026-12-08 | 芒格 | 學習類 |
-| 12 | `bionic-learning-raven` | **5** | 0 | 2026-12-07 | 渡鴉 | 學習類 |
-| 13 | `bionic-self-evolution` | **5** | 0 | 2026-11-13 | 全域 | 學習類 |
-| 14 | `bionic-learning-falcon` | **4** | 2 | 2026-12-01 | 雪柔 | 學習類 |
-| 15 | `threads-autonomous-walker` | **3** | 0 | 2026-12-08 | 全域 | 業務類 |
-| 16 | `daily-closing-sop` | **3** | 1 | 2026-12-08 | 全域 | 業務類 |
-| 17 | `bionic-learning-neo` | **3** | 0 | 2026-12-08 | 尼奧 | 學習類 |
+| 1 | `bionic-learning-taylor` | **9** | 0 | 2026-12-09 | 泰勒絲 | 學習類 |
+| 2 | `facebook-publisher` | **9** | 1 | 2026-12-08 | 林納斯 | 業務類 |
+| 3 | `bionic-learning-system` | **9** | 1 | 2026-12-08 | 全域 | 學習類 |
+| 4 | `bionic-learning-deming` | **8** | 1 | 2026-12-09 | 戴明 | 學習類 |
+| 5 | `bionic-learning-yuki` | **7** | 0 | 2026-12-09 | 雪 | 學習類 |
+| 6 | `bionic-learning-josef` | **7** | 0 | 2026-12-09 | 約瑟夫 | 學習類 |
+| 7 | `threads-publisher` | **7** | 0 | 2026-12-08 | 全域 | 業務類 |
+| 8 | `threads-growth-auditor` | **6** | 0 | 2026-12-08 | 全域 | 業務類 |
+| 9 | `bionic-learning-kage` | **6** | 1 | 2026-12-08 | 影 | 學習類 |
+| 10 | `bionic-learning-falcon` | **5** | 2 | 2026-12-09 | 雪柔 | 學習類 |
+| 11 | `bionic-learning-linus` | **5** | 0 | 2026-12-08 | 林納斯 | 學習類 |
+| 12 | `bionic-learning-abacus` | **5** | 0 | 2026-12-08 | 芒格 | 學習類 |
+| 13 | `bionic-learning-raven` | **5** | 0 | 2026-12-07 | 渡鴉 | 學習類 |
+| 14 | `bionic-self-evolution` | **5** | 0 | 2026-11-13 | 全域 | 學習類 |
+| 15 | `bionic-learning-neo` | **4** | 0 | 2026-12-09 | 尼奧 | 學習類 |
+| 16 | `threads-autonomous-walker` | **3** | 0 | 2026-12-08 | 全域 | 業務類 |
+| 17 | `daily-closing-sop` | **3** | 1 | 2026-12-08 | 全域 | 業務類 |
 | 18 | `atom-yuki-autonomous-executive-learner` | **3** | 1 | 2026-12-08 | 雪 | 學習類 |
 | 19 | `polaris-forensic-investigator` | **3** | 0 | 2026-12-03 | 渡鴉 | 業務類 |
 | 20 | `shadow-soul-memory` | **3** | 0 | 2026-11-14 | 全域 | 業務類 |
@@ -83,26 +83,31 @@
 | 35 | `hot-trend-scout` | **2** | 0 | 2026-11-13 | 全域 | 業務類 |
 | 36 | `design-taste-frontend` | **2** | 0 | 2026-11-13 | 全域 | 業務類 |
 | 37 | `bionic-cognition-compiler` | **2** | 0 | 2026-11-13 | 全域 | 學習類 |
-| 38 | `atom-neo-frontend-vault-evolver` | **1** | 0 | 2026-12-08 | 尼奧 | 學習類 |
-| 39 | `polaris-slimming` | **1** | 0 | 2026-12-07 | 全域 | 業務類 |
-| 40 | `atom-taylor-marketing-psychology-learner` | **1** | 0 | 2026-12-07 | 泰勒絲 | 學習類 |
-| 41 | `atom-taylor-ip-meow-marketer` | **1** | 0 | 2026-12-07 | 影 | 業務類 |
-| 42 | `atom-closing-git-security-gate` | **1** | 0 | 2026-12-07 | 林納斯 | 業務類 |
-| 43 | `atom-closing-gamification-xp` | **1** | 0 | 2026-12-07 | 雪 | 業務類 |
-| 44 | `atom-raven-causal-nexus-tracer` | **1** | 0 | 2026-12-03 | 渡鴉 | 業務類 |
-| 45 | `atom-raven-shadow-finance-forensics` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
-| 46 | `atom-raven-investigative-mind-evolver` | **1** | 0 | 2026-11-29 | 渡鴉 | 學習類 |
-| 47 | `atom-raven-deep-barrier-breaker` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
-| 48 | `atom-forensic-ubo-asymmetry` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
-| 49 | `atom-forensic-judicial-audit` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
-| 50 | `atom-kage-walk-reflector` | **1** | 0 | 2026-11-16 | 影 | 學習類 |
-| 51 | `atom-kage-vault-hypothesis-reflector` | **1** | 0 | 2026-11-16 | 影 | 學習類 |
-| 52 | `polaris-gentle-ui` | **1** | 0 | 2026-11-13 | 全域 | 業務類 |
-| 53 | `polaris-frontier-radar` | **1** | 0 | 2026-11-13 | 全域 | 業務類 |
-| 54 | `polaris-course-master` | **1** | 0 | 2026-11-13 | 雪 | 業務類 |
-| 55 | `polaris-client-architect` | **1** | 0 | 2026-11-13 | 尼奧 | 業務類 |
-| 56 | `lifebutler-care-artisan` | **1** | 0 | 2026-11-13 | 雪 | 業務類 |
-| 57 | `inspiring-moments` | **1** | 0 | 2026-11-13 | 全域 | 業務類 |
+| 38 | `atom-josef-visual-aesthetics-learner` | **1** | 0 | 2026-12-09 | 約瑟夫 | 學習類 |
+| 39 | `atom-josef-typography-optical-engine` | **1** | 0 | 2026-12-09 | 約瑟夫 | 業務類 |
+| 40 | `atom-josef-senior-accessibility-visuals` | **1** | 0 | 2026-12-09 | 約瑟夫 | 業務類 |
+| 41 | `atom-josef-info-hierarchy-visualizer` | **1** | 0 | 2026-12-09 | 約瑟夫 | 業務類 |
+| 42 | `atom-josef-data-diagram-artisan` | **1** | 0 | 2026-12-09 | 約瑟夫 | 業務類 |
+| 43 | `atom-neo-frontend-vault-evolver` | **1** | 0 | 2026-12-08 | 尼奧 | 學習類 |
+| 44 | `polaris-slimming` | **1** | 0 | 2026-12-07 | 全域 | 業務類 |
+| 45 | `atom-taylor-marketing-psychology-learner` | **1** | 0 | 2026-12-07 | 泰勒絲 | 學習類 |
+| 46 | `atom-taylor-ip-meow-marketer` | **1** | 0 | 2026-12-07 | 影 | 業務類 |
+| 47 | `atom-closing-git-security-gate` | **1** | 0 | 2026-12-07 | 林納斯 | 業務類 |
+| 48 | `atom-closing-gamification-xp` | **1** | 0 | 2026-12-07 | 雪 | 業務類 |
+| 49 | `atom-raven-causal-nexus-tracer` | **1** | 0 | 2026-12-03 | 渡鴉 | 業務類 |
+| 50 | `atom-raven-shadow-finance-forensics` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
+| 51 | `atom-raven-investigative-mind-evolver` | **1** | 0 | 2026-11-29 | 渡鴉 | 學習類 |
+| 52 | `atom-raven-deep-barrier-breaker` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
+| 53 | `atom-forensic-ubo-asymmetry` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
+| 54 | `atom-forensic-judicial-audit` | **1** | 0 | 2026-11-29 | 渡鴉 | 業務類 |
+| 55 | `atom-kage-walk-reflector` | **1** | 0 | 2026-11-16 | 影 | 學習類 |
+| 56 | `atom-kage-vault-hypothesis-reflector` | **1** | 0 | 2026-11-16 | 影 | 學習類 |
+| 57 | `polaris-gentle-ui` | **1** | 0 | 2026-11-13 | 全域 | 業務類 |
+| 58 | `polaris-frontier-radar` | **1** | 0 | 2026-11-13 | 全域 | 業務類 |
+| 59 | `polaris-course-master` | **1** | 0 | 2026-11-13 | 雪 | 業務類 |
+| 60 | `polaris-client-architect` | **1** | 0 | 2026-11-13 | 尼奧 | 業務類 |
+| 61 | `lifebutler-care-artisan` | **1** | 0 | 2026-11-13 | 雪 | 業務類 |
+| 62 | `inspiring-moments` | **1** | 0 | 2026-11-13 | 全域 | 業務類 |
 
 ---
 
@@ -158,75 +163,70 @@
 | 46 | `atom-taste-antislop-gatekeeper` | 0 | 無紀錄 | 約瑟夫 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
 | 47 | `atom-motion-overlay-safezone` | 0 | 無紀錄 | 約瑟夫 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
 | 48 | `atom-motion-camera-engine` | 0 | 無紀錄 | 約瑟夫 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 49 | `atom-josef-visual-aesthetics-learner` | 0 | 無紀錄 | 約瑟夫 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 50 | `atom-josef-typography-optical-engine` | 0 | 無紀錄 | 約瑟夫 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 51 | `atom-josef-senior-accessibility-visuals` | 0 | 無紀錄 | 約瑟夫 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 52 | `atom-josef-info-hierarchy-visualizer` | 0 | 無紀錄 | 約瑟夫 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 53 | `atom-josef-data-diagram-artisan` | 0 | 無紀錄 | 約瑟夫 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 54 | `atom-care-telehealth-card` | 0 | 無紀錄 | 約瑟夫 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 55 | `atom-threads-trio-crafter` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 56 | `atom-taylor-funnel-telemetry` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 57 | `atom-taylor-four-prism-copy` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 58 | `atom-taylor-campaign-launchpad` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 59 | `atom-groupbuy-four-prism-copy` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 60 | `atom-event-intel-copy` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 61 | `atom-threads-tree-watcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 62 | `atom-threads-telemetry-compass` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 63 | `atom-threads-post-dispatcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 64 | `atom-threads-engine` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 65 | `atom-slimming-4d-dispatcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 66 | `atom-reverse-sandbox-triage` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 67 | `atom-reverse-protocol-auditor` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 68 | `atom-linus-security-sandbox` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 69 | `atom-linus-network-transport` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 70 | `atom-linus-kernel-evolution-learner` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 71 | `atom-linus-db-cache-concurrency` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 72 | `atom-linus-compute-architecture` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 73 | `atom-learning-synaptic-equation-engine` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 74 | `atom-learning-spin-tone-discriminator` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 75 | `atom-learning-prm-step-verifier` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 76 | `atom-learning-decadal-conflict-auditor` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 77 | `atom-learning-cognitive-vault-keeper` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 78 | `atom-learning-circuit-breaker-guard` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 79 | `atom-learning-autonomous-navigator` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 80 | `atom-fb-feed-dispatcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 81 | `atom-evolution-knowledge-pruner` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 82 | `atom-colab-task-dispatcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 83 | `atom-colab-session-guardian` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 84 | `atom-cognition-artifact-compiler` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 85 | `atom-client-resilient-transport` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 86 | `atom-threads-preflight-gate` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 87 | `atom-product-redteam-audit` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 88 | `atom-growth-quality-gate` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 89 | `atom-fb-preflight-gate` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 90 | `atom-deming-sopk-attribution` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 91 | `atom-deming-redbead-funnel` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 92 | `atom-deming-quality-sopk-learner` | 0 | 無紀錄 | 戴明 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 93 | `atom-deming-pokayoke-joy` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 94 | `atom-deming-poka-yoke-engineer` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 95 | `atom-deming-joy-flow-allocator` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 96 | `atom-cognition-vault-auditor` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 97 | `atom-trend-radar-converter` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 98 | `atom-threads-tea-funnel` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 99 | `atom-threads-rss-watcher` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 100 | `atom-threads-reply-bridge` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 101 | `atom-threads-neighbor-crm` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 102 | `atom-threads-frontdoor` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 103 | `atom-threads-bi-protagonist` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 104 | `atom-shadow-episodic-vault` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 105 | `atom-shadow-circadian-guardian` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 106 | `atom-meow-voice` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 107 | `atom-kage-learning-clutch-judge` | 0 | 無紀錄 | 影 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 108 | `atom-kage-decadal-audit-evolver` | 0 | 無紀錄 | 影 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 109 | `atom-kage-clout-tea` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 110 | `atom-boss-direct-copy` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 111 | `atom-neo-web-vitals-autophagy` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 112 | `atom-neo-frontend-tech-evaluator` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 113 | `atom-neo-ergonomic-spin-tester` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 114 | `atom-gentle-tremor-guard` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 115 | `atom-gentle-optical-tokens` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 116 | `atom-client-offline-heartbeat` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
-| 117 | `pack-qu-guang-guang` | 0 | 無紀錄 | 全域 | 業務類 | ⚠️ 待月度審定候選 |
+| 49 | `atom-care-telehealth-card` | 0 | 無紀錄 | 約瑟夫 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 50 | `atom-threads-trio-crafter` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 51 | `atom-taylor-funnel-telemetry` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 52 | `atom-taylor-four-prism-copy` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 53 | `atom-taylor-campaign-launchpad` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 54 | `atom-groupbuy-four-prism-copy` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 55 | `atom-event-intel-copy` | 0 | 無紀錄 | 泰勒絲 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 56 | `atom-threads-tree-watcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 57 | `atom-threads-telemetry-compass` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 58 | `atom-threads-post-dispatcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 59 | `atom-threads-engine` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 60 | `atom-slimming-4d-dispatcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 61 | `atom-reverse-sandbox-triage` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 62 | `atom-reverse-protocol-auditor` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 63 | `atom-linus-security-sandbox` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 64 | `atom-linus-network-transport` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 65 | `atom-linus-kernel-evolution-learner` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 66 | `atom-linus-db-cache-concurrency` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 67 | `atom-linus-compute-architecture` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 68 | `atom-learning-synaptic-equation-engine` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 69 | `atom-learning-spin-tone-discriminator` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 70 | `atom-learning-prm-step-verifier` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 71 | `atom-learning-decadal-conflict-auditor` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 72 | `atom-learning-cognitive-vault-keeper` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 73 | `atom-learning-circuit-breaker-guard` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 74 | `atom-learning-autonomous-navigator` | 0 | 無紀錄 | 林納斯 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 75 | `atom-fb-feed-dispatcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 76 | `atom-evolution-knowledge-pruner` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 77 | `atom-colab-task-dispatcher` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 78 | `atom-colab-session-guardian` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 79 | `atom-cognition-artifact-compiler` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 80 | `atom-client-resilient-transport` | 0 | 無紀錄 | 林納斯 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 81 | `atom-threads-preflight-gate` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 82 | `atom-product-redteam-audit` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 83 | `atom-growth-quality-gate` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 84 | `atom-fb-preflight-gate` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 85 | `atom-deming-sopk-attribution` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 86 | `atom-deming-redbead-funnel` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 87 | `atom-deming-quality-sopk-learner` | 0 | 無紀錄 | 戴明 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 88 | `atom-deming-pokayoke-joy` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 89 | `atom-deming-poka-yoke-engineer` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 90 | `atom-deming-joy-flow-allocator` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 91 | `atom-cognition-vault-auditor` | 0 | 無紀錄 | 戴明 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 92 | `atom-trend-radar-converter` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 93 | `atom-threads-tea-funnel` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 94 | `atom-threads-rss-watcher` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 95 | `atom-threads-reply-bridge` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 96 | `atom-threads-neighbor-crm` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 97 | `atom-threads-frontdoor` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 98 | `atom-threads-bi-protagonist` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 99 | `atom-shadow-episodic-vault` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 100 | `atom-shadow-circadian-guardian` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 101 | `atom-meow-voice` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 102 | `atom-kage-learning-clutch-judge` | 0 | 無紀錄 | 影 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 103 | `atom-kage-decadal-audit-evolver` | 0 | 無紀錄 | 影 | 學習類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 104 | `atom-kage-clout-tea` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 105 | `atom-boss-direct-copy` | 0 | 無紀錄 | 影 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 106 | `atom-neo-web-vitals-autophagy` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 107 | `atom-neo-frontend-tech-evaluator` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 108 | `atom-neo-ergonomic-spin-tester` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 109 | `atom-gentle-tremor-guard` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 110 | `atom-gentle-optical-tokens` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 111 | `atom-client-offline-heartbeat` | 0 | 無紀錄 | 尼奧 | 業務類 | 🛡️ 貼標寬限期中 (2027-02-01 前免審) |
+| 112 | `pack-qu-guang-guang` | 0 | 無紀錄 | 全域 | 業務類 | ⚠️ 待月度審定候選 |
 
 ---
 *本帳本由 `scripts/skill_usage_ledger.py` 自動生成。每日收工 (daily-closing-sop) 時自動更新。*

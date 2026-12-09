@@ -1,0 +1,5 @@
+{
+  "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
+  "quote_status": "verbatim",
+  "quote": "With all that being said, CSP should not be relied upon as the only defensive mechanism against XSS."
+}

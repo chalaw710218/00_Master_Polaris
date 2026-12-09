@@ -3,6 +3,12 @@
     "2026-12-08": {
       "status": "SENT",
       "note": "2026-12-08 11:32 已完成實彈連通測試，自 2026-12-09 09:00 起每日準時推播早報"
+    },
+    "2026-12-09": {
+      "status": "SENT",
+      "sent_at": "2026-12-09 09:00:09",
+      "message_id": 27,
+      "attempts": 1
     }
   },
   "baton1_fb_first_comment_guard_1208": {
@@ -21,5 +27,13 @@
     "target_post_id": "110505444816362_1139547588754143",
     "comment_id": "1139547588754143_1203855678735302",
     "permalink": "https://www.facebook.com/110505444816362_1139547588754143"
+  },
+  "baton2_threads_1209": {
+    "status": "DONE",
+    "type": "threads",
+    "executed_at": "2026-12-09 12:30:47",
+    "main_post_id": "18364485628223532",
+    "reply_post_id": "18390336118234860",
+    "permalink": "https://www.threads.com/@hellotaitung/post/DgtuXnolFP8"
   }
 }

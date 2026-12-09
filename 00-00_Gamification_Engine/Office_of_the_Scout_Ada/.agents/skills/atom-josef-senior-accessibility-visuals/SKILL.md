@@ -1,7 +1,7 @@
 ---
 name: atom-josef-senior-accessibility-visuals
 description: >-
-  首席視覺長約瑟夫·高齡視力平權與人因光學視覺引導原子 (Josef Senior Accessibility & Ergonomic Visuals Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門解決偏鄉長輩與高齡族群 CSF 視力衰退之視覺傳達障礙：內文字級強制 >= 12pt、全面採用高清晰黑體並嚴禁白底淺灰字；騎樓 45 度視角字寬預拉伸 118%；實體海報/傳單下方嚴留 15% 拇指避讓盲區；以及 50 公分秒級掃碼 QR Code >= 28mm 視覺導引。只由 bionic-learning-josef 呼叫，不單獨使用。
+  首席視覺長約瑟夫·高齡閱讀無障礙視覺引導原子 (Josef Senior Accessibility & Ergonomic Visuals Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門改善高齡受眾閱讀可及性：借用原本針對網頁內容制定之 WCAG 對比基準（#34, #35）避開低對比淺灰，考量漢字筆畫複雜度對高齡視覺廣度之影響（#46）與較大字級對操作時間之助益（#47，平板實驗不直接套用實體海報），並遵循 QR Code 四邊 4 模組靜區與盡量放大規範（#44, #45）。只由 bionic-learning-josef 呼叫，不單獨使用。
 metadata:
   group: 約瑟夫
   parent: bionic-learning-josef
@@ -20,34 +20,33 @@ metadata:
 
 ```mermaid
 flowchart TD
-    VisualBrief["海報 / 傳單 / 門面看板視覺規格"] --> B1["1. 高齡 CSF 視力平權門禁\n• 內文字級強制 >= 12pt (標題 >= 36pt)\n• 嚴禁標楷體、細明體與白底淺灰字 (高對比度 >= 7:1)\n• 全面靠左對齊，嚴禁兩端分散對齊產生破洞"]
+    VisualBrief["海報 / 傳單視覺無障礙規格"] --> B1["1. 高齡對比參考（借用網頁 WCAG 標準 #34, #35）\n• 最小對比：常規文字 >= 4.5:1、大型文字 >= 3:1（#34）\n• 增強對比：常規文字 >= 7:1、大型文字 >= 4.5:1（#35）"]
     
-    VisualBrief --> B2["2. 騎樓街角 45 度透視預拉伸\n• 行人沿騎樓斜向接近時，視角被壓縮約 30%\n• 看板標題文字寬度預先水平拉伸 118% (對抗斜視壓縮)"]
+    VisualBrief --> B2["2. 筆畫複雜度與放大字級考量（#46, #47）\n• 高複雜度漢字使高齡視覺廣度相比年輕成人幾乎減半（#46）\n• 9.7 吋觸控平板實驗顯示 22 pt 較 10 pt 縮短操作時間（#47，不可直接套用實體海報）"]
     
-    VisualBrief --> B3["3. 實體傳單 15% 拇指避讓盲區\n• 下方 15% 版面必須純留白或僅放裝飾花紋\n• 嚴禁放置重要電話、地址或行動呼籲，防止指腹遮蔽"]
+    VisualBrief --> B3["3. QR Code 靜區與放大規範（#44, #45）\n• 四周保留 4 個模組寬度無印刷留白靜區（#44）\n• 在可用印刷版面內盡可能放大，每模組建議由 4 個或更多列印點構成（#45）"]
     
-    VisualBrief --> B4["4. 五十公分秒級行動 QR 碼導引\n• 實體印刷 QR Code 尺寸強制 >= 28mm\n• 四周預留 4 個模組 (Module) 的安全靜空區 (Quiet Zone)"]
+    VisualBrief --> B4["4. 印廠裁切安全距（#33）\n• 檔案四邊做 2~3mm 出血並向內預留 2-3mm 安全位置，避免行動資訊遭裁切"]
     
-    B1 & B2 & B3 & B4 --> Inspector["👁️ 高齡人因視覺安燈檢驗 (senior_accessibility_visuals.py)"]
+    B1 & B2 & B3 & B4 --> Inspector["👁️ 高齡視覺品質檢核"]
 ```
 
 ---
 
 ## 🧭 視覺無障礙量化標準 (Metrics)
 
-| 檢驗維度 | 青年通用標準 | **極星高齡長輩平權標準** | 違規處置 |
+| 檢驗維度 | 實證基準來源 | **改版後檢核原則** | 處理方式 |
 | :--- | :--- | :--- | :--- |
-| **正文字級** | 9pt ~ 10pt | **$\ge 12\text{pt}$ (推薦 14pt~16pt)** | 強制放大重排 |
-| **文字字體** | 任意無襯線/襯線 | **高辨識度粗黑體 / 嚴禁細明標楷** | 替換字族 |
-| **顏色對比度** | 4.5 : 1 (WCAG AA) | **$\ge 7.0 : 1$ (WCAG AAA)** | 加深炭黑顏色 |
-| **QR Code 尺寸** | 20mm | **$\ge 28\text{mm}$** | 強制放大標定 |
-| **拇指避讓區** | 無 | **底部 15% 淨空無文字** | 上移行動區塊 |
+| **顏色對比度** | `#34`, `#35`（WCAG 網頁標準借用於紙本） | 最小 4.5:1（大字 3:1）；建議朝增強 7:1（大字 4.5:1）調整 | 加深文字或底色對比 |
+| **漢字筆畫與字級** | `#46`, `#47`（【推論】移植設計提醒） | 減少高筆畫繁複用字，依觀看距離放大字級（#47 為 9.7 吋平板 22 pt 實驗，僅作概念參考） | 精簡繁複字彙並放大標題 |
+| **QR Code 靜區** | `#44`, `#45`（DENSO WAVE 原廠規格） | 四周保留 4 模組靜區；每模組 4 點或以上並於可用版面盡量放大 | 擴大靜區或版面空間 |
+| **安全邊距** | `#33`（藍格完稿須知） | 四邊做 2~3mm 出血並向內預留 2-3mm 安全位置 | 將重要文字內縮至安全區 |
 
 ---
 
 ## 🛠️ 命令列工具 (CLI Usage)
 
 ```powershell
-# 執行海報視覺人因工程與高齡無障礙審查
-python scripts/senior_accessibility_visuals.py --audit-visual '{"body_font_pt": 14, "font_family": "Noto Sans TC", "contrast_ratio": 8.5, "qr_code_size_mm": 30, "bottom_thumb_margin_pct": 16, "is_street_oblique": true}'
+# 示例，非規範：僅為 CLI 參數格式示範（檢核依據 #33, #34, #35, #44, #45, #52）
+python scripts/senior_accessibility_visuals.py --audit-visual '{"contrast_ratio": 7.5, "is_large_text": false, "qr_quiet_zone_modules": 4, "qr_dots_per_module": 4, "bleed_mm": 3, "safe_margin_mm": 3, "small_text_k100_only": true, "total_ink_coverage_pct": 200}'
 ```

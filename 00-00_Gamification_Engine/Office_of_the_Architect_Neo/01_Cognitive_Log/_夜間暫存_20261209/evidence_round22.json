@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+  "quote_status": "verbatim",
+  "quote": "AbortController.abort() aborts an asynchronous operation before it has completed. This is able to abort fetch requests"
+}

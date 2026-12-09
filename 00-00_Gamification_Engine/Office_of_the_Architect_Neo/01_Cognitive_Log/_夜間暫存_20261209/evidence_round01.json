@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading",
+  "quote_status": "verbatim",
+  "quote": "Lazy loading is a strategy to identify resources as non-blocking (non-critical) and load these only when needed."
+}

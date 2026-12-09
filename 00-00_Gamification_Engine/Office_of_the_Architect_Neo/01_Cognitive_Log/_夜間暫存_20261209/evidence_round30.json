@@ -1,0 +1,5 @@
+{
+  "source_url": "https://web.dev/articles/inp",
+  "quote_status": "verbatim",
+  "quote": "An INP below or at 200 milliseconds means a page has good responsiveness...An INP above 200 milliseconds and below or at 500 milliseconds means a page's responsiveness needs improvement"
+}

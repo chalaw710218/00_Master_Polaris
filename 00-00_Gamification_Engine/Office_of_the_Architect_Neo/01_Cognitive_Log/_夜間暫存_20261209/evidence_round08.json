@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload",
+  "quote_status": "verbatim",
+  "quote": "font and fetch preloading requires the crossorigin attribute to be set"
+}

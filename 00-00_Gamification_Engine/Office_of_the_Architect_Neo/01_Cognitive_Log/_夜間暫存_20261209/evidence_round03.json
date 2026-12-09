@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control",
+  "quote_status": "verbatim",
+  "quote": "The no-cache response directive indicates that the response can be stored in caches, but the response must be validated with the origin server before each reuse"
+}

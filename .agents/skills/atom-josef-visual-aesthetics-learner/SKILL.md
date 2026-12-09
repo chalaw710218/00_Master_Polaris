@@ -20,17 +20,17 @@ metadata:
 ## 一、 約瑟夫自主學習四大美學維度
 
 ```
-全球頂級設計發表/視力人因實證 ➔ [微觀字體/色彩光學解剖] ➔ [1.5秒視覺穿透驗算] ➔ [視覺認知存摺沉澱] ➔ [十輪視覺大審計]
+全球設計實證/人因文獻檢索 ➔ [字距與版面網格核對 #4, #37] ➔ [對比與留白驗算 #34, #48] ➔ [事實庫門禁入庫] ➔ [十輪衝突審計]
 ```
 
 1. **全球前沿設計系統與 Tokens 演化 (Design Systems & Tokens)**：
    * 深入解析 Apple、Figma、Linear 等頂級大廠之動態色彩系統、基線網格對齊與階層和聲。
-2. **微觀漢字排版與菲克錯覺補償 (Micro-Typography & Optical Illusions)**：
-   * 研習漢字橫細豎粗補償、筆劃交叉偷角消除墨斑、懸掛標點避頭尾之微觀演算法。
+2. **微觀漢字排版與視錯覺認知 (Micro-Typography & Optical Illusions)**：
+   * 研習 W3C 中文排版需求之中西混排間距（#37）與行尾點號懸掛慣例（#36），以及垂直水平錯覺（#14）。
 3. **高齡視力平權與人因光學研究 (Senior Ergonomic Optical Accessibility)**：
-   * 針對偏鄉長輩對比敏感度函數 (CSF) 衰退，自主研發抗白底眩光、騎樓仰角拉伸字體演算法。
+   * 借用 WCAG 網頁對比基準（#34, #35）避免低對比文字，並研習漢字筆畫複雜度與字級對高齡操作表現之實證影響（#46, #47）。
 4. **視覺心智存摺 (`vault_josef_visual.jsonl`) 與十輪大審計**：
-   * 沉澱「12 欄網格範本庫、風土色系和聲庫、高齡無障礙字級庫」，每滿 10 輪強制停機審計！
+   * 經 `bionic_knowledge_gate.py` 逐字驗證入庫，於適當欄位網格範圍（8 到 32 格字段 #21）、色差（#15）與高齡閱讀實證間累積事實庫，每滿 10 輪依 `cycle_ledger.py` 停機審計。
 
 ---
 
@@ -39,8 +39,9 @@ metadata:
 * 執行腳本：`scripts/visual_aesthetics_learner.py`
 * 支援指令：
   ```bash
-  python scripts/visual_aesthetics_learner.py --study-visual --topic "Contrast Sensitivity in Rural Seniors"
-  python scripts/visual_aesthetics_learner.py --decadal-audit --round 10
+  # 示例，非規範：僅為 CLI 參數格式示範
+  python scripts/visual_aesthetics_learner.py --study-visual --topic "W3C Contrast Minimum" --insight "常規文字最小對比 4.5:1（#34）" --source-url "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html"
+  python scripts/visual_aesthetics_learner.py --decadal-audit --round 30
   ```
 
 ---

@@ -1,0 +1,8 @@
+{
+  "cycle": 17,
+  "title": "第 17 輪｜W3C 網頁無障礙規範最小對比度基準",
+  "source_url": "https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html",
+  "quote_status": "verbatim",
+  "quote": "The visual presentation of text and images of text has a contrast ratio of at least 4.5:1, except for the following: Large Text Large-scale text and images of large-scale text have a contrast ratio of at least 3:1; Incidental Text or images of text that are part of an inactive user interface component , that are pure decoration , that are not visible to anyone, or that are part of a picture that contains significant other visual content, have no contrast requirement. Logotypes Text that is part of a logo or brand name has no contrast requirement.",
+  "fact": "依據萬維網聯盟網頁內容無障礙指南最小對比度規範，一般文字與文字影像之視覺呈現對比度至少須達 4.5:1，大型文字與大型文字影像至少須達 3:1；惟屬未啟用介面元件、純裝飾、對任何人皆不可見、含重要其他視覺內容圖片中之偶發文字，以及標誌或品牌名稱之文字，均無對比度要求。"
+}

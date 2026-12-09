@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression",
+  "quote_status": "verbatim",
+  "quote": "it is recommended to activate it for all files except already compressed ones like images, audio files and videos."
+}

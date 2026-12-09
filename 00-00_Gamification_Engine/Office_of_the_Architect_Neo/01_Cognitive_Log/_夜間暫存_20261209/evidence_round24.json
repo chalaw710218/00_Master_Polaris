@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/API/Cache/addAll",
+  "quote_status": "verbatim",
+  "quote": "addAll() will overwrite any key/value pairs previously stored in the cache that match the request"
+}

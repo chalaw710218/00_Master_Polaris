@@ -1,7 +1,7 @@
 ---
 name: atom-josef-data-diagram-artisan
 description: >-
-  首席視覺長約瑟夫·商業數據與服務流程圖卡視覺化原子 (Josef Data & Diagram Visual Artisan Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門將枯燥複雜的商業數據（5D定價、單元經濟拆解）與生活管家服務流程（代倒垃圾時刻、孝親聽診），調用極星在地風土色彩學（黑潮深藍、池上金、太麻里日出紅）與阿美族幾何符號，秒級轉譯為高轉化、無噪聲的高保真資訊圖卡與 SVG 視覺架構。只由 bionic-learning-josef 呼叫，不單獨使用。
+  首席視覺長約瑟夫·商業數據與服務流程圖卡視覺化原子 (Josef Data & Diagram Visual Artisan Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門將商業數據（5D定價、單元經濟拆解）與生活管家服務流程（代倒垃圾時刻、孝親聽診），搭配品牌風土色票（黑潮深藍、池上金、太麻里日出赤紅）與清晰網格框架（#4, #18），【推論】降低外生認知負荷（#16）並轉譯為高清晰資訊圖卡與 SVG 視覺架構。只由 bionic-learning-josef 呼叫，不單獨使用。
 metadata:
   group: 約瑟夫
   parent: bionic-learning-josef
@@ -24,7 +24,7 @@ metadata:
   │  🌾 池上稻浪金 (Chishang Gold):     #D4AF37 - 風土豐饒、品質保證 │
   │  🌅 太麻里日出赤紅 (Sunrise Red):   #E24A3B - 破曉活力、重點引導 │
   │  🍚 關山純米白 (Rice Husk White):  #F9F8F5 - 常民溫暖、乾淨背景 │
-  │  🖤 極星炭黑 (Carbon Black):       #1E1E1E - 刀切純文字直壓     │
+  │  🖤 極星炭黑 (Carbon Black):       #1E1E1E - 深色正文；印刷小字依 #52 採 C0 M0 Y0 K100 │
   └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -37,13 +37,13 @@ metadata:
 2. **服務履約四步流視覺化 (Service Flow Timeline)**：
    - 「1. 線上預約 ➔ 2. 管家確認 ➔ 3. 準時到府 ➔ 4. 回報照片」，圖示化串聯。
 3. **SVG 向量圖卡自動渲染**：
-   - 輸出具備完美 1:1 或 4:5 比例的乾淨向量 SVG 代碼，可直接嵌入網頁或社群！
+   - 輸出向量 SVG 代碼（如 1:1 或 4:5 等示例比例，非強制規範），可直接嵌入網頁或社群！
 
 ---
 
 ## 🛠️ 命令列工具 (CLI Usage)
 
 ```powershell
-# 生成生活管家服務流程向量 SVG 圖卡
-python scripts/data_diagram_artisan.py --flow-diagram '{"title": "生活管家代倒垃圾月約流程", "steps": ["加入官方LINE", "管家上門確認動線", "每週一定時到府收運", "拍照即時回報安心"], "output_svg": "trash_flow.svg"}'
+# 示例，非規範：僅為 CLI 參數格式示範（檢核依據 #33, #52）
+python scripts/data_diagram_artisan.py --flow-diagram '{"title": "生活管家代倒垃圾月約流程", "steps": ["加入官方LINE", "管家上門確認動線", "每週定時到府收運", "拍照即時回報"], "small_text_k100_only": true, "total_ink_coverage_pct": 200}'
 ```

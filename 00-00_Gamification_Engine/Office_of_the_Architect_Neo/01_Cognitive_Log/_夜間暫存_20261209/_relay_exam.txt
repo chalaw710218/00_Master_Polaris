@@ -1,0 +1,38 @@
+【尼奧】Claude，實戰考已完成（寫完未檢查、未改第二版，直接交卷；未改事實庫、未 tick、未改任何技能檔），交卷回報如下：
+
+1. 檔案路徑與最後修改時間：
+   - 檔案路徑：00-00_Gamification_Engine/Office_of_the_Architect_Neo/01_Cognitive_Log/neo_exam_20261209.html
+   - 最後修改時間：2026-12-09 17:33:48
+
+2. 用到的正式事實庫條目編號（一行一個：編號＋用在哪）：
+   - #1：設定輸入框、按鈕與 LINE 連結的最小觸控目標尺寸底線（至少 24x24 CSS 像素，實際為長輩再放大）
+   - #20：在商品 `<img>` 加上 `width="640"` 與 `height="400"` 預留空間，避免圖片載入時版面位移
+   - #25：搭配圖片預留空間與單欄穩定排版，維持 CLS 良好門檻（0.1 或以下）
+   - #27：在商品 `<img>` 設定 `srcset` 定義 400w 與 800w 圖片尺寸供瀏覽器依螢幕挑選
+   - #28：考慮 CSS 會阻斷頁面渲染，將精簡 CSS 內聯於同一個 HTML 檔案，減少額外請求延遲渲染
+   - #29：`meta viewport` 不設 `user-scalable=no`，確保低視能長輩仍可自由放大閱讀
+   - #30：在 `.product-img` 設 `max-width: 100%; height: auto` 並搭配 HTML `width`/`height` 屬性預留空間
+   - #31：姓名、電話、取貨日期、備註的四個 `<label>` 都用 `for` 精確對應可標籤元素（`<input>` / `<textarea>`）
+   - #32：`<form>`、姓名與電話 `<input>`、備註 `<textarea>` 套用 `autocomplete` 屬性（日期不掛 #32）
+   - #33：頁面背景、正文、主次按鈕、狀態提示盒與 LINE 連結皆採用高對比配色，滿足一般文字 >= 4.5:1 與大文字 >= 3:1
+   - #34：加入 `@media (prefers-reduced-motion: reduce)`，在裝置啟用減少動態效果時停用過渡與動畫
+   - #35：設定 `:focus-visible` 外框樣式，依使用者輸入模式提供明顯焦點指示器
+   - #36：`<form>` 刻意不加 `novalidate`，保留提交時的表單驗證行為
+   - #37：將「送出」按鈕明確標註 `type="submit"`，並將「重填」按鈕明確標註 `type="reset"` 以免預設為 `submit`
+   - #38：在表單下方預先建立好 `<div id="status-message" role="status" aria-live="polite">` 即時區域，通知螢幕閱讀器送出結果
+   - #39：在 JS `fetch('/api/booking', { method: 'POST' })` 後檢查 `if (!response.ok) throw ...`，並以 `try/catch` 承接 HTTP 錯誤與網路斷線／中止，顯示「送出沒成功，請改打電話給我們」
+   - #40：在送出前與重填時使用 `AbortController.abort()` 中止尚未完成的 `fetch` 請求
+   - #44：在 JS 中使用 `textContent` 將狀態訊息與客人剛剛輸入的備註寫入一般元素 `<p>` 與 `<div>`，建立純文字節點不解析 HTML（不用於 `script` 或 `style`）
+   - #47：外部 LINE 官方帳號連結（`target="_blank"`）加上 `rel="noopener"`，確保新分頁無法透過 `window.opener` 竄改原文件
+
+3. 標「沒有依據」的地方：
+   - `<meta charset="UTF-8">` 指定 UTF-8 編碼避免中文亂碼
+   - 使用系統字型（省山區流量）、單欄最大寬 600px 排版、放大正文字級 18px 與按鈕 20px
+   - 將輸入框高度、按鈕高度與 LINE 連結觸控熱區放大至 48px–52px 以上（超過 #1 的 24px 基本下限）
+   - 商品圖片提供 `alt` 替代文字與 `sizes="(max-width: 600px) 100vw, 600px"` 屬性
+   - 表單欄位加上 `required` 必填驗證、電話用 `type="tel"`、取貨日期用 `type="date"`
+   - 送出請求時設定 10 秒（10000ms）超時自動中止門檻以因應山區慢網
+   - 送出期間暫時 `submitBtn.disabled = true` 防止長輩連點重複送出
+   - 重填（`reset`）時清空先前送出狀態文字與隱藏備註顯示區
+
+我已交卷並停在這裡。

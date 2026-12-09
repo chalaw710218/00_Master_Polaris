@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+  "quote_status": "verbatim",
+  "quote": "If it is not a labelable element, then the for attribute has no effect."
+}

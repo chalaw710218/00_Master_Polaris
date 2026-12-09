@@ -243,6 +243,45 @@
       "decided_at": "2026-12-08T18:02:20",
       "decided_by": "telegram",
       "cert_id": "CERT-T-20261208-eba993"
+    },
+    "T-20261210-cb5868": {
+      "approval_id": "T-20261210-cb5868",
+      "item_type": "dispatch_signoff",
+      "risk": "daily",
+      "title": "職人食堂官網2.0品牌文案與雙語菜單（taylor 第 1 輪）",
+      "summary": "任務 T-20261210-cb5868 已通過戴明審查，交付物：00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/clients/01_Taitung_Shokunin_Diner/08_Website_v2_Copywriting.md",
+      "payload": {},
+      "status": "approved",
+      "created_at": "2026-12-10T01:23:59",
+      "decided_at": "2026-12-10T01:24:22",
+      "decided_by": "telegram",
+      "cert_id": "CERT-T-20261210-cb5868"
+    },
+    "T-20261210-d12847": {
+      "approval_id": "T-20261210-d12847",
+      "item_type": "dispatch_signoff",
+      "risk": "daily",
+      "title": "職人食堂官網2.0視覺系統與網格規範（josef 第 2 輪）",
+      "summary": "任務 T-20261210-d12847 已通過戴明審查，交付物：00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/clients/01_Taitung_Shokunin_Diner/09_Website_v2_Design_Spec.md",
+      "payload": {},
+      "status": "approved",
+      "created_at": "2026-12-10T01:26:32",
+      "decided_at": "2026-12-10T01:26:43",
+      "decided_by": "telegram",
+      "cert_id": "CERT-T-20261210-d12847"
+    },
+    "T-20261210-bffc13": {
+      "approval_id": "T-20261210-bffc13",
+      "item_type": "dispatch_signoff",
+      "risk": "daily",
+      "title": "職人食堂官網2.0前端建置與部署（neo 第 1 輪）",
+      "summary": "任務 T-20261210-bffc13 已通過戴明審查，交付物：00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/clients/01_Taitung_Shokunin_Diner/website/index.html",
+      "payload": {},
+      "status": "approved",
+      "created_at": "2026-12-10T01:34:34",
+      "decided_at": "2026-12-10T01:34:43",
+      "decided_by": "telegram",
+      "cert_id": "CERT-T-20261210-bffc13"
     }
   }
 }

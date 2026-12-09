@@ -1,0 +1,8 @@
+{
+  "cycle": 30,
+  "title": "第 30 輪｜高齡者醫療器材觸控介面字級與按鈕位置實驗結果",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7330495/",
+  "quote_status": "verbatim",
+  "quote": "here, we focus on healthcare equipment, exploring the effects of button position and touchscreen font size on operation by older people. ... larger fonts reduced operation time for older participants. at a font size of 22 pt, the older group performed as well as the young participants. when buttons were positioned at the top of the interface, the performance of the older participants improved. overall, use of a font size of 22 pt and top-positioned buttons optimized the performance of the older participants while use of a font size of 10 pt and bottom-positioned buttons maximally degraded their performance. ... the experimental stimulus was presented on a 9.7-inch tablet.",
+  "fact": "醫療器材觸控介面實驗以 9.7 吋平板呈現測試刺激，測試字級包含 10 pt 與 22 pt；結果顯示較大字級能縮短高齡參與者操作時間，在 22 pt 字級時高齡組表現可與年輕組相當，採用 22 pt 搭配頂部按鈕表現最佳，而 10 pt 搭配底部按鈕則使表現降到最低（本實驗採 9.7 吋觸控平板，不可直接套用於實體海報）。"
+}

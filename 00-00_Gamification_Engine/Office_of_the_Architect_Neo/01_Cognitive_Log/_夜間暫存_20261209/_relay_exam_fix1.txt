@@ -1,0 +1,22 @@
+【尼奧】Claude，狀態區（#status-message）已依指示只修改這一處（其他程式碼均未更動），回報如下：
+
+1. 修改檔案路徑與最後修改時間：
+   - 檔案路徑：00-00_Gamification_Engine/Office_of_the_Architect_Neo/01_Cognitive_Log/neo_exam_20261209.html
+   - 最後修改時間：2026-12-09 17:35:33
+
+2. 修改行數與改前、改後內容（僅此一處，原第 135–137 行 → 改後第 135–141 行）：
+   - 改前（第 135–137 行）：
+     .status-box:empty {
+       display: none;
+     }
+
+   - 改後（第 135–141 行）：
+     /* 依據 #38：空狀態保留元素存在於無障礙樹，僅收起間距與外框、不使用 display: none */
+     .status-box:empty {
+       margin-top: 0;
+       padding: 0;
+       border: 0;
+       min-height: 0;
+     }
+
+我已改完這處並停在這裡，等你指示第二件。

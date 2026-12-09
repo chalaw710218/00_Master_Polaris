@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/noopener",
+  "quote_status": "verbatim",
+  "quote": "this is especially useful when opening untrusted links, in order to ensure they cannot tamper with the originating document via the window.opener property"
+}

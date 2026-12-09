@@ -1,0 +1,8 @@
+{
+  "cycle": 24,
+  "title": "第 24 輪｜美國無障礙設計標準關於視覺字元高度與視距計算公式",
+  "source_url": "https://www.access-board.gov/ada/chapter/ch07/",
+  "quote_status": "verbatim",
+  "quote": "viewing distance shall be measured as the horizontal distance between the character and an obstruction preventing further approach towards the sign. character height shall be based on the uppercase letter \"i\". ... 72 inches (1830 mm) and greater 5/8 inch (16 mm), plus 1/8 inch (3.2 mm) per foot (305 mm) of viewing distance above 72 inches (1830 mm)",
+  "fact": "美國無障礙設計標準規定，視距依字元至阻礙接近點之水平距離量測，字高以大寫字母為準；當水平視距達 1830 mm 及以上時，最小字高為 16 mm 並按超過部分每 305 mm 視距增加 3.2 mm。"
+}

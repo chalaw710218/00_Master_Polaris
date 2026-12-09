@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF",
+  "quote_status": "verbatim",
+  "quote": "the SameSite cookie attribute...which can be used to provide defense in depth alongside either of the previous methods."
+}

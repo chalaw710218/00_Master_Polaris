@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-info_hierarchy_visualizer.py - 約瑟夫資訊階層與12欄網格視覺化引擎
-版權所有 (c) 2026 極星內閣 - 首席視覺長約瑟夫 (Josef / CVO)
+info_hierarchy_visualizer.py - 約瑟夫資訊階層與網格檢核引擎（實證對齊版）
+僅實作 #4, #16, #18, #19, #21, #33, #41, #42, #44, #48, #49, #50。
 """
 
-import sys
-import json
 import argparse
+import json
 import math
+import sys
 
-# 強制 Windows 環境標準輸出採用 UTF-8
 if sys.platform == "win32":
     try:
         sys.stdout.reconfigure(encoding="utf-8")
@@ -18,85 +17,143 @@ if sys.platform == "win32":
     except Exception:
         pass
 
+
+def _parse_num(val, name: str, as_int: bool = False):
+    """嚴格解析數值欄位，拒絕 bool 與非數字字串。"""
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        raise TypeError(f"欄位 {name} 須為數字，不可為 {type(val).__name__}。")
+    num = float(val)
+    if not math.isfinite(num):
+        raise ValueError(f"欄位 {name} 須為有限數值。")
+    if as_int:
+        if isinstance(val, float) and not val.is_integer():
+            raise TypeError(f"欄位 {name} 須為整數。")
+        return int(val)
+    return num
+
+
 def compute_visual_hierarchy(data: dict) -> dict:
-    """計算資訊階層、字階和聲與 12 欄網格視覺排版參數"""
-    headline = data.get("headline", "未命名主標")
-    subhead = data.get("subhead", "")
-    body_points = data.get("body_points", [])
-    cta = data.get("cta", "立即行動")
-    distance_m = data.get("target_distance_meters", 3.0)
-    
-    # 1. 視距字高建築方程 H = D * tan(1 deg) * 1.2
-    rad_1deg = math.radians(1.0)
-    min_headline_height_cm = (distance_m * 100.0) * math.tan(rad_1deg) * 1.2
-    
-    # 2. Modular Scale 1.25 大三度階梯計算 (Base = 12pt)
-    base_pt = 12.0
-    scale_ratio = 1.25
-    body_pt = base_pt
-    subhead_pt = round(base_pt * (scale_ratio ** 3), 1)   # ~ 23.4 pt
-    headline_pt = round(base_pt * (scale_ratio ** 5), 1)  # ~ 36.6 pt
-    
-    # 3. 12 欄複合網格分配 (12-Column Grid Allocation)
-    grid_allocation = {
-        "level_1_headline": {
-            "content": headline,
-            "grid_span": "12/12 Columns (全欄通欄)",
-            "vertical_zone": "Top 28%~35% (第一凝視熱點)",
-            "font_size_pt": headline_pt,
-            "min_physical_height_cm": round(min_headline_height_cm, 2),
-            "line_height_ratio": 1.2
-        },
-        "level_2_subhead_and_body": {
-            "subhead": subhead,
-            "subhead_font_size_pt": subhead_pt,
-            "body_items": body_points,
-            "body_font_size_pt": body_pt,
-            "grid_span": "10/12 Columns (居中平衡)",
-            "vertical_zone": "Middle 36%~70% (敘事區間)",
-            "line_height_ratio": 1.6
-        },
-        "level_3_action_cta": {
-            "cta_text": cta,
-            "grid_span": "8/12 Columns",
-            "vertical_zone": "Bottom 71%~85% (行動錨定點)",
-            "qr_code_min_size_mm": 28.0,
-            "thumb_avoidance_bottom_margin_pct": "15%"
+    """依事實庫出處檢核；僅 #33、#44 為強制擋，#21、#48 為建議警示，空輸入回傳不通過。"""
+    if not isinstance(data, dict):
+        return {
+            "is_passed": False,
+            "violations": ["輸入 JSON 頂層必須為物件（object）。"],
+            "advisories": [],
+            "checked_refs": [],
+            "verdict": "檢核未通過：輸入格式錯誤。",
         }
-    }
-    
-    # 4. 負空間黃金留白率驗算
-    negative_space_ratio = "38.2% (黃金留白承重牆)"
-    
-    return {
-        "visual_architecture_summary": {
-            "headline": headline,
-            "target_viewing_distance_meters": distance_m,
-            "modular_scale": "Major Third (1.25)",
-            "negative_space_ratio": negative_space_ratio,
-            "grid_system": "12-Column Modular Baseline Grid"
-        },
-        "visual_hierarchy_specs": grid_allocation,
-        "josef_verdict": (
-            f"視覺架構建立完成！主標題在 {distance_m} 公尺視距下物理高度 {min_headline_height_cm:.2f} cm，"
-            f"守死 38.2% 負空間留白，具備 1.5 秒視覺穿透力！"
+
+    violations = []
+    advisories = []
+    checked_refs = []
+
+    try:
+        grid_fields = _parse_num(data["grid_fields"], "grid_fields", as_int=True) if data.get("grid_fields") is not None else None
+        whitespace_pct = _parse_num(data["whitespace_pct"], "whitespace_pct") if data.get("whitespace_pct") is not None else None
+        if whitespace_pct is not None and not (0 <= whitespace_pct <= 100):
+            raise ValueError(f"欄位 whitespace_pct（{whitespace_pct:g}%）須介於 0 到 100 之間。")
+        bleed_mm = _parse_num(data["bleed_mm"], "bleed_mm") if data.get("bleed_mm") is not None else None
+        safe_margin_mm = _parse_num(data["safe_margin_mm"], "safe_margin_mm") if data.get("safe_margin_mm") is not None else None
+        qr_qz = _parse_num(data["qr_quiet_zone_modules"], "qr_quiet_zone_modules") if data.get("qr_quiet_zone_modules") is not None else None
+        distance_m = _parse_num(data["target_distance_meters"], "target_distance_meters") if data.get("target_distance_meters") is not None else None
+    except (TypeError, ValueError) as e:
+        return {
+            "is_passed": False,
+            "violations": [f"型別檢核錯誤：{str(e)}"],
+            "advisories": [],
+            "checked_refs": [],
+            "verdict": f"輸入欄位型別錯誤：{str(e)}",
+        }
+
+    # 1. 網格字段（#21 原典「涵蓋」8 到 32 個格網字段 → 屬參考範圍，改列 advisory 不擋）
+    if grid_fields is not None:
+        checked_refs.append("#21")
+        if not (8 <= grid_fields <= 32):  # #21
+            advisories.append(
+                f"格網字段數 {grid_fields} 超出原典所涵蓋之 8 到 32 個格網字段範圍（依據 #21，參考提醒非強制）。"
+            )
+
+    # 2. 海報留白（#48「建議約 30%」→ 屬設計建議，改列 advisory 不擋）
+    if whitespace_pct is not None:
+        checked_refs.append("#48")
+        if whitespace_pct < 30:  # #48 leaving about 30% of the design empty
+            advisories.append(
+                f"留白比例 {whitespace_pct:g}% 低於惠特曼海報指引建議之約 30% 版面空白（依據 #48，建議項目）。"
+            )
+
+    # 3. 印刷出血與向內安全位置（#33「須做／需預留」可擋）
+    if bleed_mm is not None:
+        checked_refs.append("#33")
+        if bleed_mm < 2.0:  # #33
+            violations.append(f"出血 {bleed_mm:g}mm 低於須做之 2~3mm 出血規範（依據 #33）。")
+
+    if safe_margin_mm is not None:
+        if "#33" not in checked_refs:
+            checked_refs.append("#33")
+        if safe_margin_mm < 2.0:  # #33
+            violations.append(f"安全距 {safe_margin_mm:g}mm 低於須預留之 2-3mm 安全位置規範（依據 #33）。")
+
+    # 4. QR Code 四邊靜區（#44「規定」可擋）
+    if qr_qz is not None:
+        checked_refs.append("#44")
+        if qr_qz < 4:  # #44
+            violations.append(f"QR Code 靜區 {qr_qz:g} 模組少於規定之 4 個模組寬度（依據 #44）。")
+
+    # 5. 視距提醒（#41, #42 屬實務參考提醒）
+    if distance_m is not None:
+        checked_refs.extend(["#41", "#42"])
+        advisories.append(
+            f"目標視距 {distance_m:g} 公尺：參考同行評審指引「10 英呎（3 公尺）觀看海報約 10 秒法則」（#42）；"
+            "#41 ADA 標準以英文大寫 I 訂 1830 mm 起算線性字高，不可直接套用中文海報。"
         )
+
+    if not checked_refs:
+        return {
+            "is_passed": False,
+            "violations": ["未提供可檢核欄位"],
+            "advisories": [],
+            "checked_refs": [],
+            "verdict": "資訊階層檢核未通過：未提供可檢核欄位。",
+        }
+
+    is_passed = len(violations) == 0
+    refs_str = ", ".join(checked_refs)
+    return {
+        "is_passed": is_passed,
+        "violations": violations,
+        "advisories": advisories,
+        "checked_refs": checked_refs,
+        "visual_architecture_summary": {
+            "headline": data.get("headline"),
+            "subhead": data.get("subhead"),
+            "cta": data.get("cta"),
+            "grid_fields": grid_fields,
+            "whitespace_pct": whitespace_pct,
+            "available_scale_options": "可依專案選用 4:5 大三度（#49）或預設倍率 1.200 小三度、1.250 大三度、1.333 完全四度（#50）。",
+        },
+        "verdict": (
+            f"資訊階層與版面規格檢核通過（實際檢核：{refs_str}）。"
+            if is_passed
+            else f"資訊階層檢核未通過，共 {len(violations)} 項違規（實際檢核：{refs_str}）。"
+        ),
     }
 
+
 def main():
-    parser = argparse.ArgumentParser(description="約瑟夫資訊階層視覺化排版引擎")
-    parser.add_argument("--layout", type=str, required=True, help="受檢文案與排版需求 (JSON 字串)")
-    
+    parser = argparse.ArgumentParser(description="約瑟夫資訊階層與網格檢核引擎")
+    parser.add_argument("--layout", type=str, required=True, help="受檢文案與版面規格 (JSON 字串)")
     args = parser.parse_args()
+
     try:
         data = json.loads(args.layout)
     except Exception as e:
-        print(json.dumps({"error": f"JSON 解析失敗: {str(e)}"}, ensure_ascii=False))
+        print(json.dumps({"is_passed": False, "violations": [f"JSON 解析失敗: {str(e)}"]}, ensure_ascii=False))
         sys.exit(1)
-        
+
     res = compute_visual_hierarchy(data)
     print(json.dumps(res, ensure_ascii=False, indent=2))
-    sys.exit(0)
+    sys.exit(0 if res["is_passed"] else 1)
+
 
 if __name__ == "__main__":
     main()

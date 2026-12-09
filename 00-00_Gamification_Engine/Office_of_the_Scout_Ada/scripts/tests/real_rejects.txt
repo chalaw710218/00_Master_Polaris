@@ -1,2 +1,5 @@
 === 開始執行入庫預檢 (prepare) ===
 ❌ 待入庫檔有 5 段，合格解析 0 條：有段落格式不完整（標題要「## 第 N 輪｜」，網址／逐字摘句／核心事實都要有）。Exit Code 1
+❌ [安燈阻斷] 免簽模式發現未經連網驗證（或摘句不符）的條目！
+  👉 「第 35 輪｜MCP 授權工具呼叫越權風險評測 OverReach」: 逐字驗證未通過：網頁中找不到這段摘句：「behind toolhive and agentgateway, blind policies permitted o」
+Exit Code 1。

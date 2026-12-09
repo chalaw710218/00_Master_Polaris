@@ -1,24 +1,24 @@
 {
   "version": "3.1",
   "player_name": "Pinshuo",
-  "level": 18,
+  "level": 19,
   "exp": {
-    "current": 195,
-    "next_level_requirement": 200,
-    "total": 3915
+    "current": 60,
+    "next_level_requirement": 210,
+    "total": 3980
   },
-  "gold": 391,
+  "gold": 398,
   "attributes": {
     "STR": 58.11,
-    "INT": 90.16,
+    "INT": 90.4,
     "AGI": 72.09,
-    "WILL": 83.08,
-    "CHA": 77.94,
-    "IMP": 84.13
+    "WILL": 83.32,
+    "CHA": 78.19,
+    "IMP": 84.38
   },
   "hidden_attributes": {},
   "unspent_points": {
-    "level_points": 21,
+    "level_points": 22,
     "knowledge_points": 6,
     "will_points": 4
   },
@@ -35,5 +35,5 @@
     "【生活管家真實業務從容審批】以審批者身分調度內閣，享受閉環守門員帶來的零失誤出廠品質",
     "【午後 14:00 20分鐘 NSDR 深層修復】全力修復 STR 體能短板，維持神經系統高抗逆力"
   ],
-  "notes": "【【2026-12-08 島上沒有布6棒定稿與Gate6、FIELD_NOTES與trails雙線防呆、技能帳本修正暨AGENTS規則9入憲】】"
+  "notes": "【【2026-12-09 職人食堂官網2.0三棒接力上線、約瑟夫視覺技能重構、尼奧雷達地端版暨艾達情報日更】】"
 }

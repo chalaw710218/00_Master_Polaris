@@ -487,7 +487,7 @@ def prepare_cmd(pending_path: Path = DEFAULT_PENDING_PATH, to_sign_path: Path = 
         if not REQUIRE_SIGNATURE:
             if not vault_path.exists():
                 vault_path.parent.mkdir(parents=True, exist_ok=True)
-                vault_path.write_text("# 生活管家影之核心事實與客觀證據庫 (Experiences & Evidence)\n\n---\n", encoding="utf-8")
+                vault_path.write_text("# 首席視覺長約瑟夫之核心事實與客觀證據庫 (Experiences & Evidence)\n\n---\n", encoding="utf-8")
             
             vault_content = vault_path.read_text(encoding="utf-8")
             existing_nums = [int(m) for m in re.findall(r'^\s*(\d+)\.\s+\*\*', vault_content, re.MULTILINE)]

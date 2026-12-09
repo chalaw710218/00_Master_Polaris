@@ -1,0 +1,73 @@
+【尼奧】Claude，已完成測試版第 4 件修改（LINE LIFF SDK 加 `defer`，並讓 `initLiff` 等 `DOMContentLoaded` 再執行，路線資料下載照舊一開頁就跑；原資料夾完全未動），依要求回報如下：
+
+1. 事前盤查行號（`radar_logic.js` 為 0 筆）：
+   - 外部 SDK：測試版 `index.html` L12 `<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>`
+   - `initLiff()`：L1902–1918（使用 `liff`、`liff.init`、`liff.isLoggedIn`、`liff.getProfile`）
+   - `shareToLine()`：L1926–1944（使用 `liff.isApiAvailable`、`liff.shareTargetPicker`，LINE 外改走 `navigator.clipboard.writeText` 或 `alert` 複製）
+   - `bootstrap()`：定義於 L1954、呼叫於 L1963
+
+2. 修改行數與改前、改後內容（僅修改測試版 `index.html` 兩處，`shareToLine` 未動）：
+   【第一處：外部 SDK 加 `defer`（改前 L11–12 → 改後 L11–12）】
+   - 改前：
+     <!-- LINE LIFF 官方 SDK (生活管家雙模引擎) -->
+     <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+   - 改後：
+     <!-- LINE LIFF 官方 SDK (依據 #19、#23：加 defer 避免阻斷 HTML 解析，並於 DOMContentLoaded 前求值完成) -->
+     <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
+
+   【第二處：將 `initLiff` 從 `bootstrap` 拆出，改由 `DOMContentLoaded` 觸發（改前 L1953–1963 → 改後 L1953–1971）】
+   - 改前：
+     // 啟動自舉
+     async function bootstrap() {
+       try {
+         await ensureRouteDataLoaded();
+       } catch (err) {
+         console.error("Route data load failed:", err);
+       }
+       initLiff();
+     }
+
+     bootstrap();
+   - 改後：
+     // 啟動自舉：路線資料立即下載不等 LINE；LINE LIFF 初始化依 #23 等 DOMContentLoaded（defer 腳本求值完成）後執行
+     async function bootstrap() {
+       try {
+         await ensureRouteDataLoaded();
+       } catch (err) {
+         console.error("Route data load failed:", err);
+       }
+     }
+
+     function scheduleInitLiff() {
+       if (document.readyState === "loading") {
+         document.addEventListener("DOMContentLoaded", initLiff, { once: true });
+       } else {
+         initLiff();
+       }
+     }
+
+     bootstrap();
+     scheduleInitLiff();
+
+3. 本機瀏覽器實際測試項目與結果（以無頭 Chromium 透過本機 HTTP 伺服器開啟測試版 `index.html`）：
+   - 頁面正常載入、標題顯示「生活管家，就醬點！｜ 台東垃圾車雷達」。
+   - `#btnHeroFind`（「📍 幫我找垃圾車」）可點擊；點擊後展開 8 個生活圈兜底按鈕，點擊第一個生活圈後成功於 `#radarResultContainer` 渲染出結果卡片（240 字元）。
+   - `typeof window.liff` 為 `"object"`，`document.readyState` 為 `"complete"`。
+   - `pageerror` 為 `[]`（無任何 `liff is not defined` 或其他 JS 異常）。
+   - 主控台僅有一條預期的 SDK 網域提醒：`[WARN] liff.init() was called with a current URL that is not related to the endpoint URL.`（證實 `initLiff()` 確實有在 `defer` SDK 載入後順利執行到 `liff.init()`）。
+   - **LINE 裡的登入和分享，地端測不到，需品碩在手機 LINE 裡試。**
+
+4. 改前與改後首屏大小（程式實測）：
+   - `index.html` 單檔：
+     * 改前（第 3 件後）：原始 66,265 B (64.71 KB) ｜ gzip 16,177 B (15.80 KB)
+     * 改後（第 4 件後）：原始 66,687 B (65.12 KB) ｜ gzip 16,383 B (16.00 KB)
+   - 本機首屏合計（不含外部 LINE SDK）：
+     * 改前：原始 355,070 B (346.75 KB) ｜ gzip 55,991 B (54.68 KB)
+     * 改後：原始 355,492 B (347.16 KB) ｜ gzip 56,197 B (54.88 KB)
+   - 首屏全部資源合計（含外部 LINE SDK 129,979 B / gzip 35,033 B，現已不阻塞 HTML 解析）：
+     * 改前：原始 485,049 B (473.68 KB) ｜ gzip 91,024 B (88.89 KB)
+     * 改後：原始 485,471 B (474.09 KB) ｜ gzip 91,230 B (89.09 KB)
+
+5. 依據編號：#19、#23
+
+（只做完第 4 件，停在這裡等你審查後再開第 5 件。）

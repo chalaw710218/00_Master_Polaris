@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button",
+  "quote_status": "verbatim",
+  "quote": "The button submits the form data to the server. This is the default if the attribute is not specified for buttons associated with a <form>"
+}

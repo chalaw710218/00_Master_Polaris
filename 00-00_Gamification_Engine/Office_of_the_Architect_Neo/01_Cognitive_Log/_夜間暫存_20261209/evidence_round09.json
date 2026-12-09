@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images",
+  "quote_status": "verbatim",
+  "quote": "srcset defines the set of images we will allow the browser to choose between, and what size each image is."
+}

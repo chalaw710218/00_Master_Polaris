@@ -1,0 +1,5 @@
+{
+  "source_url": "https://web.dev/articles/browser-level-image-lazy-loading",
+  "quote_status": "verbatim",
+  "quote": "To let the browser reserve enough space on a page for images, and avoid disruptive layout shifts...we recommend adding width and height attributes to all <img> tags."
+}

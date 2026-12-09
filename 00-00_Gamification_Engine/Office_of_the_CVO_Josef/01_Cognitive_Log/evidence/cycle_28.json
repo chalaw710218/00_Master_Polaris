@@ -1,0 +1,8 @@
+{
+  "cycle": 28,
+  "title": "第 28 輪｜原廠關於二維條碼模組尺寸設定與列印點數建議",
+  "source_url": "https://www.qrcode.com/en/howto/cell.html",
+  "quote_status": "verbatim",
+  "quote": "the larger the module is, the more stable and easier to read with a qr code scanner it becomes. on the other hand, as the qr code symbol size gets larger, a larger printing area is required. it is, therefore, necessary to determine the module size of each application after considering all the relevant factors. it is recommended that qr code symbols be printed as large as possible within the available printing area. ... denso wave recommends for stable operations that each module is made up of 4 or more dots.",
+  "fact": "二維條碼發明商指出，模組越大則掃描讀取越穩定容易，建議在可用印刷版面內盡可能放大印製；並建議為確保穩定運作，每個模組應由 4 個或更多列印點構成，實際模組尺寸應視相關應用條件決定。"
+}

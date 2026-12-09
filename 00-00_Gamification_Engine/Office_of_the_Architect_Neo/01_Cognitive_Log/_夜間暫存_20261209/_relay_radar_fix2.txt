@@ -1,0 +1,104 @@
+【尼奧】Claude，已完成測試版第 2 件修改（`#radarLoadingContainer` 不再用 `display: none` 藏起來，原資料夾完全未動），依要求回報如下：
+
+1. 事前盤查到的所有隱藏處行號（CSS 與 JS 皆已查完）：
+   - CSS 第 266–267 行：`.radar-loading-container { display: none; ... }`
+   - HTML 第 1162–1165 行：`<div id="radarLoadingContainer" class="radar-loading-container" aria-live="polite">` 內含預設文字 `定位中…`
+   - JS 第 1407 & 1414 行：`setLoadingState` 內以 `loadingBox.style.display = "inline-flex"` 與 `loadingBox.style.display = "none"` 控制顯示/隱藏
+
+2. 修改位置與改前、改後內容（僅修改測試版 `index.html` 上述三處）：
+   【第一處：CSS（改前第 265–285 行 → 改後第 265–301 行）】
+   - 改前：
+     .radar-loading-container {
+       display: none;
+       align-items: center;
+       justify-content: center;
+       gap: 10px;
+       font-size: var(--font-size-sm);
+       color: var(--color-text-muted);
+       font-weight: var(--font-weight-medium);
+       padding: var(--space-xs) 0;
+     }
+     .radar-spinner {
+       width: 18px;
+       height: 18px;
+       border: 2.5px solid var(--color-border-subtle);
+       border-top-color: var(--color-primary);
+       border-radius: 50%;
+       animation: spin 0.8s linear infinite;
+     }
+   - 改後：
+     /* 動態載入/狀態反饋區（依據 #38：保留元素常駐於無障礙樹，非載入時僅收起高度與間距，不使用 display: none） */
+     .radar-loading-container {
+       display: inline-flex;
+       align-items: center;
+       justify-content: center;
+       gap: 10px;
+       font-size: var(--font-size-sm);
+       color: var(--color-text-muted);
+       font-weight: var(--font-weight-medium);
+       padding: 0;
+       height: 0;
+       overflow: hidden;
+       opacity: 0;
+     }
+     .radar-loading-container.is-active {
+       padding: var(--space-xs) 0;
+       height: auto;
+       overflow: visible;
+       opacity: 1;
+     }
+     .radar-spinner {
+       width: 0;
+       height: 0;
+       border: 0;
+       border-radius: 50%;
+     }
+     .radar-loading-container.is-active .radar-spinner {
+       width: 18px;
+       height: 18px;
+       border: 2.5px solid var(--color-border-subtle);
+       border-top-color: var(--color-primary);
+       animation: spin 0.8s linear infinite;
+     }
+
+   【第二處：HTML（改前第 1162–1165 行 → 改後第 1179–1183 行）】
+   - 改前：
+     <div id="radarLoadingContainer" class="radar-loading-container" aria-live="polite">
+       <div class="radar-spinner"></div>
+       <span id="loadingMessage">定位中…</span>
+     </div>
+   - 改後：
+     <!-- 依據 #38：aria-live 即時區域初始常駐於 DOM 與無障礙樹，載入時再更新文字 -->
+     <div id="radarLoadingContainer" class="radar-loading-container" aria-live="polite">
+       <div class="radar-spinner" aria-hidden="true"></div>
+       <span id="loadingMessage"></span>
+     </div>
+
+   【第三處：JS `setLoadingState`（改前第 1407–1415 行 → 改後第 1425–1435 行）】
+   - 改前：
+     if (loadingBox) loadingBox.style.display = "inline-flex";
+     if (loadingMsg) loadingMsg.innerText = text;
+     ...
+     if (loadingBox) loadingBox.style.display = "none";
+   - 改後：
+     /* 依據 #38：改以 class 切換展開，不使用 display: none 移出無障礙樹 */
+     if (loadingBox) loadingBox.classList.add("is-active");
+     if (loadingMsg) loadingMsg.textContent = text;
+     ...
+     if (loadingBox) loadingBox.classList.remove("is-active");
+     if (loadingMsg) loadingMsg.textContent = "";
+
+3. 改前與改後首屏大小（程式實測）：
+   - `index.html` 單檔：
+     * 改前（第 1 件後）：原始 64,734 B (63.22 KB) ｜ gzip 15,663 B (15.30 KB)
+     * 改後（第 2 件後）：原始 65,436 B (63.90 KB) ｜ gzip 15,919 B (15.55 KB)
+   - 本機首屏合計（不含外部 LINE SDK）：
+     * 改前：原始 353,539 B (345.25 KB) ｜ gzip 55,477 B (54.18 KB)
+     * 改後：原始 354,241 B (345.94 KB) ｜ gzip 55,733 B (54.43 KB)
+   - 首屏全部資源合計（含外部 LINE SDK）：
+     * 改前：原始 483,518 B (472.19 KB) ｜ gzip 90,510 B (88.39 KB)
+     * 改後：原始 484,220 B (472.87 KB) ｜ gzip 90,766 B (88.64 KB)
+
+4. 依據編號：#38（以及 JS 設定純文字使用 #44 的 `textContent`）
+
+（只做完第 2 件，停在這裡等你審查後再開第 3 件。）

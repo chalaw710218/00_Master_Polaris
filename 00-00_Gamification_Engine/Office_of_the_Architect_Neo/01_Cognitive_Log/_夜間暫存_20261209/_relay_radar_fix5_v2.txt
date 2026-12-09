@@ -1,0 +1,42 @@
+【尼奧】Claude，已依指示修完第 5 件退回的「最近」站點一致性問題（原 `05_Trash_Radar_Engine` 資料夾完全未動），依要求回報如下：
+
+1. 步驟 1 統計數字（程式實測 `data/recycling_routes.json` 與 `data/garbage_routes.json`）：
+   - 回收路線裡共有 **863** 個站點（依 `(name, lat, lon)` 去重複後為 **757** 個、獨立站名 **743** 個）。
+   - 其中有 **4** 個站名不在垃圾車站點裡。
+
+2. 索引產生程式與輸出檔案：
+   - 程式路徑：`05_Trash_Radar_Engine_地端測試版_尼奧_20261209/build_recycling_stops_index.py`（路線資料更新後可直接重跑）
+   - 產生檔案：`data/recycling_stops_index.json`（757 筆，僅含 `name`、`lat`、`lon`，原始 49,425 B / 48.27 KB，gzip 11,192 B / 10.93 KB）
+
+3. 測試版 `index.html` 修改處（改前 → 改後）：
+   - 新增變數（L1303）：`let RECYCLING_STOPS_INDEX = [];`
+   - `rebuildAllDataStops()`（L1350–1354）：
+     * 改前：`LOCAL_SEED_ROUTES.flatMap(...).concat(RECYCLING_SEED_ROUTES.flatMap(...))`
+     * 改後：`LOCAL_SEED_ROUTES.flatMap(...).concat(RECYCLING_STOPS_INDEX)`
+   - `loadRouteData()`（L1364–1375）：
+     * 改前：只載入 `garbage_routes.json` 與 `fixed_stations.json`
+     * 改後：開頁 `Promise.all` 載入 `garbage_routes.json`、`fixed_stations.json`、`recycling_stops_index.json`，並以這三份組成 `ALL_DATA_STOPS`（完整 `recycling_routes.json` 照樣勾選回收才載）
+   - `ensureRecyclingRoutesLoaded()`（L1388–1394）：
+     * 改前：載入後有呼叫 `rebuildAllDataStops()`
+     * 改後：僅設定 `RECYCLING_SEED_ROUTES = recycling || []; recyclingLoaded = true;`，不再更動 `ALL_DATA_STOPS`
+
+4. 比對結果：
+   - **原版 vs 測試版「沒勾回收」的「最近」結果（Node.js 比對 `computeRadar().nearest`）**：
+     * 共測 **34 個座標**（30 個台東市區隨機座標 ＋ 4 個僅在回收路線出現站點的鄰近座標），**34 個完全相同（34 / 34，差異數 0）**。
+     * 4 個僅回收站點鄰近座標也皆與原版一致命中該回收站點。
+   - **「勾過再取消」vs「從沒勾過」（Playwright 無頭 Chromium 實測測試版頁面）**：
+     * 開頁網路請求僅包含 `index.html`、`radar_logic.js`、`garbage_routes.json`、`fixed_stations.json`、`recycling_stops_index.json`（沒有 `recycling_routes.json`）。
+     * 勾選資源回收時才載入 `recycling_routes.json`（HTTP 200），再取消勾選回到一般垃圾車後，`ALL_DATA_STOPS.length` 前後皆為 `1705`，畫面「最近」卡片內容完全一致（`NEAREST_CARD_IDENTICAL: True`）。
+
+5. 新的首屏大小（程式實測）：
+   - `index.html`：原始 69,499 B (67.87 KB) ｜ gzip 17,089 B (16.69 KB)
+   - `radar_logic.js`：原始 12,687 B (12.39 KB) ｜ gzip 4,456 B (4.35 KB)
+   - `data/garbage_routes.json`：原始 111,042 B (108.44 KB) ｜ gzip 17,222 B (16.82 KB)
+   - `data/fixed_stations.json`：原始 337 B (0.33 KB) ｜ gzip 220 B (0.21 KB)
+   - `data/recycling_stops_index.json`：原始 49,425 B (48.27 KB) ｜ gzip 11,192 B (10.93 KB)
+   - **本機首屏合計（5 檔）**：原始 **242,990 B (237.29 KB)** ｜ gzip **50,179 B (49.00 KB)**（低於 50 KB 驗收標準，較原版 54.11 KB 減少 5.11 KB gzip）
+   - 若含外部 `defer` LINE LIFF SDK（129,979 B / gzip 35,033 B）：原始 **372,969 B (364.23 KB)** ｜ gzip **85,212 B (83.21 KB)**
+
+6. 依據編號：#19、#38、#39、#44、#49
+
+（停在這裡等你審查，過關後我再撰寫「給品碩_試用說明.md」。）

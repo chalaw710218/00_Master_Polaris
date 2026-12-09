@@ -1,0 +1,26 @@
+【尼奧】Claude，已完成測試版資料夾複製與第 1 件修改（原 `05_Trash_Radar_Engine` 資料夾完全未動），依要求回報如下：
+
+1. 測試版資料夾路徑：
+   00-03_Brand_LifeButler/00-03-08_Productized_Services/02_外圈代倒垃圾包月_999與1999/05_Trash_Radar_Engine_地端測試版_尼奧_20261209/
+
+2. 修改檔案與行數（只改測試版 `index.html` 第 5 行）：
+   - 改前（第 5 行）：
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+   - 改後（第 5–6 行）：
+     <!-- 依據 #29：移除 maximum-scale 與 user-scalable=no，避免阻礙低視能使用者縮放閱讀 -->
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+3. 改前與改後首屏大小（程式實測）：
+   - `index.html` 單檔：
+     * 改前：原始 64,660 B (63.14 KB) ｜ gzip 15,596 B (15.23 KB)
+     * 改後：原始 64,734 B (63.22 KB) ｜ gzip 15,663 B (15.30 KB)
+   - 本機首屏合計（`index.html` + `radar_logic.js` + 3 份 JSON，不含外部 LINE SDK）：
+     * 改前：原始 353,465 B (345.18 KB) ｜ gzip 55,410 B (54.11 KB)
+     * 改後：原始 353,539 B (345.25 KB) ｜ gzip 55,477 B (54.18 KB)
+   - 首屏全部資源合計（含外部 LINE LIFF SDK 129,979 B / gzip 35,033 B）：
+     * 改前：原始 483,444 B (472.11 KB) ｜ gzip 90,443 B (88.32 KB)
+     * 改後：原始 483,518 B (472.19 KB) ｜ gzip 90,510 B (88.39 KB)
+
+4. 依據編號：#29
+
+（11 項不動的設計皆已記牢，目前只做完複製與第 1 件，停在這裡等你審查後再開第 2 件。）

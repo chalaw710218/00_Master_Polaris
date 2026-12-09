@@ -1,0 +1,5 @@
+{
+  "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+  "quote_status": "verbatim",
+  "quote": "When displaying text with JavaScript, assign it to the textContent property of an ordinary element such as a <div>...Do not use it for untrusted script or style"
+}

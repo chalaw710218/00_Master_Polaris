@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions",
+  "quote_status": "verbatim",
+  "quote": "The aria-live=politeness_setting is used to set the priority with which screen reader should treat updates to live regions"
+}

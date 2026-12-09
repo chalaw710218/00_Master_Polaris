@@ -1,0 +1,8 @@
+{
+  "cycle": 27,
+  "title": "第 27 輪｜原廠關於二維條碼四邊留白靜區與總面積計算規範",
+  "source_url": "https://www.qrcode.com/en/howto/code.html",
+  "quote_status": "verbatim",
+  "quote": "the margin is a clear area around a symbol where nothing is printed. qr code requires a four-module wide margin at all sides of a symbol. ... use a printer with 400 dpi resolution. → 0.254 mm when printed with 4-dot configuration. (equation: 25.4 mm/inch ÷ 400 dpi × 4 dots/module = 0.254 mm/module) version 3 = 29 modules, therefore, the size of qr code is 29 modules × 0.254 mm/module = 7.366 mm. secure a four-module wide margin. 7.366mm + 0.254mm/module × 8 modules = 9.398mm in other words, the required qr code area is a square with 9.398mm each side.",
+  "fact": "二維條碼發明商明確規定條碼四周必須保留四個模組寬度之無印刷留白靜區；在其計算範例中，以 400 dpi 印表機與 4 點構成單一模組（0.254 mm）印製第 3 版條碼時，含四邊留白靜區之總邊長需求為 9.398 mm。"
+}

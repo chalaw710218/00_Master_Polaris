@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path",
+  "quote_status": "verbatim",
+  "quote": "CSS is render blocking: the browser blocks page rendering until it receives and processes all the CSS."
+}

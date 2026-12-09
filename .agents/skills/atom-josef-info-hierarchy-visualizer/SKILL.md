@@ -1,7 +1,7 @@
 ---
 name: atom-josef-info-hierarchy-visualizer
 description: >-
-  首席視覺長約瑟夫·資訊階層與12欄網格視覺化原子 (Josef Information Hierarchy & Modular Grid Visualizer Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！將複雜商業文案與活動內容，以12欄基線複合網格、38.2%負空間黃金留白率、以及Modular Scale 1.25字階和聲進行空間視覺化建築，在1.5秒內完成「主標題 ➔ 痛點解方 ➔ 行動呼籲」的三級視覺穿透。只由 bionic-learning-josef 呼叫，不單獨使用。
+  首席視覺長約瑟夫·資訊階層與網格視覺化原子 (Josef Information Hierarchy & Modular Grid Visualizer Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！將商業文案與活動內容，以適當欄位網格骨架（#4, #21）、約 30% 策略性留白（#48）與模組化字階比例（#49, #50），依主標題、核心訊息與行動呼籲建立清晰閱讀階層。只由 bionic-learning-josef 呼叫，不單獨使用。
 metadata:
   group: 約瑟夫
   parent: bionic-learning-josef
@@ -10,9 +10,9 @@ metadata:
   version: "v1.0"
 ---
 
-# 🏛️ 約瑟夫資訊階層與12欄網格視覺化原子 (Josef Info Hierarchy Visualizer)
+# 🏛️ 約瑟夫資訊階層與網格視覺化原子 (Josef Info Hierarchy Visualizer)
 
-> 📐 **原子使命**：貫徹創辦人親授心法——**「約瑟夫主要負責視覺化的部分。」** 海報與圖卡不是裝飾，而是資訊傳遞的物理建築！本原子專門將抽象複雜的文字資訊，以 12 欄基線複合網格、38.2% 負空間黃金留白率、以及 Modular Scale 1.25 大三度字階梯，在 1.5 秒內完成「主標題 ➔ 痛點解方 ➔ 行動呼籲」的三級視覺化穿透，消滅一切無效視覺噪聲！
+> 📐 **原子使命**：貫徹創辦人親授心法——**「約瑟夫主要負責視覺化的部分。」** 海報與圖卡是資訊傳遞的輔助架構！本原子以網格框架（#4, #18, #19, #21）、約 30% 策略性留白（#48）與模組化字階比例（#49, #50），【推論】減少外生視覺認知負荷（#16）並依主標題、核心訊息與行動呼籲建立清晰閱讀階層。
 
 ---
 
@@ -20,31 +20,31 @@ metadata:
 
 ```mermaid
 flowchart TD
-    RawCopy["原始文案 / 服務介紹 / 活動內容"] --> Grid["12 欄基線複合網格系統 (12-Column Modular Grid)\n• 負空間留白率嚴格鎖定 38.2% (承重牆)\n• 頂部 28%~35% 鎖定第一凝視點"]
+    RawCopy["原始文案 / 服務介紹 / 活動內容"] --> Grid["適當欄位網格骨架（原典涵蓋 8 到 32 個格網字段 #21；輔助工具非保證 #19）\n• 建議策略性運用留白，保留約 30% 版面空白以凸顯核心內容（#48）"]
     
-    Grid --> L1["Level 1: 三公尺主標穿透 (3-Meter Punchline)\n• 字階 Scale 1.25^4 ~ 1.25^5 (超大音量)\n• 痛點秒懂，直擊常民大腦"]
-    Grid --> L2["Level 2: 一公尺痛點解方 (1-Meter Solution)\n• 字階 Scale 1.25^2 ~ 1.25^3 (敘事音量)\n• 服務亮點、風土價值、信任背書"]
-    Grid --> L3["Level 3: 五十公分行動呼籲 (50cm Action Anchor)\n• 字階 Base 1.0 (清晰細節)\n• 掃碼點、時間地點、服務電話"]
+    Grid --> L1["Level 1: 遠距主標層級\n• 採模組化字階較高倍率放大標題（#49, #50）\n• 參照 10 英呎（3 公尺）海報約 10 秒瀏覽法則（#42）"]
+    Grid --> L2["Level 2: 核心訊息層級\n• 採次級模組化比例區分重點與內文（#49, #50）\n• 精簡服務亮點，減少外生負荷（#16）"]
+    Grid --> L3["Level 3: 近距行動呼籲\n• 保持足夠字級對比與清晰資訊\n• QR Code 四周保留 4 個模組寬度靜區（#44）"]
     
     L1 & L2 & L3 --> Output["✨ 高保真視覺階層規格 (info_hierarchy_visualizer.py)"]
 ```
 
 ---
 
-## 🧭 視覺化幾何與字階公式 (Visual Math)
+## 🧭 模組化字階與視讀檢查原則 (Visual Hierarchy Spec)
 
-1. **Modular Scale 1.25 大三度字階梯**：
-   $$\text{Font Size}_n = \text{Base Size} \times 1.25^n$$
-   * Base: 12pt (正文), $n=1$: 15pt, $n=2$: 18.75pt, $n=3$: 23.4pt, $n=4$: 29.3pt (副標), $n=5$: 36.6pt (主標)。
-2. **視距建築高度方程**：
-   $$H = D \times \tan(1^\circ) \times 1.2$$
-   * 在距離 $D = 300\text{cm}$ (3公尺) 時，標題物理高度需 $\ge 6.28\text{cm}$ 才能達到 1.5 秒穿透效果。
+1. **模組化字階比例選項（依據：#49, #50）**：
+   * 模組化字階是將比例乘以基準數值以產出彼此成比例關聯之數列，可如尺規般設定字級、負空間與網格尺寸（`#49`）。
+   * 常用選項包含 4:5 大三度（`#49`），以及預設倍率 1.200 小三度、1.250 大三度、1.333 完全四度（`#50`），依專案選用（非單一強制數字）。
+2. **海報視距瀏覽參考（依據：#41, #42）**：
+   * 實務經驗法則指出與會者常從 10 英呎（3 公尺）觀看海報約 10 秒，因此關鍵訊息應使用足夠大字級讓人可從 3 公尺外閱讀（`#42`）。
+   * 美國無障礙標準（`#41`）以英文大寫 I 訂 1830 mm 起算線性字高公式（離地 40～70 吋），**不可直接套用於中文海報**。
 
 ---
 
 ## 🛠️ 命令列工具 (CLI Usage)
 
 ```powershell
-# 執行資訊階層視覺化排版運算
-python scripts/info_hierarchy_visualizer.py --layout '{"headline": "台東黑潮野生海魚直送", "subhead": "清晨捕撈，當日急速冷凍真空保鮮", "body_points": ["0% 包冰真實純肉", "去鱗去腮去內臟完成", "每週五家宅自取挽回運費"], "cta": "掃碼加入私域預售客廳", "target_distance_meters": 3.0}'
+# 示例，非規範：僅為 CLI 參數格式示範（檢核依據 #21, #33, #41, #42, #44, #48）
+python scripts/info_hierarchy_visualizer.py --layout '{"headline": "台東黑潮野生海魚直送", "subhead": "清晨捕撈，當日急速冷凍真空保鮮", "body_points": ["純肉無包冰", "去鱗去腮去內臟完成", "每週家宅自取安排"], "cta": "掃碼了解細節", "grid_fields": 16, "whitespace_pct": 30, "bleed_mm": 3, "safe_margin_mm": 3, "qr_quiet_zone_modules": 4, "target_distance_meters": 3.0}'
 ```

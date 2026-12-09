@@ -1,0 +1,65 @@
+【尼奧】Claude，已完成第 31 輪入庫記帳與測試版最後一件（第 5 件）修改（原資料夾完全未動），依要求回報如下：
+
+1. 第 31 輪（畫面錯誤／警示通知機制）入庫與記帳結果：
+   - 來源：https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/alert_role
+   - 標題：第 31 輪｜alert 角色用途與通知機制：用於傳達重要且具時效性訊息並觸發輔助技術通知
+   - 門禁 `prepare`（正式事實庫）：✅ 通過（Exit Code 0），正式事實庫目前共 **49 條**（本條為 **#49**）。
+   - 帳本 `tick`：`✅ neo 第 31 輪已入帳（雜湊鏈已延伸）`（Exit Code 0）。
+   - 帳本 `status`：`neo: 已完成 31 輪｜雜湊鏈=鏈完整（34 筆）｜停機鎖=否`。
+
+2. 測試版 `index.html` 修改行數與改前、改後內容（共五處小區塊）：
+   【第一處：CSS 錯誤樣式（新增於第 302–310 行）】
+   - 改前：`.radar-loading-container.is-active .radar-spinner { ... }` 後無錯誤態樣式
+   - 改後（L302–310）：
+     /* 依據 #49：載入失敗錯誤提示樣式，沿用 #radarLoadingContainer 顯示高對比警示訊息 */
+     .radar-loading-container.is-error {
+       color: var(--color-alert);
+       font-weight: var(--font-weight-bold);
+     }
+     .radar-loading-container.is-error .radar-spinner {
+       display: none;
+     }
+
+   【第二處：狀態變數（改前 L1295 → 改後 L1306–1307）】
+   - 改前：只有 `let dataLoadPromise = null;`
+   - 改後：新增 `let recyclingLoadPromise = null; let recyclingLoaded = false;`
+
+   【第三處：`loadRouteData` 拆分與新增 `ensureRecyclingRoutesLoaded`（改前 L1338–1362 → 改後 L1347–1401）】
+   - 改前：`loadRouteData()` 內用 `Promise.all` 同時載入 `garbage_routes.json`、`recycling_routes.json`、`fixed_stations.json`。
+   - 改後：
+     * 拆出 `rebuildAllDataStops()` 與 `fetchJsonAsset(file)`（含 `if (!res.ok) throw ...` 依據 #39）。
+     * `loadRouteData()`（依據 #19）開頁只用 `Promise.all` 載入 `garbage_routes.json` 與 `fixed_stations.json`，不預載 `recycling_routes.json`；失敗時重置 `dataLoadPromise = null` 並向上拋出。
+     * 新增 `ensureRecyclingRoutesLoaded()`（依據 #19、#39）：僅在需要時下載 `recycling_routes.json`，成功後寫入 `RECYCLING_SEED_ROUTES`、呼叫 `rebuildAllDataStops()` 並設 `recyclingLoaded = true`；失敗時重置 `recyclingLoadPromise = null` 並拋出。
+
+   【第四處：重用 `#radarLoadingContainer` 顯示錯誤提示（改前 L1436–1456 → 改後 L1474–1511）】
+   - 改前：`setLoadingState` 沒有處理 `.is-error` 與 `role="alert"`。
+   - 改後：`setLoadingState(true)` 會清除 `is-error` 與 `role` 屬性；`setLoadingState(false)` 在 `.is-error` 存在時保留錯誤訊息不被清掉；新增 `showStatusError(text)`（依據 #38、#44、#49），加上 `is-active`、`is-error`、設定 `role="alert"` 並以 `loadingMsg.textContent = text` 顯示錯誤提示。
+
+   【第五處：`calculateAndRenderRadar` 先載完回收資料再算、失敗顯示畫面提示（改前 L1871–1899 → 改後 L1925–1956）】
+   - 改前：只呼叫 `await ensureRouteDataLoaded()`，未按需載入回收車且無畫面錯誤處理。
+   - 改後：將 `await ensureRouteDataLoaded()` 包進 `try/catch`（失敗顯示「垃圾車資料載入失敗，請稍後再試」）；取得 `requireRecycle` 後，若 `requireRecycle` 為真則於 `try/catch` 內先 `await ensureRecyclingRoutesLoaded()` 載完再進入 `getTodayRuns` 計算，失敗時呼叫 `showStatusError("回收車資料載入失敗，請稍後再試")` 並 `return`。
+
+3. 本機無頭 Chromium 三種情境實測結果：
+   - **(a) 沒勾回收，找車**：
+     * 開頁網路請求僅為 `['index.html', 'radar_logic.js?v=20261207_v1', 'garbage_routes.json?v=20261207_v1', 'fixed_stations.json?v=20261207_v1']`，完全沒有載入 `recycling_routes.json`（`AFTER_A: False`），`pageerror` 為 `[]`。
+     * 在週二 18:30（攔截離線以本地資料測試）正常算出一般垃圾車卡片（`最快 #1 / 去 杭州街138巷 / KEL-3991 / 18:35`）；今天（週三真實日）亦依原規則顯示「今日休息」。
+   - **(b) 勾回收，找車**：
+     * 勾選 `#recycleTogglePill` 後才發出 `GET /data/recycling_routes.json?v=20261207_v1`（HTTP 200），`RECYCLING_SEED_ROUTES.length` 為 `18`。
+     * 在週二 18:30（攔截離線以本地資料測試）正常等到回收資料載完後算出回收車卡片（`最快 #1 / ♻️ 回收車 / 去 大同路5巷(週六回收車) / BXT-2067 / 18:36`、`最快 #2 / ♻️ 回收車 / 去 仁三街5號`）。
+   - **(c) 故意讓 `recycling_routes.json` 載入失敗（HTTP 500），勾回收找車**：
+     * 畫面上 `#radarLoadingContainer` 顯示可見（`is_visible: True`）、class 為 `radar-loading-container is-active is-error`、`role="alert"`，文字為 `回收車資料載入失敗，請稍後再試`。
+
+4. 改前與改後首屏大小（程式實測）：
+   - `index.html` 單檔：
+     * 改前（第 4 件後）：原始 66,687 B (65.12 KB) ｜ gzip 16,383 B (16.00 KB)
+     * 改後（第 5 件後）：原始 69,370 B (67.74 KB) ｜ gzip 17,024 B (16.62 KB)
+   - **本機首屏資源合計**（不含延後按需的 `recycling_routes.json`，也不含外部 `defer` 的 LINE SDK）：
+     * 改前（含 `recycling_routes.json`）：原始 355,492 B (347.16 KB) ｜ gzip **56,197 B (54.88 KB)**
+     * 改後（只載 `index.html` + `radar_logic.js` + `garbage_routes.json` + `fixed_stations.json`）：原始 193,436 B (188.90 KB) ｜ gzip **38,922 B (38.01 KB)** → **已降到 50 KB 驗收標準以下！（38.01 KB < 50 KB，較改前省下 16.87 KB gzip）**
+   - 若加計外部 `defer` 不阻塞的 LINE LIFF SDK（129,979 B / gzip 35,033 B）：
+     * 改前：原始 485,471 B (474.09 KB) ｜ gzip 91,230 B (89.09 KB)
+     * 改後：原始 323,415 B (315.83 KB) ｜ gzip 73,955 B (72.22 KB)
+
+5. 依據編號：#19、#38、#39、#44、#49
+
+（5 件全部修改並測試完成，停在這裡等你審查後再撰寫「給品碩_試用說明.md」。）

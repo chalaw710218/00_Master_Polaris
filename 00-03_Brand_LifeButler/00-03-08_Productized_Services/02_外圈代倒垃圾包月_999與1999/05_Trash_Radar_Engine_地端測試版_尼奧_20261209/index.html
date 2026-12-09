@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <!-- 依據 #29：移除 maximum-scale 與 user-scalable=no，避免阻礙低視能使用者縮放閱讀 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生活管家，就醬點！｜ 台東垃圾車雷達</title>
+  <meta name="theme-color" content="#0F2537">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <!-- LINE LIFF 官方 SDK (依據 #19、#23：加 defer 避免阻斷 HTML 解析，並於 DOMContentLoaded 前求值完成) -->
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js" defer></script>
+  <style>
+    /* ==========================================================================
+       全域 Design Tokens (常民風土色彩學與幾何和聲 - 約瑟夫視覺規範)
+       ========================================================================== */
+    :root {
+      --color-primary: #0F2537;         /* 黑潮深藍：太平洋深海沉靜底色 */
+      --color-primary-active: #081520;  /* 黑潮深藍 (按壓態) */
+      --color-accent: #E5A93B;          /* 池上金：熟成縱谷金黃稻穗 */
+      --color-accent-light: #FDF6E9;    /* 池上金淡背景 */
+      --color-alert: #D84A38;           /* 太麻里日出紅：晨曦高警示色 */
+      --color-alert-light: #FDF0EE;     /* 太麻里日出紅淡背景 */
+      --color-bg-base: #F8F9FA;         /* 暖米白：戶外抗反光主背景 */
+      --color-bg-card: #FFFFFF;         /* 純白：卡片實體表面 */
+      --color-text-main: #1A1A1A;       /* 炭墨黑：高清晰度可讀字體 */
+      --color-text-muted: #555555;      /* 次要字灰：對比度 >= 5.5:1 */
+      --color-border-subtle: #E2E8F0;   /* 微結構邊框 */
+      --color-focus-ring: #0F253733;    /* 焦點環 */
+
+      /* 字階和聲 (Modular Scale 1.25) */
+      --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --font-size-xs: 0.8rem;     /* 12.8px */
+      --font-size-sm: 0.875rem;   /* 14px */
+      --font-size-base: 1.0625rem;/* 17px：兼顧長輩視力 */
+      --font-size-md: 1.25rem;    /* 20px */
+      --font-size-lg: 1.5625rem;  /* 25px */
+      --font-size-xl: 1.953rem;   /* 31.25px */
+
+      --font-weight-regular: 400;
+      --font-weight-medium: 500;
+      --font-weight-bold: 700;
+      --font-weight-heavy: 800;
+
+      /* 空間節奏 (8px 基線步長) */
+      --space-xxs: 4px;
+      --space-xs: 8px;
+      --space-sm: 12px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      /* 物理深度雙層微陰影 */
+      --shadow-card: 0 4px 16px -2px rgba(15, 37, 55, 0.06), 0 2px 6px -1px rgba(15, 37, 55, 0.04);
+      --shadow-card-elevated: 0 12px 28px -4px rgba(15, 37, 55, 0.12), 0 4px 10px -2px rgba(15, 37, 55, 0.06);
+      --shadow-button-primary: 0 6px 18px -2px rgba(15, 37, 55, 0.25);
+
+      /* 微動態物理參數 */
+      --transition-tactile: transform 0.08s cubic-bezier(0.2, 0, 0.13, 1), filter 0.08s ease;
+      --transition-card-in: opacity 0.28s ease-out, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--color-bg-base);
+      color: var(--color-text-main);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-base);
+      line-height: 1.5;
+      padding: var(--space-md) var(--space-md) var(--space-2xl) var(--space-md);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 視口約束主容器 (Mobile-First Shell) */
+    .radar-app-shell {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* ==========================================================================
+       實體按鍵物理反饋規範 (Physical Tactile Tokens)
+       ========================================================================== */
+    .btn-tactile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-family-base);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: var(--transition-tactile);
+    }
+
+    /* 按壓觸發：瞬間縮小 3% 並微降亮度 10%，模擬實體按鍵反饋 */
+    .btn-tactile:active {
+      transform: scale(0.97) !important;
+      filter: brightness(0.90) !important;
+    }
+
+    .btn-tactile:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+
+    /* 頂部品牌標頭 */
+    .radar-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-xs);
+      padding-top: var(--space-sm);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-primary);
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+    }
+
+    .brand-tagline {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* 核心觸控英雄區 (Hero Trigger) */
+    .radar-hero-trigger {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .btn-hero-find {
+      width: 100%;
+      min-height: 58px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-heavy);
+      box-shadow: var(--shadow-button-primary);
+      border-radius: var(--radius-full);
+      padding: 0 var(--space-lg);
+      letter-spacing: 0.5px;
+      gap: 8px;
+    }
+
+    .btn-hero-find:disabled {
+      opacity: 0.88;
+      cursor: wait;
+    }
+
+    /* 資源回收車篩選切換標籤 (Touch Pill Switch) */
+    .recycle-toggle-wrapper {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .recycle-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 18px;
+      min-height: 46px;
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--color-border-subtle);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 2px 8px -1px rgba(15, 37, 55, 0.05);
+      transition: all 0.15s ease;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .recycle-toggle-pill input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #94A3B8;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+      position: relative;
+      background-color: #FFFFFF;
+      transition: all 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .recycle-toggle-pill input[type="checkbox"]:checked {
+      background-color: #059669;
+      border-color: #059669;
+    }
+
+    .recycle-toggle-pill input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      width: 5px;
+      height: 10px;
+      border: solid #FFFFFF;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    .recycle-toggle-pill.checked {
+      background-color: #ECFDF5;
+      border-color: #10B981;
+      box-shadow: 0 3px 12px -2px rgba(16, 185, 129, 0.25);
+    }
+
+    .recycle-toggle-label {
+      font-size: var(--font-size-sm);
+      font-weight: 700;
+      color: var(--color-text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .recycle-toggle-pill.checked .recycle-toggle-label {
+      color: #065F46;
+    }
+
+    /* 動態載入/狀態反饋區（依據 #38：保留元素常駐於無障礙樹，非載入時僅收起高度與間距，不使用 display: none） */
+    .radar-loading-container {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      font-weight: var(--font-weight-medium);
+      padding: 0;
+      height: 0;
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    .radar-loading-container.is-active {
+      padding: var(--space-xs) 0;
+      height: auto;
+      overflow: visible;
+      opacity: 1;
+    }
+
+    .radar-spinner {
+      width: 0;
+      height: 0;
+      border: 0;
+      border-radius: 50%;
+    }
+
+    .radar-loading-container.is-active .radar-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid var(--color-border-subtle);
+      border-top-color: var(--color-primary);
+      animation: spin 0.8s linear infinite;
+    }
+
+    /* 依據 #49：載入失敗錯誤提示樣式，沿用 #radarLoadingContainer 顯示高對比警示訊息 */
+    .radar-loading-container.is-error {
+      color: var(--color-alert);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .radar-loading-container.is-error .radar-spinner {
+      display: none;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 結果展示區 (初始完全淨空) */
+    .radar-result-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 狀態警報橫幅 */
+    .alert-banner {
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .alert-danger {
+      background-color: var(--color-alert-light);
+      color: #9F1239;
+      border: 1px solid #FECDD3;
+    }
+
+    .alert-warning {
+      background-color: var(--color-accent-light);
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    /* 主答案卡片 (Master Answer Card) */
+    .master-answer-card {
+      background-color: var(--color-bg-card);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card-elevated);
+      border: 1px solid var(--color-border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .card-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .badge-status-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #ECFDF5;
+      color: #065F46;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid #A7F3D0;
+    }
+
+    .badge-status-schedule {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #F1F5F9;
+      color: #334155;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid #CBD5E1;
+    }
+
+    .badge-distance {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .target-station-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-primary);
+      line-height: 1.25;
+    }
+
+    .target-station-title .station-name {
+      color: var(--color-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--color-accent);
+      text-underline-offset: 4px;
+    }
+
+    .station-address {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin-top: -8px;
+    }
+
+    /* 倒數與交通耗時 */
+    .arrival-time-block {
+      background-color: var(--color-bg-base);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid var(--color-border-subtle);
+    }
+
+    .primary-countdown {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-main);
+    }
+
+    .primary-countdown .countdown-num {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-alert);
+      line-height: 1;
+    }
+
+    .transit-metric-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+    }
+
+    .transit-metric-row .metric-item strong {
+      color: var(--color-text-main);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .metric-divider {
+      color: var(--color-border-subtle);
+      font-weight: bold;
+    }
+
+    /* 裕度緊張警告卡片 */
+    .urgency-warning-card {
+      background-color: var(--color-alert-light);
+      border: 1px solid #FECDD3;
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .warning-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      color: #9F1239;
+    }
+
+    .warning-desc {
+      font-size: var(--font-size-sm);
+      color: #9F1239;
+      line-height: 1.4;
+    }
+
+    .alternative-station-box {
+      margin-top: 6px;
+      background-color: #FFFFFF;
+      border: 1px solid #F43F5E33;
+      border-radius: var(--radius-sm);
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .alt-title {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      color: #881337;
+    }
+
+    .alt-station-name {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-primary);
+    }
+
+    .alt-time-meta {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+    }
+
+    .btn-alt-nav {
+      align-self: flex-start;
+      margin-top: 2px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+    }
+
+    /* 導航大按鈕 */
+    .card-action-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .btn-nav-primary {
+      width: 100%;
+      min-height: 52px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      gap: 8px;
+    }
+
+    .btn-share-line {
+      width: 100%;
+      min-height: 44px;
+      background-color: #F8FAFC;
+      color: var(--color-primary);
+      border: 1px solid var(--color-border-subtle);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      border-radius: var(--radius-md);
+      gap: 6px;
+    }
+
+    /* 8 大生活圈兜底按鈕區 */
+    .district-fallback-matrix {
+      background-color: var(--color-bg-card);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-card);
+    }
+
+    .fallback-matrix-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .district-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+    }
+
+    .btn-district {
+      min-height: 48px;
+      background-color: #FFFFFF;
+      color: var(--color-text-main);
+      border: 1px solid var(--color-border-subtle);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      padding: var(--space-xs) var(--space-sm);
+      text-align: center;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-district:hover {
+      border-color: var(--color-primary);
+      background-color: #F8FAFC;
+    }
+
+    .btn-district.active {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      border-color: var(--color-primary);
+    }
+
+    /* 收工卡與生活管家商業入口卡片 */
+    .radar-promo-container {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    /* 收工卡預報列表 */
+    .eod-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-card);
+    }
+
+    .eod-title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eod-desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      line-height: 1.5;
+    }
+
+    .forecast-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .forecast-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--color-bg-base);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: var(--font-size-sm);
+    }
+
+    .forecast-name {
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-main);
+    }
+
+    .forecast-time {
+      color: var(--color-alert);
+      font-weight: var(--font-weight-bold);
+    }
+
+    /* 生活管家 999/1999 包月卡 */
+    .butler-service-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1.5px solid #CBD5E1;
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+
+    .service-pill {
+      align-self: flex-start;
+      background-color: var(--color-accent-light);
+      color: #92400E;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid #FDE68A;
+    }
+
+    .service-title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-primary);
+      line-height: 1.3;
+    }
+
+    .service-subtitle {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      line-height: 1.45;
+    }
+
+    .service-tier-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    .tier-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: relative;
+    }
+
+    .tier-box.highlighted {
+      border-color: var(--color-accent);
+      background-color: #FFFDF9;
+    }
+
+    .tier-badge {
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      background-color: var(--color-accent);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: var(--font-weight-heavy);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .tier-name {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-main);
+    }
+
+    .tier-price {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-primary);
+    }
+
+    .tier-price span {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      font-weight: var(--font-weight-normal);
+    }
+
+    .tier-feat {
+      font-size: 11px;
+      color: var(--color-text-muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .service-cta-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      align-items: center;
+      text-align: center;
+    }
+
+    .btn-service-cta {
+      width: 100%;
+      min-height: 50px;
+      background-color: #059669;
+      color: #FFFFFF;
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+    }
+
+    .service-guarantee {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* 頁腳 */
+    .radar-footer {
+      text-align: center;
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      line-height: 1.5;
+      padding: var(--space-lg) 0;
+    }
+
+    /* ==========================================================================
+       Round 2 新增與無障礙對比修正（約瑟夫視覺規範）
+       ========================================================================== */
+    :root {
+      --color-alert-text: #9F1239; /* 日出紅文字高對比版：白／米白底 >= 7.6:1 */
+    }
+
+    /* 現有元件對比與 >= 48px 熱區修正 */
+    .primary-countdown .countdown-num { color: var(--color-alert-text); }
+    .btn-share-line { min-height: 48px; }
+    .recycle-toggle-pill { min-height: 48px; }
+    .btn-service-cta {
+      background-color: #065F46;
+      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.22);
+    }
+    .tier-badge { color: var(--color-primary); }
+    .service-pill { color: #78350F; }
+    .btn-alt-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      min-width: 48px;
+      padding: 0 var(--space-md);
+      font-size: var(--font-size-sm);
+    }
+    .btn-nav-primary:active,
+    .btn-alt-nav:active,
+    .nearby-row:active {
+      background-color: var(--color-primary-active);
+    }
+    .card-status-bar { flex-wrap: wrap; }
+    .master-answer-card .card-status-bar { justify-content: flex-start; }
+
+    /* 1. 卡片角色標籤 */
+    .answer-label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 2px 12px;
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-heavy);
+      letter-spacing: 0.5px;
+    }
+    .answer-label.is-fast { background: var(--color-primary); color: #FFFFFF; }            /* 15.7:1 */
+    .answer-label.is-both { background: var(--color-primary); color: var(--color-accent); } /* 7.5:1 */
+    .answer-label.is-near {
+      background: #FFFFFF;
+      color: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
+    }
+    .answer-label.is-tight {
+      background: var(--color-alert-light);
+      color: var(--color-alert-text);
+      border: 1px solid #FECDD3;
+    }
+
+    /* 2. 回收車標籤 */
+    .chip-recycle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #10B981;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-heavy);
+    }
+
+    /* 3. 站名下方：距離 + 車牌同列 */
+    .station-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: -8px;
+    }
+    .station-meta-row .badge-distance { font-size: var(--font-size-sm); }
+
+    /* 4. 車牌樣式車號 */
+    .plate-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 3px 10px;
+      background: #FFFFFF;
+      color: var(--color-text-main);
+      border: 2px solid var(--color-text-main);
+      border-radius: 6px;
+      font-family: "Roboto Mono", "SFMono-Regular", Consolas, var(--font-family-base);
+      font-variant-numeric: tabular-nums;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
+      letter-spacing: 1.5px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .alternative-station-box .plate-chip { align-self: flex-start; }
+    .plate-chip.is-sm {
+      min-height: 26px;
+      padding: 2px 6px;
+      font-size: var(--font-size-sm);
+      letter-spacing: 1px;
+      border-width: 1.5px;
+    }
+    .plate-live-tag {
+      font-family: var(--font-family-base);
+      letter-spacing: 0;
+      font-size: 11px;
+      font-weight: var(--font-weight-bold);
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+    }
+
+    /* 5. timeSource=data 資料時間提示（中性灰，非警報） */
+    .datasource-note {
+      background: #F1F5F9;
+      color: var(--color-text-main);
+      border: 1px solid #CBD5E1;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* 6. 比較句 */
+    .gain-line {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-primary);
+      border-left: 4px solid var(--color-accent);
+      padding-left: var(--space-sm);
+    }
+
+    /* 7. B 卡：最近（純資訊，低視覺重量） */
+    .nearest-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .nearest-card-name {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-text-main);
+      line-height: 1.3;
+    }
+    .nearest-card-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .nearest-card-status {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+    }
+    .nearest-card-status.is-upcoming { color: var(--color-text-main); }
+    .nearest-card-status.is-done,
+    .nearest-card-status.is-none { color: var(--color-text-muted); }
+
+    /* 8. list 模式：今天附近的班次（360px 窄螢幕自適應雙行格線） */
+    .master-answer-card.is-list { padding: var(--space-md); }
+    .nearby-table { display: flex; flex-direction: column; gap: 6px; }
+    .nearby-head {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-muted);
+      padding: 0 10px;
+    }
+    .nearby-head .head-name,
+    .nearby-head .head-plate { display: none; }
+    .nearby-head .head-dist { text-align: right; }
+
+    .nearby-row {
+      display: grid;
+      grid-template-columns: 54px 1fr auto;
+      grid-template-areas:
+        "time name dist"
+        "time plate dist";
+      align-items: center;
+      gap: 4px var(--space-xs);
+      min-height: 56px;
+      padding: 8px 10px;
+      background: var(--color-bg-base);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-main);
+      text-decoration: none;
+    }
+    .nearby-time {
+      grid-area: time;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-heavy);
+      color: var(--color-alert-text);
+      font-variant-numeric: tabular-nums;
+    }
+    .nearby-name {
+      grid-area: name;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      line-height: 1.3;
+    }
+    .nearby-plate { grid-area: plate; display: flex; align-items: center; }
+    .nearby-dist {
+      grid-area: dist;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      font-weight: var(--font-weight-bold);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .nearby-hint {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+      text-align: center;
+    }
+    .nearby-row:active .nearby-time,
+    .nearby-row:active .nearby-name,
+    .nearby-row:active .nearby-dist { color: #FFFFFF; }
+
+    @media (min-width: 420px) {
+      .master-answer-card.is-list { padding: var(--space-lg); }
+      .nearby-head,
+      .nearby-row {
+        grid-template-columns: 56px 1fr auto 64px;
+        grid-template-areas: "time name plate dist";
+      }
+      .nearby-head .head-name,
+      .nearby-head .head-plate { display: block; }
+      .nearby-head .head-mobile-combo { display: none; }
+    }
+
+    /* 9. 早晨定點救急站：明早狀態與列表文字 */
+    .fixed-status-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-heavy);
+    }
+    .fixed-status-pill.is-open {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .fixed-status-pill.is-closed {
+      background: #F1F5F9;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+    .forecast-meta {
+      font-size: var(--font-size-xs);
+      color: var(--color-text-muted);
+    }
+
+    /* ==========================================================================
+       Round 3 三卡版面與唯一警語樣式（約瑟夫視覺規範，接續 Round 2 末端）
+       ========================================================================== */
+
+    /* 1. 全畫面唯一提早到警語（#FDF6E9 底配 #78350F 字：對比 8.5:1） */
+    .early-warning-banner {
+      background-color: var(--color-accent-light);
+      color: #78350F;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      line-height: 1.4;
+    }
+
+    /* 2. 「最快」1～3 張卡縱向容器 */
+    .fastest-cards-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* 3. 多枚狀態小標換行間距微調 */
+    .card-status-bar {
+      gap: 6px var(--space-xs);
+    }
+
+    /* 4. 第 2、3 名排名標籤（#0F2537 字 / #F1F5F9 底：對比 14.2:1） */
+    .answer-label.is-rank {
+      background-color: #F1F5F9;
+      color: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
+    }
+
+    /* 5. 各卡即時狀態小標（#065F46 字 / #ECFDF5 底：對比 7.2:1） */
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 2px 10px;
+      border-radius: var(--radius-full);
+      background-color: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #10B981;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-heavy);
+      white-space: nowrap;
+    }
+
+    /* 6. 精簡三卡共用節奏（.master-answer-card.is-compact） */
+    .master-answer-card.is-compact {
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+    .master-answer-card.is-compact[data-rank="2"],
+    .master-answer-card.is-compact[data-rank="3"] {
+      box-shadow: var(--shadow-card);
+    }
+    .master-answer-card.is-compact .target-station-title {
+      font-size: var(--font-size-md);
+      line-height: 1.3;
+    }
+    .master-answer-card.is-compact[data-rank="1"] .target-station-title {
+      font-size: clamp(1.25rem, 5.2vw, 1.45rem);
+    }
+    .master-answer-card.is-compact .station-meta-row {
+      margin-top: -4px;
+    }
+    .master-answer-card.is-compact .arrival-time-block {
+      padding: var(--space-sm) var(--space-md);
+      gap: 4px;
+    }
+    .master-answer-card.is-compact .primary-countdown {
+      font-size: var(--font-size-base);
+    }
+    .master-answer-card.is-compact .primary-countdown .countdown-num {
+      font-size: var(--font-size-lg);
+    }
+    .master-answer-card.is-compact .urgency-warning-card {
+      padding: var(--space-sm);
+    }
+    .master-answer-card.is-compact .btn-nav-primary {
+      min-height: 48px;
+    }
+
+    /* 依據 #34：prefers-reduced-motion 設為 reduce 值時停用轉圈、位移與縮放動畫，保留按鈕按下的視覺反應 */
+    @media (prefers-reduced-motion: reduce) {
+      .radar-loading-container.is-active .radar-spinner {
+        animation: none;
+      }
+      .radar-result-container {
+        animation: none;
+      }
+      .btn-tactile,
+      .recycle-toggle-pill,
+      .recycle-toggle-pill input[type="checkbox"] {
+        transition: none;
+      }
+      /* 按鈕按下取消 scale(0.97) 縮放，改以亮度變暗與內陰影保留明確按壓回饋（不影響第 243 行勾選框靜態 rotate(45deg)） */
+      .btn-tactile:active {
+        transform: none !important;
+        filter: brightness(0.84) !important;
+        box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="radar-app-shell">
+    <!-- 頂部品牌標題區 -->
+    <header class="radar-header">
+      <div class="brand-badge" id="brandServiceBadge">生活管家</div>
+      <h1 class="brand-title">生活管家，就醬點！｜ 台東垃圾車雷達</h1>
+      <p class="brand-tagline">不追車、不空等 · 一鍵掌握到站倒數</p>
+      <div id="userGreeting" style="display:none; font-size: 12px; color: var(--color-primary); font-weight: 700;"></div>
+    </header>
+
+    <!-- 核心觸控英雄區 (Hero Trigger) -->
+    <section class="radar-hero-trigger">
+      <button type="button" id="btnHeroFind" class="btn-hero-find btn-tactile" onclick="handleHeroClick()">
+        📍 幫我找垃圾車
+      </button>
+
+      <!-- 資源回收車選項 (用戶勾選) -->
+      <div class="recycle-toggle-wrapper">
+        <label id="recycleTogglePill" class="recycle-toggle-pill btn-tactile" for="recycleFilterCheckbox">
+          <input type="checkbox" id="recycleFilterCheckbox" onchange="onRecycleFilterChanged()">
+          <span class="recycle-toggle-label">♻️ 我要倒資源回收（改找回收車）</span>
+        </label>
+      </div>
+      <!-- 依據 #38：aria-live 即時區域初始常駐於 DOM 與無障礙樹，載入時再更新文字 -->
+      <div id="radarLoadingContainer" class="radar-loading-container" aria-live="polite">
+        <div class="radar-spinner" aria-hidden="true"></div>
+        <span id="loadingMessage"></span>
+      </div>
+    </section>
+
+    <!-- 主答案展示區 (初始完全淨空，點擊後呈現) -->
+    <section id="radarResultContainer" class="radar-result-container" aria-live="polite"></section>
+
+    <!-- 8 大生活圈兜底按鈕區 -->
+    <section id="radarFallbackContainer" class="radar-fallback-container" style="display: none;">
+      <div class="district-fallback-matrix">
+        <div class="fallback-matrix-title">
+          <span>📍</span>
+          <span>或點選您所在的生活圈，直接為您查車：</span>
+        </div>
+        <div class="district-grid">
+          <button type="button" class="btn-district btn-tactile" onclick="selectDistrict(22.7554, 121.1505, '市區 / 寶桑')">
+            市區 / 寶桑
+          </button>
+          <button type="button" class="btn-district btn-tactile" onclick="selectDistrict(22.7523, 121.1465, '鐵花 / 體育場')">
+            鐵花 / 體育場
+          </button>
+          <button type="button" class="btn-district btn-tactile" onclick="selectDistrict(22.7420, 121.1390, '東海 / 漢陽')">
+            東海 / 漢陽
+          </button>
+          <button type="button" class="btn-district btn-tactile" onclick="selectDistrict(22.7405, 121.1250, '豐榮 / 豐谷')">
+            豐榮 / 豐谷
+          </button>
+          <button type="button" class="btn-district btn-tactile" onclick="selectDistrict(22.7630, 121.1090, '豐年 / 康樂')">
+            豐年 / 康樂
+          </button>
+          <button type="button" class="btn-district btn-tactile" onclick="selectDistrict(22.7710, 121.1270, '馬蘭 / 榮民醫院')">
+            馬蘭 / 榮民醫院
+          </button>
+          <button type="button" class="btn-district btn-tactile" onclick="selectDistrict(22.7880, 121.1190, '卑南 / 南王')">
+            卑南 / 南王
+          </button>
+          <button type="button" class="btn-district btn-tactile" onclick="selectDistrict(22.7100, 121.0650, '知本 / 建農')">
+            知本 / 建農
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 今日已收工 / 生活管家 999 包月卡片區 -->
+    <aside id="radarPromoContainer" class="radar-promo-container" style="display: none;">
+      <div class="butler-service-card">
+        <div class="service-pill">生活管家，就醬點！專屬服務</div>
+        <h3 class="service-title">不想追垃圾車？讓生活管家替你天天搞定</h3>
+        <p class="service-subtitle">
+          下班太晚趕不上？長輩提重物不方便？台東市區專人定時到府代倒。
+        </p>
+        <div class="service-tier-row">
+          <div class="tier-box">
+            <div class="tier-name">外圈彈性包月</div>
+            <div class="tier-price">NT$ 999 <span>/月</span></div>
+            <div class="tier-feat">每週代倒 2~3 次 · 門前免等待</div>
+          </div>
+          <div class="tier-box highlighted">
+            <div class="tier-badge">熱門首選</div>
+            <div class="tier-name">全區專屬管家</div>
+            <div class="tier-price">NT$ 1,999 <span>/月</span></div>
+            <div class="tier-feat">每週代倒 5 次 · 垃圾+回收全包</div>
+          </div>
+        </div>
+        <div class="service-cta-block">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSchOskqPJfVtCVVEZpZuN2cHODjdAGSjyp184GkDpbFs-cqvw/viewform" target="_blank" rel="noopener noreferrer" class="btn-service-cta btn-tactile">
+            💬 線上登記預約生活管家代倒
+          </a>
+          <p class="service-guarantee">✨ 經專業背景查核 ｜ 門前無接觸代倒 ｜ 安心守護</p>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="radar-footer">
+      生活管家，就醬點！生活管家團隊 溫暖守護<br>
+      資料來源：台東市清潔隊公開路線表 ✕ 清運e點通動態邏輯
+    </footer>
+  </main>
+
+  <script src="radar_logic.js?v=20261207_v1"></script>
+  <script>
+    // ==========================================================================
+    // 生活管家・台東垃圾車雷達核心互動與第三輪渲染引擎 (Neo ✕ Linus ✕ Josef)
+    // ==========================================================================
+
+    const DATA_VERSION = "20261207_v1";
+    const SCHEDULE_ENDPOINT = "https://taitung-trash-proxy.chalaw710218.workers.dev/schedule?run_id=";
+    const SCHEDULE_CACHE_TTL_MS = 30000;
+
+    let LOCAL_SEED_ROUTES = [];
+    let RECYCLING_SEED_ROUTES = [];
+    let RECYCLING_STOPS_INDEX = [];
+    let FIXED_STATIONS = [];
+    let ALL_DATA_STOPS = [];
+    let dataLoadPromise = null;
+    let recyclingLoadPromise = null;
+    let recyclingLoaded = false;
+
+    let currentLat = null;
+    let currentLon = null;
+    let currentDistrictName = "";
+    let lastSharePayload = null;
+    let renderSeq = 0;
+
+    // 依 runId 快取官方 XML 班表
+    const scheduleCache = {};
+
+    function getNow() {
+      return window.RADAR_TEST_NOW ? new Date(window.RADAR_TEST_NOW) : new Date();
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtDist(m) {
+      return m < 1000 ? `${m} 公尺` : `${(m / 1000).toFixed(1)} 公里`;
+    }
+
+    function fmtTravel(dist, travelMin) {
+      return dist <= 600 ? `走路約 ${travelMin} 分` : `騎車約 ${travelMin} 分`;
+    }
+
+    function timeLabel(timeSource) {
+      return timeSource === "data" ? "資料時間" : "官方時間";
+    }
+
+    function leaveBy(time, travelMin) {
+      const m = RadarLogic.hmToMin(time);
+      if (m == null) return "";
+      return RadarLogic.minToHm(Math.max(0, m - travelMin)) || "";
+    }
+
+    function rebuildAllDataStops() {
+      ALL_DATA_STOPS = LOCAL_SEED_ROUTES
+        .flatMap((r) => r.stops || [])
+        .concat(RECYCLING_STOPS_INDEX);
+    }
+
+    async function fetchJsonAsset(file) {
+      const res = await fetch(`data/${file}?v=${DATA_VERSION}`);
+      // 依據 #39：fetch 遇 HTTP 錯誤不會自動 reject，須檢查 res.ok 並主動拋出錯誤
+      if (!res.ok) throw new Error(`${file} HTTP ${res.status}`);
+      return res.json();
+    }
+
+    // 依據 #19：開頁載入垃圾車、定點與精簡回收站點索引（確保「最近」一致），完整回收路線延後至勾選需求時才載入
+    async function loadRouteData() {
+      const [garbage, fixed, recyclingIndex] = await Promise.all([
+        fetchJsonAsset("garbage_routes.json"),
+        fetchJsonAsset("fixed_stations.json"),
+        fetchJsonAsset("recycling_stops_index.json")
+      ]);
+      LOCAL_SEED_ROUTES = garbage || [];
+      FIXED_STATIONS = fixed || [];
+      RECYCLING_STOPS_INDEX = recyclingIndex || [];
+      rebuildAllDataStops();
+    }
+
+    async function ensureRouteDataLoaded() {
+      if (!dataLoadPromise) {
+        dataLoadPromise = loadRouteData().catch((err) => {
+          dataLoadPromise = null;
+          throw err;
+        });
+      }
+      await dataLoadPromise;
+    }
+
+    // 依據 #19、#39：按需載入資源回收路線，失敗時重設 promise 允許重試並向上拋錯提示畫面
+    async function ensureRecyclingRoutesLoaded() {
+      if (recyclingLoaded) return;
+      if (!recyclingLoadPromise) {
+        recyclingLoadPromise = fetchJsonAsset("recycling_routes.json")
+          .then((recycling) => {
+            RECYCLING_SEED_ROUTES = recycling || [];
+            recyclingLoaded = true;
+          })
+          .catch((err) => {
+            recyclingLoadPromise = null;
+            throw err;
+          });
+      }
+      await recyclingLoadPromise;
+    }
+
+    async function fetchSingleScheduleXml(runId) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+      try {
+        const res = await fetch(`${SCHEDULE_ENDPOINT}${encodeURIComponent(runId)}`, {
+          signal: controller.signal
+        });
+        if (!res.ok) return null;
+        const xmlText = await res.text();
+        if (!xmlText || (!xmlText.includes("<ScheduleTime") && !xmlText.includes("<Items"))) {
+          return null;
+        }
+        return xmlText;
+      } catch (_) {
+        return null;
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    // 取得指定路線今日的官方 XML 班表（優先使用 window.RADAR_TEST_SCHEDULES 注入）
+    async function getSchedulesForRuns(runs, dayNum, forceRefresh = false) {
+      if (window.RADAR_TEST_SCHEDULES && typeof window.RADAR_TEST_SCHEDULES === "object") {
+        return window.RADAR_TEST_SCHEDULES;
+      }
+
+      const nowMs = Date.now();
+      const resultMap = {};
+      const toFetch = [];
+
+      (runs || []).forEach((run) => {
+        const cached = scheduleCache[run.runId];
+        const fresh = cached && cached.dayNum === dayNum && (nowMs - cached.fetchedAt < SCHEDULE_CACHE_TTL_MS);
+        if (!forceRefresh && fresh) {
+          resultMap[run.runId] = cached.xmlText;
+        } else {
+          toFetch.push(run.runId);
+        }
+      });
+
+      if (toFetch.length > 0) {
+        const fetchedPairs = await Promise.all(
+          toFetch.map(async (runId) => {
+            const xmlText = await fetchSingleScheduleXml(runId);
+            return [runId, xmlText];
+          })
+        );
+        const fetchedAt = Date.now();
+        fetchedPairs.forEach(([runId, xmlText]) => {
+          if (xmlText) {
+            scheduleCache[runId] = { xmlText, fetchedAt, dayNum };
+            resultMap[runId] = xmlText;
+          }
+        });
+      }
+
+      return resultMap;
+    }
+
+    // ==========================================================================
+    // 核心互動狀態機 (State Machine)
+    // ==========================================================================
+    let searchTimer = null;
+
+    function updateHeroButtonLabel() {
+      const chk = document.getElementById("recycleFilterCheckbox");
+      const heroBtn = document.getElementById("btnHeroFind");
+      if (heroBtn && !heroBtn.disabled) {
+        heroBtn.innerText = (chk && chk.checked) ? "📍 幫我找回收車" : "📍 幫我找垃圾車";
+      }
+    }
+
+    function setLoadingState(active, text) {
+      const heroBtn = document.getElementById("btnHeroFind");
+      const loadingBox = document.getElementById("radarLoadingContainer");
+      const loadingMsg = document.getElementById("loadingMessage");
+      if (active) {
+        if (heroBtn) {
+          heroBtn.disabled = true;
+          heroBtn.innerText = text;
+        }
+        /* 依據 #38：改以 class 切換展開，不使用 display: none 移出無障礙樹 */
+        if (loadingBox) {
+          loadingBox.classList.remove("is-error");
+          loadingBox.removeAttribute("role");
+          loadingBox.classList.add("is-active");
+        }
+        if (loadingMsg) loadingMsg.textContent = text;
+      } else {
+        if (heroBtn) {
+          heroBtn.disabled = false;
+          updateHeroButtonLabel();
+        }
+        if (loadingBox && !loadingBox.classList.contains("is-error")) {
+          loadingBox.classList.remove("is-active");
+          if (loadingMsg) loadingMsg.textContent = "";
+        }
+      }
+    }
+
+    // 依據 #38、#44、#49：載入失敗時重用狀態區並加上 role="alert" 向畫面與輔助技術發出通知
+    function showStatusError(text) {
+      const loadingBox = document.getElementById("radarLoadingContainer");
+      const loadingMsg = document.getElementById("loadingMessage");
+      if (loadingBox) {
+        loadingBox.classList.add("is-active", "is-error");
+        loadingBox.setAttribute("role", "alert");
+      }
+      if (loadingMsg) loadingMsg.textContent = text;
+    }
+
+    async function onRecycleFilterChanged() {
+      const chk = document.getElementById("recycleFilterCheckbox");
+      const pill = document.getElementById("recycleTogglePill");
+      const isChecked = !!(chk && chk.checked);
+
+      if (pill) {
+        if (isChecked) pill.classList.add("checked");
+        else pill.classList.remove("checked");
+      }
+
+      updateHeroButtonLabel();
+
+      if (currentLat !== null && currentLon !== null) {
+        setLoadingState(true, "🔍 搜尋附近垃圾車…");
+        try {
+          await calculateAndRenderRadar(currentLat, currentLon, currentDistrictName);
+        } finally {
+          setLoadingState(false);
+        }
+      }
+    }
+
+    function switchToGarbageSearch() {
+      const chk = document.getElementById("recycleFilterCheckbox");
+      if (chk) chk.checked = false;
+      onRecycleFilterChanged();
+    }
+
+    function handleHeroClick() {
+      const fallback = document.getElementById("radarFallbackContainer");
+      if (fallback) fallback.style.display = "none";
+
+      setLoadingState(true, "📡 定位中…");
+
+      if (searchTimer) clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        setLoadingState(true, "🔍 搜尋附近垃圾車…");
+      }, 1200);
+
+      if (!navigator.geolocation) {
+        if (searchTimer) clearTimeout(searchTimer);
+        onLocationFailed("您的裝置或瀏覽器不支援 GPS 定位，請點選下方生活圈查詢。");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          if (searchTimer) clearTimeout(searchTimer);
+          const fb = document.getElementById("radarFallbackContainer");
+          if (fb) fb.style.display = "none";
+
+          currentLat = pos.coords.latitude;
+          currentLon = pos.coords.longitude;
+          currentDistrictName = "目前 GPS 定位點";
+          setLoadingState(true, "🔍 搜尋附近垃圾車…");
+          try {
+            await calculateAndRenderRadar(currentLat, currentLon, currentDistrictName, true);
+          } finally {
+            setLoadingState(false);
+          }
+        },
+        (err) => {
+          if (searchTimer) clearTimeout(searchTimer);
+          let errReason = "未能取得 GPS 定位權限";
+          if (err.code === 1) errReason = "定位權限被拒絕";
+          else if (err.code === 2) errReason = "定位訊號遺失";
+          else if (err.code === 3) errReason = "定位逾時";
+          onLocationFailed(`${errReason}，請直接點選下方您所在的生活圈：`);
+        },
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
+      );
+    }
+
+    function onLocationFailed(msg) {
+      setLoadingState(false);
+
+      const fallback = document.getElementById("radarFallbackContainer");
+      if (fallback) fallback.style.display = "block";
+
+      const resultContainer = document.getElementById("radarResultContainer");
+      resultContainer.innerHTML = `
+        <div class="alert-banner alert-warning">
+          <strong>⚠️ ${escapeHtml(msg)}</strong>
+          <div>請點擊下方生活圈按鈕，生活管家立即為您精準推算附近的垃圾車班次！</div>
+        </div>
+      `;
+      if (fallback) fallback.scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function selectDistrict(lat, lng, name) {
+      currentLat = lat;
+      currentLon = lng;
+      currentDistrictName = name;
+
+      document.querySelectorAll(".btn-district").forEach((btn) => {
+        if (btn.innerText.includes(name)) btn.classList.add("active");
+        else btn.classList.remove("active");
+      });
+
+      setLoadingState(true, "🔍 搜尋附近垃圾車…");
+      try {
+        await calculateAndRenderRadar(lat, lng, name);
+      } finally {
+        setLoadingState(false);
+      }
+      const resultContainer = document.getElementById("radarResultContainer");
+      if (resultContainer) resultContainer.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // ==========================================================================
+    // 第三輪渲染引擎（對齊 ROUND3_CARD_SPEC.md）
+    // ==========================================================================
+    function formatLiveStatus(text) {
+      const s = String(text == null ? "" : text).trim();
+      if (!s) return "";
+      return s.startsWith("即時") ? s : `即時：${s}`;
+    }
+
+    function renderEarlyWarningBanner(res) {
+      if (!res || res.showEarlyWarning !== true) return "";
+      return '<div class="early-warning-banner" role="status">⚠️ 車可能提早到，建議提早出門</div>';
+    }
+
+    function renderPlateChip(carNo, carNoSource, isSm) {
+      if (!carNo) return "";
+      const cls = isSm ? "plate-chip is-sm" : "plate-chip";
+      const liveTag = carNoSource === "live" ? '<span class="plate-live-tag">即時</span>' : "";
+      return `<span class="${cls}">${escapeHtml(carNo)}${liveTag}</span>`;
+    }
+
+    function renderDataSourceNote() {
+      return '<p class="datasource-note">ⓘ 官方班表暫時連不上，以資料時間推算</p>';
+    }
+
+    function renderUrgencyWarning(fastest) {
+      const travelText = fmtTravel(fastest.dist, fastest.travelMin);
+      const bufferMin = Math.max(0, fastest.margin);
+      const b = fastest.backup;
+      const backupHtml = b ? `
+        <div class="alternative-station-box">
+          <div class="alt-title">備案站（時間比較寬裕）</div>
+          <div class="alt-station-name">${escapeHtml(b.name)}</div>
+          <div class="alt-time-meta">
+            ${timeLabel(b.timeSource)} ${escapeHtml(b.time)} 到 · 距您 ${fmtDist(b.dist)} · ${fmtTravel(b.dist, b.travelMin)}
+          </div>
+          ${renderPlateChip(b.carNo, b.carNoSource, true)}
+          <a class="btn-alt-nav btn-tactile"
+             href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lon}"
+             target="_blank" rel="noopener noreferrer">改去備案站導航</a>
+        </div>
+      ` : "";
+
+      return `
+        <div class="urgency-warning-card">
+          <div class="warning-header">⚠️ 勉強，要立刻出門</div>
+          <p class="warning-desc">${travelText}到站，只剩 ${bufferMin} 分鐘緩衝。</p>
+          ${backupHtml}
+        </div>
+      `;
+    }
+
+    function getSplitGainLine(fastest, nearest) {
+      if (fastest.reason === "move_faster" && fastest.fasterByMin != null) {
+        return `比在最近的站等快 ${fastest.fasterByMin} 分鐘`;
+      }
+      if (nearest && nearest.state === "none") {
+        return "最近的站今天沒有班次，這站最快";
+      }
+      if (nearest && nearest.state === "done") {
+        return "最近的站今天已收過，這站最快";
+      }
+      return "最近的站這班趕不上，改去這站最快";
+    }
+
+    function renderFastestCardsStack(res, requireRecycle) {
+      const list = Array.isArray(res.fastestList) ? res.fastestList.slice(0, 3) : [];
+      if (list.length === 0) return "";
+
+      const cardsHtml = list.map((item) => {
+        const isFirst = item.rank === 1;
+        const isMerged = Boolean(isFirst && item.isMerged);
+        const rankLabel = isMerged
+          ? '<span class="answer-label is-both">最快也最近</span>'
+          : isFirst
+            ? '<span class="answer-label is-fast">最快 #1</span>'
+            : `<span class="answer-label is-rank">最快 #${item.rank}</span>`;
+
+        const livePill = (item.hasLiveStatus === true && item.liveStatusText)
+          ? `<span class="live-status-pill">${escapeHtml(formatLiveStatus(item.liveStatusText))}</span>`
+          : "";
+
+        const x = Math.max(1, item.waitMin);
+        const tLbl = timeLabel(item.timeSource);
+        const leaveHm = leaveBy(item.time, item.travelMin);
+
+        let primaryHtml = "";
+        let transitHtml = "";
+        if (isFirst && item.reason === "wait_here") {
+          primaryHtml = `車約 <span class="countdown-num">${x}</span> 分到，建議現在就到路口等`;
+          transitHtml = `${tLbl} ${escapeHtml(item.time)}`;
+        } else {
+          primaryHtml = `車約 <span class="countdown-num">${x}</span> 分到（${escapeHtml(item.time)}）`;
+          transitHtml = `${tLbl} ${escapeHtml(item.time)} · 最晚 ${escapeHtml(leaveHm)} 出門`;
+        }
+
+        if (isFirst) {
+          lastSharePayload = {
+            name: item.name,
+            time: item.time,
+            countdown: x,
+            dist: item.dist,
+            carNo: item.carNo || "",
+            kind: requireRecycle ? "回收車" : "垃圾車"
+          };
+        }
+
+        return `
+          <article class="master-answer-card is-compact" data-rank="${item.rank}">
+            <div class="card-status-bar">
+              ${rankLabel}
+              ${requireRecycle ? '<span class="chip-recycle">♻️ 回收車</span>' : ""}
+              ${livePill}
+              ${item.isTight ? '<span class="answer-label is-tight">勉強</span>' : ""}
+            </div>
+
+            ${item.timeSource === "data" ? renderDataSourceNote() : ""}
+
+            <h2 class="target-station-title">${isMerged ? "就在" : "去"} <span class="station-name">${escapeHtml(item.name)}</span></h2>
+            <div class="station-meta-row">
+              <span class="badge-distance">距您 ${fmtDist(item.dist)} · ${fmtTravel(item.dist, item.travelMin)}</span>
+              ${renderPlateChip(item.carNo, item.carNoSource, false)}
+            </div>
+
+            <div class="arrival-time-block">
+              <div class="primary-countdown">${primaryHtml}</div>
+              <div class="transit-metric-row">${transitHtml}</div>
+            </div>
+
+            ${(isFirst && !isMerged) ? `<p class="gain-line">${escapeHtml(getSplitGainLine(item, res.nearest))}</p>` : ""}
+
+            ${item.isTight ? renderUrgencyWarning(item) : ""}
+
+            <div class="card-action-block">
+              <a class="btn-nav-primary btn-tactile"
+                 href="https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}"
+                 target="_blank" rel="noopener noreferrer">🗺️ 導航到 ${escapeHtml(item.name)}</a>
+              ${isFirst ? '<button type="button" class="btn-share-line btn-tactile" onclick="shareCurrentCard()">📲 分享這班車給家人（LINE）</button>' : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      return `<div class="fastest-cards-stack">${cardsHtml}</div>`;
+    }
+
+    function renderNearestCard(nearest) {
+      if (!nearest) return "";
+      let statusCls = "is-none";
+      let statusText = "今天沒有班次";
+
+      if (nearest.state === "upcoming") {
+        statusCls = "is-upcoming";
+        const tLbl = timeLabel(nearest.timeSource);
+        statusText = nearest.waitMin <= 0
+          ? `今天${tLbl} ${escapeHtml(nearest.time)} · 車正到站`
+          : `今天${tLbl} ${escapeHtml(nearest.time)} · 還要等 ${nearest.waitMin} 分`;
+      } else if (nearest.state === "done") {
+        statusCls = "is-done";
+        statusText = `今天已收過（${escapeHtml(nearest.time)}）`;
+      }
+
+      return `
+        <section class="nearest-card">
+          <div class="card-status-bar">
+            <span class="answer-label is-near">最近</span>
+            <span class="badge-distance">距您 ${fmtDist(nearest.dist)}</span>
+          </div>
+
+          ${nearest.timeSource === "data" && nearest.state !== "none" ? renderDataSourceNote() : ""}
+
+          <h3 class="nearest-card-name">${escapeHtml(nearest.name)}</h3>
+          <div class="nearest-card-row">
+            <span class="nearest-card-status ${statusCls}">${statusText}</span>
+            ${nearest.state !== "none" ? renderPlateChip(nearest.carNo, nearest.carNoSource, true) : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderListCard(res, requireRecycle) {
+      const items = (res.nearbyList || []).slice(0, 5);
+      const tableHtml = items.length > 0 ? `
+        <div class="nearby-table" role="table" aria-label="今天附近的班次">
+          <div class="nearby-head" role="row">
+            <span role="columnheader">時間</span>
+            <span role="columnheader" class="head-name">站名</span>
+            <span role="columnheader" class="head-plate">車號</span>
+            <span role="columnheader" class="head-mobile-combo">站名・車號</span>
+            <span role="columnheader" class="head-dist">距離</span>
+          </div>
+          ${items.map((item) => `
+            <a class="nearby-row btn-tactile" role="row"
+               href="https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}"
+               target="_blank" rel="noopener noreferrer">
+              <span class="nearby-time">${escapeHtml(item.time)}</span>
+              <span class="nearby-name">${escapeHtml(item.name)}</span>
+              <span class="nearby-plate">${renderPlateChip(item.carNo, "data", true)}</span>
+              <span class="nearby-dist">${fmtDist(item.dist)}</span>
+            </a>
+          `).join("")}
+        </div>
+        <p class="nearby-hint">點擊任一列可開啟地圖導航</p>
+      ` : '<p class="station-address">今天附近 2 公里內已經沒有班次了</p>';
+
+      return `
+        <article class="master-answer-card is-list">
+          <div class="card-status-bar">
+            <span class="answer-label is-near">附近班次</span>
+            ${requireRecycle ? '<span class="chip-recycle">♻️ 回收車</span>' : ""}
+          </div>
+
+          <h2 class="target-station-title">附近 30 分鐘內沒有車</h2>
+          <p class="station-address">今天附近的班次</p>
+
+          ${res.anyDataFallback ? renderDataSourceNote() : ""}
+
+          ${tableHtml}
+        </article>
+      `;
+    }
+
+    function renderNoServiceCard(requireRecycle, currentDay) {
+      const kind = requireRecycle ? "回收車" : "垃圾車";
+      const isRoutineOff = !requireRecycle && (currentDay === 0 || currentDay === 3);
+      const title = isRoutineOff ? "今天台東市清潔隊例行休息" : `今天沒有${kind}班次`;
+      const actionOrDesc = requireRecycle
+        ? '<button type="button" class="btn-alt-nav btn-tactile" onclick="switchToGarbageSearch()">改查一般垃圾車班次 ➔</button>'
+        : '<p class="station-address">請參考下方早晨定點救急站或預約生活管家代倒</p>';
+
+      return `
+        <article class="master-answer-card is-list">
+          <div class="card-status-bar">
+            <span class="answer-label is-near">今日休息</span>
+            ${requireRecycle ? '<span class="chip-recycle">♻️ 回收車</span>' : ""}
+          </div>
+
+          <h2 class="target-station-title">${escapeHtml(title)}</h2>
+          ${actionOrDesc}
+        </article>
+      `;
+    }
+
+    function renderFixedStationCard(userLat, userLng, currentDay) {
+      if (!FIXED_STATIONS || FIXED_STATIONS.length === 0) return "";
+      const notice = RadarLogic.fixedStationNotice(currentDay);
+      const pillClass = notice.tomorrowOpen ? "is-open" : "is-closed";
+
+      const sorted = FIXED_STATIONS
+        .map((st) => ({
+          st,
+          dist: RadarLogic.haversine(userLat, userLng, st.lat, st.lon)
+        }))
+        .sort((a, b) => a.dist - b.dist)
+        .slice(0, 3);
+
+      const itemsHtml = sorted.map(({ st, dist }) => `
+        <div class="forecast-item">
+          <div>
+            <div class="forecast-name">${escapeHtml(st.name)}</div>
+            <div class="forecast-meta">距您 ${fmtDist(dist)} ｜ ${escapeHtml(st.time)}</div>
+          </div>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=${st.lat},${st.lon}"
+             target="_blank" rel="noopener noreferrer" class="btn-alt-nav btn-tactile">導航</a>
+        </div>
+      `).join("");
+
+      return `
+        <div class="eod-card">
+          <div class="eod-title">🌅 早晨定點救急站</div>
+          <div class="eod-desc">週一、二、四、五 07:30–08:30</div>
+          <span class="fixed-status-pill ${pillClass}">${escapeHtml(notice.text)}</span>
+          <div class="forecast-list">${itemsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderRadarResult(res, ctx) {
+      const resultContainer = document.getElementById("radarResultContainer");
+      if (!resultContainer) return;
+
+      const list = Array.isArray(res.fastestList) ? res.fastestList.slice(0, 3) : [];
+      const earlyBanner = renderEarlyWarningBanner(res);
+      const firstMerged = Boolean((list[0] && list[0].isMerged) || res.mode === "merged");
+
+      let mainHtml = "";
+      if ((res.mode === "merged" || res.mode === "split") && list.length > 0) {
+        mainHtml = renderFastestCardsStack(res, ctx.requireRecycle);
+      } else if (res.mode === "noservice_day") {
+        mainHtml = renderNoServiceCard(ctx.requireRecycle, ctx.currentDay);
+      } else if (res.mode === "list") {
+        mainHtml = renderListCard(res, ctx.requireRecycle);
+      } else {
+        mainHtml = renderListCard(res, ctx.requireRecycle);
+      }
+
+      const cardB = firstMerged ? "" : renderNearestCard(res.nearest);
+      const fixedCard = renderFixedStationCard(ctx.userLat, ctx.userLon, ctx.currentDay);
+      resultContainer.innerHTML = `${earlyBanner}${mainHtml}${cardB}${fixedCard}`;
+
+      const promo = document.getElementById("radarPromoContainer");
+      if (promo) promo.style.display = "block";
+    }
+
+    async function calculateAndRenderRadar(userLat, userLon, locationLabel, forceRefresh = false) {
+      const mySeq = ++renderSeq;
+      try {
+        await ensureRouteDataLoaded();
+      } catch (err) {
+        console.error("Route data load failed:", err);
+        if (mySeq === renderSeq) showStatusError("垃圾車資料載入失敗，請稍後再試");
+        return;
+      }
+      if (mySeq !== renderSeq) return;
+
+      const chk = document.getElementById("recycleFilterCheckbox");
+      const requireRecycle = !!(chk && chk.checked);
+
+      // 依據 #19、#39：勾選資源回收時須先完成回收車路線載入再計算，失敗則顯示畫面提示
+      if (requireRecycle) {
+        try {
+          await ensureRecyclingRoutesLoaded();
+        } catch (err) {
+          console.error("Recycling route data load failed:", err);
+          if (mySeq === renderSeq) showStatusError("回收車資料載入失敗，請稍後再試");
+          return;
+        }
+        if (mySeq !== renderSeq) return;
+      }
+
+      const now = getNow();
+      const currentDay = now.getDay();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+
+      const todayRuns = RadarLogic.getTodayRuns(LOCAL_SEED_ROUTES, RECYCLING_SEED_ROUTES, currentDay);
+      const poolRuns = todayRuns.filter((r) => !!r.isRecycle === requireRecycle);
+      const schedulesByRunId = await getSchedulesForRuns(poolRuns, currentDay, forceRefresh);
+      if (mySeq !== renderSeq) return;
+
+      const todayStops = RadarLogic.buildTodayStops(poolRuns, schedulesByRunId);
+      const res = RadarLogic.computeRadar({
+        allDataStops: ALL_DATA_STOPS,
+        todayStops,
+        nowMin,
+        userLat,
+        userLon,
+        requireRecycle
+      });
+
+      renderRadarResult(res, { userLat, userLon, locationLabel, requireRecycle, currentDay, now });
+    }
+
+    // LINE LIFF 與分享
+    const LIFF_ID = "2012513387-UT7yDt1M";
+    async function initLiff() {
+      if (typeof liff === "undefined") return;
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        if (liff.isLoggedIn()) {
+          const profile = await liff.getProfile();
+          const greeting = document.getElementById("userGreeting");
+          if (greeting && profile && profile.displayName) {
+            greeting.innerText = `👋 您好，${profile.displayName}！`;
+            greeting.style.display = "block";
+          }
+        }
+      } catch (e) {
+        console.warn("LIFF init skipped:", e);
+      }
+    }
+
+    function shareCurrentCard() {
+      if (!lastSharePayload) return;
+      const p = lastSharePayload;
+      shareToLine(p.name, p.time, p.countdown, p.dist, p.carNo, p.kind);
+    }
+
+    async function shareToLine(name, time, countdown, dist, carNo, kind) {
+      const shareUrl = `https://liff.line.me/${LIFF_ID}`;
+      const plateLine = carNo ? `\n🚛 車號：${carNo}` : "";
+      const kindLabel = kind || "垃圾車";
+      const msg = `🚨【生活管家・台東${kindLabel}快報】\n推薦站點：${name}${plateLine}\n⏰ 預計抵達：${time}（約 ${countdown} 分到）\n📍 距離約 ${fmtDist(dist)}\n\n👉 點此開啟雷達查車：\n${shareUrl}`;
+      if (typeof liff !== "undefined" && liff.isApiAvailable && liff.isApiAvailable("shareTargetPicker")) {
+        try {
+          await liff.shareTargetPicker([{ type: "text", text: msg }]);
+        } catch (e) {
+          console.warn("share err:", e);
+        }
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(msg).then(() => {
+          alert("已複製這班車資訊！可直接貼在 LINE 傳給家人。");
+        });
+      } else {
+        alert(`請手動複製給家人：\n${msg}`);
+      }
+    }
+
+    // 每 45 秒背景刷新已查詢的班表（測試注入模式不干擾）
+    setInterval(() => {
+      if (currentLat !== null && currentLon !== null && !window.RADAR_TEST_SCHEDULES) {
+        calculateAndRenderRadar(currentLat, currentLon, currentDistrictName, true);
+      }
+    }, 45000);
+
+    // 啟動自舉：路線資料立即下載不等 LINE；LINE LIFF 初始化依 #23 等 DOMContentLoaded（defer 腳本求值完成）後執行
+    async function bootstrap() {
+      try {
+        await ensureRouteDataLoaded();
+      } catch (err) {
+        console.error("Route data load failed:", err);
+      }
+    }
+
+    function scheduleInitLiff() {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initLiff, { once: true });
+      } else {
+        initLiff();
+      }
+    }
+
+    bootstrap();
+    scheduleInitLiff();
+  </script>
+</body>
+</html>

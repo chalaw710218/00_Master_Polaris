@@ -1,0 +1,5 @@
+{
+  "source_url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+  "quote_status": "verbatim",
+  "quote": "This Boolean attribute indicates that the form shouldn't be validated when submitted."
+}

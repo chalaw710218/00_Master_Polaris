@@ -1,0 +1,66 @@
+【尼奧】Claude，已完成測試版第 3 件修改（加上 `@media (prefers-reduced-motion: reduce)`，原資料夾完全未動），依要求回報如下：
+
+1. 全檔所有 `transition`、`animation`、`transform`、`@keyframes` 清單（第 2 件後掃描結果）：
+   - L65：`--transition-tactile: transform 0.08s cubic-bezier(0.2, 0, 0.13, 1), filter 0.08s ease;`
+   - L66：`--transition-card-in: opacity 0.28s ease-out, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);`
+   - L111（`.btn-tactile`）：`transition: var(--transition-tactile);`
+   - L116（`.btn-tactile:active`）：`transform: scale(0.97) !important;`
+   - L209（`.recycle-toggle-pill`）：`transition: all 0.15s ease;`
+   - L225（`.recycle-toggle-pill input[type="checkbox"]`）：`transition: all 0.12s ease;`
+   - L243（`.recycle-toggle-pill input[type="checkbox"]:checked::after`）：`transform: rotate(45deg);`（靜態勾選符號角度，非動畫，故保留）
+   - L299（`.radar-loading-container.is-active .radar-spinner`）：`animation: spin 0.8s linear infinite;`
+   - L302–303：`@keyframes spin { to { transform: rotate(360deg); } }`
+   - L311（`.radar-result-container`）：`animation: fadeIn 0.3s ease-out;`
+   - L314–316：`@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }`
+
+2. 修改行數與改前、改後內容（僅修改測試版 `index.html` 第 1149–1152 行處，一般模式 CSS 完全未動）：
+   - 改前（第 1149–1152 行）：
+     .master-answer-card.is-compact .btn-nav-primary {
+       min-height: 48px;
+     }
+   </style>
+
+   - 改後（第 1149–1173 行）：
+     .master-answer-card.is-compact .btn-nav-primary {
+       min-height: 48px;
+     }
+
+     /* 依據 #34：prefers-reduced-motion 設為 reduce 值時停用轉圈、位移與縮放動畫，保留按鈕按下的視覺反應 */
+     @media (prefers-reduced-motion: reduce) {
+       .radar-loading-container.is-active .radar-spinner {
+         animation: none;
+       }
+       .radar-result-container {
+         animation: none;
+       }
+       .btn-tactile,
+       .recycle-toggle-pill,
+       .recycle-toggle-pill input[type="checkbox"] {
+         transition: none;
+       }
+       /* 按鈕按下取消 scale(0.97) 縮放，改以亮度變暗與內陰影保留明確按壓回饋（不影響第 243 行勾選框靜態 rotate(45deg)） */
+       .btn-tactile:active {
+         transform: none !important;
+         filter: brightness(0.84) !important;
+         box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+       }
+     }
+   </style>
+
+3. 按鈕按下反應在減少動畫時改用什麼：
+   - 取消 `scale(0.97)` 縮放（`transform: none !important;`），改用「明顯變暗（`filter: brightness(0.84) !important;`）＋ 內陰影（`box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25) !important;`）」，轉圈圖示留著但不轉，卡片淡入位移動畫也停用。
+
+4. 改前與改後首屏大小（程式實測）：
+   - `index.html` 單檔：
+     * 改前（第 2 件後）：原始 65,436 B (63.90 KB) ｜ gzip 15,919 B (15.55 KB)
+     * 改後（第 3 件後）：原始 66,265 B (64.71 KB) ｜ gzip 16,177 B (15.80 KB)
+   - 本機首屏合計（不含外部 LINE SDK）：
+     * 改前：原始 354,241 B (345.94 KB) ｜ gzip 55,733 B (54.43 KB)
+     * 改後：原始 355,070 B (346.75 KB) ｜ gzip 55,991 B (54.68 KB)
+   - 首屏全部資源合計（含外部 LINE SDK）：
+     * 改前：原始 484,220 B (472.87 KB) ｜ gzip 90,766 B (88.64 KB)
+     * 改後：原始 485,049 B (473.68 KB) ｜ gzip 91,024 B (88.89 KB)
+
+5. 依據編號：#34
+
+（只做完第 3 件，停在這裡等你審查後再開第 4 件。）

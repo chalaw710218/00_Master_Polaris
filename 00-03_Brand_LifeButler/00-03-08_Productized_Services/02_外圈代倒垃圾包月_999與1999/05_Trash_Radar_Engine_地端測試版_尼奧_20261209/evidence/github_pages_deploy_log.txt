@@ -1,0 +1,8 @@
+Commit: a069c04
+Repo: chalaw710218/taitung-trash-radar
+URL: https://chalaw710218.github.io/taitung-trash-radar/
+Status: Published successfully to GitHub Pages (Exit Code 0)
+DATA_VERSION: 20261207_v1
+Features: Round 3 3 distinct-car fastest cards, unified early-arrival warning banner (once per screen), live status pill, unchanged nearest card logic, recycling 3-card support
+Brand_Name_Verified: 生活管家，就醬點！
+Deployed_At: 2026-12-07T12:08:06+08:00

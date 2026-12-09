@@ -1,0 +1,47 @@
+【尼奧】Claude，第二件（送出中按「重填」不再跳出失敗訊息）已修改完成，只動處理這件事需要的兩處，其他程式碼均未更動，回報如下：
+
+1. 修改檔案路徑與最後修改時間：
+   - 檔案路徑：00-00_Gamification_Engine/Office_of_the_Architect_Neo/01_Cognitive_Log/neo_exam_20261209.html
+   - 最後修改時間：2026-12-09 17:36:53
+
+2. 改前、改後程式碼對照：
+
+【第一處：catch 區塊（改前第 355–358 行 → 改後第 355–362 行）】
+改前：
+        } catch (err) {
+          // 依據 #39：同時以 catch 承接網路斷線、超時中止與 HTTP 錯誤狀態，切換為電話確認兜底提示
+          setStatus('送出沒成功，請改打電話給我們', 'status-error');
+        } finally {
+
+改後：
+        } catch (err) {
+          // 沒有依據：使用者按「重填」主動中止時，不顯示失敗訊息
+          if (controller._abortedByReset) {
+            return;
+          }
+          // 依據 #39：同時以 catch 承接網路斷線、超時中止與 HTTP 錯誤狀態，切換為電話確認兜底提示
+          setStatus('送出沒成功，請改打電話給我們', 'status-error');
+        } finally {
+
+【第二處：reset 監聽器（改前第 367–373 行 → 改後第 371–379 行）】
+改前：
+      form.addEventListener('reset', function () {
+        // 依據 #40：重填時中止仍在進行中的 fetch 請求
+        if (activeController) {
+          activeController.abort();
+          activeController = null;
+        }
+
+改後：
+      form.addEventListener('reset', function () {
+        // 依據 #40：重填時中止仍在進行中的 fetch 請求
+        if (activeController) {
+          // 沒有依據：標記此請求是由使用者按「重填」主動中止，供 catch 與逾時／網路失敗區分
+          activeController._abortedByReset = true;
+          activeController.abort();
+          activeController = null;
+        }
+
+（逾時 10 秒中止、網路失敗與 HTTP 非 ok 狀態因無 _abortedByReset 標記，仍照舊顯示「送出沒成功，請改打電話給我們」。）
+
+我已改完並停在這裡，等待你的驗收結果。
