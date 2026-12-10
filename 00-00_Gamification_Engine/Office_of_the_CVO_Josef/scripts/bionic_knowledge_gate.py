@@ -115,11 +115,80 @@ def compute_batch_sha256(entries: list[dict]) -> str:
     return hashlib.sha256("".join(hashes).encode("utf-8")).hexdigest()
 
 
+# ---- 國字數字比對（2026-12-11 修正：國字數字也要在摘句裡）----
+import unicodedata
+
+_CN_DIGIT = {'〇':0,'零':0,'一':1,'壹':1,'二':2,'貳':2,'兩':2,'三':3,'參':3,'四':4,'肆':4,
+             '五':5,'伍':5,'六':6,'陸':6,'七':7,'柒':7,'八':8,'捌':8,'九':9,'玖':9}
+_CN_UNIT = {'十':10,'拾':10,'百':100,'佰':100,'千':1000,'仟':1000}
+_CN_BIG = {'萬':10000,'億':100000000}
+_CN_FINANCIAL = set('壹貳參肆伍陸柒捌玖拾佰仟')
+_CN_TOKEN_RE = re.compile(r'[〇零一壹二貳兩三參四肆五伍六陸七柒八捌九玖十拾百佰千仟萬億]+')
+# 名稱或固定詞，裡面的國字不是數量
+_CN_IGNORE_TERMS = ['萬維網', '二極體', '二維', '三維', '三菱', '四周', '萬一', '千萬', '一旦', '一般',
+                    '一致', '統一', '唯一', '一律', '一起', '一些', '之一', '一種', '一個', '一門', '一系列', '兩組', '兩者', '百分之', '千分之']
+_EN_WORDS = {
+    2: ['two', 'second', 'double', 'twice'], 3: ['three', 'third', 'triple'], 4: ['four', 'fourth'],
+    5: ['five', 'fifth'], 6: ['six', 'sixth'], 7: ['seven', 'seventh'], 8: ['eight', 'eighth'],
+    9: ['nine', 'ninth'], 10: ['ten', 'tenth'], 11: ['eleven'], 12: ['twelve', 'twelfth', 'dozen'],
+    13: ['thirteen'], 14: ['fourteen'], 15: ['fifteen'], 16: ['sixteen'], 17: ['seventeen'],
+    18: ['eighteen'], 19: ['nineteen'], 20: ['twenty'], 30: ['thirty'], 40: ['forty'], 50: ['fifty'],
+    60: ['sixty'], 70: ['seventy'], 80: ['eighty'], 90: ['ninety'], 100: ['hundred'], 1000: ['thousand'],
+}
+
+def _cn_to_int(tok):
+    """國字數字轉整數；轉不了回傳 None。支援 四十、一百二十、二〇二六、三千五百萬。"""
+    if all(c in _CN_DIGIT for c in tok) and len(tok) > 1:      # 二〇二六 這種逐位寫法
+        return int(''.join(str(_CN_DIGIT[c]) for c in tok))
+    total, section, num = 0, 0, None
+    for c in tok:
+        if c in _CN_DIGIT:
+            num = _CN_DIGIT[c]
+        elif c in _CN_UNIT:
+            section += (num if num is not None else 1) * _CN_UNIT[c]
+            num = None
+        elif c in _CN_BIG:
+            section += num or 0
+            total += (section or 1) * _CN_BIG[c]
+            section, num = 0, None
+        else:
+            return None
+    return total + section + (num or 0)
+
+def cn_nums_missing(fact, quote):
+    """核心事實裡的國字數字，必須以同樣國字、阿拉伯數字或英文數字詞出現在摘句裡。
+    單獨的「一」太常見（一種、一個），不檢查；名稱詞（萬維網、二維、三維…）不檢查。"""
+    f = unicodedata.normalize('NFKC', fact)
+    q = unicodedata.normalize('NFKC', quote).replace(',', '')
+    ql = q.lower()
+    masked = f
+    for t in _CN_IGNORE_TERMS:
+        masked = masked.replace(t, '＃' * len(t))
+    missing = []
+    for m in _CN_TOKEN_RE.finditer(masked):
+        tok = m.group()
+        if len(tok) == 1 and tok in _CN_FINANCIAL:      # 參與、大陸、隊伍、收拾 不是數字
+            continue
+        val = _cn_to_int(tok)
+        if val is None or val <= 1:
+            continue
+        if tok in q:                                    # 摘句用同樣的國字
+            continue
+        if re.search(r'(?<![\d.])' + str(val) + r'(?![\d]|\.\d)', q):   # 摘句用阿拉伯數字
+            continue
+        if any(re.search(r'\b' + w, ql) for w in _EN_WORDS.get(val, [])):  # 摘句用英文數字詞
+            continue
+        missing.append(tok)
+    return missing
+
+
 def nums_missing(fact: str, quote: str) -> list:
-    """核心事實裡的數字，必須以完整數字出現在摘句裡（1 不能靠 11B 蒙混）"""
+    """核心事實裡的數字，必須以完整數字出現在摘句裡（1 不能靠 11B 蒙混）。
+    2026-12-11 起國字數字也要檢查（四十至七十吋不能繞過）。"""
     q = quote.replace(',', '')
-    return [x for x in re.findall(r'\d+(?:\.\d+)?', fact.replace(',', ''))
-            if not re.search(r'(?<!\d)(?<!\d\.)' + re.escape(x) + r'(?!\d|\.\d)', q)]
+    arabic = [x for x in re.findall(r'\d+(?:\.\d+)?', fact.replace(',', ''))
+              if not re.search(r'(?<!\d)(?<!\d\.)' + re.escape(x) + r'(?!\d|\.\d)', q)]
+    return arabic + cn_nums_missing(fact, quote)
 
 
 def get_vault_urls(vault_path: Path = DEFAULT_EXPERIENCES_PATH) -> set[str]:

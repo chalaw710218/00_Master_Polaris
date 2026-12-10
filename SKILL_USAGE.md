@@ -17,7 +17,7 @@
 - **現役技能總數**：174 份
 - **正式曾使用技能**：62 份 (35.6%)
 - **從未正式使用技能**：112 份 (64.4%)
-- **對話日誌母體**：278 段對話紀錄（純整頓期排除 21 段，正式對話 257 段）
+- **對話日誌母體**：279 段對話紀錄（純整頓期排除 21 段，正式對話 258 段）
 
 ### 📅 各月份技能調用率（依讀取／活躍當天月份歸帳；總計採全域對話去重）
 > 排除整頓期 (2026-11-24 至 2026-11-28)，依讀取當天月份統計；跨月對話於各活躍月分別計席，總計行採全域不重複對話數：
@@ -29,16 +29,16 @@
 | **2026-09** | 0 | 6 | 0.0% |
 | **2026-10** | 12 | 80 | 15.0% |
 | **2026-11** | 14 | 156 | 9.0% |
-| **2026-12** | 33 | 64 | 51.6% |
-| **總計 (正式)** | **46** | **257** | **17.9%** |
+| **2026-12** | 35 | 66 | 53.0% |
+| **總計 (正式)** | **48** | **258** | **18.6%** |
 
 ### 🏷️ 技能類別調用比例（正式使用對話數）
 
 | 類別 | 正式使用對話數 | 調用次數佔比 | 現役技能數 | 技能數佔比 |
 | :--- | :---: | :---: | :---: | :---: |
-| **學習類技能** (bionic-* / atom-*-learner) | **88 次** | **51.2%** | 37 份 | 21.3% |
-| **業務類技能** (行銷 / 發布 / 定價 / 營運 / 逆向) | **84 次** | **48.8%** | 137 份 | 78.7% |
-| **合計** | **172 次** | **100.0%** | 174 份 | 100.0% |
+| **學習類技能** (bionic-* / atom-*-learner) | **92 次** | **52.3%** | 37 份 | 21.3% |
+| **業務類技能** (行銷 / 發布 / 定價 / 營運 / 逆向) | **84 次** | **47.7%** | 137 份 | 78.7% |
+| **合計** | **176 次** | **100.0%** | 174 份 | 100.0% |
 
 ---
 
@@ -49,15 +49,15 @@
 | 1 | `bionic-learning-taylor` | **9** | 0 | 2026-12-09 | 泰勒絲 | 學習類 |
 | 2 | `facebook-publisher` | **9** | 1 | 2026-12-08 | 林納斯 | 業務類 |
 | 3 | `bionic-learning-system` | **9** | 1 | 2026-12-08 | 全域 | 學習類 |
-| 4 | `bionic-learning-deming` | **8** | 1 | 2026-12-09 | 戴明 | 學習類 |
-| 5 | `bionic-learning-yuki` | **7** | 0 | 2026-12-09 | 雪 | 學習類 |
-| 6 | `bionic-learning-josef` | **7** | 0 | 2026-12-09 | 約瑟夫 | 學習類 |
+| 4 | `bionic-learning-yuki` | **8** | 0 | 2026-12-10 | 雪 | 學習類 |
+| 5 | `bionic-learning-josef` | **8** | 0 | 2026-12-10 | 約瑟夫 | 學習類 |
+| 6 | `bionic-learning-deming` | **8** | 1 | 2026-12-09 | 戴明 | 學習類 |
 | 7 | `threads-publisher` | **7** | 0 | 2026-12-08 | 全域 | 業務類 |
-| 8 | `threads-growth-auditor` | **6** | 0 | 2026-12-08 | 全域 | 業務類 |
-| 9 | `bionic-learning-kage` | **6** | 1 | 2026-12-08 | 影 | 學習類 |
-| 10 | `bionic-learning-falcon` | **5** | 2 | 2026-12-09 | 雪柔 | 學習類 |
-| 11 | `bionic-learning-linus` | **5** | 0 | 2026-12-08 | 林納斯 | 學習類 |
-| 12 | `bionic-learning-abacus` | **5** | 0 | 2026-12-08 | 芒格 | 學習類 |
+| 8 | `bionic-learning-abacus` | **6** | 0 | 2026-12-10 | 芒格 | 學習類 |
+| 9 | `threads-growth-auditor` | **6** | 0 | 2026-12-08 | 全域 | 業務類 |
+| 10 | `bionic-learning-kage` | **6** | 1 | 2026-12-08 | 影 | 學習類 |
+| 11 | `bionic-learning-falcon` | **5** | 2 | 2026-12-09 | 雪柔 | 學習類 |
+| 12 | `bionic-learning-linus` | **5** | 0 | 2026-12-08 | 林納斯 | 學習類 |
 | 13 | `bionic-learning-raven` | **5** | 0 | 2026-12-07 | 渡鴉 | 學習類 |
 | 14 | `bionic-self-evolution` | **5** | 0 | 2026-11-13 | 全域 | 學習類 |
 | 15 | `bionic-learning-neo` | **4** | 0 | 2026-12-09 | 尼奧 | 學習類 |
@@ -67,23 +67,23 @@
 | 19 | `polaris-forensic-investigator` | **3** | 0 | 2026-12-03 | 渡鴉 | 業務類 |
 | 20 | `shadow-soul-memory` | **3** | 0 | 2026-11-14 | 全域 | 業務類 |
 | 21 | `persona-reverse-engineer` | **3** | 0 | 2026-11-13 | 全域 | 業務類 |
-| 22 | `threads-rss-sentinel` | **2** | 0 | 2026-12-08 | 全域 | 業務類 |
-| 23 | `atom-deming-andon-gatekeeper` | **2** | 0 | 2026-12-08 | 戴明 | 業務類 |
-| 24 | `polaris-cabinet-onboarding` | **2** | 0 | 2026-12-07 | 全域 | 業務類 |
-| 25 | `bionic-learning-ada` | **2** | 1 | 2026-12-07 | 艾達 | 學習類 |
-| 26 | `rea-reverse-engineer` | **2** | 0 | 2026-11-23 | 全域 | 業務類 |
-| 27 | `polaris-poster-artisan` | **2** | 1 | 2026-11-19 | 約瑟夫 | 業務類 |
-| 28 | `google-colab-commander` | **2** | 0 | 2026-11-18 | 全域 | 業務類 |
-| 29 | `polaris-motion-reels` | **2** | 0 | 2026-11-16 | 影 | 業務類 |
-| 30 | `sharp-groupbuy-analyzer` | **2** | 1 | 2026-11-13 | 泰勒絲 | 業務類 |
-| 31 | `polaris-productization-master` | **2** | 0 | 2026-11-13 | 雪 | 業務類 |
-| 32 | `polaris-flywheel-orchestrator` | **2** | 0 | 2026-11-13 | 雪 | 業務類 |
-| 33 | `polaris-5d-pricing-engine` | **2** | 0 | 2026-11-13 | 芒格 | 業務類 |
-| 34 | `one-shot-photo-marketer` | **2** | 0 | 2026-11-13 | 全域 | 業務類 |
-| 35 | `hot-trend-scout` | **2** | 0 | 2026-11-13 | 全域 | 業務類 |
-| 36 | `design-taste-frontend` | **2** | 0 | 2026-11-13 | 全域 | 業務類 |
-| 37 | `bionic-cognition-compiler` | **2** | 0 | 2026-11-13 | 全域 | 學習類 |
-| 38 | `atom-josef-visual-aesthetics-learner` | **1** | 0 | 2026-12-09 | 約瑟夫 | 學習類 |
+| 22 | `atom-josef-visual-aesthetics-learner` | **2** | 0 | 2026-12-10 | 約瑟夫 | 學習類 |
+| 23 | `threads-rss-sentinel` | **2** | 0 | 2026-12-08 | 全域 | 業務類 |
+| 24 | `atom-deming-andon-gatekeeper` | **2** | 0 | 2026-12-08 | 戴明 | 業務類 |
+| 25 | `polaris-cabinet-onboarding` | **2** | 0 | 2026-12-07 | 全域 | 業務類 |
+| 26 | `bionic-learning-ada` | **2** | 1 | 2026-12-07 | 艾達 | 學習類 |
+| 27 | `rea-reverse-engineer` | **2** | 0 | 2026-11-23 | 全域 | 業務類 |
+| 28 | `polaris-poster-artisan` | **2** | 1 | 2026-11-19 | 約瑟夫 | 業務類 |
+| 29 | `google-colab-commander` | **2** | 0 | 2026-11-18 | 全域 | 業務類 |
+| 30 | `polaris-motion-reels` | **2** | 0 | 2026-11-16 | 影 | 業務類 |
+| 31 | `sharp-groupbuy-analyzer` | **2** | 1 | 2026-11-13 | 泰勒絲 | 業務類 |
+| 32 | `polaris-productization-master` | **2** | 0 | 2026-11-13 | 雪 | 業務類 |
+| 33 | `polaris-flywheel-orchestrator` | **2** | 0 | 2026-11-13 | 雪 | 業務類 |
+| 34 | `polaris-5d-pricing-engine` | **2** | 0 | 2026-11-13 | 芒格 | 業務類 |
+| 35 | `one-shot-photo-marketer` | **2** | 0 | 2026-11-13 | 全域 | 業務類 |
+| 36 | `hot-trend-scout` | **2** | 0 | 2026-11-13 | 全域 | 業務類 |
+| 37 | `design-taste-frontend` | **2** | 0 | 2026-11-13 | 全域 | 業務類 |
+| 38 | `bionic-cognition-compiler` | **2** | 0 | 2026-11-13 | 全域 | 學習類 |
 | 39 | `atom-josef-typography-optical-engine` | **1** | 0 | 2026-12-09 | 約瑟夫 | 業務類 |
 | 40 | `atom-josef-senior-accessibility-visuals` | **1** | 0 | 2026-12-09 | 約瑟夫 | 業務類 |
 | 41 | `atom-josef-info-hierarchy-visualizer` | **1** | 0 | 2026-12-09 | 約瑟夫 | 業務類 |

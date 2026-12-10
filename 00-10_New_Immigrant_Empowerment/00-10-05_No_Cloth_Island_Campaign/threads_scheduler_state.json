@@ -9,6 +9,12 @@
       "sent_at": "2026-12-09 09:00:09",
       "message_id": 27,
       "attempts": 1
+    },
+    "2026-12-10": {
+      "status": "SENT",
+      "sent_at": "2026-12-10 09:00:21",
+      "message_id": 32,
+      "attempts": 1
     }
   },
   "baton1_fb_first_comment_guard_1208": {
@@ -35,5 +41,13 @@
     "main_post_id": "18364485628223532",
     "reply_post_id": "18390336118234860",
     "permalink": "https://www.threads.com/@hellotaitung/post/DgtuXnolFP8"
+  },
+  "baton3_threads_1210": {
+    "status": "DONE",
+    "type": "threads",
+    "executed_at": "2026-12-10 20:01:02",
+    "main_post_id": "18082769780729441",
+    "reply_post_id": "18124567354988624",
+    "permalink": "https://www.threads.com/@hellotaitung/post/DgxGsRDlME8"
   }
 }
