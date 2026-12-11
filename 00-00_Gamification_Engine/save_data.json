@@ -3,18 +3,18 @@
   "player_name": "Pinshuo",
   "level": 19,
   "exp": {
-    "current": 90,
+    "current": 155,
     "next_level_requirement": 210,
-    "total": 4010
+    "total": 4075
   },
-  "gold": 400,
+  "gold": 407,
   "attributes": {
     "STR": 58.11,
-    "INT": 90.58,
+    "INT": 90.82,
     "AGI": 72.09,
-    "WILL": 83.56,
-    "CHA": 78.19,
-    "IMP": 84.63
+    "WILL": 83.8,
+    "CHA": 78.43,
+    "IMP": 84.88
   },
   "hidden_attributes": {},
   "unspent_points": {
@@ -35,5 +35,5 @@
     "【生活管家真實業務從容審批】以審批者身分調度內閣，享受閉環守門員帶來的零失誤出廠品質",
     "【午後 14:00 20分鐘 NSDR 深層修復】全力修復 STR 體能短板，維持神經系統高抗逆力"
   ],
-  "notes": "【【2026-12-10 約瑟夫五大視覺SSOT翻新與國字門禁修正、艾達情報日更、日常排程推進暨GitHub Pages上限查明】】"
+  "notes": "【【2026-12-11 GitHub第一階段瘦身驗收與5MB防復胖入憲、職人食堂官網2.0實測上線暨SEO/Ads推進、艾達情報日更】】"
 }

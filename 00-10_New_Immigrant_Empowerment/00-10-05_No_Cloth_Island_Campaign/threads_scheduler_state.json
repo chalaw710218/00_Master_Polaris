@@ -15,6 +15,12 @@
       "sent_at": "2026-12-10 09:00:21",
       "message_id": 32,
       "attempts": 1
+    },
+    "2026-12-11": {
+      "status": "SENT",
+      "sent_at": "2026-12-11 09:00:13",
+      "message_id": 34,
+      "attempts": 1
     }
   },
   "baton1_fb_first_comment_guard_1208": {
@@ -49,5 +55,27 @@
     "main_post_id": "18082769780729441",
     "reply_post_id": "18124567354988624",
     "permalink": "https://www.threads.com/@hellotaitung/post/DgxGsRDlME8"
+  },
+  "baton4_fb_preflight_1211": {
+    "status": "DONE",
+    "type": "fb_preflight",
+    "executed_at": "2026-12-11 17:30:36",
+    "target_task_id": "baton4_fb_1211",
+    "tested_photo_ids": [
+      "1192142730161295",
+      "1192142840161284"
+    ],
+    "cleaned_photo_ids": [
+      "1192142730161295",
+      "1192142840161284"
+    ]
+  },
+  "baton4_fb_1211": {
+    "status": "DONE",
+    "type": "fb_post",
+    "executed_at": "2026-12-11 20:00:29",
+    "main_post_id": "110505444816362_1192256276816607",
+    "comment_id": "1192256276816607_1404736641545358",
+    "permalink": "https://www.facebook.com/1170488392326729/posts/1192256276816607"
   }
 }

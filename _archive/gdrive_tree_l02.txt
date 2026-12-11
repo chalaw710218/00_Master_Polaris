@@ -1,0 +1,32 @@
+﻿├── .env.example
+├── 00_Kage_Threads_3_Posts_Master.md
+├── 00_Lesson_02_FB_Promotion_Copy.md
+├── 00_Taylor_FB_3_Posts_Master.md
+├── AGENT_LAUNCHER_COACH.md
+├── build_bulletproof_html.py
+├── build_lesson02_pptx.py
+├── draft.txt
+├── draft_fb_lesson02_meta_automation.md
+├── FB_L02_01_No_Photo_Automation.png
+├── FB_L02_02_Official_API_Security.png
+├── FB_L02_03_Final_Call_Tomorrow.png
+├── FB_Lesson_02_Automation_Blueprint.png
+├── handout.md
+├── images/
+│   ├── meta_step1_app_setup.png
+│   ├── meta_step2_graph_explorer.png
+│   ├── meta_step3_token_generation.png
+│   ├── meta_step4_extend_token.png
+│   ├── meta_step_bridge.png
+│   ├── meta_step_extra.png
+│   ├── meta_usecase_01_pages_oembed.jpg
+│   ├── meta_usecase_02_instagram_live.jpg
+│   ├── meta_usecase_03_login_messenger_catalog.jpg
+│   └── meta_usecase_04_marketing_threads.jpg
+├── launch_my_post.py
+├── Meta_Official_20_Use_Cases_Catalog.json
+├── Meta_Official_20_Use_Cases_Directory.md
+├── README.md
+├── slides.html
+├── syllabus.md
+└── 第2講教學簡報_Antigravity與Meta自動發文串接.pdf
