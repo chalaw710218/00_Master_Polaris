@@ -2,7 +2,7 @@
 
 > ⚠️ **本檔由 `skill_scanner.py` 自動產生，請勿手改**  
 > 執行者：**執行長 雪 (Yuki)** ｜ 依據：《00-00 極星格式規範 v1.0》  
-> 現役技能總數：**174** 份（已排除鏡像 **764** 份、封存 **212** 份）  
+> 現役技能總數：**174** 份（已排除鏡像 **778** 份、封存 **214** 份）  
 > 技能組總數：**41** 組 ｜ 未歸類技能：**33** 份
 
 ---
@@ -382,10 +382,10 @@
 
 | 技能名稱 (Name) | 狀態 | 相對路徑 (Path) | 一句話用途 (Description) | 原技能母體 |
 | :--- | :--- | :--- | :--- | :--- |
-| **`atom-josef-data-diagram-artisan`** | `draft` | [.agents/skills/atom-josef-data-diagram-artisan/SKILL.md](.agents/skills/atom-josef-data-diagram-artisan/SKILL.md) | 首席視覺長約瑟夫·商業數據與服務流程圖卡視覺化原子 (Josef Data & Diagram Visual Artisan Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門將枯燥複雜的商業數據（5... | `bionic-learning-josef` |
-| **`atom-josef-info-hierarchy-visualizer`** | `draft` | [.agents/skills/atom-josef-info-hierarchy-visualizer/SKILL.md](.agents/skills/atom-josef-info-hierarchy-visualizer/SKILL.md) | 首席視覺長約瑟夫·資訊階層與12欄網格視覺化原子 (Josef Information Hierarchy & Modular Grid Visualizer Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」... | `bionic-learning-josef` |
-| **`atom-josef-senior-accessibility-visuals`** | `draft` | [.agents/skills/atom-josef-senior-accessibility-visuals/SKILL.md](.agents/skills/atom-josef-senior-accessibility-visuals/SKILL.md) | 首席視覺長約瑟夫·高齡視力平權與人因光學視覺引導原子 (Josef Senior Accessibility & Ergonomic Visuals Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門... | `bionic-learning-josef` |
-| **`atom-josef-typography-optical-engine`** | `draft` | [.agents/skills/atom-josef-typography-optical-engine/SKILL.md](.agents/skills/atom-josef-typography-optical-engine/SKILL.md) | 首席視覺長約瑟夫·漢字排版美學與光學視錯覺補償原子 (Josef Typography & Optical Aesthetics Engine Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門掌控繁... | `bionic-learning-josef` |
+| **`atom-josef-data-diagram-artisan`** | `draft` | [.agents/skills/atom-josef-data-diagram-artisan/SKILL.md](.agents/skills/atom-josef-data-diagram-artisan/SKILL.md) | 首席視覺長約瑟夫·商業數據與服務流程圖卡視覺化原子 (Josef Data & Diagram Visual Artisan Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門將商業數據（5D定價、單... | `bionic-learning-josef` |
+| **`atom-josef-info-hierarchy-visualizer`** | `draft` | [.agents/skills/atom-josef-info-hierarchy-visualizer/SKILL.md](.agents/skills/atom-josef-info-hierarchy-visualizer/SKILL.md) | 首席視覺長約瑟夫·資訊階層與網格視覺化原子 (Josef Information Hierarchy & Modular Grid Visualizer Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！... | `bionic-learning-josef` |
+| **`atom-josef-senior-accessibility-visuals`** | `draft` | [.agents/skills/atom-josef-senior-accessibility-visuals/SKILL.md](.agents/skills/atom-josef-senior-accessibility-visuals/SKILL.md) | 首席視覺長約瑟夫·高齡閱讀無障礙視覺引導原子 (Josef Senior Accessibility & Ergonomic Visuals Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門改善高齡... | `bionic-learning-josef` |
+| **`atom-josef-typography-optical-engine`** | `draft` | [.agents/skills/atom-josef-typography-optical-engine/SKILL.md](.agents/skills/atom-josef-typography-optical-engine/SKILL.md) | 首席視覺長約瑟夫·漢字排版美學與視錯覺選字原子 (Josef Typography & Optical Aesthetics Engine Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！依循 W3C ... | `bionic-learning-josef` |
 | **`atom-josef-visual-aesthetics-learner`** | `draft` | [.agents/skills/atom-josef-visual-aesthetics-learner/SKILL.md](.agents/skills/atom-josef-visual-aesthetics-learner/SKILL.md) | 首席視覺長約瑟夫·前沿設計系統與人因光學自主學習原子 (Josef Visual Aesthetics & Ergonomics Learner Protocol v1.0)。落實創辦人親授「約瑟夫主要負責視覺化的部分」法旨！專門自主... | `bionic-learning-josef` |
 
 ---

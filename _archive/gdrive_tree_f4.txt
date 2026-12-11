@@ -1,0 +1,21 @@
+﻿├── dishes/
+│   ├── 01_udon_real_dish_IMG_2686.JPG
+│   └── 02_yakiniku_donburi_real_dish_IMG_2687.JPG
+├── interior/
+│   ├── 01_kitchen_cooking_stove_IMG_2680.JPG
+│   ├── 02_interior_counter_view_IMG_2682.JPG
+│   ├── 03_interior_wide_angle_IMG_2683.JPG
+│   ├── 04_wall_poster_dishes_IMG_2688.JPG
+│   ├── 05_dining_area_tables_IMG_2689.JPG
+│   └── 06_dining_area_seating_IMG_2690.JPG
+├── menu/
+│   ├── 01_menu_full_spread_IMG_2677.JPG
+│   ├── 02_menu_donburi_side_IMG_2678.JPG
+│   ├── 03_menu_udon_dumpling_side_IMG_2679.JPG
+│   ├── 04_counter_photo_menu_IMG_2684.JPG
+│   └── 05_counter_payment_and_menu_IMG_2685.JPG
+├── ref_store_front.jpg
+└── storefront/
+    ├── 01_facade_full_IMG_2675.JPG
+    ├── 02_round_lightbox_IMG_2676.JPG
+    └── 03_entrance_glass_door_IMG_2681.JPG

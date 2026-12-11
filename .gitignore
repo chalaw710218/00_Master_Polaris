@@ -79,3 +79,25 @@ scratch/
 00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/*.jpg
 00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/*.MOV
 00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/*.mov
+
+# GitHub 第一階段瘦身：大型影音／簡報／PDF／參考原圖改留 Google 雲端硬碟，只留文字與程式入 Git (2026-12-12)
+00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/**/*.jpg
+00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/**/*.JPG
+00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/**/*.mov
+00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/**/*.MOV
+00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/audio/*.m4a
+00-04_Personal_Growth/第八屆社區專業經理人/**/*.pdf
+00-04_Personal_Growth/第八屆社區專業經理人/**/*.pptx
+00-04_Personal_Growth/第八屆社區專業經理人/**/*.mp4
+00-04_Personal_Growth/第八屆社區專業經理人/**/*.docx
+00-04_Personal_Growth/第八屆社區專業經理人/*.pdf
+00-04_Personal_Growth/第八屆社區專業經理人/*.pptx
+00-04_Personal_Growth/第八屆社區專業經理人/*.mp4
+00-04_Personal_Growth/第八屆社區專業經理人/*.docx
+00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/FB_Draft_20261028_Lesson01/*.jpg
+00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_01_NotebookLM_Prompt_Engineering/*.pdf
+00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_01_NotebookLM_Prompt_Engineering/*.pptx
+00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_01_NotebookLM_Prompt_Engineering/*.png
+00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/images/*.jpg
+00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/clients/01_Taitung_Shokunin_Diner/reference_photos/*.jpg
+00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/clients/01_Taitung_Shokunin_Diner/reference_photos/**/*.jpg

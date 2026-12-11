@@ -2,7 +2,7 @@
 
 > ⚠️ **本檔由 `skill_scanner.py` 自動產生，請勿手改**  
 > 執行者：**執行長 雪 (Yuki)** ｜ 依據：《00-00 極星格式規範 v1.0》  
-> 掃描檔案總數：現役 **174** 份（已排除鏡像 **764** 份、封存 **212** 份）
+> 掃描檔案總數：現役 **174** 份（已排除鏡像 **778** 份、封存 **214** 份）
 
 ---
 
@@ -22,13 +22,13 @@
 | **E5** | metadata.status 非 active/draft/archived | ❌ 錯誤 | `21` 份 | 正確設定狀態標籤 |
 | **E6** | active 技能缺少 evidence 憑證或檔案不存在 | ❌ 錯誤 | `6` 份 | 補齊測試程式或降回 draft |
 | **E7** | atom-* 技能缺少 metadata.group 或 parent | ❌ 錯誤 | `0` 份 | 於 metadata 補齊組別與母體標籤 |
-| **E8** | 舊版 SKILL_*.md 滯留於非封存目錄 | ❌ 錯誤 | `1` 份 | 移入同層之 `_archive/` 目錄 |
+| **E8** | 舊版 SKILL_*.md 滯留於非封存目錄 | ❌ 錯誤 | `8` 份 | 移入同層之 `_archive/` 目錄 |
 | **E9** | 資料檔非 UTF-8 編碼 (.md/.txt/.json/.py) | ❌ 錯誤 | `30` 份 | 轉換為標準 UTF-8 編碼 |
 | **W1** | description 超過 200 字（建議精簡） | ⚠️ 提醒 | `86` 份 | 精簡為做什麼/何時用/何時不用 |
 | **W2** | 缺少 metadata.owner 或 metadata.version | ⚠️ 提醒 | `21` 份 | 補齊負責閣員與版本標籤 |
 | **W3** | frontmatter 存在自訂欄位未收入 metadata | ⚠️ 提醒 | `6` 份 | 將自訂鍵搬入 metadata 底下 |
 | **W4** | SKILL.md 內文超過 500 行 | ⚠️ 提醒 | `2` 份 | 將理論背景拆分至 references/ |
-| **W5** | 工作資料夾存在殘留檔案 (.bak/.pyc/__pycache__) | ⚠️ 提醒 | `102` 處 | 執行清理或封存 |
+| **W5** | 工作資料夾存在殘留檔案 (.bak/.pyc/__pycache__) | ⚠️ 提醒 | `111` 處 | 執行清理或封存 |
 
 ---
 
@@ -122,7 +122,14 @@
 
 | 滯留舊版路徑 | 處置建議 |
 | :--- | :--- |
+| [.agents/skills/atom-josef-data-diagram-artisan/SKILL_封存_20261210.md](.agents/skills/atom-josef-data-diagram-artisan/SKILL_封存_20261210.md) | 移至同層 `_archive/` |
+| [.agents/skills/atom-josef-info-hierarchy-visualizer/SKILL_封存_20261210.md](.agents/skills/atom-josef-info-hierarchy-visualizer/SKILL_封存_20261210.md) | 移至同層 `_archive/` |
+| [.agents/skills/atom-josef-senior-accessibility-visuals/SKILL_封存_20261210.md](.agents/skills/atom-josef-senior-accessibility-visuals/SKILL_封存_20261210.md) | 移至同層 `_archive/` |
+| [.agents/skills/atom-josef-typography-optical-engine/SKILL_封存_20261210.md](.agents/skills/atom-josef-typography-optical-engine/SKILL_封存_20261210.md) | 移至同層 `_archive/` |
+| [.agents/skills/atom-josef-visual-aesthetics-learner/SKILL_封存_20261210.md](.agents/skills/atom-josef-visual-aesthetics-learner/SKILL_封存_20261210.md) | 移至同層 `_archive/` |
+| [.agents/skills/bionic-learning-josef/SKILL_封存_20261209.md](.agents/skills/bionic-learning-josef/SKILL_封存_20261209.md) | 移至同層 `_archive/` |
 | [00-00_Gamification_Engine/Office_of_the_CMO_Taylor/01_Cognitive_Log/_未驗證封存/SKILL_Ch6_120條舊鐵律_20261208.md](00-00_Gamification_Engine/Office_of_the_CMO_Taylor/01_Cognitive_Log/_未驗證封存/SKILL_Ch6_120條舊鐵律_20261208.md) | 移至同層 `_archive/` |
+| [00-00_Gamification_Engine/Office_of_the_CVO_Josef/01_Cognitive_Log/SKILL_完整替換預覽_20261209.md](00-00_Gamification_Engine/Office_of_the_CVO_Josef/01_Cognitive_Log/SKILL_完整替換預覽_20261209.md) | 移至同層 `_archive/` |
 
 ---
 
@@ -223,16 +230,16 @@
 - ⚠️ description 建議控制在 200 字以內（目前 252 字）
 
 ### 📄 [.agents/skills/atom-josef-data-diagram-artisan/SKILL.md](.agents/skills/atom-josef-data-diagram-artisan/SKILL.md)
-- ⚠️ description 建議控制在 200 字以內（目前 253 字）
+- ⚠️ description 建議控制在 200 字以內（目前 262 字）
 
 ### 📄 [.agents/skills/atom-josef-info-hierarchy-visualizer/SKILL.md](.agents/skills/atom-josef-info-hierarchy-visualizer/SKILL.md)
-- ⚠️ description 建議控制在 200 字以內（目前 261 字）
+- ⚠️ description 建議控制在 200 字以內（目前 239 字）
 
 ### 📄 [.agents/skills/atom-josef-senior-accessibility-visuals/SKILL.md](.agents/skills/atom-josef-senior-accessibility-visuals/SKILL.md)
-- ⚠️ description 建議控制在 200 字以內（目前 289 字）
+- ⚠️ description 建議控制在 200 字以內（目前 296 字）
 
 ### 📄 [.agents/skills/atom-josef-typography-optical-engine/SKILL.md](.agents/skills/atom-josef-typography-optical-engine/SKILL.md)
-- ⚠️ description 建議控制在 200 字以內（目前 269 字）
+- ⚠️ description 建議控制在 200 字以內（目前 250 字）
 
 ### 📄 [.agents/skills/atom-josef-visual-aesthetics-learner/SKILL.md](.agents/skills/atom-josef-visual-aesthetics-learner/SKILL.md)
 - ⚠️ description 建議控制在 200 字以內（目前 262 字）
@@ -406,7 +413,7 @@
 - ⚠️ frontmatter 最外層含有過渡自訂欄位，應搬入 metadata：`['authorized_by', 'is_master', 'lock_status', 'version']`
 
 ### 📄 [.agents/skills/bionic-learning-taylor/SKILL.md](.agents/skills/bionic-learning-taylor/SKILL.md)
-- ⚠️ 技能內文超過 500 行（目前 726 行），建議將理論移至 references/
+- ⚠️ 技能內文超過 500 行（目前 731 行），建議將理論移至 references/
 
 ### 📄 [.agents/skills/bionic-self-evolution/SKILL.md](.agents/skills/bionic-self-evolution/SKILL.md)
 - ⚠️ 缺少建議欄位：metadata.owner, metadata.version
@@ -521,6 +528,7 @@
 | __pycache__ 快取資料夾 | [.agents/skills/hot-trend-scout/scripts/__pycache__](.agents/skills/hot-trend-scout/scripts/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [.agents/skills/hot-trend-scout/scripts/__pycache__/scan_taiwan_trends.cpython-312.pyc](.agents/skills/hot-trend-scout/scripts/__pycache__/scan_taiwan_trends.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [.agents/skills/threads-growth-auditor/scripts/__pycache__](.agents/skills/threads-growth-auditor/scripts/__pycache__) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.pyc) | [.agents/skills/threads-growth-auditor/scripts/__pycache__/bionic_closed_loop_gatekeeper.cpython-312.pyc](.agents/skills/threads-growth-auditor/scripts/__pycache__/bionic_closed_loop_gatekeeper.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [.agents/skills/threads-growth-auditor/scripts/__pycache__/_common.cpython-312.pyc](.agents/skills/threads-growth-auditor/scripts/__pycache__/_common.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [.agents/skills/threads-rss-sentinel/scripts/__pycache__](.agents/skills/threads-rss-sentinel/scripts/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [.agents/skills/threads-rss-sentinel/scripts/__pycache__/rss_sentinel.cpython-312.pyc](.agents/skills/threads-rss-sentinel/scripts/__pycache__/rss_sentinel.cpython-312.pyc) | 刪除或移至 _archive/ |
@@ -533,12 +541,18 @@
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/Office_of_the_CMO_Taylor/tools/__pycache__/taylor_omnichannel_launcher.cpython-312.pyc](00-00_Gamification_Engine/Office_of_the_CMO_Taylor/tools/__pycache__/taylor_omnichannel_launcher.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__](00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__/three_gates_auditor.cpython-312.pyc](00-00_Gamification_Engine/Office_of_the_CQO_Deming/scripts/__pycache__/three_gates_auditor.cpython-312.pyc) | 刪除或移至 _archive/ |
+| __pycache__ 快取資料夾 | [00-00_Gamification_Engine/Office_of_the_CVO_Josef/scripts/__pycache__](00-00_Gamification_Engine/Office_of_the_CVO_Josef/scripts/__pycache__) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/Office_of_the_CVO_Josef/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc](00-00_Gamification_Engine/Office_of_the_CVO_Josef/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [00-00_Gamification_Engine/Office_of_the_Scout_Ada/scripts/__pycache__](00-00_Gamification_Engine/Office_of_the_Scout_Ada/scripts/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/Office_of_the_Scout_Ada/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc](00-00_Gamification_Engine/Office_of_the_Scout_Ada/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/__pycache__/cross_vault_attention_router.cpython-312.pyc](00-00_Gamification_Engine/__pycache__/cross_vault_attention_router.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/__pycache__/email_manager.cpython-312.pyc](00-00_Gamification_Engine/__pycache__/email_manager.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/__pycache__/polaris_5d_pricing_engine.cpython-312.pyc](00-00_Gamification_Engine/__pycache__/polaris_5d_pricing_engine.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-00_Gamification_Engine/__pycache__/polaris_workspace_hub.cpython-312.pyc](00-00_Gamification_Engine/__pycache__/polaris_workspace_hub.cpython-312.pyc) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.bak) | [00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scratch/backups/20261208_meow_revision/01_Meow_Threads_Codex.md.bak](00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scratch/backups/20261208_meow_revision/01_Meow_Threads_Codex.md.bak) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.bak) | [00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scratch/backups/20261208_meow_revision/persona.md.bak](00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scratch/backups/20261208_meow_revision/persona.md.bak) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.bak) | [00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scratch/backups/20261208_meow_revision/threads-autonomous-walker_SKILL.md.bak](00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scratch/backups/20261208_meow_revision/threads-autonomous-walker_SKILL.md.bak) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.bak) | [00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scratch/backups/20261208_meow_revision/threads-rss-sentinel_SKILL.md.bak](00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scratch/backups/20261208_meow_revision/threads-rss-sentinel_SKILL.md.bak) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scripts/__pycache__](00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scripts/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scripts/__pycache__/auto_image_engine.cpython-312.pyc](00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scripts/__pycache__/auto_image_engine.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc](00-03_Brand_LifeButler/00-03-06_Threads_Meow_Hub/scripts/__pycache__/bionic_knowledge_gate.cpython-312.pyc) | 刪除或移至 _archive/ |
@@ -560,6 +574,8 @@
 | 殘留檔案 (*.pyc) | [00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/__pycache__/autopilot_google_business.cpython-312.pyc](00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/__pycache__/autopilot_google_business.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/__pycache__/publish_post_gbp.cpython-312.pyc](00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/__pycache__/publish_post_gbp.cpython-312.pyc) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/__pycache__/send_post_via_webhook.cpython-312.pyc](00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/__pycache__/send_post_via_webhook.cpython-312.pyc) | 刪除或移至 _archive/ |
+| __pycache__ 快取資料夾 | [00-10_New_Immigrant_Empowerment/00-10-05_No_Cloth_Island_Campaign/__pycache__](00-10_New_Immigrant_Empowerment/00-10-05_No_Cloth_Island_Campaign/__pycache__) | 刪除或移至 _archive/ |
+| 殘留檔案 (*.pyc) | [00-10_New_Immigrant_Empowerment/00-10-05_No_Cloth_Island_Campaign/__pycache__/run_no_cloth_threads_scheduler.cpython-312.pyc](00-10_New_Immigrant_Empowerment/00-10-05_No_Cloth_Island_Campaign/__pycache__/run_no_cloth_threads_scheduler.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [00-12_Quality_Assurance_and_Control/scripts/__pycache__](00-12_Quality_Assurance_and_Control/scripts/__pycache__) | 刪除或移至 _archive/ |
 | 殘留檔案 (*.pyc) | [00-12_Quality_Assurance_and_Control/scripts/__pycache__/joy_in_work_engine.cpython-312.pyc](00-12_Quality_Assurance_and_Control/scripts/__pycache__/joy_in_work_engine.cpython-312.pyc) | 刪除或移至 _archive/ |
 | __pycache__ 快取資料夾 | [scratch/__pycache__](scratch/__pycache__) | 刪除或移至 _archive/ |

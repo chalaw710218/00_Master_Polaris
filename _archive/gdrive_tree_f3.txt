@@ -1,0 +1,41 @@
+﻿├── 00-05_AI_Tutoring_Promotion_Copy_Matrix.md
+├── check_form_link.py
+├── create_google_form_api.py
+├── FB_Draft_20261028_Lesson01/
+│   ├── angle_a_stop_the_fluff.jpg
+│   ├── angle_b_coffee_and_friends.jpg
+│   ├── autumn_ai_lesson01_cover.jpg
+│   ├── FB_Draft_Angle_A_Stop_The_Fluff.md
+│   ├── FB_Draft_Angle_B_Coffee_Price.md
+│   ├── FB_Draft_Angle_C_Live_Troubleshooting.md
+│   ├── FB_Draft_Angle_D_Audio_Podcast.md
+│   ├── FB_Draft_Angle_Meow_Voice.md
+│   ├── FB_Multi_Angle_Posts_Matrix.md
+│   ├── meow_comic_coffee_friends.jpg
+│   ├── meow_comic_stop_fluff.jpg
+│   ├── official_meow_cinematic_3d_sheet.jpg
+│   ├── official_meow_comic_2d_sheet.jpg
+│   ├── official_meow_master_canon.jpg
+│   └── 行銷企劃與管家文案.md
+├── Google_Form_Auto_Generator.js
+├── google_forms_token.json
+├── images/
+│   └── ai_tutoring_launch_boss_workshop.jpg
+├── Lesson_01_NotebookLM_Prompt_Engineering/
+│   ├── build_presentation_pptx.py
+│   ├── gemini_notebook_bridge.py
+│   ├── login.bat
+│   ├── notebooklm_deck.pdf
+│   ├── notebooklm_deck.pptx
+│   ├── notebooklm_mind_map.json
+│   ├── notebooklm_slide_1.png
+│   ├── notebooklm_slide_2.png
+│   ├── notebooklm_slide_3.png
+│   ├── slides.html
+│   ├── slides.md
+│   ├── slides.pptx
+│   ├── speaker_notes.md
+│   ├── syllabus.md
+│   ├── 第1講教學簡報_NotebookLM漏斗深挖提示法.pdf
+│   └── 點我登入NotebookLM.bat
+├── Lesson_02_Antigravity_Meta_Automation/

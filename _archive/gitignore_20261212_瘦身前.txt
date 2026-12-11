@@ -1,0 +1,81 @@
+# 敏感密鑰與環境變數 (嚴禁上傳)
+.secrets.env
+.env
+*.env
+*.local.json
+google_service_account*.json
+*.json.json
+threads_session.json
+client_secret*.json
+*token*.json
+
+# 客戶與訂單機密資料庫備份檔 (嚴禁上傳)
+*.xlsx
+*.xls
+*.gsheet
+sheet_inspection.txt
+
+# Python 快取與虛擬環境
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+
+# 作業系統與 Office 暫存檔
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*.xlsx
+~$*.docx
+~$*.pptx
+*.tmp
+
+# 本地日誌 (排除除錯日誌，若有)
+*.log
+
+# 排除上游開源點餐代碼庫 (避免破壞性 submodule 衝突)
+00-09_Project_OpenSource_Ordering/TastyIgniter/
+
+# 外部合作與高度機密模組 (僅限本機留存，嚴禁推送到遠端公開庫)
+00-07_TWQR_Promotion/
+00-11_Reverse_Engineering_Lab/
+
+# 首席黑色調查官渡鴉 · 徵信調查與黑色卷宗 (100% 內部極機密，絕對不對外公開，隔離遠端)
+00-13_Cyber_Forensics_and_Investigation/01_Judicial_Credit_Forensics/*
+!00-13_Cyber_Forensics_and_Investigation/01_Judicial_Credit_Forensics/README.md
+00-13_Cyber_Forensics_and_Investigation/02_Social_Orbit_Profiling/*
+!00-13_Cyber_Forensics_and_Investigation/02_Social_Orbit_Profiling/README.md
+00-13_Cyber_Forensics_and_Investigation/03_Cyber_Infrastructure_Mapping/*
+!00-13_Cyber_Forensics_and_Investigation/03_Cyber_Infrastructure_Mapping/README.md
+00-13_Cyber_Forensics_and_Investigation/04_Digital_Breadcrumbs_OSINT/*
+!00-13_Cyber_Forensics_and_Investigation/04_Digital_Breadcrumbs_OSINT/README.md
+00-13_Cyber_Forensics_and_Investigation/05_Case_Dossiers/*
+!00-13_Cyber_Forensics_and_Investigation/05_Case_Dossiers/README.md
+00-13_Cyber_Forensics_and_Investigation/cases/
+00-13_Cyber_Forensics_and_Investigation/*.dossier.md
+00-13_Cyber_Forensics_and_Investigation/*.secret.*
+
+# 創辦人（品碩）個人極機密私密金庫與私人帳務 (100% 本機隔離，嚴禁追蹤，嚴禁對外公開)
+99_Founder_Private_Vault/
+00-99_Founder_Private_Vault/
+*private_financials*
+*founder_private*
+
+# AI 對話框與會話記錄機密隔離 (GitHub 絕不上傳，僅本機留存)
+.system_generated/
+.gemini/
+*transcript*.jsonl
+*.transcript.jsonl
+*chat_history*
+*conversation_history*
+scratch/
+
+
+
+# 田野調查原始高解析照片與影音 (大檔案隔離，僅本機存檔)
+00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/*.JPG
+00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/*.jpg
+00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/*.MOV
+00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork/photos/*.mov

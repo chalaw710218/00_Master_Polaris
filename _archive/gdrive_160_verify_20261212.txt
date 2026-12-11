@@ -1,0 +1,30 @@
+=== 160 檔雲端 Google 雲端硬碟逐一核對報告 (2026-12-12) ===
+資料夾：00-04_Personal_Growth/第八屆社區專業經理人 | 本地待移出=43 | 雲端核對吻合=43 | 未吻合=0
+資料夾：00-03_Brand_LifeButler/00-03-10_Coastal_Greenway_Fieldwork | 本地待移出=61 | 雲端核對吻合=61 | 未吻合=0
+資料夾：00-05_AI_Education/2026_Autumn_AI_Tutoring_Series | 本地待移出=39 | 雲端核對吻合=16 | 未吻合=23
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/FB_L02_01_No_Photo_Automation.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/FB_L02_02_Official_API_Security.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/FB_L02_03_Final_Call_Tomorrow.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/FB_Lesson_02_Automation_Blueprint.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_step1_app_setup.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_step2_graph_explorer.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_step3_token_generation.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_step4_extend_token.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_step_bridge.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_step_extra.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_usecase_01_pages_oembed.jpg
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_usecase_02_instagram_live.jpg
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_usecase_03_login_messenger_catalog.jpg
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/images/meta_usecase_04_marketing_threads.jpg
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_02_Antigravity_Meta_Automation/第2講教學簡報_Antigravity與Meta自動發文串接.pdf
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_03_Data_Architecture_Persona_Engineering/images/FB_L03_01_Evolution_Trilogy.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_03_Data_Architecture_Persona_Engineering/images/FB_L03_02_Anti_Robot_Persona.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_03_Data_Architecture_Persona_Engineering/images/FB_L03_03_Master_Recruit_Poster.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_03_Data_Architecture_Persona_Engineering/images/POST_01_Countdown_48H_Poster.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_03_Data_Architecture_Persona_Engineering/images/POST_02_Anti_Slop_Chisel_Poster.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_03_Data_Architecture_Persona_Engineering/images/POST_03_Final_18H_Night_Poster.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_03_Data_Architecture_Persona_Engineering/images/POST_04_See_You_Today_Poster.png
+  [未吻合/排除] 00-05_AI_Education/2026_Autumn_AI_Tutoring_Series/Lesson_03_Data_Architecture_Persona_Engineering/第3講教學簡報_商業資料架構與AI擬人化工程.pdf
+資料夾：00-05_AI_Education/Tutorial_08_Google_Business_AI_Manager/clients/01_Taitung_Shokunin_Diner/reference_photos | 本地待移出=17 | 雲端核對吻合=17 | 未吻合=0
+
+總計：待核對 160 檔 ｜ 雲端吻合 137 檔 ｜ 未吻合排除 23 檔

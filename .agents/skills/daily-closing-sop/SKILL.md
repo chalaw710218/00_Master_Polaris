@@ -26,6 +26,7 @@ description: 極星每日收工閉環標準作業程序 (EOD Closing SOP)。當�
 ### 【Step 2：資安與商業脫敏審查 (Security Gate)】
 1. 嚴格檢查所有變更檔案，確保無明文密碼、個人隱私或未授權 API Token。
 2. 確認機密商業專案（`00-07_TWQR_Promotion/`、`00-11_Reverse_Engineering_Lab/`）依然列於 `.gitignore` 且未被 Git 追蹤，徹底隔離於雲端公開庫之外。
+3. **防倉庫復胖閘門（系統大腦走 GitHub、大型影音走 Google 雲端硬碟）**：掃描待提交清單中 **單檔超過 `5 MB`** 之影音、簡報、PDF 或大圖（已列於 `.gitignore` 之雲端專屬媒體除外），一律主動提醒創辦人確認是否改留 Google 雲端硬碟並加入 `.gitignore`，嚴防再次突破 GitHub Pages `1 GB` 上限。
 
 ### 【Step 3：營運日誌歸檔與總索引同步 (Logging & Index Sync)】
 1. **寫入 `00-00_System_Operations_Log.md`**：

@@ -1,0 +1,26 @@
+=== GitHub Pages Build & Deployment Error Log (chalaw710218/00_Master_Polaris) ===
+
+RUN 48600512793 | sha=0b138d255f7df78dbdcc477ade22757b9e06f109 | pages build and deployment | conclusion=success | created_at=2026-12-10T17:03:44Z | url=https://github.com/chalaw710218/00_Master_Polaris/actions/runs/48600512793
+  JOB 149345082460 | name=build | conclusion=success | 2026-12-10T17:03:50Z -> 2026-12-10T17:05:25Z
+    [warning] Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+  JOB 149346017713 | name=deploy | conclusion=success | 2026-12-10T17:15:20Z -> 2026-12-10T17:16:10Z
+    [warning] Uploaded artifact size of 1382199113 bytes exceeds the allowed size of 1 GB. Deployment might fail.
+  JOB 149346017856 | name=report-build-status | conclusion=success | 2026-12-10T17:05:29Z -> 2026-12-10T17:05:35Z
+
+RUN 48367059650 | sha=3158628978fe9680a013faed4e4a2c0cbc493a4d | pages build and deployment | conclusion=failure | created_at=2026-12-09T17:53:05Z | url=https://github.com/chalaw710218/00_Master_Polaris/actions/runs/48367059650
+  JOB 148528786979 | name=build | conclusion=success | 2026-12-09T17:53:10Z -> 2026-12-09T17:54:37Z
+    [warning] Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+  JOB 148529880576 | name=deploy | conclusion=failure | 2026-12-09T17:54:42Z -> 2026-12-09T18:05:15Z
+    [failure] Timeout reached, aborting!
+    [failure] Timeout reached, aborting!
+    [warning] Uploaded artifact size of 1382118512 bytes exceeds the allowed size of 1 GB. Deployment might fail.
+  JOB 148529880787 | name=report-build-status | conclusion=success | 2026-12-09T17:54:41Z -> 2026-12-09T17:54:45Z
+
+RUN 48102285953 | sha=c2c983864ffdff8b4435ab88f3bd9f45c25f35b1 | pages build and deployment | conclusion=failure | created_at=2026-12-08T16:08:58Z | url=https://github.com/chalaw710218/00_Master_Polaris/actions/runs/48102285953
+  JOB 147604560117 | name=build | conclusion=success | 2026-12-08T16:09:03Z -> 2026-12-08T16:10:24Z
+    [warning] Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+  JOB 147605599533 | name=deploy | conclusion=failure | 2026-12-08T16:10:28Z -> 2026-12-08T16:20:40Z
+    [failure] Timeout reached, aborting!
+    [failure] Timeout reached, aborting!
+    [warning] Uploaded artifact size of 1345443878 bytes exceeds the allowed size of 1 GB. Deployment might fail.
+  JOB 147605599734 | name=report-build-status | conclusion=success | 2026-12-08T16:10:27Z -> 2026-12-08T16:10:32Z
